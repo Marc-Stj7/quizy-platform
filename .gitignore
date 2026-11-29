@@ -1,0 +1,24 @@
+# Dépendances et builds
+node_modules/
+dist/
+coverage/
+sbom/
+results/
+*.sarif
+npm-audit.json
+
+# Secrets et configuration locale (PB-04)
+.env
+.env.*
+!.env.example
+infra/compose/.env
+
+# OpenTofu : l'état et les plans contiennent des secrets (C-27)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# Divers
+.DS_Store
+*.log

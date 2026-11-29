@@ -1,0 +1,374 @@
+# Pipeline principal : qualité, sécurité (SAST, SCA, secrets, IaC, DAST), build, SBOM, déploiement.
+# Guide : docs/security/GUIDE-CICD-SECURITE.md
+# À la mise en place, épingler chaque action par empreinte SHA (guide §4.1) ; Dependabot les tiendra à jour.
+
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+    tags: ['v*.*.*']
+  pull_request:
+    branches: [main, develop]
+
+# H1 : permissions minimales par défaut ; chaque job ajoute seulement ce dont il a besoin.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '24'
+  GITLEAKS_VERSION: '8.21.2'
+  SEMGREP_IMAGE: 'semgrep/semgrep:1.95.0'
+  OPENTOFU_VERSION: '1.8.5'
+
+jobs:
+  # ------------------------------------------------------------------ Qualité
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - run: npm ci
+      - run: npm run lint
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - run: npm ci
+      - run: npm run coverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: coverage, path: coverage/, retention-days: 30 }
+
+  test-cli:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: ['22', '24']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ matrix.node }}', cache: npm }
+      - run: npm ci
+      - run: npx vitest run tests/cli
+
+  banks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - run: npm ci
+      - run: npm run validate:banks
+
+  # ------------------------------------------------------------------ SAST (CodeQL : codeql.yml)
+  sast:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Semgrep (registre + règles maison)
+        run: |
+          docker run --rm -v "${PWD}:/src" -w /src "$SEMGREP_IMAGE" semgrep scan \
+            --config p/javascript --config p/react --config p/owasp-top-ten --config .semgrep/ \
+            --metrics=off --sarif --output semgrep.sarif
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with: { sarif_file: semgrep.sarif, category: semgrep }
+      - name: Bloquer sur les résultats de niveau « error »
+        run: |
+          errors=$(jq '[.runs[].results[] | select(.level == "error")] | length' semgrep.sarif)
+          warnings=$(jq '[.runs[].results[] | select(.level == "warning")] | length' semgrep.sarif)
+          echo "Semgrep : $errors erreur(s), $warnings avertissement(s)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Semgrep : $errors erreur(s), $warnings avertissement(s)"
+          test "$errors" -eq 0
+
+  # ------------------------------------------------------------------ SCA
+  sca:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      # node_modules est nécessaire à Trivy pour lire les licences.
+      - run: npm ci
+      - name: npm audit (rapport complet)
+        run: npm audit --json > npm-audit.json || true
+      - name: npm audit (bloquant sur haute et critique)
+        run: npm audit --audit-level=high
+      - name: Trivy dépendances et licences (rapport SARIF)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          trivy-config: trivy.yaml
+          format: sarif
+          output: trivy-fs.sarif
+          severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
+          exit-code: '0'
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with: { sarif_file: trivy-fs.sarif, category: trivy-fs }
+      - name: 'Trivy (bloquant : haute et critique corrigeables, licences interdites)'
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          trivy-config: trivy.yaml
+          format: table
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sca-reports, path: 'npm-audit.json', retention-days: 90 }
+
+  # ------------------------------------------------------------------ Secrets
+  secrets:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - name: Installer Gitleaks (somme de contrôle vérifiée, H8)
+        run: |
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfLO "$base/$archive"
+          curl -sSfLO "$base/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " $archive\$" "gitleaks_${GITLEAKS_VERSION}_checksums.txt" | sha256sum -c -
+          tar -xzf "$archive" gitleaks
+      - name: Gitleaks (tout l'historique)
+        run: ./gitleaks git --config .gitleaks.toml --redact --no-banner --report-format sarif --report-path gitleaks.sarif --exit-code 1 .
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with: { sarif_file: gitleaks.sarif, category: gitleaks }
+
+  # ------------------------------------------------------------------ IaC
+  iac:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Trivy config (rapport SARIF)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: infra/
+          format: sarif
+          output: trivy-iac.sarif
+          exit-code: '0'
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with: { sarif_file: trivy-iac.sarif, category: trivy-iac }
+      - name: 'Trivy config (bloquant : haute et critique)'
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: config
+          scan-ref: infra/
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: '1'
+      - uses: opentofu/setup-opentofu@v1
+        with: { tofu_version: '${{ env.OPENTOFU_VERSION }}' }
+      - name: OpenTofu fmt et validate
+        working-directory: infra/opentofu/azure
+        run: |
+          tofu fmt -check -recursive
+          tofu init -backend=false -input=false
+          tofu validate
+
+  # ------------------------------------------------------------------ Build + SBOM
+  build:
+    needs: [lint, test, test-cli, banks, sast, sca, secrets, iac]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - name: Budget du bundle (JS initial < 250 Ko gzip)
+        run: |
+          size=0
+          for f in dist/assets/index-*.js; do s=$(gzip -c "$f" | wc -c); size=$((size + s)); done
+          echo "JS initial : $((size / 1024)) Ko gzip"
+          test "$size" -lt 256000
+      - name: SBOM CycloneDX (ADR-27)
+        run: |
+          npm run sbom
+          npm run sbom:full
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist/, retention-days: 90 }
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom-app, path: sbom/, retention-days: 90 }
+
+  # ------------------------------------------------------------------ Image + scan + SBOM
+  image:
+    needs: [build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Construire l'image web
+        run: docker build --pull -f infra/docker/web.Dockerfile -t quizy/web:ci .
+      - name: Trivy image (rapport SARIF)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: image
+          image-ref: quizy/web:ci
+          format: sarif
+          output: trivy-image.sarif
+          exit-code: '0'
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with: { sarif_file: trivy-image.sarif, category: trivy-image }
+      - name: 'Trivy image (bloquant : haute et critique corrigeables)'
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: image
+          image-ref: quizy/web:ci
+          format: table
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+      - name: SBOM de l'image
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: image
+          image-ref: quizy/web:ci
+          format: cyclonedx
+          output: react-quiz-web-image.cdx.json
+      - name: Exporter l'image pour le DAST
+        run: docker save quizy/web:ci | gzip > web-image.tar.gz
+      - uses: actions/upload-artifact@v4
+        with: { name: sbom-image, path: react-quiz-web-image.cdx.json, retention-days: 90 }
+      - uses: actions/upload-artifact@v4
+        with: { name: web-image, path: web-image.tar.gz, retention-days: 1 }
+
+  # ------------------------------------------------------------------ DAST
+  dast:
+    needs: [image]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: web-image }
+      - name: Démarrer l'application (nginx + SPA, sans API)
+        run: |
+          gunzip -c web-image.tar.gz | docker load
+          docker run -d --name web -p 8080:8080 -e API_UPSTREAM=http://127.0.0.1:9 quizy/web:ci
+          for i in $(seq 1 30); do curl -fsS http://localhost:8080/healthz && break; sleep 1; done
+      - name: OWASP ZAP baseline
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: 'http://localhost:8080/'
+          rules_file_name: '.zap/rules.tsv'
+          cmd_options: '-a -j'
+          allow_issue_writing: false
+          fail_action: true
+          artifact_name: zap-baseline
+
+  # ------------------------------------------------------------------ Bilan lisible (guide §7.10)
+  security-summary:
+    if: always()
+    needs: [lint, test, test-cli, banks, sast, sca, secrets, iac, build, image, dast]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Résumé
+        env:
+          R_LINT: ${{ needs.lint.result }}
+          R_TEST: ${{ needs.test.result }}
+          R_TESTCLI: ${{ needs.test-cli.result }}
+          R_BANKS: ${{ needs.banks.result }}
+          R_SAST: ${{ needs.sast.result }}
+          R_SCA: ${{ needs.sca.result }}
+          R_SECRETS: ${{ needs.secrets.result }}
+          R_IAC: ${{ needs.iac.result }}
+          R_BUILD: ${{ needs.build.result }}
+          R_IMAGE: ${{ needs.image.result }}
+          R_DAST: ${{ needs.dast.result }}
+        run: |
+          icon() { case "$1" in success) echo "✅";; skipped) echo "⏭️";; cancelled) echo "⚪";; *) echo "❌";; esac; }
+          {
+            echo "## Bilan qualité et sécurité"
+            echo "| Contrôle | Résultat |"
+            echo "|----------|----------|"
+            echo "| Lint | $(icon "$R_LINT") $R_LINT |"
+            echo "| Tests web | $(icon "$R_TEST") $R_TEST |"
+            echo "| Tests CLI (3 OS × Node 22/24) | $(icon "$R_TESTCLI") $R_TESTCLI |"
+            echo "| Banques (qz validate --all) | $(icon "$R_BANKS") $R_BANKS |"
+            echo "| SAST (Semgrep) | $(icon "$R_SAST") $R_SAST |"
+            echo "| SCA (npm audit, Trivy, licences) | $(icon "$R_SCA") $R_SCA |"
+            echo "| Secrets (Gitleaks) | $(icon "$R_SECRETS") $R_SECRETS |"
+            echo "| IaC (Trivy config, OpenTofu) | $(icon "$R_IAC") $R_IAC |"
+            echo "| Build + SBOM | $(icon "$R_BUILD") $R_BUILD |"
+            echo "| Image (Trivy) | $(icon "$R_IMAGE") $R_IMAGE |"
+            echo "| DAST (ZAP baseline) | $(icon "$R_DAST") $R_DAST |"
+            echo ""
+            echo "Détails : onglet Security → Code scanning, et artefacts de cette exécution."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  # ------------------------------------------------------------------ Déploiement (tags)
+  deploy:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, image, dast]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write     # attacher les SBOM à la release
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - uses: actions/download-artifact@v4
+        with: { name: sbom-app, path: sbom }
+      - uses: actions/download-artifact@v4
+        with: { name: sbom-image, path: sbom }
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Attacher les SBOM à la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+            || gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+          gh release upload "$TAG" sbom/*.cdx.json --repo "$GITHUB_REPOSITORY" --clobber

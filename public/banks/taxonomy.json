@@ -1,0 +1,367 @@
+{
+  "format": "react-quiz/taxonomy",
+  "schema_version": "2.0",
+  "updated_at": "2026-11-29T12:00:00.000Z",
+  "domains": [
+    {
+      "code": "SEC",
+      "name_en": "Cybersecurity",
+      "name_fr": "Cybersécurité",
+      "keywords": []
+    }
+  ],
+  "courses": [
+    {
+      "code": "CEH",
+      "domain_code": "SEC",
+      "name_en": "Certified Ethical Hacker",
+      "name_fr": "Certified Ethical Hacker",
+      "keywords": []
+    }
+  ],
+  "works": [
+    {
+      "code": "CEH-312-50",
+      "course_code": "CEH",
+      "name_en": "EC-Council CEH exam 312-50",
+      "name_fr": "Examen EC-Council CEH 312-50",
+      "language_primary": "fr",
+      "pass_threshold_percent": 70,
+      "file": "ceh-312-50.questions.json",
+      "keywords": [],
+      "sections": [
+        {
+          "code": "M01",
+          "name_en": "Introduction to Ethical Hacking",
+          "name_fr": "Introduction au hacking éthique",
+          "order": 1
+        },
+        {
+          "code": "M02",
+          "name_en": "Footprinting and Reconnaissance",
+          "name_fr": "Footprinting et reconnaissance",
+          "order": 2
+        },
+        {
+          "code": "M03",
+          "name_en": "Scanning Networks",
+          "name_fr": "Scan de réseaux",
+          "order": 3
+        },
+        {
+          "code": "M04",
+          "name_en": "Enumeration",
+          "name_fr": "Énumération",
+          "order": 4
+        },
+        {
+          "code": "M05",
+          "name_en": "Vulnerability Analysis",
+          "name_fr": "Analyse de vulnérabilités",
+          "order": 5
+        },
+        {
+          "code": "M06",
+          "name_en": "System Hacking",
+          "name_fr": "Hacking de systèmes",
+          "order": 6
+        },
+        {
+          "code": "M07",
+          "name_en": "Malware Threats",
+          "name_fr": "Menaces malware",
+          "order": 7
+        },
+        {
+          "code": "M08",
+          "name_en": "Sniffing",
+          "name_fr": "Sniffing",
+          "order": 8
+        },
+        {
+          "code": "M09",
+          "name_en": "Social Engineering",
+          "name_fr": "Ingénierie sociale",
+          "order": 9
+        },
+        {
+          "code": "M10",
+          "name_en": "Denial-of-Service",
+          "name_fr": "Déni de service",
+          "order": 10
+        },
+        {
+          "code": "M11",
+          "name_en": "Session Hijacking",
+          "name_fr": "Détournement de session",
+          "order": 11
+        },
+        {
+          "code": "M12",
+          "name_en": "Evading IDS, Firewalls, and Honeypots",
+          "name_fr": "Évasion IDS, pare-feu, honeypots",
+          "order": 12
+        },
+        {
+          "code": "M13",
+          "name_en": "Hacking Web Servers",
+          "name_fr": "Hacking de serveurs web",
+          "order": 13
+        },
+        {
+          "code": "M14",
+          "name_en": "Hacking Web Applications",
+          "name_fr": "Hacking d'applications web",
+          "order": 14
+        },
+        {
+          "code": "M15",
+          "name_en": "SQL Injection",
+          "name_fr": "Injection SQL",
+          "order": 15
+        },
+        {
+          "code": "M16",
+          "name_en": "Hacking Wireless Networks",
+          "name_fr": "Réseaux sans fil",
+          "order": 16
+        },
+        {
+          "code": "M17",
+          "name_en": "Hacking Mobile Platforms",
+          "name_fr": "Plateformes mobiles",
+          "order": 17
+        },
+        {
+          "code": "M18",
+          "name_en": "IoT and OT Hacking",
+          "name_fr": "IoT et OT",
+          "order": 18
+        },
+        {
+          "code": "M19",
+          "name_en": "Cloud Computing",
+          "name_fr": "Cloud computing",
+          "order": 19
+        },
+        {
+          "code": "M20",
+          "name_en": "Cryptography",
+          "name_fr": "Cryptographie",
+          "order": 20
+        }
+      ]
+    }
+  ],
+  "glossary": [],
+  "exams": [
+    {
+      "code": "CEH-V13",
+      "course_code": "CEH",
+      "provider": "EC-Council",
+      "official_code": "312-50",
+      "version": "v13",
+      "name_en": "Certified Ethical Hacker v13 exam",
+      "name_fr": "Examen Certified Ethical Hacker v13",
+      "languages": [
+        "en"
+      ],
+      "question_count": 125,
+      "duration_minutes": 240,
+      "pass_threshold_percent": 70,
+      "question_format": "single-choice",
+      "allow_back_navigation": true,
+      "allow_flagging": true,
+      "breaks_allowed": false,
+      "source_works": [
+        "CEH-312-50"
+      ],
+      "note_fr": "Seuil variable selon la forme d'examen ; 70 % retenu pour l'entraînement. Pondérations indicatives, à vérifier sur le blueprint officiel en vigueur.",
+      "note_en": "Passing score varies by exam form; 70% is used for practice. Indicative weights: check the current official blueprint.",
+      "blueprint": [
+        {
+          "group_code": "B1",
+          "name_en": "Information security overview",
+          "name_fr": "Vue d'ensemble",
+          "weight_percent": 6,
+          "selectors": [
+            {
+              "work_code": "CEH-312-50",
+              "section_codes": [
+                "M01"
+              ],
+              "keywords": []
+            }
+          ]
+        },
+        {
+          "group_code": "B2",
+          "name_en": "Reconnaissance",
+          "name_fr": "Reconnaissance",
+          "weight_percent": 21,
+          "selectors": [
+            {
+              "work_code": "CEH-312-50",
+              "section_codes": [
+                "M02",
+                "M03",
+                "M04",
+                "M05"
+              ],
+              "keywords": []
+            }
+          ]
+        },
+        {
+          "group_code": "B3",
+          "name_en": "System hacking",
+          "name_fr": "Hacking de systèmes",
+          "weight_percent": 14,
+          "selectors": [
+            {
+              "work_code": "CEH-312-50",
+              "section_codes": [
+                "M06",
+                "M07"
+              ],
+              "keywords": []
+            }
+          ]
+        },
+        {
+          "group_code": "B4",
+          "name_en": "Network and perimeter hacking",
+          "name_fr": "Réseau et périmètre",
+          "weight_percent": 16,
+          "selectors": [
+            {
+              "work_code": "CEH-312-50",
+              "section_codes": [
+                "M08",
+                "M09",
+                "M10",
+                "M11",
+                "M12"
+              ],
+              "keywords": []
+            }
+          ]
+        },
+        {
+          "group_code": "B5",
+          "name_en": "Web application hacking",
+          "name_fr": "Applications web",
+          "weight_percent": 16,
+          "selectors": [
+            {
+              "work_code": "CEH-312-50",
+              "section_codes": [
+                "M13",
+                "M14",
+                "M15"
+              ],
+              "keywords": []
+            }
+          ]
+        },
+        {
+          "group_code": "B6",
+          "name_en": "Wireless network hacking",
+          "name_fr": "Réseaux sans fil",
+          "weight_percent": 6,
+          "selectors": [
+            {
+              "work_code": "CEH-312-50",
+              "section_codes": [
+                "M16"
+              ],
+              "keywords": []
+            }
+          ]
+        },
+        {
+          "group_code": "B7",
+          "name_en": "Mobile, IoT and OT hacking",
+          "name_fr": "Mobile, IoT et OT",
+          "weight_percent": 8,
+          "selectors": [
+            {
+              "work_code": "CEH-312-50",
+              "section_codes": [
+                "M17",
+                "M18"
+              ],
+              "keywords": []
+            }
+          ]
+        },
+        {
+          "group_code": "B8",
+          "name_en": "Cloud computing",
+          "name_fr": "Cloud",
+          "weight_percent": 6,
+          "selectors": [
+            {
+              "work_code": "CEH-312-50",
+              "section_codes": [
+                "M19"
+              ],
+              "keywords": []
+            }
+          ]
+        },
+        {
+          "group_code": "B9",
+          "name_en": "Cryptography",
+          "name_fr": "Cryptographie",
+          "weight_percent": 7,
+          "selectors": [
+            {
+              "work_code": "CEH-312-50",
+              "section_codes": [
+                "M20"
+              ],
+              "keywords": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "simu_exams": [
+    {
+      "code": "CEH-BLANC-COMPLET",
+      "exam_code": "CEH-V13",
+      "name_fr": "Examen blanc complet",
+      "name_en": "Full mock exam",
+      "mode": "strict",
+      "question_count": null,
+      "duration_minutes": null,
+      "pass_threshold_percent": null,
+      "segment_size": 0,
+      "max_break_minutes": 10,
+      "sampling": "blueprint",
+      "prefer_unseen": false,
+      "language": null,
+      "feedback_mode": "end",
+      "presentation_mode": "interactive"
+    },
+    {
+      "code": "CEH-BLANC-60",
+      "exam_code": "CEH-V13",
+      "name_fr": "Demi-examen par tranches",
+      "name_en": "Half exam in batches",
+      "mode": "training",
+      "question_count": 60,
+      "duration_minutes": null,
+      "pass_threshold_percent": null,
+      "segment_size": 20,
+      "max_break_minutes": 10,
+      "sampling": "blueprint",
+      "prefer_unseen": true,
+      "language": null,
+      "feedback_mode": "end",
+      "presentation_mode": "interactive"
+    }
+  ]
+}

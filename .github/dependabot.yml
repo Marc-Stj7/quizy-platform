@@ -1,0 +1,40 @@
+# SCA continue : mises à jour hebdomadaires groupées, alertes de sécurité traitées à part.
+# Politique : docs/security/MISE-EN-PLACE-OUTILS.md §4.4
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday, time: '06:00' }
+    open-pull-requests-limit: 10
+    labels: [dependencies]
+    commit-message: { prefix: 'chore(deps)' }
+    groups:
+      npm-mineures-correctives:
+        update-types: [minor, patch]
+
+  # Met aussi à jour les empreintes SHA des actions épinglées (guide §4.1).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday, time: '06:00' }
+    labels: [dependencies, ci]
+    commit-message: { prefix: 'chore(ci)' }
+    groups:
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: docker
+    directory: /infra/docker
+    schedule: { interval: weekly, day: monday, time: '06:00' }
+    labels: [dependencies, docker]
+    commit-message: { prefix: 'chore(docker)' }
+
+  # Phase 3 : décommenter quand le dossier api/ existe.
+  # - package-ecosystem: npm
+  #   directory: /api
+  #   schedule: { interval: weekly, day: monday, time: '06:00' }
+  #   labels: [dependencies, api]
+
+  # Phase 4 (Spring Boot) : écosystème maven.
+  # - package-ecosystem: maven
+  #   directory: /api-java
+  #   schedule: { interval: weekly }

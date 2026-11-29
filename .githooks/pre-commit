@@ -1,0 +1,17 @@
+#!/bin/sh
+# Crochet pre-commit : bloque un commit qui contient un secret (Gitleaks).
+# Activation, une fois par clone : git config core.hooksPath .githooks
+# Guide : docs/security/MISE-EN-PLACE-OUTILS.md §3.2
+
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "⚠️  Gitleaks n'est pas installé : les secrets ne sont pas vérifiés avant le commit." >&2
+  echo "   Installation : docs/security/MISE-EN-PLACE-OUTILS.md §3.1 (la CI vérifiera quand même)." >&2
+  exit 0
+fi
+
+if ! gitleaks git --pre-commit --staged --redact --no-banner --config .gitleaks.toml; then
+  echo "" >&2
+  echo "❌ Secret détecté dans les fichiers indexés. Retirez-le avant de committer." >&2
+  echo "   S'il a déjà été partagé : docs/security/runbooks/RB-01-fuite-secret.md" >&2
+  exit 1
+fi

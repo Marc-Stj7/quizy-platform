@@ -1,0 +1,81 @@
+# Analyses hebdomadaires : nouvelles CVE sur du code inchangé, DAST de la production, hygiène du dépôt.
+# Guide : docs/security/GUIDE-CICD-SECURITE.md §2
+
+name: Sécurité hebdomadaire
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'   # lundi 05:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trivy-main:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24', cache: npm }
+      - run: npm ci
+      - name: npm audit
+        run: npm audit --audit-level=high
+      - name: Trivy dépendances (SARIF)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          trivy-config: trivy.yaml
+          format: sarif
+          output: trivy-weekly.sarif
+          exit-code: '0'
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with: { sarif_file: trivy-weekly.sarif, category: trivy-weekly }
+      - name: Trivy (échec visible si haute ou critique corrigeable)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          trivy-config: trivy.yaml
+          format: table
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+
+  zap-production:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: OWASP ZAP baseline sur GitHub Pages (passif, sans danger pour la production)
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: 'https://marc-stj7.github.io/quizy-platform/'
+          rules_file_name: '.zap/rules-github-pages.tsv'
+          cmd_options: '-a'
+          allow_issue_writing: false
+          fail_action: false
+          artifact_name: zap-production
+
+  scorecard:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      id-token: write       # publication des résultats OpenSSF
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: ossf/scorecard-action@v2.4.0
+        with:
+          results_file: scorecard.sarif
+          results_format: sarif
+          publish_results: true
+      - uses: github/codeql-action/upload-sarif@v3
+        with: { sarif_file: scorecard.sarif, category: scorecard }

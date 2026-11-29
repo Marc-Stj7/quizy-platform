@@ -1,0 +1,60 @@
+# Gabarit nginx (envsubst au démarrage : seule ${API_UPSTREAM} est remplacée).
+# Fiche liée : docs/security/playbooks/PB-10-en-tetes-csp-cors.md
+
+# Limitation de débit sur l'API : 10 requêtes/s par adresse, rafale de 20 (R28).
+limit_req_zone $binary_remote_addr zone=api_limit:10m rate=10r/s;
+
+server {
+    listen 8080;
+    server_name _;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    server_tokens off;
+    client_max_body_size 2m;          # RG-21 : fichiers importés de 2 Mo au plus
+
+    # En-têtes de sécurité (C-13). Ne pas utiliser add_header dans un bloc location :
+    # nginx ne fusionne pas les add_header, les en-têtes ci-dessous seraient perdus.
+    add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+    add_header Cross-Origin-Resource-Policy "same-origin" always;
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    # API : même origine que la SPA (ADR-24), aucune règle CORS nécessaire.
+    location /api/ {
+        limit_req zone=api_limit burst=20 nodelay;
+        proxy_pass ${API_UPSTREAM};
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_read_timeout 30s;
+    }
+
+    # Fichiers versionnés par Vite (nom avec empreinte) : cache long.
+    location /assets/ {
+        expires 1y;
+        try_files $uri =404;
+    }
+
+    # Banques de questions : toujours revalidées.
+    location /banks/ {
+        expires -1;
+        try_files $uri =404;
+    }
+
+    # Routage côté client.
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "quizy-platform",
+  "version": "2.0.0-alpha.1",
+  "private": true,
+  "description": "React Quiz / Quizy — plateforme et CLI de quiz et d'examens blancs (projet académique).",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "quizy": "cli/bin/quizy.js",
+    "qz": "cli/bin/quizy.js",
+    "quiz-cli": "cli/bin/quizy.js"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "coverage": "vitest run --coverage",
+    "qz": "node cli/bin/quizy.js",
+    "validate:banks": "node cli/bin/quizy.js validate --all",
+    "sbom": "node scripts/sbom-runtime.mjs sbom/react-quiz-web.cdx.json",
+    "sbom:full": "node -e \"require('fs').mkdirSync('sbom',{recursive:true})\" && npm sbom --sbom-format cyclonedx > sbom/react-quiz-full.cdx.json",
+    "security:local": "npm audit --audit-level=high && gitleaks git --redact && trivy fs --config trivy.yaml ."
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^5.2.0",
+    "@vitest/coverage-v8": "4.1.12",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.5.0",
+    "jsdom": "^26.1.0",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  }
+}

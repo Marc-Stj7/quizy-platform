@@ -1,0 +1,113 @@
+# Déploiement de référence de la phase 3 (serveur d'établissement ou VM).
+# Schéma et contrôles : docs/security/architecture/ARCHITECTURE-AS-CODE.md §4
+# Lancement : docker compose -f infra/compose/docker-compose.yml --env-file infra/compose/.env up -d --build
+
+name: quizy
+
+services:
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"            # C-10 : seuls ports publiés
+    environment:
+      QUIZY_DOMAIN: ${QUIZY_DOMAIN:?définir QUIZY_DOMAIN dans .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [edge]
+    depends_on:
+      web:
+        condition: service_healthy
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    logging: &logging
+      driver: json-file
+      options: { max-size: "10m", max-file: "5" }
+
+  web:
+    build:
+      context: ../..
+      dockerfile: infra/docker/web.Dockerfile
+    image: quizy/web:local
+    restart: unless-stopped
+    environment:
+      API_UPSTREAM: http://api:3000
+    networks: [edge, app]
+    depends_on:
+      api:
+        condition: service_healthy
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
+
+  api:
+    build:
+      context: ../..
+      dockerfile: infra/docker/api.Dockerfile
+    image: quizy/api:local
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PUBLIC_ORIGIN: https://${QUIZY_DOMAIN}
+      DATABASE_HOST: db
+      DATABASE_NAME: quizy
+      DATABASE_USER: quiz_app                               # C-32 : rôle sans droit de schéma
+      DATABASE_PASSWORD_FILE: /run/secrets/db_password      # C-12 : lu dans un fichier, jamais en clair
+      SESSION_SECRET_FILE: /run/secrets/session_secret
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+    secrets: [db_password, session_secret]
+    networks: [app, data, egress]
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true                                         # C-14
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: quizy
+      POSTGRES_USER: quizy_admin                             # superutilisateur : migrations seulement
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
+    secrets: [db_admin_password, db_password]
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./initdb:/docker-entrypoint-initdb.d:ro               # crée le rôle applicatif quiz_app (C-32)
+    networks: [data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    security_opt: ["no-new-privileges:true"]
+    logging: *logging
+
+networks:
+  edge: {}                 # Caddy ↔ web
+  app:
+    internal: true         # C-11 : web ↔ api, aucun accès depuis l'extérieur
+  data:
+    internal: true         # C-11 / C-20 : api ↔ db uniquement
+  egress: {}               # Sortie de l'API (SMTP, OIDC) ; aucun port publié
+
+secrets:
+  db_admin_password:
+    file: ${QUIZY_SECRETS_DIR:-/etc/quizy/secrets}/db_admin_password
+  db_password:
+    file: ${QUIZY_SECRETS_DIR:-/etc/quizy/secrets}/db_password
+  session_secret:
+    file: ${QUIZY_SECRETS_DIR:-/etc/quizy/secrets}/session_secret
+
+volumes:
+  db_data: {}
+  caddy_data: {}
+  caddy_config: {}

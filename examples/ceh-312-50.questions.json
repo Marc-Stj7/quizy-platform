@@ -1,0 +1,1917 @@
+{
+  "format": "react-quiz/questions",
+  "schema_version": "2.0",
+  "exported_at": "2026-11-29T12:00:00.000Z",
+  "title_en": "CEH 312-50 practice bank",
+  "title_fr": "Banque d'entraînement CEH 312-50",
+  "language_primary": "fr",
+  "language_secondary": "en",
+  "pass_threshold_percent": 70,
+  "taxonomy": {
+    "domain_code": "SEC",
+    "course_code": "CEH",
+    "work_code": "CEH-312-50"
+  },
+  "questions": [
+    {
+      "id": "CEH-M01-001",
+      "section_code": "M01",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans la méthodologie de hacking enseignée par le CEH, quelle phase vient en premier ?",
+      "options_en": null,
+      "options_fr": [
+        "Reconnaissance",
+        "Obtention d'accès",
+        "Scan",
+        "Maintien de l'accès"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Les cinq phases sont : reconnaissance, scan, obtention d'accès, maintien de l'accès, effacement des traces."
+    },
+    {
+      "id": "CEH-M01-002",
+      "section_code": "M01",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans la Cyber Kill Chain de Lockheed Martin, quelle étape suit directement l'armement (weaponization) ?",
+      "options_en": null,
+      "options_fr": [
+        "Installation",
+        "Commande et contrôle (C2)",
+        "Livraison (delivery)",
+        "Exploitation"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Ordre : reconnaissance, armement, livraison, exploitation, installation, C2, actions sur l'objectif."
+    },
+    {
+      "id": "CEH-M01-003",
+      "section_code": "M01",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un pentesteur reçoit seulement le nom de l'entreprise cible, sans aucune information interne. De quel type de test s'agit-il ?",
+      "options_en": null,
+      "options_fr": [
+        "Audit de conformité",
+        "Boîte noire",
+        "Boîte blanche",
+        "Boîte grise"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Boîte noire : aucune connaissance préalable. Boîte grise : connaissance partielle (ex. un compte utilisateur). Boîte blanche : accès complet à l'architecture et au code."
+    },
+    {
+      "id": "CEH-M01-004",
+      "section_code": "M01",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle norme encadre la protection des données de cartes bancaires ?",
+      "options_en": null,
+      "options_fr": [
+        "SOX",
+        "PCI DSS",
+        "HIPAA",
+        "FISMA"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "HIPAA concerne les données de santé (US), SOX le reporting financier des sociétés cotées, FISMA les systèmes des agences fédérales américaines."
+    },
+    {
+      "id": "CEH-M01-005",
+      "section_code": "M01",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel type de hacker teste un système avec l'autorisation écrite de son propriétaire ?",
+      "options_en": null,
+      "options_fr": [
+        "Gray hat",
+        "White hat",
+        "Script kiddie",
+        "Black hat"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Le gray hat agit sans autorisation mais sans intention malveillante. L'autorisation écrite et le périmètre signé distinguent le hacking éthique d'une intrusion."
+    },
+    {
+      "id": "CEH-M01-006",
+      "section_code": "M01",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Une attaque DDoS porte atteinte à quel principe de la triade CIA ?",
+      "options_en": null,
+      "options_fr": [
+        "La disponibilité",
+        "L'intégrité",
+        "La confidentialité",
+        "La non-répudiation"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "La triade CIA regroupe confidentialité, intégrité et disponibilité. La non-répudiation n'en fait pas partie."
+    },
+    {
+      "id": "CEH-M02-001",
+      "section_code": "M02",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel opérateur Google limite les résultats à un seul domaine ?",
+      "options_en": null,
+      "options_fr": [
+        "`filetype:`",
+        "`inurl:`",
+        "`site:`",
+        "`intitle:`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`site:cible.com` restreint au domaine. `inurl:` cherche dans l'URL, `intitle:` dans le titre, `filetype:` filtre par extension (pdf, xls…)."
+    },
+    {
+      "id": "CEH-M02-002",
+      "section_code": "M02",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande tente un transfert de zone DNS ?",
+      "options_en": null,
+      "options_fr": [
+        "`host -t txt cible.com`",
+        "`dig mx cible.com`",
+        "`dig axfr @ns1.cible.com cible.com`",
+        "`nslookup -type=ptr cible.com`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "AXFR demande une copie complète de la zone. Un serveur bien configuré ne l'accepte que depuis ses serveurs secondaires autorisés."
+    },
+    {
+      "id": "CEH-M02-003",
+      "section_code": "M02",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle source fournit le titulaire, les serveurs DNS et les dates d'enregistrement d'un domaine ?",
+      "options_en": null,
+      "options_fr": [
+        "Traceroute",
+        "Ping",
+        "WHOIS",
+        "ARP"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Les bases WHOIS des registres (RIR et registrars) exposent ces informations, sauf si un service de confidentialité les masque."
+    },
+    {
+      "id": "CEH-M02-004",
+      "section_code": "M02",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel outil collecte des adresses e-mail, des sous-domaines et des noms d'hôtes à partir de sources publiques ?",
+      "options_en": null,
+      "options_fr": [
+        "Hydra",
+        "Nessus",
+        "John the Ripper",
+        "theHarvester"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "theHarvester interroge moteurs de recherche, serveurs de clés PGP et autres sources OSINT. Nessus est un scanner de vulnérabilités, Hydra et John servent à attaquer des mots de passe."
+    },
+    {
+      "id": "CEH-M02-005",
+      "section_code": "M02",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi sert la Wayback Machine (archive.org) en reconnaissance ?",
+      "options_en": null,
+      "options_fr": [
+        "Consulter d'anciennes versions du site de la cible",
+        "Scanner les ports ouverts",
+        "Intercepter le trafic HTTP",
+        "Casser des hachages"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "D'anciennes pages peuvent révéler des employés, des technologies ou des fichiers retirés depuis. C'est une reconnaissance passive : la cible ne voit aucune requête."
+    },
+    {
+      "id": "CEH-M03-001",
+      "section_code": "M03",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que fait l'option Nmap `-sS` ?",
+      "options_en": null,
+      "options_fr": [
+        "Scan TCP connect complet",
+        "Scan des ports UDP",
+        "Scan SYN semi-ouvert : la poignée de main TCP n'est jamais terminée",
+        "Ping ICMP sans scan de ports"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Sur un port ouvert, la cible répond SYN/ACK et Nmap envoie RST. Ce scan demande des privilèges root. Le scan connect complet est `-sT`."
+    },
+    {
+      "id": "CEH-M03-002",
+      "section_code": "M03",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Lors d'un scan TCP SYN, quelle réponse indique un port fermé ?",
+      "options_en": null,
+      "options_fr": [
+        "RST",
+        "SYN/ACK",
+        "Aucune réponse",
+        "ICMP type 3, code 3"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "SYN/ACK : ouvert. RST : fermé. Pas de réponse ou ICMP unreachable : filtré par un pare-feu."
+    },
+    {
+      "id": "CEH-M03-003",
+      "section_code": "M03",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quels drapeaux TCP un scan Xmas active-t-il ?",
+      "options_en": null,
+      "options_fr": [
+        "FIN, PSH, URG",
+        "SYN, ACK",
+        "FIN seul",
+        "Aucun drapeau"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Selon la RFC 793, un port fermé répond RST et un port ouvert ne répond pas. Windows répond RST dans tous les cas, ce qui rend ce scan inutile contre lui. Aucun drapeau = scan NULL."
+    },
+    {
+      "id": "CEH-M03-004",
+      "section_code": "M03",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel scan utilise une machine zombie et la prédiction de l'IPID pour masquer l'adresse de l'attaquant ?",
+      "options_en": null,
+      "options_fr": [
+        "ACK scan (`-sA`)",
+        "FIN scan (`-sF`)",
+        "Idle scan (`-sI`)",
+        "Window scan (`-sW`)"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Le zombie doit être inactif et avoir un IPID incrémental. L'attaquant mesure la variation de l'IPID pour déduire l'état du port."
+    },
+    {
+      "id": "CEH-M03-005",
+      "section_code": "M03",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle option Nmap identifie les versions des services qui écoutent ?",
+      "options_en": null,
+      "options_fr": [
+        "`-sV`",
+        "`-Pn`",
+        "`-O`",
+        "`-sn`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`-O` détecte l'OS, `-Pn` saute la découverte d'hôtes, `-sn` fait un ping scan sans scanner les ports."
+    },
+    {
+      "id": "CEH-M03-006",
+      "section_code": "M03",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Une réponse ping arrive avec un TTL de 121. Quel système est le plus probable ?",
+      "options_en": null,
+      "options_fr": [
+        "Windows (TTL initial 128)",
+        "Linux (TTL initial 64)",
+        "Routeur Cisco (TTL initial 255)",
+        "Impossible à estimer"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Le TTL baisse d'une unité par saut. On retient la valeur initiale la plus proche au-dessus : 121 → 128, donc Windows, à environ 7 sauts."
+    },
+    {
+      "id": "CEH-M03-007",
+      "section_code": "M03",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel type ICMP correspond à une requête echo (ping) ?",
+      "options_en": null,
+      "options_fr": [
+        "Type 8",
+        "Type 3",
+        "Type 11",
+        "Type 0"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Type 0 : echo reply. Type 3 : destination unreachable. Type 11 : time exceeded, utilisé par traceroute."
+    },
+    {
+      "id": "CEH-M03-008",
+      "section_code": "M03",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi sert principalement un scan ACK (`-sA`) ?",
+      "options_en": null,
+      "options_fr": [
+        "Trouver les ports ouverts",
+        "Identifier la version des services",
+        "Déterminer si un pare-feu filtre les ports (filtré ou non filtré)",
+        "Découvrir les hôtes par ARP"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Un port non filtré répond RST, qu'il soit ouvert ou fermé. Le scan ACK cartographie donc les règles du pare-feu, pas l'état des ports."
+    },
+    {
+      "id": "CEH-M03-009",
+      "section_code": "M03",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel outil en ligne de commande forge des paquets TCP/IP personnalisés (drapeaux, fragmentation, flood) ?",
+      "options_en": null,
+      "options_fr": [
+        "Wireshark",
+        "hping3",
+        "Nikto",
+        "Burp Suite"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Exemple : `hping3 -S -p 80 cible.com` envoie des SYN au port 80. Nikto scanne des serveurs web, Burp est un proxy web, Wireshark analyse des captures."
+    },
+    {
+      "id": "CEH-M03-010",
+      "section_code": "M03",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle option Nmap lance un scan des ports UDP ?",
+      "options_en": null,
+      "options_fr": [
+        "`-sU`",
+        "`-sT`",
+        "`-sP`",
+        "`-sN`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Un port UDP fermé répond ICMP port unreachable (type 3, code 3). L'absence de réponse donne « open|filtered », d'où la lenteur de ce scan."
+    },
+    {
+      "id": "CEH-M04-001",
+      "section_code": "M04",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Sur quel port et protocole un agent SNMP reçoit-il les requêtes ?",
+      "options_en": null,
+      "options_fr": [
+        "TCP 389",
+        "UDP 161",
+        "UDP 162",
+        "TCP 161"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "UDP 162 sert aux traps. Les chaînes de communauté par défaut sont « public » (lecture) et « private » (écriture)."
+    },
+    {
+      "id": "CEH-M04-002",
+      "section_code": "M04",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande SMTP permet de vérifier si un compte utilisateur existe ?",
+      "options_en": null,
+      "options_fr": [
+        "`QUIT`",
+        "`VRFY`",
+        "`HELO`",
+        "`DATA`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`VRFY`, `EXPN` et `RCPT TO` servent à l'énumération SMTP. Contre-mesure : désactiver VRFY et EXPN."
+    },
+    {
+      "id": "CEH-M04-003",
+      "section_code": "M04",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande Windows affiche la table de noms NetBIOS d'une machine distante à partir de son adresse IP ?",
+      "options_en": null,
+      "options_fr": [
+        "`nbtstat -A 192.168.1.10`",
+        "`ipconfig /all`",
+        "`netstat -an`",
+        "`net view /domain`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`-A` (majuscule) prend une adresse IP, `-a` (minuscule) prend un nom. NetBIOS utilise les ports 137 à 139."
+    },
+    {
+      "id": "CEH-M04-004",
+      "section_code": "M04",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel port utilise LDAP non chiffré ?",
+      "options_en": null,
+      "options_fr": [
+        "88",
+        "445",
+        "636",
+        "389"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "636 : LDAPS. 88 : Kerberos. 445 : SMB."
+    },
+    {
+      "id": "CEH-M04-005",
+      "section_code": "M04",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Sur quel port écoute le service NTP, souvent énuméré avec `ntpq` ou `ntpdc` ?",
+      "options_en": null,
+      "options_fr": [
+        "TCP 123",
+        "UDP 123",
+        "TCP 119",
+        "UDP 69"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "UDP 69 : TFTP. TCP 119 : NNTP. L'énumération NTP peut révéler les hôtes qui se synchronisent sur le serveur."
+    },
+    {
+      "id": "CEH-M04-006",
+      "section_code": "M04",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Une session nulle Windows (`net use \\\\cible\\IPC$ \"\" /u:\"\"`) se connecte à quel partage ?",
+      "options_en": null,
+      "options_fr": [
+        "ADMIN$",
+        "IPC$",
+        "SYSVOL",
+        "C$"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "IPC$ est le partage de communication inter-processus. Une session nulle anonyme permettait d'énumérer comptes et partages sur les anciens Windows."
+    },
+    {
+      "id": "CEH-M05-001",
+      "section_code": "M05",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle plage de score CVSS v3.x correspond à la gravité « Critique » ?",
+      "options_en": null,
+      "options_fr": [
+        "4.0 à 6.9",
+        "9.0 à 10.0",
+        "0.1 à 3.9",
+        "7.0 à 8.9"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "7.0–8.9 : élevée. 4.0–6.9 : moyenne. 0.1–3.9 : faible. 0.0 : aucune."
+    },
+    {
+      "id": "CEH-M05-002",
+      "section_code": "M05",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle organisation gère le référentiel CVE ?",
+      "options_en": null,
+      "options_fr": [
+        "OWASP",
+        "NIST",
+        "EC-Council",
+        "MITRE"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "MITRE attribue et publie les identifiants CVE. Le NIST maintient la NVD, qui enrichit chaque CVE avec un score CVSS."
+    },
+    {
+      "id": "CEH-M05-003",
+      "section_code": "M05",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Lequel de ces outils est un scanner de vulnérabilités ?",
+      "options_en": null,
+      "options_fr": [
+        "Aircrack-ng",
+        "Nessus",
+        "Netcat",
+        "Hashcat"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "OpenVAS, Qualys et Nikto (web) sont d'autres scanners. Netcat est un outil réseau polyvalent, Aircrack-ng attaque le Wi-Fi, Hashcat casse des hachages."
+    },
+    {
+      "id": "CEH-M05-004",
+      "section_code": "M05",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un scan de vulnérabilités signale une faille absente du système. Comment appelle-t-on ce résultat ?",
+      "options_en": null,
+      "options_fr": [
+        "Un zero-day",
+        "Un vrai positif",
+        "Un faux négatif",
+        "Un faux positif"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Un faux négatif est une faille réelle que le scanner ne détecte pas, le cas le plus dangereux. D'où l'intérêt de vérifier les résultats à la main."
+    },
+    {
+      "id": "CEH-M06-001",
+      "section_code": "M06",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Où Windows stocke-t-il les hachages des mots de passe des comptes locaux ?",
+      "options_en": null,
+      "options_fr": [
+        "Dans le fichier SAM",
+        "Dans boot.ini",
+        "Dans NTDS.dit",
+        "Dans /etc/shadow"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Chemin : `%SystemRoot%\\System32\\config\\SAM`. NTDS.dit contient les hachages du domaine sur un contrôleur de domaine. /etc/shadow est l'équivalent Linux."
+    },
+    {
+      "id": "CEH-M06-002",
+      "section_code": "M06",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle mesure rend les tables arc-en-ciel inefficaces ?",
+      "options_en": null,
+      "options_fr": [
+        "Ajouter un sel unique à chaque mot de passe avant hachage",
+        "Encoder les mots de passe en Base64",
+        "Verrouiller l'écran après 5 minutes",
+        "Remplacer SHA-256 par MD5"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Une table arc-en-ciel est précalculée pour une fonction sans sel. Un sel unique impose de recalculer la table pour chaque compte."
+    },
+    {
+      "id": "CEH-M06-003",
+      "section_code": "M06",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "L'attaquant s'authentifie avec le hachage NTLM d'un utilisateur sans connaître son mot de passe en clair. Quelle attaque ?",
+      "options_en": null,
+      "options_fr": [
+        "Force brute",
+        "Pass-the-hash",
+        "Attaque par dictionnaire",
+        "Keylogging"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "NTLM accepte le hachage comme preuve d'identité. Des outils comme Mimikatz extraient ces hachages de la mémoire LSASS."
+    },
+    {
+      "id": "CEH-M06-004",
+      "section_code": "M06",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle fonctionnalité NTFS permet de cacher un fichier à l'intérieur d'un autre ?",
+      "options_en": null,
+      "options_fr": [
+        "Volume Shadow Copy",
+        "BitLocker",
+        "EFS",
+        "Alternate Data Streams (ADS)"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Exemple : `type evil.exe > readme.txt:evil.exe`. La commande `dir /r` affiche les flux alternatifs."
+    },
+    {
+      "id": "CEH-M06-005",
+      "section_code": "M06",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un utilisateur standard accède aux données d'un autre utilisateur standard. De quelle escalade de privilèges s'agit-il ?",
+      "options_en": null,
+      "options_fr": [
+        "Horizontale",
+        "Latérale réseau",
+        "Physique",
+        "Verticale"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "L'escalade verticale donne des droits supérieurs (utilisateur → administrateur). L'horizontale donne accès à un autre compte de même niveau."
+    },
+    {
+      "id": "CEH-M06-006",
+      "section_code": "M06",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Le Kerberoasting cible :",
+      "options_en": null,
+      "options_fr": [
+        "Le hachage du compte krbtgt pour forger des TGT",
+        "Les cookies de session web",
+        "Les tickets de service (TGS) des comptes avec un SPN, cassés hors ligne",
+        "Les clés Wi-Fi WPA2"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Tout utilisateur du domaine peut demander un TGS, chiffré avec le hachage du compte de service. Forger des TGT avec le hachage de krbtgt est un Golden Ticket."
+    },
+    {
+      "id": "CEH-M07-001",
+      "section_code": "M07",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Qu'est-ce qui distingue un ver d'un virus ?",
+      "options_en": null,
+      "options_fr": [
+        "Le ver ne fonctionne que sous Linux",
+        "Le ver a besoin d'une macro Office pour s'exécuter",
+        "Le ver chiffre toujours les fichiers de la victime",
+        "Le ver se propage seul sur le réseau, sans fichier hôte ni action de l'utilisateur"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Un virus s'attache à un fichier hôte et dépend d'une action pour se propager. Un ver exploite le réseau de façon autonome."
+    },
+    {
+      "id": "CEH-M07-002",
+      "section_code": "M07",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel outil chiffre ou obfusque un malware pour échapper à la détection antivirus ?",
+      "options_en": null,
+      "options_fr": [
+        "Exploit kit",
+        "Crypter",
+        "Dropper",
+        "Wrapper"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Un wrapper (binder) combine le malware avec un programme légitime. Un dropper installe le malware sur la machine. Un exploit kit automatise l'exploitation de vulnérabilités du navigateur."
+    },
+    {
+      "id": "CEH-M07-003",
+      "section_code": "M07",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un malware modifie le noyau pour cacher ses processus et ses fichiers. De quoi s'agit-il ?",
+      "options_en": null,
+      "options_fr": [
+        "Spyware",
+        "Keylogger",
+        "Adware",
+        "Rootkit"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Un rootkit noyau intercepte les appels système. La détection fiable passe souvent par une analyse hors ligne ou en mémoire."
+    },
+    {
+      "id": "CEH-M07-004",
+      "section_code": "M07",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un virus réécrit entièrement son propre code à chaque infection, sans s'appuyer sur un chiffrement. Quel type ?",
+      "options_en": null,
+      "options_fr": [
+        "Métamorphique",
+        "Polymorphe",
+        "Compagnon",
+        "Furtif (stealth)"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Un virus polymorphe garde le même corps chiffré et ne change que sa routine de déchiffrement. Un virus métamorphique réécrit tout son code."
+    },
+    {
+      "id": "CEH-M07-005",
+      "section_code": "M07",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Où doit-on mener l'analyse dynamique d'un malware ?",
+      "options_en": null,
+      "options_fr": [
+        "Directement sur la machine infectée en production",
+        "Dans un bac à sable isolé (sandbox ou VM sans accès au réseau de production)",
+        "Sur un serveur de production",
+        "Sur le poste de l'analyste"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "L'analyse dynamique exécute le malware pour observer son comportement. L'analyse statique examine le binaire sans l'exécuter (chaînes, imports, désassemblage)."
+    },
+    {
+      "id": "CEH-M08-001",
+      "section_code": "M08",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel est l'effet d'une attaque MAC flooding (par exemple avec macof) sur un switch ?",
+      "options_en": null,
+      "options_fr": [
+        "Les adresses IP des clients sont réattribuées",
+        "Les VLAN fusionnent",
+        "La table CAM sature et le switch diffuse les trames sur tous les ports, comme un hub",
+        "Le switch redémarre en boucle"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "L'attaquant peut alors capturer le trafic des autres ports. Contre-mesure : port security (limite d'adresses MAC par port)."
+    },
+    {
+      "id": "CEH-M08-002",
+      "section_code": "M08",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle fonction d'un switch géré bloque l'empoisonnement ARP ?",
+      "options_en": null,
+      "options_fr": [
+        "Dynamic ARP Inspection (DAI)",
+        "Désactivation de STP",
+        "Remplacement par des hubs",
+        "Agrandissement de la table CAM"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "DAI compare chaque réponse ARP à la table de liaisons construite par DHCP snooping et rejette celles qui ne correspondent pas."
+    },
+    {
+      "id": "CEH-M08-003",
+      "section_code": "M08",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle attaque épuise le pool d'adresses d'un serveur DHCP ?",
+      "options_en": null,
+      "options_fr": [
+        "Smurf",
+        "Empoisonnement DNS",
+        "DHCP starvation",
+        "VLAN hopping"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Elle précède souvent l'installation d'un serveur DHCP pirate (rogue DHCP). Contre-mesures : DHCP snooping et port security."
+    },
+    {
+      "id": "CEH-M08-004",
+      "section_code": "M08",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel filtre d'affichage Wireshark montre seulement le trafic vers ou depuis le port TCP 80 ?",
+      "options_en": null,
+      "options_fr": [
+        "`tcp.port == 80`",
+        "`port 80`",
+        "`ip.port == 80`",
+        "`tcp:80`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`port 80` est la syntaxe BPF des filtres de capture (tcpdump), pas des filtres d'affichage."
+    },
+    {
+      "id": "CEH-M08-005",
+      "section_code": "M08",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Lequel de ces protocoles transmet les identifiants en clair ?",
+      "options_en": null,
+      "options_fr": [
+        "Telnet",
+        "HTTPS",
+        "SSH",
+        "SFTP"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "FTP, POP3, IMAP et HTTP sans TLS envoient aussi les identifiants en clair. Un sniffer les récupère directement."
+    },
+    {
+      "id": "CEH-M09-001",
+      "section_code": "M09",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Une campagne de phishing visant spécifiquement les dirigeants d'une entreprise s'appelle :",
+      "options_en": null,
+      "options_fr": [
+        "Smishing",
+        "Whaling",
+        "Pharming",
+        "Vishing"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Vishing : par téléphone. Smishing : par SMS. Pharming : redirection vers un faux site via DNS ou fichier hosts."
+    },
+    {
+      "id": "CEH-M09-002",
+      "section_code": "M09",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un attaquant appelle le support en se faisant passer pour un employé en déplacement pour obtenir une réinitialisation de mot de passe. Quelle technique ?",
+      "options_en": null,
+      "options_fr": [
+        "Shoulder surfing",
+        "Prétexte (pretexting) avec usurpation d'identité",
+        "Dumpster diving",
+        "Tailgating"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Le prétexte est un scénario inventé pour justifier la demande. Dumpster diving : fouille des poubelles. Shoulder surfing : regarder par-dessus l'épaule. Tailgating : suivre quelqu'un dans une zone sécurisée."
+    },
+    {
+      "id": "CEH-M09-003",
+      "section_code": "M09",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Des clés USB piégées sont laissées sur le parking de l'entreprise. Quelle technique ?",
+      "options_en": null,
+      "options_fr": [
+        "Quid pro quo",
+        "Baiting (appât)",
+        "Elicitation",
+        "Whaling"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "L'attaquant compte sur la curiosité de la victime. Le quid pro quo propose un service en échange d'une information, par exemple un faux support informatique."
+    },
+    {
+      "id": "CEH-M09-004",
+      "section_code": "M09",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle contre-mesure réduit le plus le risque d'ingénierie sociale ?",
+      "options_en": null,
+      "options_fr": [
+        "Le chiffrement des disques",
+        "Un IDS réseau",
+        "Un pare-feu de nouvelle génération",
+        "La formation et la sensibilisation régulières des employés"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "L'ingénierie sociale cible les personnes. Les mesures techniques aident, mais seule la formation agit sur le maillon visé."
+    },
+    {
+      "id": "CEH-M10-001",
+      "section_code": "M10",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle contre-mesure protège un serveur contre le SYN flood sans garder d'état pour chaque connexion semi-ouverte ?",
+      "options_en": null,
+      "options_fr": [
+        "Blocage de tout l'ICMP",
+        "Port knocking",
+        "Augmentation du MTU",
+        "SYN cookies"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Le serveur encode l'état dans le numéro de séquence de son SYN/ACK et n'alloue de ressources qu'à la réception de l'ACK final."
+    },
+    {
+      "id": "CEH-M10-002",
+      "section_code": "M10",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Sur quoi repose une attaque Smurf ?",
+      "options_en": null,
+      "options_fr": [
+        "Des fragments UDP qui se chevauchent",
+        "Des requêtes HTTP envoyées très lentement",
+        "Des paquets SYN dont la source égale la destination",
+        "Des requêtes ICMP echo envoyées à une adresse de broadcast avec l'IP source de la victime"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Les autres réponses décrivent Teardrop (fragments), LAND (source = destination) et Slowloris (HTTP lent)."
+    },
+    {
+      "id": "CEH-M10-003",
+      "section_code": "M10",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Une attaque par amplification abuse de serveurs exposés sur le port UDP 11211. Quel service ?",
+      "options_en": null,
+      "options_fr": [
+        "SSDP",
+        "DNS",
+        "NTP",
+        "Memcached"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "DNS utilise le port 53, NTP le 123, SSDP le 1900. Memcached offre l'un des facteurs d'amplification les plus élevés connus."
+    },
+    {
+      "id": "CEH-M10-004",
+      "section_code": "M10",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans un botnet, quel élément envoie les ordres aux machines infectées ?",
+      "options_en": null,
+      "options_fr": [
+        "Le serveur DHCP",
+        "Le honeypot",
+        "Le serveur de commande et contrôle (C2)",
+        "Le proxy inverse"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Les bots contactent le C2 pour recevoir leurs instructions, par exemple lancer un DDoS sur une cible."
+    },
+    {
+      "id": "CEH-M11-001",
+      "section_code": "M11",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "L'attaquant envoie à la victime un lien contenant un identifiant de session qu'il connaît, puis attend qu'elle se connecte. Quelle attaque ?",
+      "options_en": null,
+      "options_fr": [
+        "Clickjacking",
+        "Fixation de session",
+        "CSRF",
+        "Rejeu (replay)"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Contre-mesure : régénérer l'identifiant de session après l'authentification et refuser les identifiants transmis dans l'URL."
+    },
+    {
+      "id": "CEH-M11-002",
+      "section_code": "M11",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel attribut de cookie empêche JavaScript de lire le cookie de session, ce qui limite son vol par XSS ?",
+      "options_en": null,
+      "options_fr": [
+        "`Domain`",
+        "`Expires`",
+        "`Secure`",
+        "`HttpOnly`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`Secure` impose l'envoi en HTTPS seulement. `SameSite` limite l'envoi intersites et aide contre le CSRF."
+    },
+    {
+      "id": "CEH-M11-003",
+      "section_code": "M11",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle condition est nécessaire pour un détournement de session TCP aveugle ?",
+      "options_en": null,
+      "options_fr": [
+        "Connaître le mot de passe de la victime",
+        "Disposer d'un certificat valide",
+        "Avoir un accès physique au serveur",
+        "Prédire le numéro de séquence attendu par la cible"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Sans voir le trafic, l'attaquant doit deviner le numéro de séquence pour injecter des paquets acceptés. Les piles TCP modernes randomisent ces numéros."
+    },
+    {
+      "id": "CEH-M12-001",
+      "section_code": "M12",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un système volontairement vulnérable, déployé pour attirer et observer les attaquants, est :",
+      "options_en": null,
+      "options_fr": [
+        "Une DMZ",
+        "Un honeypot",
+        "Un proxy inverse",
+        "Un bastion"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Un honeypot à faible interaction émule des services. Un honeypot à forte interaction fournit un vrai système, plus riche en informations mais plus risqué."
+    },
+    {
+      "id": "CEH-M12-002",
+      "section_code": "M12",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle option Nmap aide à contourner un IDS en découpant les paquets ?",
+      "options_en": null,
+      "options_fr": [
+        "`-v`",
+        "`-T5`",
+        "`-sV`",
+        "`-f`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "D'autres options d'évasion : `-D` (leurres), `--source-port`, `--data-length`. `-T5` accélère le scan et le rend plus visible."
+    },
+    {
+      "id": "CEH-M12-003",
+      "section_code": "M12",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel type de pare-feu tient une table des connexions établies pour autoriser le trafic de retour ?",
+      "options_en": null,
+      "options_fr": [
+        "Routeur sans ACL",
+        "Pare-feu de niveau circuit uniquement",
+        "Pare-feu à inspection d'état (stateful)",
+        "Filtre de paquets sans état"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Un filtre sans état juge chaque paquet isolément d'après ses en-têtes. Un pare-feu applicatif (proxy) inspecte aussi le contenu, jusqu'à la couche 7."
+    },
+    {
+      "id": "CEH-M12-004",
+      "section_code": "M12",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle approche de détection d'un IDS peut repérer une attaque zero-day ?",
+      "options_en": null,
+      "options_fr": [
+        "La détection par signatures",
+        "Le filtrage par port",
+        "La détection d'anomalies (comportementale)",
+        "La liste noire d'adresses IP"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Une signature n'existe pas encore pour un zero-day. La détection d'anomalies repère l'écart à un comportement normal, au prix de plus de faux positifs."
+    },
+    {
+      "id": "CEH-M13-001",
+      "section_code": "M13",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "La requête `GET /../../../../etc/passwd` illustre quelle attaque ?",
+      "options_en": null,
+      "options_fr": [
+        "Injection de commande",
+        "XSS",
+        "Directory traversal",
+        "SSRF"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "L'attaquant remonte l'arborescence au-delà de la racine web. Contre-mesures : normaliser les chemins et valider les entrées par liste blanche."
+    },
+    {
+      "id": "CEH-M13-002",
+      "section_code": "M13",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande récupère seulement les en-têtes HTTP d'un serveur, dont la bannière `Server` ?",
+      "options_en": null,
+      "options_fr": [
+        "`curl -O http://cible.com`",
+        "`dig cible.com`",
+        "`ping cible.com`",
+        "`curl -I http://cible.com`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`-I` envoie une requête HEAD. La bannière révèle souvent le logiciel et sa version. Contre-mesure : la masquer ou la modifier."
+    },
+    {
+      "id": "CEH-M13-003",
+      "section_code": "M13",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel outil scanne un serveur web à la recherche de fichiers dangereux, de configurations par défaut et de versions obsolètes ?",
+      "options_en": null,
+      "options_fr": [
+        "Nikto",
+        "Hydra",
+        "Ettercap",
+        "Metasploit msfvenom"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Nikto est bruyant et facilement détecté. Hydra attaque des mots de passe, Ettercap fait du MITM, msfvenom génère des charges utiles."
+    },
+    {
+      "id": "CEH-M14-001",
+      "section_code": "M14",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un commentaire contenant un script est enregistré en base et s'exécute chez chaque visiteur de la page. Quel type de XSS ?",
+      "options_en": null,
+      "options_fr": [
+        "Self-XSS",
+        "XSS basé sur le DOM",
+        "XSS réfléchi",
+        "XSS stocké (persistant)"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Le XSS réfléchi renvoie la charge dans la réponse immédiate (souvent via un paramètre d'URL). Le XSS DOM s'exécute entièrement côté client."
+    },
+    {
+      "id": "CEH-M14-002",
+      "section_code": "M14",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle défense est la plus adaptée contre le CSRF ?",
+      "options_en": null,
+      "options_fr": [
+        "Un captcha sur la page de connexion",
+        "Le passage en HTTPS seul",
+        "Un jeton anti-CSRF imprévisible, vérifié côté serveur",
+        "Le hachage des mots de passe"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "L'attribut de cookie `SameSite` renforce cette protection. HTTPS protège le transport, mais le navigateur envoie quand même les cookies."
+    },
+    {
+      "id": "CEH-M14-003",
+      "section_code": "M14",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un client change `facture?id=1001` en `facture?id=1002` et voit la facture d'un autre client. Quelle vulnérabilité ?",
+      "options_en": null,
+      "options_fr": [
+        "XSS réfléchi",
+        "Fixation de session",
+        "Clickjacking",
+        "IDOR (référence directe non sécurisée à un objet)"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Le serveur ne vérifie pas que l'objet demandé appartient à l'utilisateur. C'est un cas de contrôle d'accès défaillant."
+    },
+    {
+      "id": "CEH-M14-004",
+      "section_code": "M14",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle catégorie occupe la première place du Top 10 OWASP, édition 2021 ?",
+      "options_en": null,
+      "options_fr": [
+        "A01 : contrôle d'accès défaillant (Broken Access Control)",
+        "Mauvaise configuration de sécurité",
+        "Injection",
+        "Défaillances cryptographiques"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "En 2021, l'injection est descendue en A03 et les défaillances cryptographiques sont en A02."
+    },
+    {
+      "id": "CEH-M14-005",
+      "section_code": "M14",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Une application récupère une URL fournie par l'utilisateur. L'attaquant soumet `http://169.254.169.254/` pour lire les métadonnées de l'instance cloud. Quelle attaque ?",
+      "options_en": null,
+      "options_fr": [
+        "SSRF (Server-Side Request Forgery)",
+        "XXE",
+        "Directory traversal",
+        "CSRF"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Le serveur fait la requête à la place de l'attaquant et atteint des ressources internes. IMDSv2 sur AWS exige un jeton pour limiter ce risque."
+    },
+    {
+      "id": "CEH-M15-001",
+      "section_code": "M15",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle charge est typique d'une injection SQL aveugle basée sur le temps contre SQL Server ?",
+      "options_en": null,
+      "options_fr": [
+        "`../../etc/passwd`",
+        "`' UNION SELECT 1,2,3--`",
+        "`'; WAITFOR DELAY '0:0:5'--`",
+        "`<script>alert(1)</script>`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Si la réponse arrive 5 secondes plus tard, l'injection fonctionne. Équivalent MySQL : `SLEEP(5)`."
+    },
+    {
+      "id": "CEH-M15-002",
+      "section_code": "M15",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la défense principale contre l'injection SQL ?",
+      "options_en": null,
+      "options_fr": [
+        "Les requêtes paramétrées (prepared statements)",
+        "Le renommage des tables",
+        "Le masquage des messages d'erreur",
+        "Un pare-feu réseau"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Masquer les erreurs ne gêne que l'injection basée sur les erreurs. L'injection aveugle fonctionne toujours."
+    },
+    {
+      "id": "CEH-M15-003",
+      "section_code": "M15",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que provoque la saisie `' OR '1'='1' --` dans un formulaire de connexion vulnérable ?",
+      "options_en": null,
+      "options_fr": [
+        "La base de données est chiffrée",
+        "Un XSS se déclenche",
+        "La table des utilisateurs est supprimée",
+        "La clause WHERE devient toujours vraie, ce qui contourne l'authentification"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`--` met en commentaire la suite de la requête, dont la vérification du mot de passe."
+    },
+    {
+      "id": "CEH-M15-004",
+      "section_code": "M15",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Avant une injection `UNION SELECT`, que cherche-t-on avec `ORDER BY 1`, `ORDER BY 2`, etc. ?",
+      "options_en": null,
+      "options_fr": [
+        "Le mot de passe administrateur",
+        "Le nom de la base de données",
+        "La version du SGBD",
+        "Le nombre de colonnes de la requête d'origine"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "UNION exige le même nombre de colonnes des deux côtés. L'erreur apparaît dès que l'index dépasse ce nombre."
+    },
+    {
+      "id": "CEH-M15-005",
+      "section_code": "M15",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel outil automatise la détection et l'exploitation des injections SQL ?",
+      "options_en": null,
+      "options_fr": [
+        "Ettercap",
+        "Nmap",
+        "sqlmap",
+        "John the Ripper"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Exemple : `sqlmap -u \"http://cible.com/page?id=1\" --dbs` liste les bases accessibles."
+    },
+    {
+      "id": "CEH-M16-001",
+      "section_code": "M16",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle faiblesse principale a rendu WEP cassable ?",
+      "options_en": null,
+      "options_fr": [
+        "Un vecteur d'initialisation (IV) de 24 bits réutilisé avec RC4",
+        "Des clés de 256 bits",
+        "L'utilisation d'AES-CCMP",
+        "La poignée de main SAE"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Avec seulement 2^24 IV possibles, les répétitions arrivent vite. Des outils comme aircrack-ng récupèrent la clé après capture de suffisamment d'IV."
+    },
+    {
+      "id": "CEH-M16-002",
+      "section_code": "M16",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel mécanisme WPA3-Personnel utilise-t-il à la place du PSK de WPA2 ?",
+      "options_en": null,
+      "options_fr": [
+        "TKIP",
+        "WPS",
+        "SAE (Dragonfly)",
+        "LEAP"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "SAE résiste aux attaques par dictionnaire hors ligne sur la capture de la poignée de main et apporte la confidentialité persistante."
+    },
+    {
+      "id": "CEH-M16-003",
+      "section_code": "M16",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un point d'accès pirate imite le SSID d'un réseau légitime pour intercepter les clients. C'est :",
+      "options_en": null,
+      "options_fr": [
+        "Du brouillage (jamming)",
+        "Du wardriving",
+        "Un evil twin",
+        "Du bluejacking"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Le wardriving consiste à cartographier les réseaux Wi-Fi en se déplaçant."
+    },
+    {
+      "id": "CEH-M16-004",
+      "section_code": "M16",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel outil de la suite Aircrack-ng envoie des trames de désauthentification pour forcer un client à se reconnecter ?",
+      "options_en": null,
+      "options_fr": [
+        "airodump-ng",
+        "aircrack-ng",
+        "aireplay-ng",
+        "airmon-ng"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "airmon-ng passe la carte en mode moniteur, airodump-ng capture la poignée de main, aircrack-ng casse la clé."
+    },
+    {
+      "id": "CEH-M16-005",
+      "section_code": "M16",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "L'attaque KRACK exploite :",
+      "options_en": null,
+      "options_fr": [
+        "La réinstallation de clé lors de la poignée de main en 4 temps de WPA2",
+        "Le chiffrement Bluetooth",
+        "La faiblesse des IV de WEP",
+        "Le code PIN WPS"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "KRACK (Key Reinstallation Attack) force la réutilisation d'un nonce. Les correctifs clients et points d'accès la neutralisent."
+    },
+    {
+      "id": "CEH-M17-001",
+      "section_code": "M17",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Le vol de données (contacts, SMS, agenda) sur un appareil via Bluetooth s'appelle :",
+      "options_en": null,
+      "options_fr": [
+        "Bluejacking",
+        "Rooting",
+        "Bluesnarfing",
+        "Bluesmacking"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Bluejacking : envoi de messages non sollicités. Bluesmacking : déni de service Bluetooth. Bluebugging : prise de contrôle de l'appareil."
+    },
+    {
+      "id": "CEH-M17-002",
+      "section_code": "M17",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un attaquant convainc l'opérateur de transférer le numéro de la victime sur sa propre carte SIM. Quelle attaque ?",
+      "options_en": null,
+      "options_fr": [
+        "Jailbreak",
+        "Sideloading",
+        "SIM swapping",
+        "Bluebugging"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "L'attaquant reçoit alors les codes de double authentification par SMS. D'où la préférence pour les applications d'authentification ou les clés physiques."
+    },
+    {
+      "id": "CEH-M17-003",
+      "section_code": "M17",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Installer une application Android depuis une source hors du store officiel s'appelle :",
+      "options_en": null,
+      "options_fr": [
+        "Le tethering",
+        "Le jailbreaking",
+        "Le rooting",
+        "Le sideloading"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Le rooting (Android) et le jailbreaking (iOS) suppriment les restrictions du système. Le tethering partage la connexion."
+    },
+    {
+      "id": "CEH-M18-001",
+      "section_code": "M18",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel moteur de recherche indexe les appareils connectés exposés sur Internet (caméras, automates SCADA) ?",
+      "options_en": null,
+      "options_fr": [
+        "theHarvester",
+        "Shodan",
+        "Maltego",
+        "Wayback Machine"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Shodan indexe les bannières des services. Maltego fait de l'analyse de liens, theHarvester collecte des e-mails et sous-domaines."
+    },
+    {
+      "id": "CEH-M18-002",
+      "section_code": "M18",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel port TCP utilise par défaut le protocole industriel Modbus/TCP ?",
+      "options_en": null,
+      "options_fr": [
+        "102",
+        "20000",
+        "47808",
+        "502"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "102 : S7comm (Siemens). 20000 : DNP3. 47808 : BACnet/IP (UDP)."
+    },
+    {
+      "id": "CEH-M18-003",
+      "section_code": "M18",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment le botnet Mirai infectait-il les objets connectés ?",
+      "options_en": null,
+      "options_fr": [
+        "En testant des identifiants par défaut via Telnet",
+        "En exploitant une faille du Bluetooth",
+        "Par des pièces jointes d'e-mail",
+        "Par des mises à jour de firmware signées"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Mirai utilisait une courte liste de couples identifiant/mot de passe d'usine. Changer ces identifiants et fermer Telnet suffisait à s'en protéger."
+    },
+    {
+      "id": "CEH-M19-001",
+      "section_code": "M19",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "En IaaS, selon le modèle de responsabilité partagée, qui applique les correctifs du système d'exploitation des machines virtuelles ?",
+      "options_en": null,
+      "options_fr": [
+        "Le fournisseur cloud",
+        "Le client",
+        "Les deux à parts égales",
+        "L'éditeur de l'hyperviseur"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "En IaaS, le fournisseur gère le matériel, le réseau physique et l'hyperviseur. Le client gère l'OS, les applications et les données."
+    },
+    {
+      "id": "CEH-M19-002",
+      "section_code": "M19",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un bucket S3 lisible par tout Internet expose des données clients. Quelle est la cause ?",
+      "options_en": null,
+      "options_fr": [
+        "Une faille de l'hyperviseur",
+        "Une mauvaise configuration du stockage cloud",
+        "Un défaut de chiffrement TLS",
+        "Une attaque DDoS"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Les mauvaises configurations sont la première cause de fuite dans le cloud. AWS bloque l'accès public par défaut sur les nouveaux buckets."
+    },
+    {
+      "id": "CEH-M19-003",
+      "section_code": "M19",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un attaquant sort d'un conteneur pour obtenir un accès à l'hôte. Comment s'appelle cette attaque ?",
+      "options_en": null,
+      "options_fr": [
+        "Cloudborne",
+        "Container escape (évasion de conteneur)",
+        "Cryptojacking",
+        "Side-channel"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Les conteneurs lancés en mode `--privileged` ou avec le socket Docker monté facilitent cette évasion."
+    },
+    {
+      "id": "CEH-M20-001",
+      "section_code": "M20",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Lequel de ces algorithmes est asymétrique ?",
+      "options_en": null,
+      "options_fr": [
+        "Blowfish",
+        "AES",
+        "RSA",
+        "3DES"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "AES, 3DES et Blowfish sont symétriques : la même clé chiffre et déchiffre."
+    },
+    {
+      "id": "CEH-M20-002",
+      "section_code": "M20",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la taille d'un condensé SHA-1 ?",
+      "options_en": null,
+      "options_fr": [
+        "512 bits",
+        "256 bits",
+        "160 bits",
+        "128 bits"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "MD5 : 128 bits. SHA-256 : 256 bits. SHA-512 : 512 bits."
+    },
+    {
+      "id": "CEH-M20-003",
+      "section_code": "M20",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pour signer numériquement un message, l'expéditeur utilise :",
+      "options_en": null,
+      "options_fr": [
+        "La clé privée du destinataire",
+        "Sa clé privée",
+        "La clé publique du destinataire",
+        "Sa clé publique"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Le destinataire vérifie la signature avec la clé publique de l'expéditeur. Pour chiffrer un message, on utilise la clé publique du destinataire."
+    },
+    {
+      "id": "CEH-M20-004",
+      "section_code": "M20",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi sert l'algorithme Diffie-Hellman ?",
+      "options_en": null,
+      "options_fr": [
+        "À établir une clé secrète partagée sur un canal non sûr",
+        "À hacher des mots de passe",
+        "À compresser des données",
+        "À signer des documents"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Sans authentification, Diffie-Hellman est vulnérable à l'homme du milieu. D'où son usage avec des certificats dans TLS."
+    },
+    {
+      "id": "CEH-M20-005",
+      "section_code": "M20",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans une PKI, quelle entité émet et signe les certificats numériques ?",
+      "options_en": null,
+      "options_fr": [
+        "L'autorité de certification (CA)",
+        "Le titulaire du certificat",
+        "L'autorité d'enregistrement (RA)",
+        "Le serveur DNS"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "La RA vérifie l'identité du demandeur avant que la CA signe. Les certificats révoqués sont publiés dans une CRL ou via OCSP."
+    },
+    {
+      "id": "CEH-M20-006",
+      "section_code": "M20",
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que cherche une attaque des anniversaires (birthday attack) ?",
+      "options_en": null,
+      "options_fr": [
+        "Le mot de passe d'un utilisateur à partir de sa date de naissance",
+        "La clé privée RSA par factorisation",
+        "Deux entrées différentes qui donnent le même hachage (collision)",
+        "Le vecteur d'initialisation WEP"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Pour un hachage de n bits, une collision apparaît après environ 2^(n/2) essais, bien moins que 2^n."
+    }
+  ]
+}

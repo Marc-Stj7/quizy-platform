@@ -1,0 +1,3 @@
+# Exceptions Trivy. Chaque ligne DOIT avoir une date d'expiration et renvoyer au registre
+# des exceptions : docs/security/GUIDE-CICD-SECURITE.md §6
+# Format : CVE-AAAA-NNNNN exp:AAAA-MM-JJ # EX-00X — justification courte

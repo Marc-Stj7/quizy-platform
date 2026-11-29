@@ -1,0 +1,6 @@
+// Affiche un texte où seuls les passages entre `accents graves` deviennent du <code>.
+// Découpage de chaîne : React échappe chaque morceau, aucun HTML n'est interprété (PB-02).
+export default function Rich({ t }) {
+  const parts = String(t ?? '').split(/`([^`]+)`/);
+  return <>{parts.map((p, i) => (i % 2 ? <code key={i}>{p}</code> : p))}</>;
+}

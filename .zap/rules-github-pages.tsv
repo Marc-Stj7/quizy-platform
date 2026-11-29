@@ -1,0 +1,16 @@
+10038	WARN	(CSP absente en en-tête) GitHub Pages : CSP en meta uniquement, risque accepté (SECURITY.md §7.2)
+10055	WARN	(CSP faible)
+10021	WARN	(X-Content-Type-Options) non configurable sur GitHub Pages
+10020	WARN	(protection anti-cadre) frame-ancestors impossible en meta ; risque accepté
+10063	WARN	(Permissions-Policy) non configurable sur GitHub Pages
+10035	WARN	(HSTS)
+10098	FAIL	(CORS trop permissif)
+10036	WARN	(version du serveur) en-tête posé par GitHub
+10037	FAIL	(X-Powered-By divulgué)
+10096	IGNORE	(horodatage divulgué) horodatages ISO 8601 légitimes
+10027	WARN	(commentaires suspects)
+10110	WARN	(fonctions JavaScript dangereuses)
+10109	IGNORE	(application web moderne) information
+10049	IGNORE	(contenu mis en cache) information
+10015	WARN	(Cache-Control)
+90004	WARN	(isolation de site)

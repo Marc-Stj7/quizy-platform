@@ -1,0 +1,156 @@
+{
+  "_comment": "Cas de règles indépendants du langage (MIGRATION-SPRING-BOOT.md, P4). Rejoués par Vitest aujourd'hui, par JUnit demain.",
+  "allocate": [
+    {
+      "rule": "RG-63",
+      "weights": [
+        6,
+        21,
+        14,
+        16,
+        16,
+        6,
+        8,
+        6,
+        7
+      ],
+      "n": 60,
+      "expected": [
+        4,
+        13,
+        8,
+        10,
+        10,
+        3,
+        5,
+        3,
+        4
+      ]
+    },
+    {
+      "rule": "RG-63",
+      "weights": [
+        6,
+        21,
+        14,
+        16,
+        16,
+        6,
+        8,
+        6,
+        7
+      ],
+      "n": 125,
+      "expected": [
+        8,
+        26,
+        18,
+        20,
+        20,
+        7,
+        10,
+        7,
+        9
+      ]
+    },
+    {
+      "rule": "RG-63",
+      "weights": [
+        50,
+        50
+      ],
+      "n": 3,
+      "expected": [
+        2,
+        1
+      ]
+    },
+    {
+      "rule": "RG-63",
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "n": 0,
+      "expected": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "prorata": [
+    {
+      "rule": "RG-62",
+      "duration_minutes": 240,
+      "exam_questions": 125,
+      "questions": 60,
+      "expected_minutes": 115
+    },
+    {
+      "rule": "RG-62",
+      "duration_minutes": 240,
+      "exam_questions": 125,
+      "questions": 95,
+      "expected_minutes": 182
+    },
+    {
+      "rule": "RG-62",
+      "duration_minutes": 240,
+      "exam_questions": 125,
+      "questions": 3,
+      "expected_minutes": 6
+    }
+  ],
+  "mastery": [
+    {
+      "rule": "RG-37",
+      "answered": true,
+      "correct": true,
+      "dontKnow": false,
+      "expected": "mastered"
+    },
+    {
+      "rule": "RG-37",
+      "answered": true,
+      "correct": true,
+      "dontKnow": true,
+      "expected": "lucky"
+    },
+    {
+      "rule": "RG-37",
+      "answered": true,
+      "correct": false,
+      "dontKnow": false,
+      "expected": "confused"
+    },
+    {
+      "rule": "RG-37",
+      "answered": true,
+      "correct": false,
+      "dontKnow": true,
+      "expected": "gap"
+    },
+    {
+      "rule": "RG-37",
+      "answered": false,
+      "correct": false,
+      "dontKnow": false,
+      "expected": "gap"
+    }
+  ],
+  "mulberry32": [
+    {
+      "rule": "RG-66",
+      "seed": 42,
+      "first_values_x1e9": [
+        601103751,
+        448290558,
+        852465793,
+        669734041,
+        174813898
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Terminaison TLS automatique (C-13) ; tout le trafic va au conteneur web.
+# Pour un essai local : QUIZY_DOMAIN=localhost (certificat de l'autorité locale de Caddy).
+{$QUIZY_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:8080 {
+		header_up X-Forwarded-Proto {scheme}
+	}
+	header -Server
+	log {
+		output stdout
+		format json
+	}
+}

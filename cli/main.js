@@ -1,0 +1,106 @@
+// Quizy — aiguillage des commandes. Testable sans processus : main(argv, io) renvoie le code de sortie.
+import { parseArgs } from 'node:util';
+import { readFileSync } from 'node:fs';
+import { makeOutput } from './terminal.js';
+import { CliError } from './workspace.js';
+import { validate } from './commands/validate.js';
+import { blueprintShow, examList, examShow, taxonomyShow } from './commands/exam.js';
+import { simuList, simuReport, simuRun, simuShow } from './commands/simuExam.js';
+
+const OPTIONS = {
+  workspace: { type: 'string' },
+  json: { type: 'boolean' },
+  quiet: { type: 'boolean' },
+  'no-color': { type: 'boolean' },
+  yes: { type: 'boolean' },
+  help: { type: 'boolean', short: 'h' },
+  version: { type: 'boolean', short: 'v' },
+  all: { type: 'boolean' },
+  tree: { type: 'boolean' },
+  code: { type: 'string' },
+  exam: { type: 'string' },
+  course: { type: 'string' },
+  seed: { type: 'string' },
+  questions: { type: 'string' },
+  out: { type: 'string' },
+  dir: { type: 'string' },
+  'dry-run': { type: 'boolean' },
+};
+
+const ROUTES = {
+  validate: validate,
+  'taxonomy show': taxonomyShow,
+  'exam list': examList,
+  'exam show': examShow,
+  'exam blueprint show': blueprintShow,
+  'simu-exam list': simuList,
+  'simu-exam show': simuShow,
+  'simu-exam run': simuRun,
+  'simu-exam report': simuReport,
+};
+
+// Commandes décrites dans docs/CLI.md, pas encore livrées dans ce socle.
+const PLANNED = ['init', 'domain', 'course', 'work', 'section', 'keywords', 'taxonomy import', 'taxonomy export',
+  'exam create', 'exam delete', 'exam blueprint set', 'exam blueprint remove', 'simu-exam create', 'simu-exam delete',
+  'import', 'export', 'run', 'results'];
+
+const HELP = `Quizy (qz) — quiz et examens blancs en ligne de commande
+
+Commandes disponibles :
+  qz validate <fichier.json|fichier.csv>     Valider un fichier de questions ou une taxonomie
+  qz validate --all                          Valider tout l'espace de travail
+  qz taxonomy show [--tree]                  Afficher domaines, cours, œuvres, examens
+  qz exam list [--course CODE]               Lister les examens
+  qz exam show --code CODE                   Fiche d'un examen
+  qz exam blueprint show --exam CODE         Blueprint et couverture de la banque
+  qz simu-exam list [--exam CODE]            Lister les examens blancs
+  qz simu-exam show --code CODE              Réglages effectifs d'un examen blanc
+  qz simu-exam run --code CODE [--seed N] [--questions N] [--dry-run] [--out DIR]
+  qz simu-exam report --exam CODE [--dir DIR]
+
+Options globales : --workspace DIR, --json, --no-color, --help, --version
+Référence complète (y compris les commandes à venir) : docs/CLI.md`;
+
+function route(positionals) {
+  for (let len = Math.min(3, positionals.length); len > 0; len--) {
+    const key = positionals.slice(0, len).join(' ');
+    if (ROUTES[key]) return { handler: ROUTES[key], rest: positionals.slice(len), key };
+  }
+  return null;
+}
+
+export async function main(argv, io = { stdin: process.stdin, stdout: process.stdout, stderr: process.stderr }) {
+  const err = makeOutput(io.stderr);
+  let parsed;
+  try {
+    parsed = parseArgs({ args: argv, options: OPTIONS, allowPositionals: true, strict: true });
+  } catch (e) {
+    err.line(`Erreur : ${e.message}`);
+    return 1;
+  }
+  const { values, positionals } = parsed;
+  const out = makeOutput(io.stdout, { color: !values['no-color'] });
+
+  if (values.version) {
+    const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+    out.line(pkg.version);
+    return 0;
+  }
+  if (values.help || positionals.length === 0) { out.line(HELP); return positionals.length === 0 && !values.help ? 1 : 0; }
+
+  const r = route(positionals);
+  if (!r) {
+    const cmd = positionals.slice(0, 3).join(' ');
+    const planned = PLANNED.find((p) => cmd === p || cmd.startsWith(`${p} `));
+    err.line(planned
+      ? `La commande « ${planned} » est décrite dans docs/CLI.md mais n'est pas encore livrée dans ce socle.`
+      : `Commande inconnue : « ${cmd} ». Voir qz --help.`);
+    return 1;
+  }
+  try {
+    return await r.handler({ positionals: r.rest, values, out, io });
+  } catch (e) {
+    if (e instanceof CliError) { err.line(`Erreur : ${e.message}`); return e.exitCode; }
+    throw e;
+  }
+}

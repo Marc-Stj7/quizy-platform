@@ -1,0 +1,3 @@
+# Faux positifs Gitleaks uniquement (un vrai secret se révoque : RB-01).
+# Une empreinte (champ « Fingerprint » du rapport) par ligne, suivie de la référence d'exception.
+# Exemple : 4f2a91c…:docs/exemple.md:generic-api-key:12 # EX-00X

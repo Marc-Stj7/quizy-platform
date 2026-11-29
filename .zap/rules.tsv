@@ -1,0 +1,16 @@
+10038	FAIL	(CSP absente) nginx doit poser Content-Security-Policy - PB-10
+10055	WARN	(CSP faible) style-src 'unsafe-inline' accepté (ADR-11) ; script-src doit rester strict
+10021	FAIL	(X-Content-Type-Options absent) - PB-10
+10020	FAIL	(protection anti-cadre absente) frame-ancestors 'none' dans la CSP - PB-10
+10063	WARN	(Permissions-Policy) attendue mais non bloquante
+10035	IGNORE	(HSTS absent) le scan de la CI est en HTTP ; HSTS vérifié sur la production HTTPS
+10098	FAIL	(CORS trop permissif) aucune règle CORS attendue (ADR-24) - PB-10
+10036	FAIL	(version du serveur divulguée) server_tokens off
+10037	FAIL	(X-Powered-By divulgué)
+10096	IGNORE	(horodatage divulgué) horodatages ISO 8601 légitimes dans les banques et le code
+10027	WARN	(commentaires suspects) fréquents dans les bundles minifiés ; vérifier à la main
+10110	WARN	(fonctions JavaScript dangereuses) proviennent souvent des bibliothèques ; vérifier à la main
+10109	IGNORE	(application web moderne) information
+10049	IGNORE	(contenu mis en cache) information
+10015	WARN	(Cache-Control à revoir)
+90004	WARN	(isolation de site insuffisante) COEP non posé volontairement
