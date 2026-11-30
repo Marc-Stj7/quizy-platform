@@ -39,7 +39,7 @@ export const MESSAGES = {
   extension: 'Format non pris en charge : utilisez un fichier .json ou .csv.',
   resultExtension:
     'Format non pris en charge : seuls les résultats au format .json se réimportent.',
-  tooBig: 'Le fichier dépasse 1 Mo.',
+  tooBig: `Le fichier dépasse ${IMPORT_LIMITS.maxBytes / (1024 * 1024)} Mo.`,
   unreadable: 'Le fichier est illisible.',
   badJson: 'Le fichier JSON est illisible.',
   notQuestions: "Ce fichier n'est pas un fichier de questions React Quiz.",

@@ -26,14 +26,18 @@ describe('banque intégrée (UC-15)', () => {
     expect(fetchFn).toHaveBeenCalledTimes(1 + taxonomy.works.length);
     expect(fetchFn.mock.calls[0][0]).toBe(`${BANKS_URL}taxonomy.json`);
     expect(new Set(questions.map((q) => q.id)).size).toBe(questions.length);
-    expect(questions.length).toBe(120 + readJson('public/banks/ceh-312-50.questions.json').questions.length);
+    expect(questions.length).toBe(
+      120 + readJson('public/banks/ceh-312-50.questions.json').questions.length,
+    );
   });
 
   it('garde les 120 questions v1 : 4 catégories × 3 difficultés × 10', async () => {
     const questions = await loadBank(servePublicBanks());
     for (const category of ['javascript', 'react', 'html-css', 'culture']) {
       for (const difficulty of Object.keys(DIFFICULTIES)) {
-        const count = questions.filter((q) => q.category === category && q.difficulty === difficulty).length;
+        const count = questions.filter(
+          (q) => q.category === category && q.difficulty === difficulty,
+        ).length;
         expect(count, `${category} / ${difficulty}`).toBe(10);
       }
     }
@@ -50,7 +54,11 @@ describe('banque intégrée (UC-15)', () => {
 
   it('échoue si un fichier est absent ou invalide', async () => {
     await expect(loadBank(async () => ({ ok: false, status: 404 }))).rejects.toThrow('404');
-    const broken = vi.fn(async () => ({ ok: true, status: 200, json: async () => ({ format: 'x' }) }));
+    const broken = vi.fn(async () => ({
+      ok: true,
+      status: 200,
+      json: async () => ({ format: 'x' }),
+    }));
     await expect(loadBank(broken)).rejects.toThrow('taxonomy.json invalide');
   });
 });

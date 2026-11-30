@@ -4,6 +4,7 @@ import ThemeToggle from './ThemeToggle.jsx';
 
 const LINKS = [
   { to: '/', label: 'Accueil' },
+  { to: '/examens', label: 'Examens' },
   { to: '/scores', label: 'Scores' },
   { to: '/guide', label: 'Guide' },
 ];

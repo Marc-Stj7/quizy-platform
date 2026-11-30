@@ -61,8 +61,29 @@ export default [
     files: ['src/domain/**', 'src/formats/**'],
     languageOptions: { globals: {} },
     rules: {
-      'no-restricted-globals': ['error', 'window', 'document', 'localStorage', 'sessionStorage', 'fetch', 'navigator', 'process'],
-      'no-restricted-imports': ['error', { patterns: ['node:*', 'react', 'react-dom', 'react-dom/*', '../services/*', '../components/*'] }],
+      'no-restricted-globals': [
+        'error',
+        'window',
+        'document',
+        'localStorage',
+        'sessionStorage',
+        'fetch',
+        'navigator',
+        'process',
+      ],
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            'node:*',
+            'react',
+            'react-dom',
+            'react-dom/*',
+            '../services/*',
+            '../components/*',
+          ],
+        },
+      ],
     },
   },
 ];

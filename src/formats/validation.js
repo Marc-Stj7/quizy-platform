@@ -21,9 +21,13 @@ const optStr = (v) => (isStr(v) && v.trim() !== '' ? v : null);
 
 // ------------------------------------------------------------------------------- questions
 
-function convertV1(q) {
+/** Identifiant donné à une question v1 qui n'en a pas : import-001, import-002… */
+export const importId = (i) => `import-${String(i + 1).padStart(3, '0')}`;
+
+/** Question v1 (`question`, `options`, `correctIndex`) → question v2 en français. */
+function convertV1(q, i) {
   return {
-    id: q.id,
+    id: isStr(q.id) && q.id.trim() !== '' ? q.id : importId(i),
     section_code: null,
     difficulty: q.difficulty,
     keywords: [],
@@ -33,6 +37,15 @@ function convertV1(q) {
     explanation_fr: q.explanation ?? null,
   };
 }
+
+/**
+ * Fichier v1 (FORMATS §9) : tableau nu de questions, ou objet `{ format, version: 1, … }`.
+ * `schema_version: "1.x"` reste accepté pour les fichiers produits par les premières versions de la CLI.
+ */
+const isV1File = (data) =>
+  Array.isArray(data) ||
+  data.version === 1 ||
+  (isStr(data.schema_version) && data.schema_version.startsWith('1.'));
 
 function validateQuestion(raw, where, errors, ctx) {
   if (!raw || typeof raw !== 'object') { errors.add(where, '-', 'la question n\'est pas un objet.'); return null; }
@@ -104,9 +117,10 @@ function validateQuestion(raw, where, errors, ctx) {
 export function validateQuestionsFile(data, { taxonomy = null, workCode = null, labelOf = null } = {}) {
   const errors = new Errors();
   if (!data || typeof data !== 'object') { errors.add('fichier', '-', 'JSON objet attendu.'); return { ok: false, errors: errors.list, total: 1 }; }
+  const v1 = isV1File(data);
+  if (Array.isArray(data)) data = { format: 'react-quiz/questions', version: 1, questions: data };
   if (data.format !== 'react-quiz/questions') errors.add('fichier', 'format', 'doit valoir « react-quiz/questions ».');
-  const v1 = isStr(data.schema_version) && data.schema_version.startsWith('1.');
-  if (!v1 && data.schema_version !== '2.0') errors.add('fichier', 'schema_version', 'doit valoir « 2.0 » (ou 1.x pour un fichier ancien).');
+  if (!v1 && data.schema_version !== '2.0') errors.add('fichier', 'schema_version', 'doit valoir « 2.0 » (ou version 1 pour un fichier ancien).');
 
   const header = {
     format: 'react-quiz/questions',
@@ -154,7 +168,7 @@ export function validateQuestionsFile(data, { taxonomy = null, workCode = null, 
   if (raw && raw.length <= LIMITS.maxQuestions) {
     raw.forEach((r, i) => {
       const where = labelOf ? labelOf(i, r) : `Question ${i + 1}${r && isStr(r.id) ? ` (${r.id})` : ''}`;
-      const q = validateQuestion(v1 ? convertV1(r ?? {}) : r, where, errors, ctx);
+      const q = validateQuestion(v1 ? convertV1(r ?? {}, i) : r, where, errors, ctx);
       if (q) questions.push(q);
     });
   }

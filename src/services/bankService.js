@@ -21,7 +21,8 @@ async function getJson(file, fetchFn) {
 export async function loadTaxonomy(fetchFn = fetch) {
   const tax = await getJson('taxonomy.json', fetchFn);
   const v = validateTaxonomy(tax);
-  if (!v.ok) throw new Error(`taxonomy.json invalide : ${v.errors[0]?.where} — ${v.errors[0]?.message}`);
+  if (!v.ok)
+    throw new Error(`taxonomy.json invalide : ${v.errors[0]?.where} — ${v.errors[0]?.message}`);
   return tax;
 }
 
@@ -30,7 +31,10 @@ export async function loadBank(taxonomy, workCode, fetchFn = fetch) {
   if (cache.has(workCode)) return cache.get(workCode);
   const data = await getJson(bankFileName(workCode), fetchFn);
   const v = validateQuestionsFile(data, { taxonomy, workCode });
-  if (!v.ok) throw new Error(`Banque ${workCode} invalide : ${v.errors[0]?.where} — ${v.errors[0]?.message}`);
+  if (!v.ok)
+    throw new Error(
+      `Banque ${workCode} invalide : ${v.errors[0]?.where} — ${v.errors[0]?.message}`,
+    );
   cache.set(workCode, v.data.questions);
   return v.data.questions;
 }

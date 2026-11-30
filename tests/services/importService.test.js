@@ -20,10 +20,10 @@ const example = (name) => readFileSync(resolve(process.cwd(), 'examples', name),
 const HEADER = CSV_HEADER.join(';');
 
 describe('contrôle du fichier avant lecture (R8)', () => {
-  it('refuse une mauvaise extension ou un fichier de plus de 1 Mo', () => {
+  it('refuse une mauvaise extension ou un fichier de plus de 2 Mo', () => {
     expect(checkFile({ name: 'quiz.txt', size: 10 })).toBe(MESSAGES.extension);
     expect(checkFile({ name: 'quiz.JSON', size: 10 })).toBeNull();
-    expect(checkFile({ name: 'quiz.csv', size: 1024 * 1024 + 1 })).toBe(MESSAGES.tooBig);
+    expect(checkFile({ name: 'quiz.csv', size: 2 * 1024 * 1024 + 1 })).toBe(MESSAGES.tooBig);
     expect(checkFile({ name: 'resultat.csv', size: 10 }, ['.json'])).toBe(MESSAGES.resultExtension);
   });
 });
@@ -71,18 +71,18 @@ describe('questions JSON', () => {
     const v2 = { format: 'react-quiz/questions', version: 2, questions: [] };
     expect(parseQuestionsJson(JSON.stringify(v2)).errors).toEqual([MESSAGES.version]);
     expect(parseQuestionsJson('[]').errors).toEqual([MESSAGES.questionCount]);
-    expect(parseQuestionsJson(JSON.stringify(makeQuestions(501))).errors).toEqual([
+    expect(parseQuestionsJson(JSON.stringify(makeQuestions(1001))).errors).toEqual([
       MESSAGES.questionCount,
     ]);
     const badMeta = {
       format: 'react-quiz/questions',
       version: 1,
-      title: 'x'.repeat(101),
+      title: 'x'.repeat(121),
       passThreshold: 120,
       questions: [makeQuestion(1)],
     };
     expect(parseQuestionsJson(JSON.stringify(badMeta)).errors).toEqual([
-      'title doit contenir de 1 à 100 caractères.',
+      'title doit contenir de 1 à 120 caractères.',
       'passThreshold doit être un entier de 0 à 100.',
     ]);
   });
@@ -94,7 +94,7 @@ describe('questions JSON', () => {
       makeQuestion(3),
       { ...makeQuestion(4), options: ['a', 'b', 'c'] },
       { ...makeQuestion(5), options: ['a', 'a', 'b', 'c'], correctIndex: 7, difficulty: 'expert' },
-      { ...makeQuestion(6), question: '', explanation: 'x'.repeat(501) },
+      { ...makeQuestion(6), question: '', explanation: 'x'.repeat(1001) },
       'pas un objet',
       { ...makeQuestion(8), id: 'q-001' },
     ];
@@ -105,8 +105,8 @@ describe('questions JSON', () => {
       'Question 5 : il faut 4 propositions différentes.',
       'Question 5 : correctIndex doit être un entier de 0 à 3.',
       'Question 5 : difficulty doit valoir facile, moyen ou difficile.',
-      'Question 6 : question doit contenir de 1 à 300 caractères.',
-      'Question 6 : explanation doit contenir 500 caractères au plus.',
+      'Question 6 : question doit contenir de 1 à 500 caractères.',
+      'Question 6 : explanation doit contenir 1000 caractères au plus.',
       'Question 7 : la question doit être un objet.',
       "Question 8 : l'identifiant « q-001 » est déjà utilisé.",
     ]);
@@ -139,7 +139,7 @@ describe('questions CSV', () => {
       'Ligne 3 : il faut 4 propositions différentes.',
       'Ligne 4 : bonne_reponse doit valoir A, B, C ou D.',
       'Ligne 5 : difficulte doit valoir facile, moyen ou difficile.',
-      'Ligne 6 : question doit contenir de 1 à 300 caractères.',
+      'Ligne 6 : question doit contenir de 1 à 500 caractères.',
       'Ligne 7 : 9 colonnes attendues, 6 trouvées.',
     ]);
   });

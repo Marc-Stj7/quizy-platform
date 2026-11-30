@@ -81,6 +81,14 @@ export function formatClock(totalSeconds) {
   return `${pad(Math.floor(seconds / 60))}:${pad(seconds % 60)}`;
 }
 
+/** Chrono global d'un examen blanc (RG-41) : « 3:59:12 » au-delà d'une heure, sinon « 18:42 ». */
+export function formatCountdown(totalSeconds) {
+  const seconds = Math.max(0, Math.ceil(totalSeconds));
+  const h = Math.floor(seconds / 3600);
+  const rest = `${pad(Math.floor((seconds % 3600) / 60))}:${pad(seconds % 60)}`;
+  return h > 0 ? `${h}:${rest}` : rest;
+}
+
 /** Secondes écoulées entre deux instants en millisecondes, arrondies à la seconde la plus proche. */
 export function elapsedSeconds(fromMs, toMs) {
   return Math.max(0, Math.round((toMs - fromMs) / 1000));

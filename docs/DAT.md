@@ -2,7 +2,7 @@
 
 > **Nom courant :** Architecture technique et CI/CD
 > **Projet :** React Quiz · **Responsable :** Marcel · **Relecteur :** Mickael
-> **Version :** 2.1 (29/11/2026) : CLI **Quizy** (`qz`), examens et examens blancs, chaîne de sécurité CI/CD (SAST, SCA, DAST, SBOM, IaC), Docker Compose et cible Azure, front et API sur la même origine, trajectoire Spring Boot (ADR-18 à ADR-28)
+> **Version :** 2.2 (30/11/2026) : état réel de l'arborescence en v2.0 (§4.1), application v1 reprise et page Examens · 2.1 (29/11/2026) : CLI **Quizy** (`qz`), examens et examens blancs, chaîne de sécurité CI/CD (SAST, SCA, DAST, SBOM, IaC), Docker Compose et cible Azure, front et API sur la même origine, trajectoire Spring Boot (ADR-18 à ADR-28)
 > 2.0 (29/11/2026) : noyau partagé web / CLI, banques versionnées, format v2, nouveaux réglages, architecture de la plateforme (phase 3)
 > 1.3 (28/11/2026) : Tailwind CSS, palette Nextmux, gestionnaire de thème (ADR-11)
 > 1.2 (28/11/2026) : versions mises à jour après `npm audit` (ADR-10), guide « Ajouter un critère »
@@ -90,7 +90,7 @@ quizy-platform/
 ├── public/
 │   ├── banks/
 │   │   ├── taxonomy.json               # Structure + glossaire (format react-quiz/taxonomy)
-│   │   ├── dev-js.questions.json       # Une banque par œuvre (format v2)
+│   │   ├── javascript-bases.questions.json  # Une banque par œuvre (format v2)
 │   │   └── ceh-312-50.questions.json
 │   └── theme-init.js
 ├── src/
@@ -141,6 +141,13 @@ quizy-platform/
 ├── tests/                              # Miroir de src/ et cli/ ; tests/fixtures/rules/ (jeux partagés, ADR-22)
 └── examples/                           # Fichiers d'import d'exemple
 ```
+
+> **État en v2.0.** L'arborescence ci-dessus est la cible des phases 1 et 2. Livré aujourd'hui :
+> - banques `javascript-bases`, `react-bases`, `html-css-bases`, `culture-bases` (les 120 questions de la v1, domaines `DEV` et `GEN`) et `ceh-312-50` ;
+> - `formats/` : `validation.js` (v2 + lecture v1), `questionsCsv.js` (CSV v2 et v1), `csv.js` ;
+> - l'interface v1 (`pages/`, `components/`, `context/`, `hooks/`) et ses services `importService.js`, `exportService.js`, `csv.js` (format v1, à unifier avec `formats/`) ;
+> - `services/questionService.js` : toutes les banques v2 converties au format du quiz (une catégorie par cours) ;
+> - la page **Examens** (`#/examens`) : `pages/ExamsPage.jsx`, `components/exams/`, `hooks/useExamSession.js`, `services/examService.js`.
 
 **Règle d'or :** `src/domain/` et `src/formats/` n'importent **rien** du navigateur ni de Node. Une règle ESLint (`no-restricted-globals`, `no-restricted-imports`) l'impose : `window`, `document`, `localStorage`, `fetch`, `node:*` y sont interdits.
 

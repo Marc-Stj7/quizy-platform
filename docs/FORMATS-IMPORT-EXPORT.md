@@ -1,7 +1,7 @@
 # 📦 Formats d'import et d'export
 
 > **Projet :** React Quiz · **Responsable :** Marcel · **Relecteur :** Mickael
-> **Version :** 2.1 (29/11/2026) — examens (`exams`) et examens blancs (`simu_exams`) dans la taxonomie, champs d'examen dans les résultats
+> **Version :** 2.2 (30/11/2026) — §9 : vrai format v1 (`version: 1`, tableau nu, CSV à en-têtes français), banque v1 convertie · 2.1 (29/11/2026) — examens (`exams`) et examens blancs (`simu_exams`) dans la taxonomie, champs d'examen dans les résultats
 > 2.0 (29/11/2026) — schéma bilingue conforme au cahier des charges, taxonomie, filtres d'export, Markdown / PDF
 > **Règles liées :** RG-20 à RG-23, RG-27 à RG-30, RG-43, RG-44, RG-60 à RG-69 du [DAF](DAF.md)
 
@@ -505,16 +505,31 @@ L'**allure** affichée (« ≈ 1 min 55 par question ») se déduit : `duration_
 
 ## 9. Compatibilité avec la version 1
 
+### 9.1 Fichiers v1 reconnus
+
+| Fichier | Forme v1 | Reconnu par |
+|---------|----------|-------------|
+| Questions JSON | Objet `{ "format": "react-quiz/questions", "version": 1, "title", "passThreshold", "createdAt", "questions": [ … ] }`, **ou** tableau nu de questions | `version === 1` ou tableau ; `schema_version: "1.x"` reste accepté |
+| Questions CSV | En-tête `categorie;difficulte;question;option_a;option_b;option_c;option_d;bonne_reponse;explication` | Présence des colonnes `question` et `bonne_reponse` |
+| Résultats JSON | `{ "format": "react-quiz/resultats", "version": 1, … }` | Page Scores, « Consulter un résultat exporté » |
+
+Une question v1 : `{ "id"?, "category"?, "difficulty", "question", "options": [4], "correctIndex", "explanation"?, "points" }`. Limites v1 d'origine : 1 Mo, 500 questions, énoncé 300 caractères, proposition 150, explication 500, identifiant 50. Depuis la v2, les limites communes s'appliquent (§2, RG-21, RG-22) ; un identifiant v1 peut garder jusqu'à 50 caractères dans l'application web.
+
+### 9.2 Correspondance des champs
+
 | v1 | v2 |
 |----|----|
 | `question`, `options`, `explanation` | `question_fr`, `options_fr`, `explanation_fr` (la v1 était en français) |
-| `correctIndex` | `correct_answer_index` |
-| `category` | `course_code` (sans domaine ni œuvre dans le web : rangé dans « Quiz importé ») |
-| `passThreshold` | `pass_threshold_percent` |
+| `correctIndex` ; CSV `bonne_reponse` (A à D) | `correct_answer_index` ; CSV `correct` |
+| `difficulte` (CSV) | `difficulty` |
+| `id` absent | `import-001`, `import-002`… dans l'ordre du fichier |
+| `category` | Ignoré à la validation v2 ; dans le web, la catégorie d'une banque est le code de son cours en minuscules (`JAVASCRIPT` → `javascript`) |
+| `title`, `passThreshold` | `title_fr`, `pass_threshold_percent` |
 | `points` | Ignoré : déduit de la difficulté (RG-05) |
 
-- Le web importe un fichier v1 et le convertit en mémoire.
-- `qz import fichier-v1.json --work CODE` le convertit et l'enregistre en v2.
+- La banque intégrée de la v1 (120 questions) est devenue 4 œuvres v2 : `JAVASCRIPT-BASES`, `REACT-BASES`, `HTML-CSS-BASES` et `CULTURE-BASES` (domaines `DEV` et `GEN`), dans `public/banks/`.
+- Le web importe un fichier v1 ou v2 et le convertit en mémoire.
+- `qz validate fichier-v1.json` et `qz validate fichier-v1.csv` acceptent les fichiers v1 ; `qz import fichier-v1.json --work CODE` (à venir) les enregistrera en v2.
 - Les résultats v1 restent consultables ; les champs v2 absents s'affichent « Non disponible ».
 
 ## 10. Messages d'erreur

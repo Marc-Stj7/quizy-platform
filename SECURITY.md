@@ -3,7 +3,7 @@
 > **Nom courant :** `SECURITY.md` / Charte DevSecOps
 > **Nom formel :** Plan d'Assurance Sécurité (PAS)
 > **Responsable sécurité :** Marcel · **Suppléant :** Mickael
-> **Version :** 2.1 (29/11/2026) — dossier de sécurité complet ([docs/security/](docs/security/README.md)), chaîne SAST / SCA / DAST / SBOM, Node.js 24 LTS
+> **Version :** 2.2 (30/11/2026) — CSP alignée sur l'application v1 reprise (§7.2) · 2.1 (29/11/2026) — dossier de sécurité complet ([docs/security/](docs/security/README.md)), chaîne SAST / SCA / DAST / SBOM, Node.js 24 LTS
 > 2.0 (29/11/2026) — CLI, banques versionnées, format v2, risques de la plateforme (phase 3), données personnelles
 
 Ce document décrit comment la sécurité est intégrée **à chaque étape** du cycle de vie du projet (« shift left ») et comment signaler une vulnérabilité.
@@ -211,12 +211,16 @@ L'historique (`react-quiz:history`) passe par `formats/resultsJson.js` : chaque 
 
 ### 7.2 En-têtes HTTP
 
-GitHub Pages ne permet pas d'en-têtes personnalisés : `index.html` porte une CSP en `<meta>` (solution partielle).
+GitHub Pages ne permet pas d'en-têtes personnalisés : la CSP est ajoutée en `<meta>` au build par `vite.config.js` (solution partielle : `frame-ancestors` est ignoré dans une balise `<meta>`). Le conteneur nginx (`infra/docker/nginx/`) envoie la même politique en en-tête HTTP, avec `frame-ancestors 'none'`.
 
 ```html
 <meta http-equiv="Content-Security-Policy"
-      content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 ```
+
+- `font-src 'self'` : la police Manrope est servie avec l'application, sans service externe (R11) ; elle n'est jamais intégrée en `data:`.
+- `form-action 'self'` : le formulaire des meilleurs scores est traité en JavaScript ; aucun envoi vers un autre site n'est possible.
+- Le thème est appliqué par `public/theme-init.js`, un fichier et non un script en ligne, pour respecter `script-src 'self'`.
 
 Hébergement avec en-têtes (Vercel, phase 3) :
 
@@ -226,7 +230,7 @@ Hébergement avec en-têtes (Vercel, phase 3) :
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" },
         { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },

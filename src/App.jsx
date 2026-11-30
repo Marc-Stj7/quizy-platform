@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
+import ExamsPage from './pages/ExamsPage.jsx';
 import GuidePage from './pages/GuidePage.jsx';
 import HighScoresPage from './pages/HighScoresPage.jsx';
 import HomePage from './pages/HomePage.jsx';
@@ -14,8 +16,9 @@ function skipToContent() {
 
 export default function App() {
   const { pathname } = useLocation();
+  const [examRunning, setExamRunning] = useState(false);
   // Pendant une question, pas de menu : seuls la progression et la question sont visibles (B1).
-  const inQuiz = pathname === '/quiz';
+  const inQuiz = pathname === '/quiz' || (pathname === '/examens' && examRunning);
 
   return (
     <>
@@ -38,6 +41,7 @@ export default function App() {
           <Route path="/quiz" element={<QuizPage />} />
           <Route path="/resultats" element={<ResultPage />} />
           <Route path="/scores" element={<HighScoresPage />} />
+          <Route path="/examens" element={<ExamsPage onSessionChange={setExamRunning} />} />
           <Route path="/guide" element={<GuidePage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
