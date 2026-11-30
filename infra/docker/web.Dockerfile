@@ -13,7 +13,7 @@ COPY . .
 RUN npm run build -- --base=/
 
 # --- Étape 2 : image d'exécution ----------------------------------------------------------------
-FROM nginxinc/nginx-unprivileged:1.28-alpine
+FROM nginxinc/nginx-unprivileged:1.31-alpine
 # Le gabarit est transformé au démarrage (envsubst) en /etc/nginx/conf.d/default.conf.
 COPY infra/docker/nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
