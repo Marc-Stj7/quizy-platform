@@ -1,7 +1,7 @@
 # 🖼️ Wireframes — React Quiz
 
-> Maquettes fil de fer (basse fidélité) présentées en Markdown. Elles fixent la **disposition** et le **contenu** des écrans, pas le style graphique final (voir la [charte UX / UI](GUIDE-UTILISATION.md#7-charte-ux--ui-pour-léquipe)).
-> **Responsable :** Mickael · **Relecteur :** Marcel · **Version :** 1.2 (30/11/2026) — note sur les écrans v2
+> Maquettes fil de fer (basse fidélité) présentées en Markdown. Elles fixent la **disposition** et le **contenu** des écrans, pas le style graphique final (voir la [charte UX / UI](GUIDE-UTILISATION.md#7-charte-ux--ui-règles-dinterface)).
+> **Auteur :** Marcel · **Version :** 1.2 (30/11/2026) — note sur les écrans v2
 
 > **v2 :** ces écrans sont ceux de l'interface v1, reprise en v2.0 ; l'écran 1 propose en plus la catégorie CEH. La page **Examens** (fiche d'examen, examens blancs) est maquettée avec la Pull Request qui l'ajoute. Les écrans de la phase 2 (ciblage par taxonomie, rappel actif avec saisie, bascule EN / FR, historique) le seront au début de cette phase ; le [guide d'utilisation §3.1](GUIDE-UTILISATION.md#31-ce-que-voit-lapprenant) en donne déjà un aperçu.
 
@@ -57,7 +57,7 @@
 │                                                                        │
 │      [ exporter ces questions JSON ] [ CSV ]   [   Commencer le quiz  ] │
 ├────────────────────────────────────────────────────────────────────────┤
-│               Projet académique — Mickael & Marcel                     │
+│             Projet académique et personnel — Marcel                    │
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -373,10 +373,10 @@
 
 | Écran | Page React | Composants principaux | Développeur |
 |-------|------------|-----------------------|-------------|
-| 1 Accueil | `HomePage` | `SourcePicker`, `ImportPanel`, `QuizSettings`, `QuizSummary` | Mickael (UI) + Marcel (import) |
-| 2–4 Question | `QuizPage` | `ProgressHeader`, `Timer`, `QuestionCard`, `AnswerButton`, `FeedbackBanner` | Mickael (UI) + Marcel (`useTimer`) |
-| 5 Tranche / pause | `QuizPage` | `SegmentBreak`, `PauseScreen` | Mickael (UI) + Marcel (`usePause`) |
-| 6 Confirmation | — | `ConfirmModal` | Mickael |
-| 7 Résultats | `ResultPage` | `Verdict`, `ScoreSummary`, `Timeline`, `SegmentStats`, `ExportButtons`, `HighScoreForm`, `AnswerReview` | Mickael (UI) + Marcel (export, sauvegarde) |
+| 1 Accueil | `HomePage` | `SourcePicker`, `ImportPanel`, `QuizSettings`, `QuizSummary` | Marcel |
+| 2–4 Question | `QuizPage` | `ProgressHeader`, `Timer`, `QuestionCard`, `AnswerButton`, `FeedbackBanner` | Marcel |
+| 5 Tranche / pause | `QuizPage` | `SegmentBreak`, `PauseScreen` | Marcel |
+| 6 Confirmation | — | `ConfirmModal` | Marcel |
+| 7 Résultats | `ResultPage` | `Verdict`, `ScoreSummary`, `Timeline`, `SegmentStats`, `ExportButtons`, `HighScoreForm`, `AnswerReview` | Marcel |
 | 8 Scores | `HighScoresPage` | `CategoryTabs`, `ScoreTable`, `ResultImport` | Marcel |
-| 9 États | — | `Loader`, `ErrorMessage`, `EmptyState` | Mickael |
+| 9 États | — | `Loader`, `ErrorMessage`, `EmptyState` | Marcel |

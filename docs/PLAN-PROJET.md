@@ -1,31 +1,25 @@
-# 📅 Plan projet — Répartition des tâches Mickael & Marcel
+# 📅 Plan projet — React Quiz / Quizy
 
 > **Durée :** 4 semaines pour la v1 (4 sprints d'une semaine), puis une phase par version · **Méthode :** Scrum allégé · **Outil :** GitHub Projects (tableau Kanban)
-> **Version :** 2.0 (30/11/2026) — ajout des rôles v2 et des phases 1 à 4 (§7), d'après la [feuille de route du CDC](CAHIER-DES-CHARGES.md#5-feuille-de-route)
+> **Auteur :** Marcel (`@Marc-Stj7`) — projet académique et personnel
+> **Version :** 2.1 (30/11/2026) — projet mené seul : rôles, rituels et risques adaptés
+> 2.0 (30/11/2026) — phases 1 à 4 (§7), d'après la [feuille de route du CDC](CAHIER-DES-CHARGES.md#5-feuille-de-route)
 
 ---
 
-## 1. Rôles et responsabilités (matrice RACI)
+## 1. Rôles et responsabilités
 
-**R** = Réalise · **A** = Approuve · **C** = Consulté · **I** = Informé
+Projet **académique et personnel** : Marcel (`@Marc-Stj7`) tient tous les rôles, de la spécification à la mise en production.
 
-| Activité | Mickael | Marcel |
-|----------|:-------:|:------:|
-| DAF (spécifications fonctionnelles) | R | A |
-| Wireframes | R | A |
-| DAT / Architecture CI/CD | A | R |
-| Charte Git (CONTRIBUTING.md) | A | R |
-| Charte DevSecOps (SECURITY.md) | C | R |
-| Composants d'interface et styles | R | A |
-| État global, hooks, services | A | R |
-| Banque de questions | R (JS, HTML & CSS) | R (React, Culture gén.) |
-| Banques v2 : taxonomie, traductions EN, blueprints d'examen | R | R |
-| CLI Quizy (`qz`) et formats d'échange | A | R |
-| Modèle de menaces | R | A |
-| Runbooks, playbooks, Architecture as Code | C | R |
-| Tests unitaires | R (composants) | R (logique) |
-| Release et déploiement | A | R |
-| Présentation finale | R | R |
+| Domaine | Livrables |
+|---------|-----------|
+| Fonctionnel | Cahier des charges, DAF, wireframes, guide d'utilisation |
+| Technique | DAT, interface (composants, styles, accessibilité), état, hooks, services, CLI Quizy, formats |
+| Contenu | Banques de questions, taxonomie, traductions EN, blueprints d'examen |
+| Qualité et sécurité | Tests, charte Git, charte DevSecOps, modèle de menaces, runbooks, playbooks, Architecture as Code |
+| Livraison | Releases, déploiement, présentation finale |
+
+Sans second relecteur, la qualité repose sur l'**auto-relecture à froid** ([CONTRIBUTING §5, étape 6](../CONTRIBUTING.md#étape-6--auto-relecture-à-froid)) et sur la **CI** : tests, lint, SAST, SCA, secrets, IaC, DAST.
 
 ---
 
@@ -35,8 +29,8 @@
 |---------|---------------|
 | 📋 Backlog | Tickets créés, non planifiés |
 | 🎯 Sprint en cours | Tickets prévus pour la semaine |
-| 🚧 En cours | Une branche existe (maximum **2 tickets** par personne) |
-| 👀 En relecture | PR ouverte, en attente de l'autre membre |
+| 🚧 En cours | Une branche existe (maximum **2 tickets** en même temps) |
+| 👀 En relecture | PR ouverte : CI en cours, auto-relecture à froid à faire |
 | ✅ Terminé | PR fusionnée dans `develop` |
 
 **Étiquettes :** `enhancement`, `bug`, `documentation` (fournies par GitHub), puis à créer dans **Issues → Labels** : `ui`, `logic`, `cli`, `devops`, `security`, `priority:must`, `priority:should`, `priority:could`
@@ -47,65 +41,65 @@
 
 ### Sprint 0 — Mise en place (semaine 1) · Jalon `v0.1.0`
 
-> La mise en place se fait **à deux** : pour chaque tâche, un **pilote** manipule et l'autre membre vérifie. Pas à pas : [settings_devsecops.md](settings_devsecops.md).
+> Pas à pas : [settings_devsecops.md](settings_devsecops.md).
 
-| Tâche | Responsable | Branche |
-|-------|-------------|---------|
-| Créer le dépôt, protéger `main` et `develop`, activer la 2FA (chacun sur son compte) | Les deux (pilote : Marcel) | — |
-| Activer Dependabot, Secret scanning, CodeQL, GitHub Pages | Les deux (pilote : Marcel) | — |
-| Initialiser Vite + React, ESLint, Prettier, Vitest | Les deux (pilote : Marcel) | `chore/init-projet` |
-| Ajuster la CI (`ci.yml`), Dependabot, CodeQL si nécessaire | Les deux (pilote : Marcel) | `chore/pipeline` |
-| Rédiger et valider le DAF | Les deux (pilote : Mickael) | `docs/daf` |
-| Réaliser les wireframes | Les deux (pilote : Mickael) | `docs/wireframes` |
-| Créer les tickets à partir du backlog du DAF | Les deux | — |
+| Tâche | Branche |
+|-------|---------|
+| Créer le dépôt, protéger `main` et `develop`, activer la 2FA | — |
+| Activer Dependabot, Secret scanning, CodeQL, GitHub Pages | — |
+| Initialiser Vite + React, ESLint, Prettier, Vitest | `chore/init-projet` |
+| Ajuster la CI (`ci.yml`), Dependabot, CodeQL si nécessaire | `chore/pipeline` |
+| Rédiger et valider le DAF | `docs/daf` |
+| Réaliser les wireframes | `docs/wireframes` |
+| Créer les tickets à partir du backlog du DAF | — |
 
 ### Sprint 1 — Cœur du quiz (semaine 2)
 
-| Tâche | Responsable | Branche | US |
-|-------|-------------|---------|----|
-| `QuizContext` + reducer + tests | Marcel | `feature/3-quiz-context` | — |
-| `questionService` + `questions.json` (premières questions) | Marcel | `feature/4-chargement-questions` | — |
-| Page d'accueil (catégories, difficulté) | Mickael | `feature/1-ecran-accueil` | US-01, US-02 |
-| `QuestionCard`, `AnswerButton`, `ProgressBar` | Mickael | `feature/5-ecran-question` | US-03 à US-05 |
+| Tâche | Branche | US |
+|-------|---------|----|
+| `QuizContext` + reducer + tests | `feature/3-quiz-context` | — |
+| `questionService` + `questions.json` (premières questions) | `feature/4-chargement-questions` | — |
+| Page d'accueil (catégories, difficulté) | `feature/1-ecran-accueil` | US-01, US-02 |
+| `QuestionCard`, `AnswerButton`, `ProgressBar` | `feature/5-ecran-question` | US-03 à US-05 |
 
 ### Sprint 2 — Parcours complet (semaine 3) · Jalon `v0.5.0`
 
-| Tâche | Responsable | Branche | US |
-|-------|-------------|---------|----|
-| Hook `useTimer` + intégration | Marcel | `feature/7-minuteur` | US-07 |
-| Calcul du score (RG-05 à RG-07) + tests | Marcel | `feature/6-calcul-score` | US-06 |
-| Page Résultats + correction | Mickael | `feature/8-ecran-resultats` | US-06, US-08 |
-| Bouton Rejouer, modale de sortie | Mickael | `feature/10-rejouer` | US-10 |
-| Réglages de partie : chrono activé / désactivé, correction immédiate / à la fin | Marcel | `feature/13-reglages-partie` | US-07, US-13 |
-| Présentation Interactif / Lecture puis réponse | Mickael | `feature/14-modes-presentation` | US-14 |
-| Tranches et pause de 10 minutes | Marcel | `feature/15-tranches-pause` | US-15 |
+| Tâche | Branche | US |
+|-------|---------|----|
+| Hook `useTimer` + intégration | `feature/7-minuteur` | US-07 |
+| Calcul du score (RG-05 à RG-07) + tests | `feature/6-calcul-score` | US-06 |
+| Page Résultats + correction | `feature/8-ecran-resultats` | US-06, US-08 |
+| Bouton Rejouer, modale de sortie | `feature/10-rejouer` | US-10 |
+| Réglages de partie : chrono activé / désactivé, correction immédiate / à la fin | `feature/13-reglages-partie` | US-07, US-13 |
+| Présentation Interactif / Lecture puis réponse | `feature/14-modes-presentation` | US-14 |
+| Tranches et pause de 10 minutes | `feature/15-tranches-pause` | US-15 |
 
 ### Sprint 3 — Finalisation (semaine 4) · Jalon `v1.0.0`
 
-| Tâche | Responsable | Branche | US |
-|-------|-------------|---------|----|
-| `storageService` + page Meilleurs scores | Marcel | `feature/9-meilleurs-scores` | US-09 |
-| Import des questions (JSON, CSV) + messages d'erreur | Marcel | `feature/16-import-questions` | US-16 |
-| Export des résultats horodatés + réimport | Marcel | `feature/17-export-resultats` | US-17, US-18, US-19 |
-| Écran de résultats : verdict, horodatage, bilan par tranche | Mickael | `feature/8-ecran-resultats` | US-06 |
-| Raccourcis clavier | Mickael | `feature/20-clavier` | US-20 |
-| Responsive, accessibilité clavier | Mickael | `feature/12-responsive-a11y` | — |
-| Mode sombre (si le temps le permet) | Mickael | `feature/11-mode-sombre` | US-11 |
-| Compléter les questions (120 au total) | Les deux | `content/questions` | — |
-| Atteindre 70 % de couverture de tests | Les deux | `test/couverture` | — |
-| Release `v1.0.0` et déploiement | Marcel | `release/v1.0.0` | — |
-| Préparation de la soutenance | Les deux | — | — |
+| Tâche | Branche | US |
+|-------|---------|----|
+| `storageService` + page Meilleurs scores | `feature/9-meilleurs-scores` | US-09 |
+| Import des questions (JSON, CSV) + messages d'erreur | `feature/16-import-questions` | US-16 |
+| Export des résultats horodatés + réimport | `feature/17-export-resultats` | US-17, US-18, US-19 |
+| Écran de résultats : verdict, horodatage, bilan par tranche | `feature/8-ecran-resultats` | US-06 |
+| Raccourcis clavier | `feature/20-clavier` | US-20 |
+| Responsive, accessibilité clavier | `feature/12-responsive-a11y` | — |
+| Mode sombre (si le temps le permet) | `feature/11-mode-sombre` | US-11 |
+| Compléter les questions (120 au total) | `content/questions` | — |
+| Atteindre 70 % de couverture de tests | `test/couverture` | — |
+| Release `v1.0.0` et déploiement | `release/v1.0.0` | — |
+| Préparation de la soutenance | — | — |
 
 ---
 
-## 4. Rituels d'équipe
+## 4. Rituels
 
 | Rituel | Fréquence | Durée | Contenu |
 |--------|-----------|-------|---------|
-| Point quotidien | Chaque jour de travail | 10 min | Hier · Aujourd'hui · Blocages |
-| Planification de sprint | Lundi | 30 min | Choix des tickets de la semaine |
-| Revue + rétrospective | Vendredi | 45 min | Démo de ce qui est fusionné · Ce qui va / ne va pas |
-| Relecture de PR | Sous 24 h après ouverture | — | Voir [CONTRIBUTING.md](../CONTRIBUTING.md#étape-6--relecture-croisée) |
+| Journal de bord | Chaque jour de travail | 5 min | Fait · À faire · Blocages, dans le ticket ou le tableau Kanban |
+| Planification de sprint | Lundi | 20 min | Choix des tickets de la semaine |
+| Revue + rétrospective | Vendredi | 30 min | Démo de ce qui est fusionné · Ce qui va / ne va pas |
+| Auto-relecture de PR | Le lendemain de l'ouverture | — | Voir [CONTRIBUTING.md](../CONTRIBUTING.md#étape-6--auto-relecture-à-froid) |
 
 ---
 
@@ -113,7 +107,7 @@
 
 Un ticket est terminé lorsque :
 
-- [ ] Le code est fusionné dans `develop` via une PR approuvée par l'autre membre
+- [ ] Le code est fusionné dans `develop` via une PR relue à froid (liste de l'étape 6 cochée)
 - [ ] La CI est verte (lint, tests, sécurité, build)
 - [ ] Les banques restent valides (`npm run validate:banks`) si une banque, la taxonomie ou un format change
 - [ ] Les critères d'acceptation du ticket sont vérifiés
@@ -127,8 +121,9 @@ Un ticket est terminé lorsque :
 
 | Risque | Mesure |
 |--------|--------|
-| Un membre est indisponible | Relecture croisée systématique : chacun connaît le code de l'autre |
-| Conflits Git fréquents | Petites PR, rebase quotidien, fichiers partagés annoncés à l'avance |
+| Charge de travail d'une seule personne | Priorisation MoSCoW, jalons courts, automatisation (CI, Dependabot) plutôt que contrôles manuels |
+| Erreur non vue faute de second relecteur | Auto-relecture à froid, tests obligatoires, CI de sécurité bloquante |
+| Conflits Git | Petites PR, rebase quotidien sur `develop`, PR Dependabot traitées vite |
 | Retard sur le planning | Priorisation MoSCoW : les « Could » sont abandonnés en premier |
 | Perte de travail local | Push de sa branche au moins une fois par jour |
 
@@ -140,27 +135,29 @@ La v1 (phase 0) est livrée. La suite suit la [feuille de route du CDC](CAHIER-D
 
 ### Phase 1 — Noyau & CLI · Jalon `v2.0.0`
 
-| Tâche | Responsable | Branche | Ticket |
-|-------|-------------|---------|--------|
-| Socle v2 : domaine, formats, Quizy (`qz`), banques, CI de sécurité | Marcel | `main` (commit initial) | — |
-| Reprendre la documentation et les modèles GitHub de la v1 | Les deux (pilote : Marcel) | `docs/1-reprise-documentation-v1` | #1 |
-| Fusionner l'application v1 avec le socle v2 (banques v2, page « Examens ») | Les deux (pilotes : Mickael pour l'interface, Marcel pour la logique) | `feature/2-fusion-application-v1` | #2 |
-| Épingler les actions GitHub par empreinte SHA | Marcel | `chore/3-epingle-actions-sha` | #3 |
-| Inviter Mickael (rôle Write), protéger `main` et `develop`, rendre la CI obligatoire | Les deux (pilote : Marcel) | — | — |
-| Pondérations du blueprint de l'examen CEH (312-50) | Les deux | `content/blueprint-ceh` | à créer |
-| Traductions anglaises des banques | Mickael | `content/traductions-en` | à créer |
-| Contacts d'incident (SECURITY.md, runbooks) | Marcel | `docs/contacts-incident` | à créer |
-| Verrou des fournisseurs OpenTofu (`.terraform.lock.hcl`) | Marcel | `chore/verrou-opentofu` | à créer |
-| Release `v2.0.0` et déploiement | Marcel | `release/v2.0.0` | — |
+| Tâche | Branche | Ticket |
+|-------|---------|--------|
+| Socle v2 : domaine, formats, Quizy (`qz`), banques, CI de sécurité | `main` (commit initial) | — |
+| Reprendre la documentation et les modèles GitHub de la v1 | `docs/1-reprise-documentation-v1` | #1 |
+| Fusionner l'application v1 avec le socle v2 (banques v2, page « Examens ») | `feature/2-fusion-application-v1` | #2 |
+| Épingler les actions GitHub par empreinte SHA | `chore/3-epingle-actions-sha` | #3 |
+| Protéger `main` et `develop`, rendre la CI obligatoire | — | — |
+| Pondérations du blueprint de l'examen CEH (312-50) | `content/blueprint-ceh` | à créer |
+| Traductions anglaises des banques | `content/traductions-en` | à créer |
+| Contacts d'incident (SECURITY.md, runbooks) | `docs/contacts-incident` | à créer |
+| Verrou des fournisseurs OpenTofu (`.terraform.lock.hcl`) | `chore/verrou-opentofu` | à créer |
+| Release `v2.0.0` et déploiement | `release/v2.0.0` | — |
 
 ### Phase 2 — Web v2 · Jalons `v2.x`
 
-| Lot | Responsable principal |
-|-----|-----------------------|
-| Examens blancs dans le web (mode strict / entraînement), ciblage par taxonomie | Marcel (logique) · Mickael (écrans) |
-| Rappel actif avec saisie, « Je n'en savais rien », marque « À revoir », chrono global | Mickael |
-| Bascule EN / FR, badges vocabulaire | Mickael |
-| Matrice de maîtrise, historique, exports filtrés, Markdown et PDF | Marcel |
+Les examens blancs, « Je n'en savais rien », « À revoir », le chrono global, la matrice de maîtrise et l'historique sont déjà livrés en v2.0 dans la page Examens. Restent :
+
+| Lot |
+|-----|
+| Ciblage par taxonomie et mots-clés sur l'accueil, profils de réglages |
+| Rappel actif avec saisie, tranches et pauses dans les examens blancs du web |
+| Bascule EN / FR, badges vocabulaire |
+| Exports filtrés, fiches Markdown et PDF ; unification des imports v1 et v2 |
 
 ### Phase 3 — Plateforme · Jalons `v3.x`
 

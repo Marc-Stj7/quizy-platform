@@ -1,10 +1,10 @@
 # 🧭 Guide d'utilisation et charte UX / UI
 
-> **Projet :** React Quiz · **Responsable :** Mickael · **Relecteur :** Marcel
+> **Projet :** React Quiz · **Auteur :** Marcel
 > **Version :** 2.2 (30/11/2026) — charte UX / UI de la v1 reprise (palette Nextmux, typographie, microcopie au tutoiement, responsive), raccourcis fusionnés, état d'implémentation
 > 2.1 (29/11/2026) — examens et examens blancs, indice de préparation
 > 2.0 (29/11/2026) — ciblage par taxonomie, profils, rappel actif, « Je n'en savais rien », bilinguisme, révision ciblée
-> **Pour qui :** apprenants, enseignants et formateurs (§1 à §6) ; Mickael et Marcel pour la charte d'interface (§7). La ligne de commande **Quizy** (`qz`) est décrite dans [CLI.md](CLI.md).
+> **Pour qui :** apprenants, enseignants et formateurs (§1 à §6) ; l'auteur pour la charte d'interface (§7). La ligne de commande **Quizy** (`qz`) est décrite dans [CLI.md](CLI.md).
 > **Documents liés :** [DAF](DAF.md) · [Wireframes](WIREFRAMES.md) · [Formats d'import / export](FORMATS-IMPORT-EXPORT.md)
 
 > **État d'implémentation (v2.0).** L'application web reprend l'interface de la v1 : choix d'une catégorie (dont CEH), réglages, présentations *Interactif* et *Lecture puis réponse*, correction immédiate ou à la fin, tranches et pauses, import / export, meilleurs scores. Elle y ajoute la page **Examens** : fiche d'examen, couverture de la banque, examens blancs dans le navigateur avec « Je n'en savais rien », « À revoir », matrice de maîtrise et indice de préparation. Le reste de ce guide décrit la **cible de la phase 2** (v2.x) : ciblage par taxonomie et mots-clés, profils, rappel actif avec saisie, bascule EN / FR, historique, exports filtrés, Markdown et PDF. Côté ligne de commande, `qz --help` liste les commandes livrées ; [CLI.md](CLI.md) décrit aussi celles à venir.
@@ -198,7 +198,7 @@ En phase 3, la plateforme remplace ces échanges de fichiers par des quiz progra
 
 ---
 
-## 7. Charte UX / UI (pour l'équipe)
+## 7. Charte UX / UI (règles d'interface)
 
 Cette partie reprend la charte de la v1 (partie B), complétée pour les états de la v2. Elle s'applique à toute nouvelle interface.
 

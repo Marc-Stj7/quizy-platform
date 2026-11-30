@@ -2,10 +2,11 @@
 
 > **Nom courant :** `CONTRIBUTING.md` / Charte Git
 > **Nom formel :** Plan de Gestion de Configuration (PGC)
-> **Équipe :** Mickael (`@06Mike-hub`) & Marcel (`@Marc-Stj7`)
-> **Version :** 2.0 (30/11/2026) — reprise dans `quizy-platform` : contrôles CI v2 (§3), crochet `pre-commit` (§5), relecture des banques de questions (§5, étape 6), jalons v2 (§6), sécurité au quotidien (§10)
+> **Auteur :** Marcel (`@Marc-Stj7`) — projet académique et personnel
+> **Version :** 2.1 (30/11/2026) — projet mené seul : auto-relecture à froid au lieu de la relecture croisée, aucune approbation requise, pas de `CODEOWNERS`
+> 2.0 (30/11/2026) — reprise dans `quizy-platform` : contrôles CI v2 (§3), crochet `pre-commit` (§5), relecture des banques de questions (§5, étape 6), jalons v2 (§6), sécurité au quotidien (§10)
 
-Ce document définit les règles communes d'utilisation de Git et de GitHub. L'objectif : travailler à deux **sans conflit, sans perte de code et avec un historique lisible**.
+Ce document définit les règles communes d'utilisation de Git et de GitHub. L'objectif : avancer **sans perte de code, avec un historique lisible et une CI toujours verte**, même en travaillant seul.
 
 ---
 
@@ -13,7 +14,7 @@ Ce document définit les règles communes d'utilisation de Git et de GitHub. L'o
 
 1. **`main` est toujours stable et déployable.** Personne ne pousse directement dessus.
 2. **Une tâche = un ticket = une branche = une Pull Request.**
-3. **Toute PR est relue par l'autre membre** avant fusion (relecture croisée).
+3. **Toute PR est relue à froid** par son auteur avant fusion : relire le diff complet sur GitHub, après une pause (étape 6).
 4. **La CI doit être verte** (qualité, tests, sécurité, build : voir §3) avant toute fusion.
 5. **On synchronise souvent** : `git pull` au début de chaque session de travail.
 6. **Aucun secret dans le dépôt** (voir [SECURITY.md](SECURITY.md)).
@@ -60,9 +61,8 @@ chore/ajout-dependabot
 **Settings → Branches → Add branch protection rule** pour `main` et `develop` :
 
 - [x] Require a pull request before merging
-- [x] Require approvals : **1** (l'autre membre)
-- [x] Require review from Code Owners ([`.github/CODEOWNERS`](.github/CODEOWNERS))
-- [x] Dismiss stale pull request approvals when new commits are pushed
+- [ ] Require approvals : **désactivé** (GitHub ne permet pas d'approuver sa propre PR ; la relecture est faite à froid, étape 6)
+- [ ] Require review from Code Owners : **désactivé** (pas de `CODEOWNERS` dans un projet personnel)
 - [x] Require status checks to pass before merging : `lint`, `test`, `test-cli`, `banks`, `sast`, `sca`, `secrets`, `iac`, `build`, et `analyze` (CodeQL) — détail et ordre de mise en place : [settings_devsecops.md §8](docs/settings_devsecops.md#8-rendre-la-ci-obligatoire)
 - [x] Require branches to be up to date before merging
 - [x] Require conversation resolution before merging
@@ -149,7 +149,7 @@ git fetch origin
 git rebase origin/develop
 ```
 
-> En cas de conflit : corriger les fichiers, puis `git add <fichier>` et `git rebase --continue`. En cas de doute : `git rebase --abort` et demander à l'autre membre.
+> En cas de conflit : corriger les fichiers, puis `git add <fichier>` et `git rebase --continue`. En cas de doute : `git rebase --abort`, puis reprendre calmement (§9, commandes de secours).
 
 ### Étape 5 — Vérifier, pousser et ouvrir une Pull Request
 
@@ -173,14 +173,15 @@ git push -u origin feature/12-ecran-accueil
 
 Puis ouvrir la PR sur GitHub vers `develop` en remplissant le [modèle de PR](.github/pull_request_template.md).
 
-### Étape 6 — Relecture croisée
+### Étape 6 — Auto-relecture à froid
 
-| Si l'auteur est… | Le relecteur est… |
-|------------------|-------------------|
-| Mickael | Marcel |
-| Marcel  | Mickael |
+Seul sur le projet, l'auteur est aussi le relecteur. Pour garder l'effet d'un regard extérieur :
 
-Le relecteur vérifie :
+- relire la PR **après une pause** (idéalement le lendemain), dans l'onglet *Files changed* de GitHub et non dans l'éditeur ;
+- cocher la liste ci-dessous dans la description de la PR ;
+- ne fusionner qu'avec une CI verte.
+
+À vérifier :
 - [ ] Le code répond au ticket et au [DAF](docs/DAF.md)
 - [ ] La CI est verte
 - [ ] Les tests couvrent le nouveau comportement
@@ -220,11 +221,11 @@ Le projet suit le **versionnage sémantique** `MAJEUR.MINEUR.CORRECTIF` :
 | Nouvelle fonctionnalité compatible | `1.0.1` → `1.1.0` |
 | Changement incompatible | `1.1.0` → `2.0.0` |
 
-### Procédure de release (réalisée par Marcel, validée par Mickael)
+### Procédure de release (réalisée par Marcel)
 
 1. Ouvrir une PR `develop` → `main` intitulée `release: v1.0.0`.
 2. Mettre à jour `CHANGELOG.md` et la version dans `package.json`.
-3. Relecture et approbation par l'autre membre.
+3. Auto-relecture à froid de la PR de release (étape 6) et contrôle des [critères de sécurité d'une release](SECURITY.md#9-critères-de-sécurité-pour-une-release).
 4. Fusion en **Merge commit** (pas de squash, pour conserver l'historique).
 5. Créer le tag :
 
@@ -267,11 +268,11 @@ git push origin v1.0.0
 
 ---
 
-## 7. Gestion des conflits à deux
+## 7. Éviter les conflits
 
-- **Prévenir plutôt que guérir** : annoncer sur le canal d'équipe quel fichier on modifie quand il est partagé (`App.jsx`, `QuizContext.jsx`, `package.json`, `public/banks/taxonomy.json`).
+- **Une branche active à la fois** autant que possible ; sinon, rebaser souvent sur `develop` les branches qui touchent les mêmes fichiers (`App.jsx`, `QuizContext.jsx`, `package.json`, `public/banks/taxonomy.json`).
 - **Petites PR** : moins de 400 lignes modifiées, fusionnées en moins de 48 h.
-- **Responsabilité des fichiers** : voir [`.github/CODEOWNERS`](.github/CODEOWNERS).
+- **Dependabot** ouvre lui aussi des PR : les traiter vite, avant qu'elles ne divergent.
 - **`package-lock.json`** : en cas de conflit, ne jamais le corriger à la main. Prendre la version de `develop` puis relancer `npm install`.
 
 ---

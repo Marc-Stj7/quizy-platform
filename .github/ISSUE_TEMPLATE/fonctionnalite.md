@@ -18,11 +18,6 @@ En tant que **<joueur>**, je veux **<action>** afin de **<bénéfice>**.
 - [ ] Étant donné … quand … alors …
 - [ ] …
 
-## Assigné à
-
-- [ ] Mickael
-- [ ] Marcel
-
 ## Estimation
 
 <!-- XS / S / M / L -->

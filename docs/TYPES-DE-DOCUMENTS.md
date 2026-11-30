@@ -50,7 +50,7 @@ Ce document reprend, corrige et complète le tableau de correspondance initial e
    - [`docs/CLI.md`](CLI.md) : la même chose en ligne de commande (`qz`)
 5. [`docs/DAT.md`](DAT.md) : comment elle est construite et déployée (le **comment**)
    - [`docs/MIGRATION-SPRING-BOOT.md`](MIGRATION-SPRING-BOOT.md) : la suite possible, après le projet
-6. [`CONTRIBUTING.md`](../CONTRIBUTING.md) : comment Mickael et Marcel travaillent ensemble sur Git
+6. [`CONTRIBUTING.md`](../CONTRIBUTING.md) : comment le dépôt est géré sur Git (branches, commits, PR, releases)
    - [`docs/settings_devsecops.md`](settings_devsecops.md) : les réglages du dépôt GitHub
 7. [`SECURITY.md`](../SECURITY.md) : comment la sécurité est garantie
    - [`docs/security/README.md`](security/README.md) : outils, pipeline, menaces, runbooks et playbooks
