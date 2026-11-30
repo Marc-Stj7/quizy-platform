@@ -1,7 +1,7 @@
 # 🛡️ Guide de sécurisation du pipeline CI/CD
 
 > **Projet :** React Quiz · **Responsable :** Marcel · **Relecteur :** Mickael
-> **Version :** 1.0 (29/11/2026)
+> **Version :** 1.1 (30/11/2026) — actions épinglées par empreinte (§4.1), incident `trivy-action` · 1.0 (29/11/2026)
 > **Fichiers concernés :** [`ci.yml`](../../.github/workflows/ci.yml) · [`codeql.yml`](../../.github/workflows/codeql.yml) · [`security-scheduled.yml`](../../.github/workflows/security-scheduled.yml) · [`dependabot.yml`](../../.github/dependabot.yml) · [`.semgrep/`](../../.semgrep/) · [`.zap/rules.tsv`](../../.zap/rules.tsv) · [`trivy.yaml`](../../trivy.yaml) · [`.gitleaks.toml`](../../.gitleaks.toml)
 
 Ce guide explique **où** chaque test de sécurité s'exécute dans le cycle de livraison, **quand** il bloque, **comment lire** son rapport et **que faire** d'une alerte. Les outils sont présentés dans [MISE-EN-PLACE-OUTILS.md](MISE-EN-PLACE-OUTILS.md).
@@ -112,13 +112,22 @@ Le pipeline a accès au code, aux secrets et au déploiement : c'est une cible. 
 
 ### 4.1 Épingler les actions par SHA
 
-Les workflows fournis référencent les actions par **version** (`actions/checkout@v4`), car les empreintes doivent être relevées sur GitHub au moment de la mise en place. À faire une fois :
+Toutes les actions des workflows sont épinglées par empreinte, avec la version en commentaire :
 
-1. Pour chaque action, ouvrir la page de la version sur GitHub (Releases) et copier l'empreinte complète du commit (40 caractères).
-2. Remplacer `uses: actions/checkout@v4` par `uses: actions/checkout@<sha40> # v4.x.y`.
+```yaml
+- uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+```
+
+Pour ajouter ou changer une action à la main :
+
+1. Relever l'empreinte du commit visé par le tag (40 caractères) : `git ls-remote --tags https://github.com/<propriétaire>/<action>`. Pour un tag annoté, prendre la ligne qui finit par `^{}` (le commit, pas l'objet tag).
+2. Écrire `uses: <propriétaire>/<action>@<sha40> # vX.Y.Z`, avec la version **exacte** en commentaire.
 3. Garder le commentaire de version : Dependabot (`package-ecosystem: github-actions`) met alors à jour **l'empreinte et le commentaire** ensemble.
+4. Avant d'accepter une mise à jour, lire les notes de version et l'avis de sécurité éventuel de l'action.
 
 Un outil comme `pinact` ou la page « Secure workflow » de StepSecurity peut automatiser l'étape 2 ; relire le résultat avant de committer.
+
+> **Pourquoi c'est obligatoire : l'incident `trivy-action` (mars 2026).** Un attaquant a réécrit presque tous les tags de `aquasecurity/trivy-action` (0.0.1 à 0.34.2) pour les faire pointer vers un code qui volait les secrets des pipelines ([GHSA-69fq-xp46-6x23](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)). Seule la **v0.35.0** (commit `57a97c7`) est restée saine ; elle installe Trivy **v0.69.3**, elle aussi saine. Un workflow qui référençait un tag exécutait le code de l'attaquant sans aucun changement dans le dépôt ; une empreinte, elle, ne peut pas être déplacée. Le projet utilise donc `trivy-action` v0.35.0 épinglée par empreinte, et ne doit jamais revenir à une version antérieure.
 
 ### 4.2 `npm ci --ignore-scripts`
 

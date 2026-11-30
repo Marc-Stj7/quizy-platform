@@ -29,7 +29,7 @@ Un outil n'entre dans le projet que s'il respecte ces cinq critères :
 | **ESLint** | Qualité + pureté de `domain/` et `formats/` | Poste, CI | MIT | 9.x | `eslint.config.js` |
 | **Dependabot** | SCA continue, mises à jour automatiques | GitHub | Service GitHub | — | `.github/dependabot.yml` |
 | `npm audit` | SCA rapide sur le lockfile | Poste, CI | — | npm ≥ 10 | — |
-| **Trivy** | SCA, licences, images Docker, IaC, SBOM | Poste, CI | Apache-2.0 | action `0.28.0` | `trivy.yaml`, `.trivyignore` |
+| **Trivy** | SCA, licences, images Docker, IaC, SBOM | Poste, CI | Apache-2.0 | action `v0.35.0` épinglée par empreinte (Trivy v0.69.3, [incident de mars 2026](GUIDE-CICD-SECURITE.md#41-épingler-les-actions-par-sha)) | `trivy.yaml`, `.trivyignore` |
 | **Gitleaks** | Détection de secrets (historique et pré-commit) | Poste, CI | MIT | 8.21.2 | `.gitleaks.toml`, `.githooks/pre-commit` |
 | **OWASP ZAP** | DAST (scan « baseline ») | CI | Apache-2.0 | action `v0.14.0` | `.zap/rules.tsv` |
 | **OpenSSF Scorecard** | Hygiène du dépôt et du pipeline | CI (hebdo) | Apache-2.0 | action `v2.4.0` | `security-scheduled.yml` |
