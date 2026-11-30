@@ -1,6 +1,6 @@
 # 🚨 Runbooks de réponse aux incidents
 
-> **Responsable d'incident :** Marcel · **Suppléant :** Mickael · **Version :** 1.0 (29/11/2026)
+> **Responsable d'incident :** Marcel · **Version :** 1.0 (29/11/2026)
 > **Modèle vierge :** [RUNBOOK-TEMPLATE.md](../templates/RUNBOOK-TEMPLATE.md)
 
 Un runbook est une **procédure pas à pas** à suivre sous pression. On le lit **pendant** l'incident, dans l'ordre, sans improviser. On l'améliore **après**.
@@ -30,7 +30,7 @@ Un runbook est une **procédure pas à pas** à suivre sous pression. On le lit 
 1. **Noter tout, avec l'heure** dans un ticket privé `INC-AAAAMMJJ-<sujet>` (GitHub : *Security → Advisories → New draft*, privé par défaut). Pas de ticket public tant que l'incident n'est pas résolu.
 2. **Contenir d'abord, comprendre ensuite** : révoquer une clé prend 2 minutes, l'enquête peut attendre.
 3. **Ne pas détruire les preuves** : copier les journaux avant de nettoyer.
-4. **Deux personnes** : celui qui agit, celui qui vérifie et note. Si l'un est absent, l'autre agit seul et fait relire après.
+4. **Agir et noter** : seul sur le projet, consigner chaque action horodatée dans le ticket privé au fil de l'eau, puis relire le ticket à froid avant de clôturer.
 5. **Clôturer** seulement quand les critères de clôture du runbook sont cochés.
 6. **Leçons sous 5 jours ouvrés** : chronologie, cause racine, actions préventives, mise à jour du runbook et du [modèle de menaces](../THREAT-MODEL.md).
 
@@ -39,7 +39,6 @@ Un runbook est une **procédure pas à pas** à suivre sous pression. On le lit 
 | Rôle | Personne | Moyen privé |
 |------|----------|-------------|
 | Responsable d'incident | Marcel | <à compléter : téléphone, messagerie chiffrée> |
-| Suppléant | Mickael | <à compléter> |
 | Enseignant référent (projet académique) | <nom> | <à compléter> |
 | Phase 3 : contact de chaque organisation cliente | <par organisation> | <registre des organisations> |
 

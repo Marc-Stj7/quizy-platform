@@ -1,6 +1,6 @@
 # 🧠 React Quiz — Projet académique
 
-Plateforme et ligne de commande (**Quizy**, alias `qz`) pour **créer, organiser, simuler et suivre des quiz et des examens blancs**, développée avec **React** et **Node.js** dans le cadre d'un projet académique réalisé en binôme par **Mickael** et **Marcel**.
+Plateforme et ligne de commande (**Quizy**, alias `qz`) pour **créer, organiser, simuler et suivre des quiz et des examens blancs**, développée avec **React** et **Node.js** dans le cadre d'un projet **académique et personnel** réalisé par **Marcel**.
 
 Les questions sont rangées par **domaine → cours → œuvre → section** et décrites par des **mots-clés**, en **anglais et en français**. L'apprenant cible ce qu'il veut travailler, choisit comment il veut apprendre (rappel actif, correction immédiate, examen chronométré…), signale ce qu'il **ne savait pas**, puis repart avec un **paquet de révision** de ses points faibles.
 
@@ -58,14 +58,13 @@ Détails : [cahier des charges](docs/CAHIER-DES-CHARGES.md) · [guide d'utilisat
 
 ---
 
-## 👥 Équipe
+## 👤 Auteur
 
-| Pseudo  | Rôle principal | Rôle secondaire |
-|---------|----------------|-----------------|
-| Mickael | Lead Front-end (UI, composants, styles, accessibilité) | Relecteur des PR de Marcel |
-| Marcel  | Lead Logique, CLI & DevOps (état, formats, CI/CD, sécurité) | Relecteur des PR de Mickael |
+| Pseudo | Rôle |
+|--------|------|
+| Marcel (`@Marc-Stj7`) | Conception, interface, logique, CLI, CI/CD, sécurité, contenu des banques |
 
-> Chaque membre est **auteur** de ses branches et **relecteur obligatoire** de celles de l'autre. Aucune fusion sur `main` sans relecture croisée. Une banque de questions se relit aussi : contenu **et** traduction.
+> Projet académique et personnel, mené seul. Chaque modification passe quand même par une Pull Request, une CI verte et une **auto-relecture à froid** ([CONTRIBUTING §5, étape 6](CONTRIBUTING.md#étape-6--auto-relecture-à-froid)). Une banque de questions se relit aussi : contenu **et** traduction.
 
 ---
 
@@ -163,7 +162,7 @@ Outils à installer : [docs/security/MISE-EN-PLACE-OUTILS.md](docs/security/MISE
 
 ```
 quizy-platform/
-├── .github/                      # Workflows CI/CD et sécurité, Dependabot, modèles, CODEOWNERS
+├── .github/                      # Workflows CI/CD et sécurité, Dependabot, modèles
 ├── .githooks/  .semgrep/  .zap/  # Crochet pre-commit, règles SAST maison, règles DAST
 ├── cli/                          # Quizy · qz (Node.js, sans dépendance)
 │   ├── bin/quizy.js
@@ -215,4 +214,4 @@ quizy-platform/
 ## 📄 Licence
 
 Projet académique — usage pédagogique uniquement.
-Les banques de questions d'exemple sont des contenus d'entraînement rédigés par l'équipe ; elles ne reproduisent aucun examen officiel. CEH et EC-Council sont des marques de leurs propriétaires.
+Les banques de questions d'exemple sont des contenus d'entraînement rédigés par l'auteur ; elles ne reproduisent aucun examen officiel. CEH et EC-Council sont des marques de leurs propriétaires.

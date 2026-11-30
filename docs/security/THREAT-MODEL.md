@@ -1,6 +1,6 @@
 # 🎯 Modèle de menaces — React Quiz
 
-> **Projet :** React Quiz · **Responsable :** Mickael · **Relecteur :** Marcel
+> **Projet :** React Quiz · **Auteur :** Marcel
 > **Version :** 1.0 (29/11/2026) · **Méthode :** diagrammes de flux de données (DFD) + **STRIDE** par élément ; **LINDDUN** simplifié pour la vie privée (phase 3)
 > **Modèle vierge :** [templates/THREAT-MODEL-TEMPLATE.md](templates/THREAT-MODEL-TEMPLATE.md) · **Risques détaillés :** [SECURITY.md §3](../../SECURITY.md#3-analyse-des-risques)
 
@@ -142,7 +142,7 @@ flowchart LR
 | T11 | Quizy | **T** | Séquences ANSI dans une question : terminal trompé | 1 | 2 | 2 | Caractères de contrôle supprimés à l'affichage | R14 |
 | T12 | Quizy | **D** | Deux écritures simultanées corrompent `taxonomy.json` | 1 | 2 | 2 | Écriture atomique + verrou `.quizy.lock` | R15 |
 | T13 | Quizy (`--seed`) | **I** | Prédire les questions d'un examen blanc à partir de la graine | 2 | 1 | 2 | Accepté en phases 1-2 (entraînement) ; en phase 3, graine tirée et gardée par le serveur | — |
-| T14 | PR (EP5) | **T** / **E** | PR qui modifie un workflow pour voler des secrets ou déployer du code malveillant | 2 | 3 | **6** | Pas de `pull_request_target` ; permissions minimales ; secrets dans des environnements protégés ; CODEOWNERS sur `.github/` ; relecture obligatoire | R5, R6 |
+| T14 | PR (EP5) | **T** / **E** | PR qui modifie un workflow pour voler des secrets ou déployer du code malveillant | 2 | 3 | **6** | Pas de `pull_request_target` ; permissions minimales ; secrets dans des environnements protégés ; PR obligatoire et CI bloquante sur `.github/` ; auto-relecture à froid | R5, R6 |
 | T15 | Dépendances npm | **T** / **E** | Paquet compromis ou *typosquatting* exécuté en CI ou livré au navigateur | 2 | 3 | **6** | `npm ci` + lockfile, `npm audit`, Trivy, Dependabot, politique d'ajout, `--ignore-scripts` à tester | R1 |
 | T16 | Dépôt | **I** | Secret committé (jeton, clé) | 2 | 3 | **6** | Gitleaks en pré-commit et en CI, push protection GitHub, runbook RB-01 | R2 |
 | T17 | GitHub Pages | **S** | Faux site imitant l'application (hameçonnage) | 1 | 1 | 1 | Accepté ; adresse officielle dans le README | — |
@@ -218,8 +218,8 @@ flowchart LR
 - Avant de commencer une **phase** (1, 2, 3, 4).
 - Quand une PR ajoute un **point d'entrée** (nouvelle route, nouveau format d'import, nouvelle commande Quizy qui écrit des fichiers), un **service externe** ou une **frontière de confiance**.
 - Après un **incident** (section « Leçons » du runbook concerné).
-- Au moins **une fois par trimestre** : relecture à deux, 30 minutes.
+- Au moins **une fois par trimestre** : relecture complète, 30 minutes.
 
 | Version | Date | Changement | Auteurs |
 |---------|------|------------|---------|
-| 1.0 | 29/11/2026 | Première version (phases 0 à 3) | Mickael, Marcel |
+| 1.0 | 29/11/2026 | Première version (phases 0 à 3) | Marcel |

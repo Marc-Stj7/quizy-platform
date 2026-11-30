@@ -1,6 +1,6 @@
 # 🧰 Mise en place, choix des outils, dépendances et SBOM
 
-> **Projet :** React Quiz · **Responsable :** Marcel · **Relecteur :** Mickael
+> **Projet :** React Quiz · **Auteur :** Marcel
 > **Version :** 1.0 (29/11/2026) · **Décisions :** D10 à D13, ADR-25 à ADR-29 du [DAT](../DAT.md)
 > **Documents liés :** [Guide CI/CD](GUIDE-CICD-SECURITE.md) · [SECURITY.md](../../SECURITY.md) · [Modèle de menaces](THREAT-MODEL.md)
 
@@ -190,7 +190,7 @@ Les en-têtes HTTP de la phase 3 sont posés par **nginx** (conteneur web), ce q
 | Catégorie | Licences | Règle |
 |-----------|----------|-------|
 | Autorisées | MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD, CC0-1.0, BlueOak-1.0.0, Unlicense | Sans formalité |
-| À valider en PR | MPL-2.0, LGPL-2.1/3.0, CC-BY-4.0, Python-2.0 | Accord des deux membres, noté dans la PR |
+| À valider en PR | MPL-2.0, LGPL-2.1/3.0, CC-BY-4.0, Python-2.0 | Décision notée dans la PR, avec sa justification |
 | Interdites | GPL-2.0/3.0 et AGPL-3.0 dans le code livré au navigateur ou dans l'API ; licences « non commerciales » ; licence absente | Refus |
 
 Trivy contrôle les licences en CI (`--scanners license`, voir `trivy.yaml`).
@@ -298,7 +298,7 @@ La dernière commande rescanne un SBOM **ancien** avec la base de vulnérabilit�
 | Private vulnerability reporting | Settings → Code security | Activé |
 | Permissions des workflows | Settings → Actions → General | « Read repository contents » ; création de PR par Actions **interdite** |
 | Actions autorisées | Settings → Actions → General | « Allow actions created by GitHub » + liste : `aquasecurity/*`, `zaproxy/*`, `ossf/*`, `opentofu/*` |
-| Protection de `main` et `develop` | Settings → Rules | PR obligatoire, 1 approbation, contrôles requis : `lint`, `test`, `banks`, `sast`, `sca`, `secrets`, `iac`, `build`, `CodeQL` |
+| Protection de `main` et `develop` | Settings → Rules | PR obligatoire, aucune approbation (projet personnel), contrôles requis : `lint`, `test`, `banks`, `sast`, `sca`, `secrets`, `iac`, `build`, `CodeQL` |
 | Environnement `github-pages` | Settings → Environments | Déploiement depuis les tags `v*.*.*` uniquement |
 | CODEOWNERS | `.github/CODEOWNERS` | Ajouter : `/.github/ @Marc-Stj7 @<mickael>` · `/infra/ @Marc-Stj7` · `/docs/security/ @Marc-Stj7 @<mickael>` |
 

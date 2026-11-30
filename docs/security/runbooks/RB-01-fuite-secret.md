@@ -1,7 +1,7 @@
 # 🚨 RB-01 — Fuite d'une clé API ou d'un secret
 
 > **Gravité par défaut :** Critique · **Première action sous :** 15 minutes
-> **Responsable d'incident :** Marcel · **Suppléant :** Mickael · **Dernière revue :** 29/11/2026
+> **Responsable d'incident :** Marcel · **Dernière revue :** 29/11/2026
 
 ## Déclencheurs
 - Alerte **Gitleaks** (pré-commit ou job `secrets`), alerte **GitHub secret scanning** ou blocage **push protection**.
@@ -106,7 +106,7 @@ az containerapp revision restart --name ca-quizy-api --resource-group rg-quizy-p
 - [ ] Ancien secret révoqué et refusé.
 - [ ] Nouveau secret stocké hors du code (coffre, environnement GitHub, `.env` hors Git).
 - [ ] Aucun usage malveillant constaté, ou RB-04 / RB-06 ouverts.
-- [ ] Historique nettoyé si le secret avait été poussé ; membres reclonés.
+- [ ] Historique nettoyé si le secret avait été poussé ; clones locaux refaits.
 - [ ] Gitleaks propre ; règle ajoutée si nécessaire.
 
 ## Leçons

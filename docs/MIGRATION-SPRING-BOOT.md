@@ -1,10 +1,10 @@
 # ☕ Trajectoire vers Spring Boot (Java)
 
-> **Projet :** React Quiz · **Responsable :** Marcel · **Relecteur :** Mickael
+> **Projet :** React Quiz · **Auteur :** Marcel
 > **Version :** 1.0 (29/11/2026) · **Décision :** D5 / ADR-22
-> **Statut :** Préparation pendant la phase 3 ; migration **après la fin du projet**, si l'équipe le souhaite
+> **Statut :** Préparation pendant la phase 3 ; migration **après la fin du projet**, si l'auteur le souhaite
 
-La plateforme est développée en **Node.js + Fastify + PostgreSQL**. L'équipe prévoit de la réécrire **plus tard** en **Java + Spring Boot**. Ce document dit ce qu'il faut faire **dès maintenant** pour que ce passage soit simple, puis comment le mener.
+La plateforme est développée en **Node.js + Fastify + PostgreSQL**. L'auteur prévoit de la réécrire **plus tard** en **Java + Spring Boot**. Ce document dit ce qu'il faut faire **dès maintenant** pour que ce passage soit simple, puis comment le mener.
 
 ---
 
