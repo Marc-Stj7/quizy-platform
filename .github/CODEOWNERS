@@ -1,0 +1,30 @@
+# Relecteurs assignés automatiquement aux Pull Requests.
+# Mickael : @06Mike-hub · Marcel : @Marc-Stj7
+# La dernière règle qui correspond à un fichier l'emporte : du plus général au plus précis.
+# Un propriétaire doit avoir le rôle Write sur le dépôt, sinon GitHub ignore la ligne.
+
+# Par défaut : les deux membres
+*                               @06Mike-hub @Marc-Stj7
+
+# Interface (responsable : Mickael)
+/src/components/                @06Mike-hub
+/src/pages/                     @06Mike-hub
+/src/styles/                    @06Mike-hub
+/docs/WIREFRAMES.md             @06Mike-hub
+/docs/GUIDE-UTILISATION.md      @06Mike-hub
+
+# Logique, CLI, CI/CD et sécurité (responsable : Marcel)
+/src/context/                   @Marc-Stj7
+/src/hooks/                     @Marc-Stj7
+/src/services/                  @Marc-Stj7
+/src/domain/                    @Marc-Stj7
+/src/formats/                   @Marc-Stj7
+/cli/                           @Marc-Stj7
+/infra/                         @Marc-Stj7
+/SECURITY.md                    @Marc-Stj7
+/docs/DAT.md                    @Marc-Stj7
+
+# Relus par les deux (guide CI/CD, règle H10 ; banques : fond et traduction)
+/.github/                       @Marc-Stj7 @06Mike-hub
+/docs/security/                 @Marc-Stj7 @06Mike-hub
+/public/banks/                  @06Mike-hub @Marc-Stj7

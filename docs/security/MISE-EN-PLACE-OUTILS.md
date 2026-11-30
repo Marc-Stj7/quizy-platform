@@ -1,7 +1,7 @@
 # 🧰 Mise en place, choix des outils, dépendances et SBOM
 
 > **Projet :** React Quiz · **Responsable :** Marcel · **Relecteur :** Mickael
-> **Version :** 1.0 (29/11/2026) · **Décisions :** D10 à D13, ADR-25 à ADR-29 du [DAT](../DAT.md)
+> **Version :** 1.1 (30/11/2026) — §6 aligné sur les réglages du dépôt `quizy-platform` · 1.0 (29/11/2026) · **Décisions :** D10 à D13, ADR-25 à ADR-29 du [DAT](../DAT.md)
 > **Documents liés :** [Guide CI/CD](GUIDE-CICD-SECURITE.md) · [SECURITY.md](../../SECURITY.md) · [Modèle de menaces](THREAT-MODEL.md)
 
 ---
@@ -289,18 +289,22 @@ La dernière commande rescanne un SBOM **ancien** avec la base de vulnérabilit�
 
 ## 6. Réglages GitHub (une fois)
 
+Pas à pas détaillé, avec les vérifications : [settings_devsecops.md](../settings_devsecops.md).
+
 | Réglage | Où | Valeur |
 |---------|----|--------|
 | Visibilité | Settings → General | **Public** (D10) |
+| Branche par défaut | Settings → General | `develop` |
+| Collaborateur | Settings → Collaborators | `06Mike-hub`, rôle **Write** (nécessaire pour CODEOWNERS) |
 | Dependency graph, Dependabot alerts, security updates | Settings → Code security | Activés |
 | Secret scanning + push protection | Settings → Code security | Activés |
 | Code scanning | Settings → Code security | « Advanced » (workflow `codeql.yml` fourni) |
 | Private vulnerability reporting | Settings → Code security | Activé |
 | Permissions des workflows | Settings → Actions → General | « Read repository contents » ; création de PR par Actions **interdite** |
-| Actions autorisées | Settings → Actions → General | « Allow actions created by GitHub » + liste : `aquasecurity/*`, `zaproxy/*`, `ossf/*`, `opentofu/*` |
-| Protection de `main` et `develop` | Settings → Rules | PR obligatoire, 1 approbation, contrôles requis : `lint`, `test`, `banks`, `sast`, `sca`, `secrets`, `iac`, `build`, `CodeQL` |
+| Actions autorisées | Settings → Actions → General | « Allow actions created by GitHub » + liste : `aquasecurity/trivy-action@*`, `zaproxy/action-baseline@*`, `ossf/scorecard-action@*`, `opentofu/setup-opentofu@*` |
+| Protection de `main` et `develop` | Settings → Branches | PR obligatoire, 1 approbation, contrôles requis : `lint`, `test`, `test-cli` (6 variantes), `banks`, `sast`, `sca`, `secrets`, `iac`, `build`, `analyze` (CodeQL) ; en plus sur `main` : `image`, `dast` |
 | Environnement `github-pages` | Settings → Environments | Déploiement depuis les tags `v*.*.*` uniquement |
-| CODEOWNERS | `.github/CODEOWNERS` | Ajouter : `/.github/ @Marc-Stj7 @<mickael>` · `/infra/ @Marc-Stj7` · `/docs/security/ @Marc-Stj7 @<mickael>` |
+| CODEOWNERS | `.github/CODEOWNERS` | Fait : `@06Mike-hub` pour l'interface, `@Marc-Stj7` pour la logique, la CLI et `/infra/`, les deux pour `/.github/`, `/docs/security/` et `/public/banks/` |
 
 ### Mises à jour manuelles (chaque trimestre)
 

@@ -100,7 +100,6 @@ Principe directeur : **chaque fonctionnalité doit servir l'apprentissage**. Le 
 | **1 — Noyau & CLI** | Taxonomie, mots-clés, format v2 bilingue, validation, **Quizy** (structure, examens, examens blancs, import, export, `run`), banques versionnées, chaîne de sécurité CI/CD | v2.0 | Phase 1 |
 | **2 — Web v2** | Page « Examens » et examens blancs dans le web, ciblage par taxonomie, rappel actif avec saisie, « Je n'en savais rien », marque « À revoir », chrono global, bascule EN / FR, badges vocabulaire, matrice de maîtrise, historique, exports filtrés et Markdown / PDF | v2.x | Phase 2 |
 | **3 — Plateforme** | API, base PostgreSQL, comptes, rôles, organisations, classes et groupes, quiz programmés, liens d'accès, demandes de détail des erreurs, tableaux de bord | v3.x | Phase 3 |
-
 | **4 — Spring Boot** (après le projet) | Réécriture éventuelle de l'API en Java (LTS du moment, 21 ou 25) + Spring Boot (version stable du moment), sans changer le front, les formats ni la base | v4.x | — |
 
 Chaque phase se termine par une release taguée qui respecte les critères de [SECURITY.md §9](../SECURITY.md#9-critères-de-sécurité-pour-une-release).

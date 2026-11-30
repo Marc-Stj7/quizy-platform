@@ -1,8 +1,8 @@
 # 📘 Dossier d'Architecture Fonctionnelle (DAF)
 
-> **Projet :** React Quiz · **Auteurs :** Mickael & Marcel · **Version :** 2.1 (29/11/2026)
+> **Projet :** React Quiz · **Auteurs :** Mickael & Marcel · **Version :** 2.2 (30/11/2026)
 > **Statut :** Validé pour le développement des phases 1 et 2 (décisions D1 à D7 validées le 29/11/2026, voir [cahier des charges §8](CAHIER-DES-CHARGES.md#8-décisions-validées))
-> **Documents liés :** [Cahier des charges](CAHIER-DES-CHARGES.md) · [DAT](DAT.md) · [Formats](FORMATS-IMPORT-EXPORT.md) · [CLI](CLI.md) · [Guide](GUIDE-UTILISATION.md) · Wireframes (`WIREFRAMES.md`, à migrer)
+> **Documents liés :** [Cahier des charges](CAHIER-DES-CHARGES.md) · [DAT](DAT.md) · [Formats](FORMATS-IMPORT-EXPORT.md) · [CLI](CLI.md) · [Guide](GUIDE-UTILISATION.md) · [Wireframes](WIREFRAMES.md) · [Plan projet](PLAN-PROJET.md)
 
 ### Historique des versions
 
@@ -12,6 +12,7 @@
 | 1.1 | 27/11/2026 | Configuration, chronométrage activable, 2 présentations, 2 corrections, tranches et pauses, seuil, import / export, horodatage |
 | 2.0 | 29/11/2026 | Fusion avec le CDC « Plateforme & CLI » et le prototype CEH : taxonomie et mots-clés, CLI, bilinguisme, rappel actif avec saisie, « Je n'en savais rien », marque « À revoir », chrono global, matrice de maîtrise, exports filtrés, historique, plateforme multi-utilisateurs (phase 3) |
 | 2.1 | 29/11/2026 | RG-67 : seuil d'éligibilité fixé à 40 % des questions de l'examen. CLI renommée **Quizy** (`qz`) ; **examens** officiels avec blueprint pondéré et **examens blancs** (strict / entraînement), tirage reproductible, indice de préparation, page « Examens » (RG-60 à RG-69, UC-31 à UC-34, US-50 à US-56) ; table de fusion prototype ↔ CDC (§15) |
+| 2.2 | 30/11/2026 | Documents de la v1 repris dans `quizy-platform` : liens rétablis et état des mises à jour du §14. Aucune règle modifiée. |
 
 **Lecture des règles :** les identifiants v1 (RG-01 à RG-30, US-01 à US-20) sont **conservés** pour ne pas casser les références dans le code et les tests. Une règle changée porte la mention *(modifiée en 2.0)*. Les nouvelles règles commencent à RG-31 et US-21.
 
@@ -570,12 +571,14 @@ La banque CEH est fournie au format v2 dans [`examples/ceh-312-50.questions.json
 
 ## 14. Impacts sur les autres documents
 
-| Document | Mise à jour nécessaire |
-|----------|------------------------|
-| `WIREFRAMES.md` (à migrer depuis `react-quiz-projet`) | Ajouter : page « Examens » (fiche d'examen, liste des examens blancs, suivi de préparation), écran d'examen blanc strict (grille, compteurs « à revoir » et « sans réponse », bouton Terminer), étape « Ciblage » (arborescence + mots-clés), choix du profil, case « Je n'en savais rien », bouton « Valider », sélecteur EN / FR / EN+FR, badges de mots-clés, grille de navigation et marque « À revoir », bilan de tranche avec clôture, matrice de maîtrise, menu d'export (filtre + format), pages « Bibliothèque » et « Historique ». |
-| `PLAN-PROJET.md` (à migrer) | Jalons des phases 1, 2 et 3 et répartition des US-21 à US-48. |
-| [CONTRIBUTING.md](../CONTRIBUTING.md) (version courte livrée) | Fusionner la version complète ; branches `feat/cli-*`, relecture d'une banque (contenu + traduction), commande `npm run validate:banks` avant PR, crochet `pre-commit` Gitleaks ([mise en place](security/MISE-EN-PLACE-OUTILS.md)). |
-| `TYPES-DE-DOCUMENTS.md` (à migrer) | Ajouter le CDC consolidé et CLI.md. |
+| Document | Mise à jour | État au 30/11/2026 |
+|----------|-------------|--------------------|
+| [WIREFRAMES.md](WIREFRAMES.md) | Ajouter : page « Examens » (fiche d'examen, liste des examens blancs, suivi de préparation), écran d'examen blanc strict (grille, compteurs « à revoir » et « sans réponse », bouton Terminer), étape « Ciblage » (arborescence + mots-clés), choix du profil, case « Je n'en savais rien », bouton « Valider », sélecteur EN / FR / EN+FR, badges de mots-clés, grille de navigation et marque « À revoir », bilan de tranche avec clôture, matrice de maîtrise, menu d'export (filtre + format), pages « Bibliothèque » et « Historique ». | 🟡 Repris de la v1 (1.2) avec une note v2. La page « Examens » est maquettée avec la PR qui l'ajoute ; les écrans de la phase 2, au début de cette phase. |
+| [PLAN-PROJET.md](PLAN-PROJET.md) | Jalons des phases 1, 2 et 3 et répartition des US-21 à US-48. | 🟡 Repris (2.0) : rôles v2 et jalons des phases 1 à 4 (§7). La répartition des US-21 à US-48 se fera au démarrage de la phase 2. |
+| [CONTRIBUTING.md](../CONTRIBUTING.md) | Fusionner la version complète ; branches de la CLI, relecture d'une banque (contenu + traduction), commande `npm run validate:banks` avant PR, crochet `pre-commit` Gitleaks ([mise en place](security/MISE-EN-PLACE-OUTILS.md)). | ✅ Fait (2.0). Les branches de la CLI suivent la règle commune `feature/<id>-<description>`. |
+| [TYPES-DE-DOCUMENTS.md](TYPES-DE-DOCUMENTS.md) | Ajouter le CDC consolidé et CLI.md. | ✅ Fait (2.0), avec aussi la trajectoire Spring Boot, le dossier de sécurité et le CHANGELOG. |
+| [GUIDE-UTILISATION.md](GUIDE-UTILISATION.md) | Reprendre la charte UX / UI de la v1 (palette Nextmux, microcopie). | ✅ Fait (2.2) : §7, raccourcis fusionnés, état d'implémentation. |
+| [settings_devsecops.md](settings_devsecops.md) | Adapter au dépôt `quizy-platform` et aux contrôles CI v2. | ✅ Fait (2.0). |
 
 ---
 
