@@ -4,7 +4,7 @@
 # Épingler les images par empreinte à la mise en place : FROM image:tag@sha256:<empreinte> (RB-02).
 
 # --- Étape 1 : build de la SPA ----------------------------------------------------------------
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
