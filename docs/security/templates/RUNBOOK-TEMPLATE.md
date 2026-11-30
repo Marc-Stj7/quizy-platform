@@ -1,7 +1,7 @@
 # 🚨 RB-XX — <Titre de l'incident>
 
 > **Gravité par défaut :** <Critique | Haute | Moyenne> · **Délai de première action :** <ex. 15 min>
-> **Responsable d'incident :** Marcel · **Dernière revue :** <JJ/MM/AAAA>
+> **Responsable d'incident :** Marcel · **Suppléant :** Mickael · **Dernière revue :** <JJ/MM/AAAA>
 
 ## Déclencheurs
 - <Alerte d'outil, message, constat qui lance ce runbook>
@@ -11,7 +11,7 @@
 
 ## Avant de commencer
 - [ ] Ouvrir un ticket privé (ou un *security advisory* brouillon) « INC-AAAAMMJJ-<sujet> » et y noter **chaque action avec l'heure**.
-- [ ] Prévenir l'enseignant référent si le projet est évalué.
+- [ ] Prévenir l'autre membre de l'équipe.
 - [ ] Ne rien supprimer qui pourrait servir de preuve (journaux, commits) avant de l'avoir copié.
 
 ## Étapes

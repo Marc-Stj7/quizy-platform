@@ -1,7 +1,7 @@
 # 🚨 RB-04 — Compte GitHub ou pipeline CI compromis
 
 > **Gravité par défaut :** Critique · **Première action sous :** 15 minutes
-> **Responsable d'incident :** Marcel (son propre compte : agir depuis un appareil sûr, support GitHub si l'accès est perdu) · **Dernière revue :** 29/11/2026
+> **Responsable d'incident :** Marcel (si c'est son compte : Mickael) · **Dernière revue :** 29/11/2026
 
 ## Déclencheurs
 - Commit, tag, release, branche ou workflow que personne n'a créé.
@@ -22,7 +22,7 @@ L'attaquant n'a plus aucun accès ; le code et les versions livrées sont revenu
    - vérifier que la 2FA est active et que les méthodes de récupération sont les bonnes.
 2. **Révoquer les accès** du compte : Settings → SSH and GPG keys, Developer settings (PAT), Applications (OAuth, GitHub Apps) — supprimer tout ce qui est inconnu ou inutile.
 3. **Geler le pipeline** : dépôt → Settings → Actions → *Disable actions*.
-4. **Geler le déploiement** : Settings → Environments → `github-pages` (et `production` en phase 3) → ajouter une approbation manuelle obligatoire, ou désactiver.
+4. **Geler le déploiement** : Settings → Environments → `github-pages` (et `production` en phase 3) → ajouter une règle de relecteur obligatoire, ou désactiver.
 
 ### 2. Évaluer (≤ 4 h)
 1. Journal de sécurité du compte (Settings → Security log) : connexions, jetons créés, réglages modifiés.
@@ -41,7 +41,7 @@ L'attaquant n'a plus aucun accès ; le code et les versions livrées sont revenu
 
 ### 3. Éradiquer
 1. Faire tourner **chaque** secret listé ([RB-01](RB-01-fuite-secret.md)).
-2. Annuler les commits malveillants par des commits de retour (`git revert`), passés par une PR et relus à froid ; supprimer les tags et releases malveillants :
+2. Annuler les commits malveillants par des commits de retour (`git revert`), relus par l'autre membre ; supprimer les tags et releases malveillants :
    ```bash
    gh release delete <tag> --yes && git push origin --delete <tag>
    ```

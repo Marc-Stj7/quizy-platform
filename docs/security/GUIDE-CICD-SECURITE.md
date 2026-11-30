@@ -1,6 +1,6 @@
 # 🛡️ Guide de sécurisation du pipeline CI/CD
 
-> **Projet :** React Quiz · **Auteur :** Marcel
+> **Projet :** React Quiz · **Responsable :** Marcel · **Relecteur :** Mickael
 > **Version :** 1.1 (30/11/2026) — actions épinglées par empreinte (§4.1), incident `trivy-action` · 1.0 (29/11/2026)
 > **Fichiers concernés :** [`ci.yml`](../../.github/workflows/ci.yml) · [`codeql.yml`](../../.github/workflows/codeql.yml) · [`security-scheduled.yml`](../../.github/workflows/security-scheduled.yml) · [`dependabot.yml`](../../.github/dependabot.yml) · [`.semgrep/`](../../.semgrep/) · [`.zap/rules.tsv`](../../.zap/rules.tsv) · [`trivy.yaml`](../../trivy.yaml) · [`.gitleaks.toml`](../../.gitleaks.toml)
 
@@ -92,11 +92,11 @@ Le pipeline a accès au code, aux secrets et au déploiement : c'est une cible. 
 | H3 | **Pas de `pull_request_target`** avec extraction du code de la PR | Aucun workflow ne l'utilise |
 | H4 | **Pas d'injection de script** : jamais de `${{ github.event.* }}` directement dans `run:` ; passer par une variable d'environnement | Voir l'exemple ci-dessous |
 | H5 | **Installation reproductible** : `npm ci` (jamais `npm install`) ; cache npm indexé sur le lockfile | `setup-node` avec `cache: npm` |
-| H6 | **Secrets dans des environnements** protégés (`github-pages`, phase 3 : `production`) avec approbation manuelle du déploiement | Réglages GitHub |
+| H6 | **Secrets dans des environnements** protégés (`github-pages`, phase 3 : `production`) avec relecteur requis | Réglages GitHub |
 | H7 | **OIDC plutôt que des secrets longs** pour le cloud (phase 3) : identité fédérée Azure, aucune clé stockée dans GitHub | Playbook [PB-03](playbooks/PB-03-mauvaise-configuration-iam.md) |
 | H8 | **Binaires téléchargés vérifiés** par somme de contrôle (Gitleaks) | Job `secrets` |
 | H9 | **Exécutions concurrentes annulées** (`concurrency`) | `ci.yml` |
-| H10 | Toute modification de `.github/`, `infra/` ou `docs/security/` passe par une PR relue à froid, avec la [liste de relecture d'infrastructure](architecture/ARCHITECTURE-AS-CODE.md#9-liste-de-relecture-dune-pr-dinfrastructure) (projet personnel : pas de `CODEOWNERS`) | [CONTRIBUTING §5](../../CONTRIBUTING.md) |
+| H10 | **CODEOWNERS** sur `.github/`, `infra/` et `docs/security/` : toute modification du pipeline est relue | `.github/CODEOWNERS` |
 | H11 | **Artefacts à durée limitée** (90 jours), sans secret | `retention-days` |
 | H12 | **Scorecard** chaque semaine pour vérifier H1, H2, H6, H10 | `security-scheduled.yml` |
 
@@ -154,9 +154,9 @@ Une alerte qu'on ne corrige pas tout de suite (faux positif, pas de correctif, r
 
 | ID | Date | Outil | Alerte | Emplacement | Décision | Justification | Atténuation | Expire le | Validé par |
 |----|------|-------|--------|-------------|----------|---------------|-------------|-----------|------------|
-| EX-001 | *exemple* | Trivy | CVE-AAAA-NNNNN (moyenne) | image `nginx-unprivileged` (`libxml2`) | Accepté temporairement | Pas de version corrigée publiée ; nginx n'utilise pas la fonction touchée | Rescan hebdomadaire | +90 j | Marcel |
-| EX-002 | 29/11/2026 | Trivy config | `AVD-AZU-0013` : Key Vault sans liste de contrôle réseau qui refuse par défaut | `infra/opentofu/azure/main.tf` (`azurerm_key_vault.main`) | Accepté jusqu'à la mise en production phase 3 | La résolution des références de secrets par Container Apps derrière un pare-feu doit être testée sur un abonnement réel | Mode RBAC, aucune politique d'accès, identités managées seules, journal d'activité ; cible : point de terminaison privé (contrôle C-22, Architecture as Code §6.1) | 31/05/2027 | Marcel |
-| EX-003 | 30/11/2026 | Trivy image | 6 CVE nginx (4 critiques, 2 hautes) : CVE-2026-113425, -121810, -123007, -123633, -118899, -123634 | image `web` (`nginx` 1.30.6 de `nginx-unprivileged:1.30-alpine`) | Accepté temporairement | Corrigé en nginx 1.30.7, mais aucune image `nginx-unprivileged` publiée ne l'embarque encore (dernière : 19/10/2026) ; `apk upgrade` ne touche pas ce paquet (dépôt nginx.org absent de l'image) | Fonctions touchées non activées dans `infra/docker/nginx/default.conf.template` : pas de proxy mail, ni HTTP/2, ni HTTP/3, ni TLS (écoute en clair sur 8080 derrière Caddy), ni `resolver` ; Dependabot (docker) proposera la nouvelle image | 31/12/2026 | **À valider** par Marcel (relecture de la PR de l'épinglage) |
+| EX-001 | *exemple* | Trivy | CVE-AAAA-NNNNN (moyenne) | image `nginx-unprivileged` (`libxml2`) | Accepté temporairement | Pas de version corrigée publiée ; nginx n'utilise pas la fonction touchée | Rescan hebdomadaire | +90 j | Marcel, Mickael |
+| EX-002 | 29/11/2026 | Trivy config | `AVD-AZU-0013` : Key Vault sans liste de contrôle réseau qui refuse par défaut | `infra/opentofu/azure/main.tf` (`azurerm_key_vault.main`) | Accepté jusqu'à la mise en production phase 3 | La résolution des références de secrets par Container Apps derrière un pare-feu doit être testée sur un abonnement réel | Mode RBAC, aucune politique d'accès, identités managées seules, journal d'activité ; cible : point de terminaison privé (contrôle C-22, Architecture as Code §6.1) | 31/05/2027 | Marcel, Mickael |
+| EX-003 | 30/11/2026 | Trivy image | 6 CVE nginx (4 critiques, 2 hautes) : CVE-2026-113425, -121810, -123007, -123633, -118899, -123634 | image `web` (`nginx` 1.30.6 de `nginx-unprivileged:1.30-alpine`) | Accepté temporairement | Corrigé en nginx 1.30.7, mais aucune image `nginx-unprivileged` publiée ne l'embarque encore (dernière : 19/10/2026) ; `apk upgrade` ne touche pas ce paquet (dépôt nginx.org absent de l'image) | Fonctions touchées non activées dans `infra/docker/nginx/default.conf.template` : pas de proxy mail, ni HTTP/2, ni HTTP/3, ni TLS (écoute en clair sur 8080 derrière Caddy), ni `resolver` ; Dependabot (docker) proposera la nouvelle image | 31/12/2026 | **À valider** par Marcel et Mickael (PR de l'épinglage) |
 
 Mécanisme technique, selon l'outil, avec **un commentaire qui renvoie à l'ID** :
 

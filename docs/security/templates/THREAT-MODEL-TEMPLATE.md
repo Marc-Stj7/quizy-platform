@@ -1,10 +1,10 @@
 # 🎯 Modèle de menaces — <Nom du projet ou de la fonctionnalité>
 
-> **Auteur :** <nom> · **Version :** 0.1 (<JJ/MM/AAAA>)
+> **Responsable :** <nom> · **Relecteur :** <nom> · **Version :** 0.1 (<JJ/MM/AAAA>)
 > **Périmètre :** <application entière | fonctionnalité | phase>
 > **Statut :** Brouillon · Relu · Validé
 
-À remplir **avant le développement**. Compter 1 à 2 heures pour une fonctionnalité.
+À remplir **avant le développement**. Compter 1 à 2 heures à deux pour une fonctionnalité.
 
 ---
 

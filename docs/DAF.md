@@ -1,6 +1,6 @@
 # 📘 Dossier d'Architecture Fonctionnelle (DAF)
 
-> **Projet :** React Quiz · **Auteur :** Marcel · **Version :** 2.1 (29/11/2026)
+> **Projet :** React Quiz · **Auteurs :** Mickael & Marcel · **Version :** 2.1 (29/11/2026)
 > **Statut :** Validé pour le développement des phases 1 et 2 (décisions D1 à D7 validées le 29/11/2026, voir [cahier des charges §8](CAHIER-DES-CHARGES.md#8-décisions-validées))
 > **Documents liés :** [Cahier des charges](CAHIER-DES-CHARGES.md) · [DAT](DAT.md) · [Formats](FORMATS-IMPORT-EXPORT.md) · [CLI](CLI.md) · [Guide](GUIDE-UTILISATION.md) · Wireframes (`WIREFRAMES.md`, à migrer)
 
@@ -20,7 +20,7 @@
 ## 1. Contexte et objectifs
 
 ### 1.1 Contexte
-Projet académique qui met en pratique React (composants, hooks, état, routage), Node.js (CLI) et les pratiques professionnelles : Git, CI/CD, DevSecOps. Le produit vise trois usages : personnel, scolaire / académique, professionnel ([CDC §2](CAHIER-DES-CHARGES.md#2-publics-et-usages)).
+Projet académique qui met en pratique React (composants, hooks, état, routage), Node.js (CLI) et les pratiques professionnelles d'équipe : Git, CI/CD, DevSecOps. Le produit vise trois usages : personnel, scolaire / académique, professionnel ([CDC §2](CAHIER-DES-CHARGES.md#2-publics-et-usages)).
 
 ### 1.2 Objectifs fonctionnels
 - **Organiser** les questions par domaine, cours, œuvre, section et mots-clés.
@@ -50,7 +50,7 @@ Projet académique qui met en pratique React (composants, hooks, état, routage)
 |--------|-------|-------------|
 | **Apprenant** (ex-« Joueur ») | 0-3 | Répond aux quiz. Sans compte en phases 0-2, authentifié en phase 3 (rôle *Utilisateur*). |
 | **Auteur** (ex-« Formateur ») | 1-2 | Crée la structure et les questions avec la CLI ou un fichier, fait passer le quiz, récupère les résultats exportés. |
-| **Mainteneur** (Marcel) | 0-3 | Gère les banques livrées par Pull Request. |
+| **Mainteneur** (Mickael, Marcel) | 0-3 | Gère les banques livrées par Pull Request. |
 | **Admin** (formateur / établissement) | 3 | Gère la taxonomie, les classes et groupes, programme les quiz, génère les liens, valide les accès, consulte et exporte les résultats. |
 | **Super Admin** | 3 | Gère les organisations, les admins, les quotas et les référentiels globaux. |
 
@@ -403,25 +403,25 @@ L'apprenant consulte, pour un examen, l'évolution de ses examens blancs, ses gr
 | US-22 | En tant qu'auteur, je veux attribuer et définir des mots-clés normalisés. | **Must** | 1 | Marcel | UC-28 |
 | US-23 | En tant qu'auteur, je veux valider et importer une banque v2 bilingue. | **Must** | 1 | Marcel | UC-29, UC-12 |
 | US-24 | En tant qu'apprenant, je veux lancer un quiz filtré par mots-clés dans le terminal. | **Should** | 1 | Marcel | UC-30 |
-| US-25 | En tant qu'apprenant, je veux cibler domaine → cours → œuvre → sections → mots-clés dans le web. | **Must** | 2 | Marcel | UC-01 |
-| US-26 | En tant qu'apprenant, je veux cocher « Je n'en savais rien ». | **Must** | 2 | Marcel | UC-22 |
-| US-27 | En tant qu'apprenant, je veux valider ma réponse en deux temps au clavier. | **Must** | 2 | Marcel | UC-03 |
-| US-28 | En tant qu'apprenant, je veux basculer entre EN, FR et bilingue. | **Must** | 2 | Marcel | UC-21 |
+| US-25 | En tant qu'apprenant, je veux cibler domaine → cours → œuvre → sections → mots-clés dans le web. | **Must** | 2 | Mickael | UC-01 |
+| US-26 | En tant qu'apprenant, je veux cocher « Je n'en savais rien ». | **Must** | 2 | Mickael | UC-22 |
+| US-27 | En tant qu'apprenant, je veux valider ma réponse en deux temps au clavier. | **Must** | 2 | Mickael | UC-03 |
+| US-28 | En tant qu'apprenant, je veux basculer entre EN, FR et bilingue. | **Must** | 2 | Mickael | UC-21 |
 | US-29 | En tant qu'apprenant, je veux un chrono global d'examen. | **Must** | 2 | Marcel | UC-02 |
-| US-30 | En tant qu'apprenant, je veux marquer une question « À revoir » et naviguer dans la tranche. | **Must** | 2 | Marcel | UC-23 |
+| US-30 | En tant qu'apprenant, je veux marquer une question « À revoir » et naviguer dans la tranche. | **Must** | 2 | Mickael | UC-23 |
 | US-31 | En tant qu'apprenant, je veux exporter mes erreurs et mes « Je n'en savais rien » en paquet de révision. | **Must** | 2 | Marcel | UC-25 |
 | US-32 | En tant qu'apprenant, je veux voir ma matrice de maîtrise et mon score par section. | **Should** | 2 | Marcel | UC-05 |
-| US-33 | En tant qu'apprenant, je veux saisir ma réponse de tête en rappel actif. | **Should** | 2 | Marcel | UC-03 |
-| US-34 | En tant qu'apprenant, je veux des badges de mots-clés avec définition. | **Should** | 2 | Marcel | UC-24 |
+| US-33 | En tant qu'apprenant, je veux saisir ma réponse de tête en rappel actif. | **Should** | 2 | Mickael | UC-03 |
+| US-34 | En tant qu'apprenant, je veux des badges de mots-clés avec définition. | **Should** | 2 | Mickael | UC-24 |
 | US-35 | En tant qu'apprenant, je veux choisir un profil prêt à l'emploi. | **Should** | 2 | Marcel | UC-02 |
 | US-36 | En tant qu'apprenant, je veux consulter l'historique de mes sessions. | **Should** | 2 | Marcel | UC-26 |
 | US-37 | En tant qu'apprenant, je veux une fiche de révision Markdown ou PDF. | **Could** | 2 | Marcel | UC-25 |
-| US-38 | En tant qu'apprenant, je veux un glossaire par œuvre. | **Could** | 2 | Marcel | UC-24 |
+| US-38 | En tant qu'apprenant, je veux un glossaire par œuvre. | **Could** | 2 | Mickael | UC-24 |
 | US-39 | En tant qu'apprenant, je veux un paquet de révision « intelligent » (questions ratées ou incertaines sur mes 5 dernières sessions). | **Could** | 2 | Marcel | UC-26 |
 | US-50 | En tant qu'auteur, je veux décrire un examen officiel et son blueprint avec `qz exam`. | **Must** | 1 | Marcel | UC-31 |
 | US-51 | En tant qu'auteur, je veux créer des examens blancs stricts ou d'entraînement avec `qz simu-exam`. | **Must** | 1 | Marcel | UC-32 |
 | US-52 | En tant qu'apprenant, je veux passer un examen blanc dont le tirage respecte le blueprint. | **Must** | 1-2 | Marcel | UC-33 |
-| US-53 | En tant qu'apprenant, je veux une page « Examens » avec la fiche de chaque examen. | **Must** | 2 | Marcel | UC-33 |
+| US-53 | En tant qu'apprenant, je veux une page « Examens » avec la fiche de chaque examen. | **Must** | 2 | Mickael | UC-33 |
 | US-54 | En tant qu'apprenant, je veux mon score par groupe du blueprint. | **Must** | 2 | Marcel | UC-33 |
 | US-55 | En tant qu'apprenant, je veux suivre mon indice de préparation. | **Should** | 2 | Marcel | UC-34 |
 | US-56 | En tant qu'apprenant, je veux rejouer le même examen blanc (graine) qu'un camarade. | **Could** | 1-2 | Marcel | UC-33 |

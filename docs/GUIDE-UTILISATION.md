@@ -1,6 +1,6 @@
 # 🧭 Guide d'utilisation et charte UX / UI
 
-> **Projet :** React Quiz · **Auteur :** Marcel
+> **Projet :** React Quiz · **Responsable :** Mickael · **Relecteur :** Marcel
 > **Version :** 2.1 (29/11/2026) — examens et examens blancs, indice de préparation
 > 2.0 (29/11/2026) — ciblage par taxonomie, profils, rappel actif, « Je n'en savais rien », bilinguisme, révision ciblée
 > **Pour qui :** apprenants, enseignants et formateurs. La ligne de commande **Quizy** (`qz`) est décrite dans [CLI.md](CLI.md).

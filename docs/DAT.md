@@ -1,7 +1,7 @@
 # 🏗️ Dossier d'Architecture Technique (DAT)
 
 > **Nom courant :** Architecture technique et CI/CD
-> **Projet :** React Quiz · **Auteur :** Marcel
+> **Projet :** React Quiz · **Responsable :** Marcel · **Relecteur :** Mickael
 > **Version :** 2.1 (29/11/2026) : CLI **Quizy** (`qz`), examens et examens blancs, chaîne de sécurité CI/CD (SAST, SCA, DAST, SBOM, IaC), Docker Compose et cible Azure, front et API sur la même origine, trajectoire Spring Boot (ADR-18 à ADR-28)
 > 2.0 (29/11/2026) : noyau partagé web / CLI, banques versionnées, format v2, nouveaux réglages, architecture de la plateforme (phase 3)
 > 1.3 (28/11/2026) : Tailwind CSS, palette Nextmux, gestionnaire de thème (ADR-11)
@@ -62,7 +62,7 @@ Le mode autonome (GitHub Pages, sans compte) reste disponible : le même code fr
 
 | Couche | Technologie | Version | Justification |
 |--------|-------------|---------|---------------|
-| Langage | JavaScript ES2022 (TypeScript en option) | — | Maîtrisé par l'auteur |
+| Langage | JavaScript ES2022 (TypeScript en option) | — | Maîtrisé par les deux membres |
 | Framework UI | React | 18.x | Composants, hooks, écosystème |
 | Build | Vite | 7.x | ADR-01, ADR-10 |
 | Routage | React Router (`HashRouter`) | 7.x | ADR-06 |
