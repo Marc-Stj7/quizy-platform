@@ -30,9 +30,9 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
       - run: npm ci
       - run: npm run lint
@@ -40,13 +40,13 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
       - run: npm ci
       - run: npm run coverage
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: coverage, path: coverage/, retention-days: 30 }
 
@@ -58,9 +58,9 @@ jobs:
         node: ['22', '24']
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: '${{ matrix.node }}', cache: npm }
       - run: npm ci
       - run: npx vitest run tests/cli
@@ -68,9 +68,9 @@ jobs:
   banks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
       - run: npm ci
       - run: npm run validate:banks
@@ -82,14 +82,14 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
       - name: Semgrep (registre + règles maison)
         run: |
           docker run --rm -v "${PWD}:/src" -w /src "$SEMGREP_IMAGE" semgrep scan \
             --config p/javascript --config p/react --config p/owasp-top-ten --config .semgrep/ \
             --metrics=off --sarif --output semgrep.sarif
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         if: always()
         with: { sarif_file: semgrep.sarif, category: semgrep }
       - name: Bloquer sur les résultats de niveau « error »
@@ -107,9 +107,9 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
       # node_modules est nécessaire à Trivy pour lire les licences.
       - run: npm ci
@@ -118,7 +118,7 @@ jobs:
       - name: npm audit (bloquant sur haute et critique)
         run: npm audit --audit-level=high
       - name: Trivy dépendances et licences (rapport SARIF)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -127,11 +127,11 @@ jobs:
           output: trivy-fs.sarif
           severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
           exit-code: '0'
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         if: always()
         with: { sarif_file: trivy-fs.sarif, category: trivy-fs }
       - name: 'Trivy (bloquant : haute et critique corrigeables, licences interdites)'
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -140,7 +140,7 @@ jobs:
           severity: HIGH,CRITICAL
           ignore-unfixed: true
           exit-code: '1'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with: { name: sca-reports, path: 'npm-audit.json', retention-days: 90 }
 
@@ -151,7 +151,7 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0, persist-credentials: false }
       - name: Installer Gitleaks (somme de contrôle vérifiée, H8)
         run: |
@@ -163,7 +163,7 @@ jobs:
           tar -xzf "$archive" gitleaks
       - name: Gitleaks (tout l'historique)
         run: ./gitleaks git --config .gitleaks.toml --redact --no-banner --report-format sarif --report-path gitleaks.sarif --exit-code 1 .
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         if: always()
         with: { sarif_file: gitleaks.sarif, category: gitleaks }
 
@@ -174,28 +174,28 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
       - name: Trivy config (rapport SARIF)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: config
           scan-ref: infra/
           format: sarif
           output: trivy-iac.sarif
           exit-code: '0'
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         if: always()
         with: { sarif_file: trivy-iac.sarif, category: trivy-iac }
       - name: 'Trivy config (bloquant : haute et critique)'
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: config
           scan-ref: infra/
           format: table
           severity: HIGH,CRITICAL
           exit-code: '1'
-      - uses: opentofu/setup-opentofu@v1
+      - uses: opentofu/setup-opentofu@v2
         with: { tofu_version: '${{ env.OPENTOFU_VERSION }}' }
       - name: OpenTofu fmt et validate
         working-directory: infra/opentofu/azure
@@ -209,9 +209,9 @@ jobs:
     needs: [lint, test, test-cli, banks, sast, sca, secrets, iac]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
       - run: npm ci
       - run: npm run build
@@ -225,9 +225,9 @@ jobs:
         run: |
           npm run sbom
           npm run sbom:full
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: dist, path: dist/, retention-days: 90 }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: sbom-app, path: sbom/, retention-days: 90 }
 
   # ------------------------------------------------------------------ Image + scan + SBOM
@@ -238,23 +238,23 @@ jobs:
       contents: read
       security-events: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
       - name: Construire l'image web
         run: docker build --pull -f infra/docker/web.Dockerfile -t quizy/web:ci .
       - name: Trivy image (rapport SARIF)
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
           image-ref: quizy/web:ci
           format: sarif
           output: trivy-image.sarif
           exit-code: '0'
-      - uses: github/codeql-action/upload-sarif@v3
+      - uses: github/codeql-action/upload-sarif@v4
         if: always()
         with: { sarif_file: trivy-image.sarif, category: trivy-image }
       - name: 'Trivy image (bloquant : haute et critique corrigeables)'
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
           image-ref: quizy/web:ci
@@ -263,7 +263,7 @@ jobs:
           ignore-unfixed: true
           exit-code: '1'
       - name: SBOM de l'image
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: image
           image-ref: quizy/web:ci
@@ -271,9 +271,9 @@ jobs:
           output: react-quiz-web-image.cdx.json
       - name: Exporter l'image pour le DAST
         run: docker save quizy/web:ci | gzip > web-image.tar.gz
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: sbom-image, path: react-quiz-web-image.cdx.json, retention-days: 90 }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with: { name: web-image, path: web-image.tar.gz, retention-days: 1 }
 
   # ------------------------------------------------------------------ DAST
@@ -281,9 +281,9 @@ jobs:
     needs: [image]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with: { persist-credentials: false }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: web-image }
       - name: Démarrer l'application (nginx + SPA, sans API)
         run: |
@@ -291,7 +291,7 @@ jobs:
           docker run -d --name web -p 8080:8080 -e API_UPSTREAM=http://127.0.0.1:9 quizy/web:ci
           for i in $(seq 1 30); do curl -fsS http://localhost:8080/healthz && break; sleep 1; done
       - name: OWASP ZAP baseline
-        uses: zaproxy/action-baseline@v0.14.0
+        uses: zaproxy/action-baseline@v0.15.0
         with:
           target: 'http://localhost:8080/'
           rules_file_name: '.zap/rules.tsv'
@@ -353,17 +353,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: dist, path: dist }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: sbom-app, path: sbom }
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with: { name: sbom-image, path: sbom }
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
         with: { path: dist }
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
       - name: Attacher les SBOM à la release
         env:
           GH_TOKEN: ${{ github.token }}
