@@ -1,0 +1,617 @@
+{
+  "format": "react-quiz/questions",
+  "schema_version": "2.0",
+  "exported_at": "2026-11-30T12:00:00.000Z",
+  "title_en": "HTML and CSS — basics",
+  "title_fr": "HTML et CSS — les bases",
+  "language_primary": "fr",
+  "language_secondary": null,
+  "pass_threshold_percent": 50,
+  "taxonomy": {
+    "domain_code": "DEV",
+    "course_code": "HTML-CSS",
+    "work_code": "HTML-CSS-BASES"
+  },
+  "questions": [
+    {
+      "id": "html-001",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que signifie HTML ?",
+      "options_en": null,
+      "options_fr": [
+        "HyperText Markup Language",
+        "HighText Machine Language",
+        "Hyperlink Text Mode Language",
+        "Home Tool Markup Language"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "HTML est un langage de balisage qui décrit la structure d’une page."
+    },
+    {
+      "id": "html-002",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle balise crée un lien hypertexte ?",
+      "options_en": null,
+      "options_fr": [
+        "<link>",
+        "<a>",
+        "<href>",
+        "<url>"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "<a href=\"…\"> crée un lien ; <link> relie une ressource, comme une feuille CSS."
+    },
+    {
+      "id": "html-003",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle balise affiche une image ?",
+      "options_en": null,
+      "options_fr": [
+        "<image>",
+        "<src>",
+        "<img>",
+        "<photo>"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "<img src=\"…\" alt=\"…\"> affiche une image."
+    },
+    {
+      "id": "html-004",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle propriété CSS change la couleur du texte ?",
+      "options_en": null,
+      "options_fr": [
+        "font-color",
+        "text-color",
+        "color",
+        "foreground"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "color définit la couleur du texte."
+    },
+    {
+      "id": "html-005",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle balise contient le titre principal visible d’une page ?",
+      "options_en": null,
+      "options_fr": [
+        "<head>",
+        "<h1>",
+        "<h6>",
+        "<header>"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "<h1> est le titre de plus haut niveau ; il y en a en général un seul par page."
+    },
+    {
+      "id": "html-006",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel attribut donne un texte de remplacement à une image ?",
+      "options_en": null,
+      "options_fr": [
+        "title",
+        "src",
+        "label",
+        "alt"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "alt est lu par les lecteurs d’écran et affiché si l’image ne charge pas."
+    },
+    {
+      "id": "html-007",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle propriété CSS change la couleur de fond ?",
+      "options_en": null,
+      "options_fr": [
+        "background-color",
+        "bgcolor",
+        "color",
+        "fill"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "background-color colore le fond d’un élément."
+    },
+    {
+      "id": "html-008",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle balise crée une liste à puces ?",
+      "options_en": null,
+      "options_fr": [
+        "<ol>",
+        "<ul>",
+        "<li>",
+        "<dl>"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "<ul> crée une liste non ordonnée ; chaque élément est un <li>."
+    },
+    {
+      "id": "html-009",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel sélecteur CSS cible l’élément dont l’id est « menu » ?",
+      "options_en": null,
+      "options_fr": [
+        ".menu",
+        "menu",
+        "#menu",
+        "@menu"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "# cible un id ; . cible une classe."
+    },
+    {
+      "id": "html-010",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans quel élément place-t-on les balises <meta> ?",
+      "options_en": null,
+      "options_fr": [
+        "<head>",
+        "<body>",
+        "<footer>",
+        "<main>"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "<head> contient les informations sur la page, qui ne sont pas affichées."
+    },
+    {
+      "id": "html-011",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle déclaration CSS active la mise en page Flexbox ?",
+      "options_en": null,
+      "options_fr": [
+        "position: flex",
+        "layout: flex",
+        "flex: on",
+        "display: flex"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "display: flex fait du conteneur une boîte flexible."
+    },
+    {
+      "id": "html-012",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle unité est relative à la taille de police de l’élément racine ?",
+      "options_en": null,
+      "options_fr": [
+        "em",
+        "rem",
+        "px",
+        "%"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "rem signifie « root em » : il se base sur la taille de police de <html>."
+    },
+    {
+      "id": "html-013",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans le modèle de boîte, quelle propriété crée l’espace entre le contenu et la bordure ?",
+      "options_en": null,
+      "options_fr": [
+        "margin",
+        "gap",
+        "padding",
+        "outline"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "padding est intérieur à la bordure ; margin est extérieur."
+    },
+    {
+      "id": "html-014",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel sélecteur a la plus forte spécificité ?",
+      "options_en": null,
+      "options_fr": [
+        "#titre",
+        ".titre",
+        "h1",
+        "*"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Un id l’emporte sur une classe, qui l’emporte sur un nom de balise."
+    },
+    {
+      "id": "html-015",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que fait box-sizing: border-box ?",
+      "options_en": null,
+      "options_fr": [
+        "Il ajoute une bordure",
+        "La largeur inclut le padding et la bordure",
+        "Il supprime les marges",
+        "Il centre la boîte"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Avec border-box, width correspond à la taille visible de la boîte."
+    },
+    {
+      "id": "html-016",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle balise HTML5 représente le contenu principal de la page ?",
+      "options_en": null,
+      "options_fr": [
+        "<section>",
+        "<article>",
+        "<div>",
+        "<main>"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "<main> contient le contenu propre à la page et n’apparaît qu’une fois."
+    },
+    {
+      "id": "html-017",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle règle CSS applique des styles selon la largeur de l'écran ?",
+      "options_en": null,
+      "options_fr": [
+        "@media",
+        "@import",
+        "@font-face",
+        "@keyframes"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "@media (max-width: 640px) { … } est la base du responsive."
+    },
+    {
+      "id": "html-018",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle valeur de position place un élément par rapport à son plus proche ancêtre positionné ?",
+      "options_en": null,
+      "options_fr": [
+        "static",
+        "relative",
+        "absolute",
+        "sticky"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "absolute retire l’élément du flux et le place par rapport à cet ancêtre."
+    },
+    {
+      "id": "html-019",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel attribut rend un champ de formulaire obligatoire ?",
+      "options_en": null,
+      "options_fr": [
+        "mandatory",
+        "required",
+        "needed",
+        "validate"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "required empêche l’envoi du formulaire tant que le champ est vide."
+    },
+    {
+      "id": "html-020",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle propriété de CSS Grid définit les colonnes ?",
+      "options_en": null,
+      "options_fr": [
+        "grid-columns",
+        "columns-template",
+        "grid-template-columns",
+        "grid-cols"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Exemple : grid-template-columns: 1fr 1fr crée deux colonnes égales."
+    },
+    {
+      "id": "html-021",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel est l’ordre de priorité, du plus fort au plus faible (sans !important) ?",
+      "options_en": null,
+      "options_fr": [
+        "Style en ligne > id > classe > balise",
+        "id > style en ligne > classe > balise",
+        "Classe > id > balise > style en ligne",
+        "Balise > classe > id > style en ligne"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "L’attribut style l’emporte, puis les id, les classes et enfin les balises."
+    },
+    {
+      "id": "html-022",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que cible la pseudo-classe :focus-visible ?",
+      "options_en": null,
+      "options_fr": [
+        "Les éléments visibles à l’écran",
+        "Le premier enfant d’un élément",
+        "Un élément qui a le focus quand celui-ci doit être visible, par exemple au clavier",
+        "Les éléments masqués"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Elle affiche le contour de focus au clavier sans le montrer à chaque clic de souris."
+    },
+    {
+      "id": "html-023",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel rapport de contraste minimal le WCAG niveau AA demande-t-il pour un texte normal ?",
+      "options_en": null,
+      "options_fr": [
+        "3 : 1",
+        "4,5 : 1",
+        "7 : 1",
+        "2 : 1"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "4,5 : 1 pour le texte normal, 3 : 1 pour le grand texte."
+    },
+    {
+      "id": "html-024",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle propriété crée un nouveau contexte d’empilement quand sa valeur est inférieure à 1 ?",
+      "options_en": null,
+      "options_fr": [
+        "color",
+        "margin",
+        "font-size",
+        "opacity"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Une opacité inférieure à 1 isole l’élément et ses enfants pour le z-index."
+    },
+    {
+      "id": "html-025",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que représente « fr » dans grid-template-columns: 1fr 2fr ?",
+      "options_en": null,
+      "options_fr": [
+        "Une fraction de l’espace disponible",
+        "Une taille fixe en pixels",
+        "Une marge fixe",
+        "Un pourcentage de la largeur de la page"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Ici, la deuxième colonne reçoit deux fois plus d’espace que la première."
+    },
+    {
+      "id": "html-026",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel attribut ARIA fait annoncer les changements d’une zone par les lecteurs d’écran ?",
+      "options_en": null,
+      "options_fr": [
+        "aria-label",
+        "aria-live",
+        "aria-hidden",
+        "aria-describedby"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "aria-live=\"polite\" annonce les mises à jour sans interrompre l’utilisateur."
+    },
+    {
+      "id": "html-027",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quand deux marges verticales fusionnent-elles (margin collapsing) ?",
+      "options_en": null,
+      "options_fr": [
+        "Dans un conteneur flex",
+        "Dans une grille",
+        "Entre deux blocs voisins dans le flux normal",
+        "Entre deux éléments en position absolue"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Seule la plus grande des deux marges est conservée."
+    },
+    {
+      "id": "html-028",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un élément hérite d’une taille de police de 20px. Combien vaut son padding: 2em ?",
+      "options_en": null,
+      "options_fr": [
+        "20px",
+        "40px",
+        "32px",
+        "2px"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "em se base sur la taille de police de l’élément lui-même : 2 × 20px."
+    },
+    {
+      "id": "html-029",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle pseudo-classe cible le troisième enfant d’un parent ?",
+      "options_en": null,
+      "options_fr": [
+        ":child(3)",
+        ":third-child",
+        ":nth(3)",
+        ":nth-child(3)"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": ":nth-child(n) accepte aussi des formules comme 2n + 1."
+    },
+    {
+      "id": "html-030",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel attribut de <script> attend la fin de l’analyse du HTML et respecte l’ordre des scripts ?",
+      "options_en": null,
+      "options_fr": [
+        "async",
+        "defer",
+        "lazy",
+        "wait"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "async exécute dès le téléchargement, sans garantir l’ordre ; defer attend et garde l’ordre."
+    }
+  ]
+}

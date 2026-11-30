@@ -1,0 +1,7 @@
+categorie;difficulte;question;option_a;option_b;option_c;option_d;bonne_reponse;explication
+javascript;facile;Quel mot-clé déclare une constante ?;var;let;const;static;C;Cette ligne est valide.
+javascript;facile;Deux propositions identiques ?;var;var;const;let;A;
+javascript;moyen;Lettre de bonne réponse invalide ?;un;deux;trois;quatre;E;
+javascript;expert;Difficulté inconnue ?;un;deux;trois;quatre;A;
+javascript;facile;;un;deux;trois;quatre;B;Énoncé vide.
+javascript;facile;Colonnes manquantes ?;un;deux;trois

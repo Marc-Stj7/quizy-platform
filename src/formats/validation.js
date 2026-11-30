@@ -2,7 +2,7 @@
 // (domaines, cours, œuvres, sections, glossaire, examens, examens blancs). RG-20 à RG-23, RG-31 à RG-33,
 // RG-60 à RG-64. Chaque objet validé est RECONSTRUIT avec les seuls champs connus (SECURITY.md R8).
 import {
-  CODE_RE, DIFFICULTIES, FEEDBACK_MODES, KEYWORD_RE, LANGS, LIMITS, PRESENTATION_MODES,
+  CODE_RE, DIFFICULTY_KEYS, FEEDBACK_MODES, KEYWORD_RE, LANGS, LIMITS, PRESENTATION_MODES,
   QUESTION_ID_RE, SAMPLINGS, SEGMENT_SIZES, SIMU_MODES, bankFileName,
 } from '../domain/constants.js';
 
@@ -46,7 +46,7 @@ function validateQuestion(raw, where, errors, ctx) {
     errors.add(where, 'section_code', `la section « ${q.section_code} » n'existe pas dans l'œuvre « ${ctx.workCode} ». Créez-la : qz section create --work ${ctx.workCode} --code ${q.section_code} --name "…"`);
   }
 
-  if (!DIFFICULTIES.includes(raw.difficulty)) errors.add(where, 'difficulty', `vaut « ${raw.difficulty} » ; attendu : ${DIFFICULTIES.join(', ')}.`);
+  if (!DIFFICULTY_KEYS.includes(raw.difficulty)) errors.add(where, 'difficulty', `vaut « ${raw.difficulty} » ; attendu : ${DIFFICULTY_KEYS.join(', ')}.`);
   else q.difficulty = raw.difficulty;
 
   const kws = raw.keywords ?? [];

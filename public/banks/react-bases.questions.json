@@ -1,0 +1,617 @@
+{
+  "format": "react-quiz/questions",
+  "schema_version": "2.0",
+  "exported_at": "2026-11-30T12:00:00.000Z",
+  "title_en": "React — basics",
+  "title_fr": "React — les bases",
+  "language_primary": "fr",
+  "language_secondary": null,
+  "pass_threshold_percent": 50,
+  "taxonomy": {
+    "domain_code": "DEV",
+    "course_code": "REACT",
+    "work_code": "REACT-BASES"
+  },
+  "questions": [
+    {
+      "id": "react-001",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel hook ajoute un état local à un composant fonction ?",
+      "options_en": null,
+      "options_fr": [
+        "useEffect",
+        "useState",
+        "useRef",
+        "useMemo"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "useState renvoie la valeur courante et une fonction pour la modifier."
+    },
+    {
+      "id": "react-002",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle syntaxe permet d’écrire du balisage dans le code JavaScript avec React ?",
+      "options_en": null,
+      "options_fr": [
+        "JSX",
+        "XML",
+        "YAML",
+        "SASS"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "JSX ressemble à du HTML et est transformé en appels de fonctions JavaScript."
+    },
+    {
+      "id": "react-003",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment un composant parent transmet-il des données à un composant enfant ?",
+      "options_en": null,
+      "options_fr": [
+        "Par le localStorage",
+        "Par une variable globale",
+        "Par les props",
+        "Par le CSS"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Les props sont les paramètres d’un composant, passés comme des attributs JSX."
+    },
+    {
+      "id": "react-004",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel attribut JSX remplace l’attribut HTML class ?",
+      "options_en": null,
+      "options_fr": [
+        "class",
+        "className",
+        "cssClass",
+        "styleName"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "class est un mot réservé en JavaScript, d’où className."
+    },
+    {
+      "id": "react-005",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle instruction affiche une application React 18 dans la page ?",
+      "options_en": null,
+      "options_fr": [
+        "React.mount()",
+        "document.render()",
+        "ReactDOM.show()",
+        "createRoot(…).render()"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "createRoot() crée la racine React dans un élément du DOM, puis render() y affiche l’application."
+    },
+    {
+      "id": "react-006",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que renvoie un composant React fonction ?",
+      "options_en": null,
+      "options_fr": [
+        "Du JSX, ou null",
+        "Une feuille CSS",
+        "Un fichier HTML",
+        "Une promesse"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Le JSX renvoyé décrit ce qui doit être affiché."
+    },
+    {
+      "id": "react-007",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel nom de composant React est correct ?",
+      "options_en": null,
+      "options_fr": [
+        "monBouton",
+        "MonBouton",
+        "mon-bouton",
+        "_monbouton"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Un composant commence par une majuscule, sinon React le prend pour une balise HTML."
+    },
+    {
+      "id": "react-008",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel attribut donne une clé unique à chaque élément d'une liste ?",
+      "options_en": null,
+      "options_fr": [
+        "id",
+        "ref",
+        "key",
+        "name"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "key aide React à reconnaître chaque élément entre deux rendus."
+    },
+    {
+      "id": "react-009",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel attribut JSX réagit à un clic ?",
+      "options_en": null,
+      "options_fr": [
+        "onPress",
+        "click",
+        "onclick",
+        "onClick"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Les événements React s’écrivent en camelCase : onClick, onChange…"
+    },
+    {
+      "id": "react-010",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle entreprise a créé React ?",
+      "options_en": null,
+      "options_fr": [
+        "Google",
+        "Meta (Facebook)",
+        "Microsoft",
+        "Apple"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "React a été créé chez Facebook et publié en 2013."
+    },
+    {
+      "id": "react-011",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quand s'exécute un useEffect sans tableau de dépendances ?",
+      "options_en": null,
+      "options_fr": [
+        "Après chaque rendu",
+        "Une seule fois, au montage",
+        "Jamais",
+        "Avant le premier rendu"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Sans tableau, l’effet est relancé après chaque rendu du composant."
+    },
+    {
+      "id": "react-012",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quand s'exécute useEffect(() => { … }, []) ?",
+      "options_en": null,
+      "options_fr": [
+        "Après chaque rendu",
+        "Après le premier rendu seulement",
+        "À chaque changement de props",
+        "Seulement au démontage"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Un tableau vide signifie « aucune dépendance » : l’effet ne s’exécute qu’au montage."
+    },
+    {
+      "id": "react-013",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment mettre à jour un état qui dépend de sa valeur précédente ?",
+      "options_en": null,
+      "options_fr": [
+        "setCount(count++)",
+        "count = count + 1",
+        "setCount(c => c + 1)",
+        "this.count++"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "La forme fonctionnelle reçoit toujours la dernière valeur de l’état."
+    },
+    {
+      "id": "react-014",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi sert la fonction renvoyée par un useEffect ?",
+      "options_en": null,
+      "options_fr": [
+        "À nettoyer l’effet : minuteurs, abonnements…",
+        "À relancer le rendu",
+        "À renvoyer une valeur au parent",
+        "À rien"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Elle s’exécute avant le prochain effet et au démontage du composant."
+    },
+    {
+      "id": "react-015",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel hook garde une valeur entre deux rendus sans déclencher de nouveau rendu ?",
+      "options_en": null,
+      "options_fr": [
+        "useState",
+        "useContext",
+        "useReducer",
+        "useRef"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Modifier ref.current ne provoque pas de nouveau rendu."
+    },
+    {
+      "id": "react-016",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que fait un fragment <>…</> ?",
+      "options_en": null,
+      "options_fr": [
+        "Il regroupe des éléments sans ajouter de nœud au DOM",
+        "Il crée un nouveau composant",
+        "Il charge un composant à la demande",
+        "Il ajoute une div"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Un composant doit renvoyer un seul élément racine : le fragment évite une div inutile."
+    },
+    {
+      "id": "react-017",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel hook permet de lire la valeur d’un Context ?",
+      "options_en": null,
+      "options_fr": [
+        "useProvider",
+        "useContext",
+        "useGlobal",
+        "useStore"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "useContext(MonContexte) renvoie la valeur du Provider le plus proche."
+    },
+    {
+      "id": "react-018",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi ne faut-il pas modifier directement un tableau de l'état avec state.push(x) ?",
+      "options_en": null,
+      "options_fr": [
+        "Cela supprime le composant",
+        "JavaScript l’interdit",
+        "React compare les références et ne verrait pas le changement",
+        "Cela vide le localStorage"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "On crée un nouveau tableau, par exemple [...state, x], pour que React détecte la modification."
+    },
+    {
+      "id": "react-019",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que reçoit la fonction reducer passée à useReducer ?",
+      "options_en": null,
+      "options_fr": [
+        "L’état courant et une action",
+        "Uniquement l’action",
+        "Les props du composant",
+        "Le DOM"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "reducer(état, action) renvoie le nouvel état."
+    },
+    {
+      "id": "react-020",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment afficher un élément seulement si une condition est vraie ?",
+      "options_en": null,
+      "options_fr": [
+        "<if condition><Element /></if>",
+        "{if (condition) <Element />}",
+        "<Element v-if=\"condition\" />",
+        "{condition && <Element />}"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "En JSX, on utilise une expression : && ou l’opérateur ternaire."
+    },
+    {
+      "id": "react-021",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que mémorise useMemo ?",
+      "options_en": null,
+      "options_fr": [
+        "Une fonction de rappel",
+        "Le résultat d’un calcul, tant que ses dépendances ne changent pas",
+        "L’état précédent",
+        "Un élément du DOM"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "useMemo évite de refaire un calcul coûteux à chaque rendu."
+    },
+    {
+      "id": "react-022",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la différence entre useMemo et useCallback ?",
+      "options_en": null,
+      "options_fr": [
+        "useCallback mémorise une fonction, useMemo la valeur renvoyée par une fonction",
+        "Il n’y a aucune différence",
+        "useMemo est réservé aux composants classe",
+        "useCallback s’exécute après le rendu"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "useCallback(fn, deps) équivaut à useMemo(() => fn, deps)."
+    },
+    {
+      "id": "react-023",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que fait React.memo ?",
+      "options_en": null,
+      "options_fr": [
+        "Il mémorise l’état",
+        "Il sauvegarde dans le localStorage",
+        "Il évite de re-rendre un composant si ses props n’ont pas changé",
+        "Il rend le composant asynchrone"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "React.memo compare les anciennes et les nouvelles props."
+    },
+    {
+      "id": "react-024",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi éviter l'index comme key dans une liste dont l'ordre change ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour accélérer le CSS",
+        "Parce que l’index est interdit",
+        "Pour trier la liste automatiquement",
+        "Pour que React associe chaque élément à son bon état"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Avec l’index, un élément déplacé peut récupérer l’état d’un autre."
+    },
+    {
+      "id": "react-025",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que fait <StrictMode> en développement ?",
+      "options_en": null,
+      "options_fr": [
+        "Il exécute deux fois certaines fonctions pour révéler les effets de bord",
+        "Il bloque toutes les erreurs",
+        "Il active TypeScript",
+        "Il compresse le code"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Ce double appel n’a lieu qu’en développement, jamais en production."
+    },
+    {
+      "id": "react-026",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi deux appels setCount(count + 1) dans le même gestionnaire n'ajoutent-ils que 1 ?",
+      "options_en": null,
+      "options_fr": [
+        "React ignore le deuxième appel",
+        "Les deux appels lisent la même valeur de count, celle de ce rendu",
+        "Le second appel annule le premier",
+        "count est une constante globale"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Il faut écrire setCount(c => c + 1) pour enchaîner les mises à jour."
+    },
+    {
+      "id": "react-027",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Qu'est-ce qu'un composant contrôlé ?",
+      "options_en": null,
+      "options_fr": [
+        "Un composant sans props",
+        "Un composant chargé à la demande",
+        "Un champ de formulaire dont la valeur vient de l’état React",
+        "Un composant protégé par un mot de passe"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "La valeur est fournie par value, et chaque saisie passe par onChange."
+    },
+    {
+      "id": "react-028",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel hook s’exécute après les modifications du DOM, mais avant que le navigateur n’affiche l’écran ?",
+      "options_en": null,
+      "options_fr": [
+        "useEffect",
+        "useLayoutEffect",
+        "useTransition",
+        "useId"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "useLayoutEffect sert à mesurer le DOM avant l’affichage."
+    },
+    {
+      "id": "react-029",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que permet React.lazy associé à Suspense ?",
+      "options_en": null,
+      "options_fr": [
+        "Ralentir les animations",
+        "Mettre l’état en cache",
+        "Différer les effets",
+        "Charger un composant à la demande (découpage du code)"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Le code du composant n’est téléchargé que lorsqu’il est affiché."
+    },
+    {
+      "id": "react-030",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi un reducer doit-il être une fonction pure ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour donner toujours le même résultat avec le même état et la même action",
+        "Pour être plus rapide",
+        "Parce que React l’exige pour le CSS",
+        "Pour accéder au DOM"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Un reducer pur est prévisible et facile à tester."
+    }
+  ]
+}

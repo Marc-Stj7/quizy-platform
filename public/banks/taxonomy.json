@@ -1,12 +1,24 @@
 {
   "format": "react-quiz/taxonomy",
   "schema_version": "2.0",
-  "updated_at": "2026-11-29T12:00:00.000Z",
+  "updated_at": "2026-11-30T12:00:00.000Z",
   "domains": [
     {
       "code": "SEC",
       "name_en": "Cybersecurity",
       "name_fr": "Cybersécurité",
+      "keywords": []
+    },
+    {
+      "code": "DEV",
+      "name_en": "Web development",
+      "name_fr": "Développement web",
+      "keywords": []
+    },
+    {
+      "code": "GEN",
+      "name_en": "General knowledge",
+      "name_fr": "Culture générale",
       "keywords": []
     }
   ],
@@ -16,6 +28,34 @@
       "domain_code": "SEC",
       "name_en": "Certified Ethical Hacker",
       "name_fr": "Certified Ethical Hacker",
+      "keywords": []
+    },
+    {
+      "code": "JAVASCRIPT",
+      "domain_code": "DEV",
+      "name_en": "JavaScript",
+      "name_fr": "JavaScript",
+      "keywords": []
+    },
+    {
+      "code": "REACT",
+      "domain_code": "DEV",
+      "name_en": "React",
+      "name_fr": "React",
+      "keywords": []
+    },
+    {
+      "code": "HTML-CSS",
+      "domain_code": "DEV",
+      "name_en": "HTML and CSS",
+      "name_fr": "HTML et CSS",
+      "keywords": []
+    },
+    {
+      "code": "CULTURE",
+      "domain_code": "GEN",
+      "name_en": "General knowledge",
+      "name_fr": "Culture générale",
       "keywords": []
     }
   ],
@@ -151,6 +191,50 @@
           "order": 20
         }
       ]
+    },
+    {
+      "code": "JAVASCRIPT-BASES",
+      "course_code": "JAVASCRIPT",
+      "name_en": "JavaScript — basics (v1 bank)",
+      "name_fr": "JavaScript — les bases (banque v1)",
+      "language_primary": "fr",
+      "pass_threshold_percent": 50,
+      "file": "javascript-bases.questions.json",
+      "keywords": [],
+      "sections": []
+    },
+    {
+      "code": "REACT-BASES",
+      "course_code": "REACT",
+      "name_en": "React — basics (v1 bank)",
+      "name_fr": "React — les bases (banque v1)",
+      "language_primary": "fr",
+      "pass_threshold_percent": 50,
+      "file": "react-bases.questions.json",
+      "keywords": [],
+      "sections": []
+    },
+    {
+      "code": "HTML-CSS-BASES",
+      "course_code": "HTML-CSS",
+      "name_en": "HTML and CSS — basics (v1 bank)",
+      "name_fr": "HTML et CSS — les bases (banque v1)",
+      "language_primary": "fr",
+      "pass_threshold_percent": 50,
+      "file": "html-css-bases.questions.json",
+      "keywords": [],
+      "sections": []
+    },
+    {
+      "code": "CULTURE-BASES",
+      "course_code": "CULTURE",
+      "name_en": "General knowledge — basics (v1 bank)",
+      "name_fr": "Culture générale — les bases (banque v1)",
+      "language_primary": "fr",
+      "pass_threshold_percent": 50,
+      "file": "culture-bases.questions.json",
+      "keywords": [],
+      "sections": []
     }
   ],
   "glossary": [],

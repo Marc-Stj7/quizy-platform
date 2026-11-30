@@ -3,26 +3,32 @@
 import { validateQuestionsFile, validateTaxonomy } from '../formats/validation.js';
 import { bankFileName } from '../domain/constants.js';
 
-const base = `${import.meta.env.BASE_URL}banks/`;
+export const BANKS_URL = `${import.meta.env.BASE_URL}banks/`;
 const cache = new Map();
 
-async function getJson(file) {
-  const res = await fetch(`${base}${file}`, { cache: 'no-cache' });
+/** Vide le cache des banques (tests, rechargement après une erreur). */
+export function clearBankCache() {
+  cache.clear();
+}
+
+async function getJson(file, fetchFn) {
+  const res = await fetchFn(`${BANKS_URL}${file}`, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`Chargement impossible de ${file} (HTTP ${res.status}).`);
   return res.json();
 }
 
-export async function loadTaxonomy() {
-  const tax = await getJson('taxonomy.json');
+/** Charge et valide `taxonomy.json`. `fetchFn` est remplaçable dans les tests. */
+export async function loadTaxonomy(fetchFn = fetch) {
+  const tax = await getJson('taxonomy.json', fetchFn);
   const v = validateTaxonomy(tax);
   if (!v.ok) throw new Error(`taxonomy.json invalide : ${v.errors[0]?.where} — ${v.errors[0]?.message}`);
   return tax;
 }
 
-/** Charge et valide la banque d'une œuvre, seulement quand elle est choisie (ADR-03 révisée). */
-export async function loadBank(taxonomy, workCode) {
+/** Charge et valide la banque d'une œuvre, seulement quand elle est demandée (ADR-03 révisée). */
+export async function loadBank(taxonomy, workCode, fetchFn = fetch) {
   if (cache.has(workCode)) return cache.get(workCode);
-  const data = await getJson(bankFileName(workCode));
+  const data = await getJson(bankFileName(workCode), fetchFn);
   const v = validateQuestionsFile(data, { taxonomy, workCode });
   if (!v.ok) throw new Error(`Banque ${workCode} invalide : ${v.errors[0]?.where} — ${v.errors[0]?.message}`);
   cache.set(workCode, v.data.questions);
