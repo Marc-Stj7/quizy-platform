@@ -301,8 +301,21 @@ jobs:
           rules_file_name: '.zap/rules.tsv'
           cmd_options: '-a -j'
           allow_issue_writing: false
-          fail_action: true
+          # L'action échouerait au moindre avertissement : le blocage est fait à l'étape suivante.
+          fail_action: false
           artifact_name: zap-baseline
+      - name: 'ZAP (bloquant : règles FAIL de .zap/rules.tsv)'
+        # Guide CI/CD §3 : seules les règles classées FAIL bloquent ; les WARN restent dans le rapport.
+        run: |
+          test -s report_json.json || { echo "::error::Rapport ZAP absent (report_json.json)"; exit 1; }
+          fails=$(awk -F'\t' '$2 == "FAIL" { print $1 }' .zap/rules.tsv | sort -u)
+          found=$(jq -r '.site[]?.alerts[]?.pluginid' report_json.json | sort -u)
+          hit=$(comm -12 <(echo "$fails") <(echo "$found") | tr '\n' ' ')
+          if [ -n "${hit// /}" ]; then
+            echo "::error::Règles ZAP en échec : $hit(voir l'artefact zap-baseline et PB-10)"
+            exit 1
+          fi
+          echo "Aucune règle FAIL déclenchée ; avertissements : $(echo "$found" | grep -c . || true) règle(s)."
 
   # ------------------------------------------------------------------ Bilan lisible (guide §7.10)
   security-summary:
