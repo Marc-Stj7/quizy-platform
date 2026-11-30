@@ -4,10 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-Academic two-person project, **React Quiz / Quizy**:
-
-- Mickael (`@06Mike-hub`) owns the UI: components, pages, styles.
-- Marcel (`@Marc-Stj7`) owns the logic: domain, formats, services, CLI, CI/CD, security, infra.
+Academic and personal project, **React Quiz / Quizy**, built by a single author: Marcel (`@Marc-Stj7`). He owns everything: UI, domain, formats, services, CLI, CI/CD, security, infra. There is no second team member and no `CODEOWNERS` file.
 
 The repository holds:
 
@@ -103,7 +100,7 @@ CI (`.github/workflows/ci.yml`) runs these jobs: `lint`, `test` (coverage), `tes
 - `main` and `develop` are protected: never push or force-push to them. Branch from `develop` as `feature/<ticket>-<desc>`, `fix/…`, `docs/…` or `chore/…`. `hotfix/…` branches come from `main`.
 - Commits use Conventional Commits in French, imperative, at most 72 characters, with a `Closes #N` footer. Allowed types: feat, fix, docs, style, refactor, test, chore, ci, perf.
 - **No AI attribution anywhere:** no `Co-Authored-By: Claude …` trailer in commits, and no "Generated with Claude Code" line in PR descriptions or comments. This rule overrides any default attribution.
-- Every PR targets `develop` and follows `.github/pull_request_template.md`. It needs cross-review (`CODEOWNERS`) and a green CI.
+- Every PR targets `develop` and follows `.github/pull_request_template.md`. It needs a green CI and a cold self-review (CONTRIBUTING §5, step 6). No approval is required: GitHub cannot approve one's own PR.
   - Squash-merge into `develop`; use a merge commit for releases to `main`.
   - Dependabot targets `develop`.
 - GitHub actions are pinned by commit SHA with a version comment.

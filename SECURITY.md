@@ -2,7 +2,7 @@
 
 > **Nom courant :** `SECURITY.md` / Charte DevSecOps
 > **Nom formel :** Plan d'Assurance Sécurité (PAS)
-> **Responsable sécurité :** Marcel · **Suppléant :** Mickael
+> **Responsable sécurité :** Marcel
 > **Version :** 2.2 (30/11/2026) — CSP alignée sur l'application v1 reprise (§7.2) · 2.1 (29/11/2026) — dossier de sécurité complet ([docs/security/](docs/security/README.md)), chaîne SAST / SCA / DAST / SBOM, Node.js 24 LTS
 > 2.0 (29/11/2026) — CLI, banques versionnées, format v2, risques de la plateforme (phase 3), données personnelles
 
@@ -27,10 +27,10 @@ Ce document décrit comment la sécurité est intégrée **à chaque étape** du
 
 1. Utilisez l'onglet **Security → Report a vulnerability** du dépôt GitHub (signalement privé).
 2. Décrivez la faille, les étapes pour la reproduire et son impact.
-3. L'équipe accuse réception sous **72 heures** et propose un correctif sous **7 jours** pour une faille critique (procédure : [RB-05](docs/security/runbooks/RB-05-vulnerabilite-signalee.md)).
+3. Le mainteneur (Marcel) accuse réception sous **72 heures** et propose un correctif sous **7 jours** pour une faille critique (procédure : [RB-05](docs/security/runbooks/RB-05-vulnerabilite-signalee.md)).
 
 **Dans le périmètre :** l'application web, Quizy (`qz`), les formats d'import / export, les workflows CI/CD, les fichiers `infra/`, et en phase 3 l'API.
-**Hors périmètre :** les attaques par déni de service volumétrique, l'ingénierie sociale contre l'équipe, les failles de GitHub ou d'Azure eux-mêmes, les banques de questions (signaler une erreur de contenu par un ticket normal).
+**Hors périmètre :** les attaques par déni de service volumétrique, l'ingénierie sociale contre le mainteneur, les failles de GitHub ou d'Azure eux-mêmes, les banques de questions (signaler une erreur de contenu par un ticket normal).
 
 **Engagement :** nous ne poursuivrons pas une personne qui cherche une faille de bonne foi, sans accéder aux données d'autrui, sans dégrader le service, et qui nous laisse le temps de corriger avant de publier. Nous la créditerons dans l'avis de sécurité si elle le souhaite.
 
@@ -63,9 +63,9 @@ Ce document décrit comment la sécurité est intégrée **à chaque étape** du
 | R2 | Secret committé par erreur | Moyenne | Élevé | Gitleaks en CI, `.gitignore`, `.env.example` |
 | R3 | Injection XSS via le contenu des questions | Faible | Moyen | Texte affiché via JSX uniquement ; seul le code en ligne est interprété, par découpage de chaîne et non par HTML ; pas de `dangerouslySetInnerHTML` |
 | R4 | Manipulation du `localStorage` (faux scores, historique altéré) | Élevée | Faible | Validation champ par champ à la lecture ; données locales sans valeur probante |
-| R5 | Modification non relue sur `main` | Faible | Élevé | Protection de branches, relecture croisée |
+| R5 | Modification non relue sur `main` | Moyenne | Élevé | Protection de branches, PR obligatoire, CI bloquante, auto-relecture à froid (pas de second relecteur) |
 | R6 | Workflow GitHub Actions compromis | Faible | Élevé | `permissions: contents: read`, actions officielles épinglées |
-| R7 | Perte du code source | Faible | Élevé | Dépôt distant + clones des deux membres |
+| R7 | Perte du code source | Faible | Élevé | Dépôt distant GitHub + clone local + sauvegarde personnelle régulière |
 | R8 *(modifié)* | Fichier importé malveillant ou trop gros | Moyenne | Moyen | ≤ 2 Mo et ≤ 1 000 questions, vérifiés **avant** lecture ; validation stricte (type, longueur, format) ; reconstruction d'un nouvel objet avec les seuls champs connus |
 | R9 | Résultat modifié pour afficher un faux « Réussi » | Moyenne | Faible | Score, verdict et matrice de maîtrise **recalculés** au réimport |
 | R10 | Injection de formule dans un CSV exporté | Faible | Moyen | Cellules commençant par `=`, `+`, `-`, `@` (et tabulation, retour chariot) préfixées par `'` |
@@ -111,13 +111,13 @@ Ce document décrit comment la sécurité est intégrée **à chaque étape** du
 | Phase | Pratique | Outil | Responsable |
 |-------|----------|-------|-------------|
 | Planification | Analyse des risques, critères de sécurité dans les tickets | GitHub Issues | Marcel |
-| Codage | Règles §5, relecture croisée, pureté de `domain/` et `formats/` | ESLint, PR | Les deux |
+| Codage | Règles §5, auto-relecture à froid, pureté de `domain/` et `formats/` | ESLint, PR | Marcel |
 | Build | Installation reproductible | `npm ci` | CI |
 | Tests | SAST, SCA, secrets, IaC, DAST, validation des banques, tests d'autorisation (phase 3) | CodeQL, Semgrep, `npm audit`, Trivy, Gitleaks, OWASP ZAP, `validate:banks`, Vitest | CI ([guide](docs/security/GUIDE-CICD-SECURITE.md)) |
-| Release | PR `develop` → `main` approuvée, tag annoté | GitHub | Marcel + Mickael |
+| Release | PR `develop` → `main` relue à froid, tag annoté | GitHub | Marcel |
 | Déploiement | HTTPS, en-têtes, secrets hors du code | GitHub Pages ; phase 3 : conteneurs | Marcel |
 | Surveillance | Alertes de vulnérabilités, rescan hebdomadaire, hygiène du dépôt ; phase 3 : journaux, alertes | Dependabot, Trivy, ZAP, OpenSSF Scorecard ; phase 3 : Azure Monitor | Marcel |
-| Réponse | Procédures d'incident | [Runbooks](docs/security/runbooks/README.md) | Marcel (Mickael suppléant) |
+| Réponse | Procédures d'incident | [Runbooks](docs/security/runbooks/README.md) | Marcel |
 
 ---
 
@@ -193,7 +193,7 @@ L'historique (`react-quiz:history`) passe par `formats/resultsJson.js` : chaque 
 | Fichier réel | `.env` dans `.gitignore`, jamais committé |
 | CI | **Settings → Secrets and variables → Actions** |
 | Phase 3 | Secrets d'exécution (URL de base, secret de session, SMTP, OIDC) injectés par l'hébergeur, jamais dans l'image Docker |
-| Fuite constatée | 1) Révoquer · 2) Régénérer · 3) Prévenir l'autre membre · 4) Nettoyer l'historique si nécessaire · 5) Vérifier les journaux d'accès |
+| Fuite constatée | 1) Révoquer · 2) Régénérer · 3) Prévenir l'enseignant référent si le projet est évalué · 4) Nettoyer l'historique si nécessaire · 5) Vérifier les journaux d'accès |
 
 ---
 
@@ -201,7 +201,7 @@ L'historique (`react-quiz:history`) passe par `formats/resultsJson.js` : chaque 
 
 ### 7.1 Dépôt GitHub
 
-- [ ] 2FA sur les comptes de Mickael et Marcel
+- [ ] 2FA sur le compte GitHub `Marc-Stj7`
 - [ ] Protection de `main` et `develop` (voir [CONTRIBUTING.md](CONTRIBUTING.md))
 - [ ] Dependabot alerts et security updates
 - [ ] Secret scanning et push protection
@@ -247,7 +247,7 @@ Hébergement avec en-têtes (Vercel, phase 3) :
 
 ## 8. Données personnelles (phase 3)
 
-Le traitement doit respecter le **RGPD** et/ou la **loi de protection des données applicable** dans le pays de l'organisation. Chaque organisation cliente est responsable de traitement ; l'équipe est sous-traitante.
+Le traitement doit respecter le **RGPD** et/ou la **loi de protection des données applicable** dans le pays de l'organisation. Chaque organisation cliente est responsable de traitement ; l'éditeur de la plateforme (Marcel) est sous-traitant.
 
 | Principe | Application |
 |----------|-------------|
@@ -257,7 +257,7 @@ Le traitement doit respecter le **RGPD** et/ou la **loi de protection des donné
 | Droits | Accès et export de ses données (JSON v2), rectification, suppression du compte. |
 | Mineurs | Pour un établissement scolaire, comptes créés par l'admin ; pas d'inscription libre. |
 | Sécurité | Chiffrement en transit (TLS) et des sauvegardes ; accès à la base limité à l'API. |
-| Transparence | Page « Données personnelles » dans l'application ; registre des traitements tenu par l'équipe. |
+| Transparence | Page « Données personnelles » dans l'application ; registre des traitements tenu par l'éditeur de la plateforme. |
 
 En phases 0-2, aucune donnée personnelle n'est collectée : le pseudo des meilleurs scores et l'historique restent dans le navigateur.
 
@@ -275,7 +275,7 @@ Une version n'est livrée que si :
 - [ ] SBOM CycloneDX générés et attachés à la release
 - [ ] Exceptions en cours non expirées ([registre](docs/security/GUIDE-CICD-SECURITE.md#6-registre-des-exceptions))
 - [ ] `npm run validate:banks` réussit
-- [ ] Toutes les PR incluses ont été relues par l'autre membre
+- [ ] Toutes les PR incluses ont été relues à froid (CONTRIBUTING §5, étape 6)
 - [ ] Aucune dépendance ajoutée sans justification dans une PR
 - [ ] *(Phase 3)* Les tests d'accès croisé entre organisations passent
 - [ ] *(Phase 3)* Aucune route ne renvoie de bonne réponse avant la fin d'une tentative fermée

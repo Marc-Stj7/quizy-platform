@@ -1,6 +1,6 @@
 # 🏛️ Architecture as Code — schémas et contrôles de sécurité
 
-> **Projet :** React Quiz · **Responsable :** Marcel · **Relecteur :** Mickael
+> **Projet :** React Quiz · **Auteur :** Marcel
 > **Version :** 1.0 (29/11/2026) · **Décisions :** ADR-21, ADR-24, ADR-28 du [DAT](../../DAT.md)
 > **Code d'infrastructure :** [`infra/docker/`](../../../infra/docker/) · [`infra/compose/`](../../../infra/compose/) · [`infra/opentofu/azure/`](../../../infra/opentofu/azure/)
 
@@ -15,7 +15,7 @@ L'architecture est décrite **en texte, dans le dépôt**, à deux niveaux :
 | **Schémas** | Mermaid (rendu natif par GitHub) | ce document | Ce que les humains relisent : composants, flux, contrôles |
 | **Infrastructure** | Dockerfile, Docker Compose, OpenTofu | `infra/` | Ce que les machines exécutent |
 
-**Règle :** une PR qui modifie `infra/` met à jour les schémas et le tableau des contrôles **dans la même PR**. CODEOWNERS impose la relecture des deux dossiers ([guide CI/CD §4](../GUIDE-CICD-SECURITE.md#4-durcissement-du-pipeline), règle H10). Le job `iac` vérifie le code (`trivy config`, `tofu fmt`, `tofu validate`) ; la relecture vérifie que le schéma dit la même chose.
+**Règle :** une PR qui modifie `infra/` met à jour les schémas et le tableau des contrôles **dans la même PR**, et l'auto-relecture à froid vérifie les deux dossiers ([guide CI/CD §4](../GUIDE-CICD-SECURITE.md#4-durcissement-du-pipeline), règle H10). Le job `iac` vérifie le code (`trivy config`, `tofu fmt`, `tofu validate`) ; la relecture vérifie que le schéma dit la même chose.
 
 **Légende des schémas :** les éléments en **rouge** sont des **contrôles de sécurité** (pare-feu, secrets, chiffrement, identité). Chaque contrôle porte un identifiant `C-xx` repris dans le tableau du §6.
 
@@ -43,7 +43,7 @@ flowchart LR
     REPO[(Dépôt public<br/>code + banques)]
     CI[GitHub Actions<br/>lint · tests · SAST · SCA · secrets · IaC · DAST]
     PAGES[GitHub Pages<br/>dist/ + public/banks/]
-    C1["C-01 Protection de branches<br/>+ relecture croisée"]:::ctrl
+    C1["C-01 Protection de branches<br/>+ CI bloquante"]:::ctrl
     C2["C-02 Permissions minimales<br/>actions épinglées"]:::ctrl
     C3["C-03 HTTPS imposé"]:::ctrl
   end
