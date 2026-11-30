@@ -26,7 +26,7 @@
     "security:local": "npm audit --audit-level=high && gitleaks git --redact && trivy fs --config trivy.yaml ."
   },
   "dependencies": {
-    "react": "18.3.1",
+    "react": "19.3.1",
     "react-dom": "18.3.1"
   },
   "devDependencies": {
