@@ -92,11 +92,11 @@ Le pipeline a accès au code, aux secrets et au déploiement : c'est une cible. 
 | H3 | **Pas de `pull_request_target`** avec extraction du code de la PR | Aucun workflow ne l'utilise |
 | H4 | **Pas d'injection de script** : jamais de `${{ github.event.* }}` directement dans `run:` ; passer par une variable d'environnement | Voir l'exemple ci-dessous |
 | H5 | **Installation reproductible** : `npm ci` (jamais `npm install`) ; cache npm indexé sur le lockfile | `setup-node` avec `cache: npm` |
-| H6 | **Secrets dans des environnements** protégés (`github-pages`, phase 3 : `production`) avec approbation manuelle du déploiement | Réglages GitHub |
+| H6 | **Secrets dans des environnements** protégés (`github-pages`, phase 3 : `production`) avec relecteur requis | Réglages GitHub |
 | H7 | **OIDC plutôt que des secrets longs** pour le cloud (phase 3) : identité fédérée Azure, aucune clé stockée dans GitHub | Playbook [PB-03](playbooks/PB-03-mauvaise-configuration-iam.md) |
 | H8 | **Binaires téléchargés vérifiés** par somme de contrôle (Gitleaks) | Job `secrets` |
 | H9 | **Exécutions concurrentes annulées** (`concurrency`) | `ci.yml` |
-| H10 | Toute modification de `.github/`, `infra/` ou `docs/security/` passe par une PR relue à froid, avec la [liste de relecture d'infrastructure](architecture/ARCHITECTURE-AS-CODE.md#9-liste-de-relecture-dune-pr-dinfrastructure) (projet personnel : pas de `CODEOWNERS`) | [CONTRIBUTING §5](../../CONTRIBUTING.md) |
+| H10 | **CODEOWNERS** sur `.github/`, `infra/` et `docs/security/` : toute modification du pipeline est relue | `.github/CODEOWNERS` |
 | H11 | **Artefacts à durée limitée** (90 jours), sans secret | `retention-days` |
 | H12 | **Scorecard** chaque semaine pour vérifier H1, H2, H6, H10 | `security-scheduled.yml` |
 

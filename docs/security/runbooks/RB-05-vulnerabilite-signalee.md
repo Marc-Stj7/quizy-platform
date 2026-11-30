@@ -1,7 +1,7 @@
 # 🚨 RB-05 — Vulnérabilité signalée par un tiers
 
 > **Gravité par défaut :** selon le signalement · **Accusé de réception sous :** 72 h · **Correctif critique sous :** 7 jours ([SECURITY.md §1](../../../SECURITY.md#1-signaler-une-vulnérabilité))
-> **Responsable d'incident :** Marcel · **Dernière revue :** 29/11/2026
+> **Responsable d'incident :** Marcel · **Suppléant :** Mickael · **Dernière revue :** 29/11/2026
 
 ## Déclencheurs
 - Signalement privé reçu par *Security → Report a vulnerability* (un brouillon d'avis est créé automatiquement).
@@ -26,7 +26,7 @@ Répondre dans l'avis privé :
 
 ### 3. Corriger en privé
 1. Dans l'avis : *Start a temporary private fork* ; y développer le correctif avec un **test qui reproduit** la faille.
-2. Relire à froid dans le fork privé ; si possible, demander au signaleur de vérifier le correctif.
+2. Faire relire par l'autre membre dans le fork privé.
 3. Proposer au déclarant de vérifier le correctif (facultatif).
 
 ### 4. Publier

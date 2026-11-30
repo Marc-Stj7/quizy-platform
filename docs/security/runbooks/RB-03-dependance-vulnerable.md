@@ -2,7 +2,7 @@
 
 > **Gravité par défaut :** Haute · **Paquet malveillant :** Critique
 > **Première action sous :** 24 h (malveillant : 1 h)
-> **Responsable d'incident :** Marcel · **Dernière revue :** 29/11/2026
+> **Responsable d'incident :** Marcel · **Suppléant :** Mickael · **Dernière revue :** 29/11/2026
 
 ## Déclencheurs
 - `npm audit` ou Trivy en échec dans le job `sca` ; alerte Dependabot.

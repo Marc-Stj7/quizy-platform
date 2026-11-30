@@ -1,6 +1,6 @@
 # 🤝 Charte Git — Stratégie de gestion de configuration
 
-> **Projet :** React Quiz / Quizy · **Auteur :** Marcel · **Version :** 2.0 (29/11/2026)
+> **Projet :** React Quiz / Quizy · **Auteurs :** Mickael & Marcel · **Version :** 2.0 (29/11/2026)
 > Version courte, reprise dans ce dépôt. La version complète du dépôt `react-quiz-projet` est à y fusionner.
 
 ## 1. Branches

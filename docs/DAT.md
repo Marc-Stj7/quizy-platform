@@ -62,7 +62,7 @@ Le mode autonome (GitHub Pages, sans compte) reste disponible : le même code fr
 
 | Couche | Technologie | Version | Justification |
 |--------|-------------|---------|---------------|
-| Langage | JavaScript ES2022 (TypeScript en option) | — | Maîtrisé par l'auteur |
+| Langage | JavaScript ES2022 (TypeScript en option) | — | Maîtrisé par les deux membres |
 | Framework UI | React | 18.x | Composants, hooks, écosystème |
 | Build | Vite | 7.x | ADR-01, ADR-10 |
 | Routage | React Router (`HashRouter`) | 7.x | ADR-06 |
