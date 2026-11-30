@@ -247,6 +247,8 @@ jobs:
         with:
           scan-type: image
           image-ref: quizy/web:ci
+          # Licences contrôlées sur nos dépendances (job sca) ; celles du système Alpine (GPL) ne sont pas livrées par nous.
+          scanners: vuln
           format: sarif
           output: trivy-image.sarif
           exit-code: '0'
@@ -258,6 +260,8 @@ jobs:
         with:
           scan-type: image
           image-ref: quizy/web:ci
+          # Licences contrôlées sur nos dépendances (job sca) ; celles du système Alpine (GPL) ne sont pas livrées par nous.
+          scanners: vuln
           format: table
           severity: HIGH,CRITICAL
           ignore-unfixed: true
