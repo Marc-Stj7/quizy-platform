@@ -2,7 +2,7 @@
 
 > **Nom courant :** `SECURITY.md` / Charte DevSecOps
 > **Nom formel :** Plan d'Assurance Sécurité (PAS)
-> **Responsable sécurité :** Marcel
+> **Responsable sécurité :** Marcel · **Suppléant :** Mickael
 > **Version :** 2.1 (29/11/2026) — dossier de sécurité complet ([docs/security/](docs/security/README.md)), chaîne SAST / SCA / DAST / SBOM, Node.js 24 LTS
 > 2.0 (29/11/2026) — CLI, banques versionnées, format v2, risques de la plateforme (phase 3), données personnelles
 

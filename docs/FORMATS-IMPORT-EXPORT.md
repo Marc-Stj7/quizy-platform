@@ -1,6 +1,6 @@
 # 📦 Formats d'import et d'export
 
-> **Projet :** React Quiz · **Auteur :** Marcel
+> **Projet :** React Quiz · **Responsable :** Marcel · **Relecteur :** Mickael
 > **Version :** 2.1 (29/11/2026) — examens (`exams`) et examens blancs (`simu_exams`) dans la taxonomie, champs d'examen dans les résultats
 > 2.0 (29/11/2026) — schéma bilingue conforme au cahier des charges, taxonomie, filtres d'export, Markdown / PDF
 > **Règles liées :** RG-20 à RG-23, RG-27 à RG-30, RG-43, RG-44, RG-60 à RG-69 du [DAF](DAF.md)
