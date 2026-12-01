@@ -5,7 +5,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 
 ## [Non publié]
 
-Version cible : `2.0.0` (phase 1 — noyau et CLI, voir le [plan projet §7](docs/PLAN-PROJET.md#7-phases-v2-et-suivantes)).
+## [2.0.0] — 2026-12-01
+
+Première version publiée de `quizy-platform` : phase 1 (noyau et CLI) et début de la phase 2 (page Examens), voir le [plan projet §7](docs/PLAN-PROJET.md#7-phases-v2-et-suivantes). Site : <https://marc-stj7.github.io/quizy-platform/>.
 
 ### Ajouté
 - Règles métier partagées par le web et la CLI (`src/domain/`) : taxonomie domaine → cours → œuvre → section, mots-clés, examens et blueprint pondéré, tirage reproductible des examens blancs (graine), durée au prorata, modes strict et entraînement, matrice de maîtrise, indice de préparation.
@@ -39,6 +41,11 @@ Version cible : `2.0.0` (phase 1 — noyau et CLI, voir le [plan projet §7](doc
 
 ### Corrigé
 - Cahier des charges §5 : la ligne « 4 — Spring Boot » était détachée du tableau de la feuille de route.
+- CI : scan de l'image web (vulnérabilités et licences) ; le DAST ne bloque plus que sur les règles ZAP classées `FAIL`.
+
+### Sécurité
+- Actions GitHub épinglées par empreinte SHA, avec la version en commentaire ; `aquasecurity/trivy-action` en v0.35.0 : en mars 2026, les tags 0.0.1 à 0.34.2 avaient été réécrits pour voler les secrets des pipelines (GHSA-69fq-xp46-6x23, [guide CI/CD §4.1](docs/security/GUIDE-CICD-SECURITE.md)).
+- Exception EX-003 consignée au registre : 6 CVE de nginx 1.30.6 dans l'image `web`, fonctions touchées non activées, échéance 31/12/2026.
 
 ## Phase 0 — v1 (dépôt `react-quiz-projet`)
 

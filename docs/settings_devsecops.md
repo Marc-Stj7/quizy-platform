@@ -2,7 +2,8 @@
 
 > **Projet :** React Quiz / Quizy · **Réalisé par :** Marcel (`Marc-Stj7`), projet académique et personnel
 > **Dépôt :** `Marc-Stj7/quizy-platform` (public)
-> **Version :** 2.1 (30/11/2026) — projet mené seul : aucune approbation requise, pas de `CODEOWNERS`
+> **Version :** 2.2 (01/12/2026) — §5.1 : `aquasecurity/setup-trivy` autorisée (appelée par `trivy-action` v0.35)
+> 2.1 (30/11/2026) — projet mené seul : aucune approbation requise, pas de `CODEOWNERS`
 > 2.0 (30/11/2026) — reprise de `react-quiz-projet` : comptes, actions autorisées, contrôles CI v2, adresses
 > **Documents liés :** [CONTRIBUTING.md](../CONTRIBUTING.md) · [SECURITY.md](../SECURITY.md) · [DAT](DAT.md) · [Plan projet](PLAN-PROJET.md) · [Mise en place des outils](security/MISE-EN-PLACE-OUTILS.md) · [Guide CI/CD](security/GUIDE-CICD-SECURITE.md)
 
@@ -124,10 +125,10 @@ Cliquez sur **Create**, puis recommencez pour l'autre branche.
 - Dans **Allow specified actions and reusable workflows**, saisissez :
 
 ```
-aquasecurity/trivy-action@*, zaproxy/action-baseline@*, ossf/scorecard-action@*, opentofu/setup-opentofu@*
+aquasecurity/trivy-action@*, aquasecurity/setup-trivy@*, zaproxy/action-baseline@*, ossf/scorecard-action@*, opentofu/setup-opentofu@*
 ```
 
-Ainsi, seules les actions officielles GitHub (`actions/*`, `github/codeql-action/*`) et ces quatre actions d'outils de sécurité peuvent s'exécuter. Gitleaks et Semgrep tournent en binaire ou en conteneur, sans action tierce. Toute autre action ajoutée à un workflow sera bloquée.
+Ainsi, seules les actions officielles GitHub (`actions/*`, `github/codeql-action/*`) et ces actions d'outils de sécurité peuvent s'exécuter. `aquasecurity/setup-trivy` n'apparaît dans aucun workflow : `trivy-action` (v0.35 et suivantes) l'appelle en interne pour installer Trivy. Sans elle, les jobs `sca`, `iac` et `image` échouent dès le démarrage (« The action aquasecurity/setup-trivy… is not allowed »). Quand une action autorisée est mise à jour, vérifiez les actions qu'elle appelle (`uses:` dans son `action.yml`). Gitleaks et Semgrep tournent en binaire ou en conteneur, sans action tierce. Toute autre action ajoutée à un workflow sera bloquée.
 
 ### 5.2 Permissions du jeton
 
