@@ -31,7 +31,7 @@ Version cible : `2.0.0` (phase 1 — noyau et CLI, voir le [plan projet §7](doc
 - Projet académique et **personnel**, mené par un seul auteur (Marcel) : documentation, modèles de tickets et de PR et réglages GitHub adaptés (auto-relecture à froid au lieu de la relecture croisée, aucune approbation requise, pas de `CODEOWNERS`).
 - Guide d'utilisation 2.2 : charte UX / UI de la v1 (palette Nextmux, typographie, microcopie au tutoiement, responsive), raccourcis clavier fusionnés, état d'implémentation.
 - DAF 2.2 : liens vers les wireframes et le plan projet, état des mises à jour du §14.
-- Dependabot vise la branche `develop` ; les mises à jour d'actions utilisent le préfixe `ci`.
+- Dependabot vise la branche `develop` ; les mises à jour d'actions utilisent le préfixe `ci` ; les versions majeures npm sont ignorées et passent par un ticket dédié.
 - `.gitignore` : fichiers d'éditeurs et de systèmes d'exploitation.
 
 ### Supprimé

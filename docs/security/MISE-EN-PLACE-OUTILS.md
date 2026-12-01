@@ -1,7 +1,7 @@
 # 🧰 Mise en place, choix des outils, dépendances et SBOM
 
 > **Projet :** React Quiz · **Auteur :** Marcel
-> **Version :** 1.1 (30/11/2026) — §6 aligné sur les réglages du dépôt `quizy-platform` · 1.0 (29/11/2026) · **Décisions :** D10 à D13, ADR-25 à ADR-29 du [DAT](../DAT.md)
+> **Version :** 1.2 (01/12/2026) — §4.4 : versions majeures npm ignorées par Dependabot · 1.1 (30/11/2026) — §6 aligné sur les réglages du dépôt `quizy-platform` · 1.0 (29/11/2026) · **Décisions :** D10 à D13, ADR-25 à ADR-29 du [DAT](../DAT.md)
 > **Documents liés :** [Guide CI/CD](GUIDE-CICD-SECURITE.md) · [SECURITY.md](../../SECURITY.md) · [Modèle de menaces](THREAT-MODEL.md)
 
 ---
@@ -197,7 +197,9 @@ Trivy contrôle les licences en CI (`--scanners license`, voir `trivy.yaml`).
 
 ### 4.4 Mises à jour
 
-- Dependabot ouvre chaque lundi une PR **groupée** pour les mises à jour mineures et correctives, une PR **par paquet** pour les majeures.
+- Dependabot ouvre chaque lundi une PR **groupée** pour les mises à jour mineures et correctives des paquets npm. Il **ignore les versions majeures** (`ignore` dans `.github/dependabot.yml`) : elles changent la stack décidée au [DAT §3](../DAT.md#3-stack-technique).
+- Une montée de version majeure (React, Vite, Vitest, ESLint…) passe par un **ticket dédié** : notes de migration lues, ADR dans le DAT, une PR par paquet ou par famille (ex. `vitest` et `@vitest/coverage-v8` ensemble), CI verte.
+- Les alertes de vulnérabilité restent affichées dans l'onglet **Security**, même pour une version majeure ignorée : si seule une version majeure corrige une CVE, on ouvre le ticket de migration dans les délais du guide CI/CD §5.
 - Une PR de sécurité Dependabot (alerte CVE) est traitée selon les délais du [guide CI/CD §5](GUIDE-CICD-SECURITE.md#5-délais-de-correction).
 - On ne fusionne jamais une mise à jour qui échoue en CI. On ne lance jamais `npm audit fix --force` sans relire les changements majeurs (voir ADR-10).
 
