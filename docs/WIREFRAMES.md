@@ -1,9 +1,9 @@
 # 🖼️ Wireframes — React Quiz
 
 > Maquettes fil de fer (basse fidélité) présentées en Markdown. Elles fixent la **disposition** et le **contenu** des écrans, pas le style graphique final (voir la [charte UX / UI](GUIDE-UTILISATION.md#7-charte-ux--ui-règles-dinterface)).
-> **Auteur :** Marcel · **Version :** 1.2 (30/11/2026) — note sur les écrans v2
+> **Auteur :** Marcel · **Version :** 1.3 (01/12/2026) — écrans 10 à 12 : page Examens, examen blanc, résultats d'examen · 1.2 (30/11/2026) — note sur les écrans v2
 
-> **v2 :** ces écrans sont ceux de l'interface v1, reprise en v2.0 ; l'écran 1 propose en plus la catégorie CEH. La page **Examens** (fiche d'examen, examens blancs) est maquettée avec la Pull Request qui l'ajoute. Les écrans de la phase 2 (ciblage par taxonomie, rappel actif avec saisie, bascule EN / FR, historique) le seront au début de cette phase ; le [guide d'utilisation §3.1](GUIDE-UTILISATION.md#31-ce-que-voit-lapprenant) en donne déjà un aperçu.
+> **v2 :** les écrans 1 à 9 sont ceux de l'interface v1, reprise en v2.0 ; l'écran 1 propose en plus la catégorie CEH. Les écrans 10 à 12 décrivent la page **Examens** (fiche d'examen, examens blancs, entraînement libre, historique). Les écrans de la phase 2 (ciblage par taxonomie, rappel actif avec saisie, bascule EN / FR, historique) le seront au début de cette phase ; le [guide d'utilisation §3.1](GUIDE-UTILISATION.md#31-ce-que-voit-lapprenant) en donne déjà un aperçu.
 
 **Légende :** `[ Bouton ]` action principale · `[ bouton ]` action secondaire · `( ) / (•)` choix unique · `[ ◯━ ]` interrupteur · `▓▓▓░░░` progression · `⏱` minuteur · `✅ ❌` retour visuel
 
@@ -18,6 +18,9 @@
 | 7 | Résultats | `#/resultats` | UC-05, UC-06, UC-07, UC-09, UC-10 |
 | 8 | Scores et import de résultats | `#/scores` | UC-08, UC-14 |
 | 9 | États particuliers | — | — |
+| 10 | Examens — fiches, examens blancs, entraînement, historique | `#/examens` | UC-31, UC-34 |
+| 11 | Examen blanc en cours | `#/examens` | UC-33 |
+| 12 | Résultats d'un examen blanc | `#/examens` | UC-33, UC-34 |
 
 ---
 
@@ -369,6 +372,173 @@
 
 ---
 
+## Écran 10 — Examens : fiches, examens blancs, entraînement, historique
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│  🧠 React Quiz           [ Accueil ] [ Examens ] [ Scores ] [ Guide ]  │
+├────────────────────────────────────────────────────────────────────────┤
+│  Prépare ton examen                                                    │
+│  Les examens blancs respectent le blueprint de l’examen réel, au même  │
+│  rythme. L’entraînement libre corrige chaque réponse, section par      │
+│  section.                                                              │
+│                                                                        │
+│  ┌──────────────────────────────────────────────────────────────────┐  │
+│  │ EC-Council · 312-50 · v13                                        │  │
+│  │ Examen Certified Ethical Hacker v13                              │  │
+│  │ Examen réel  Durée     Seuil   Allure                   Banque   │  │
+│  │ 125 questions 240 min  70 %    ≈ 1 min 55 s / question  95 q.    │  │
+│  │ Langue : EN · retour arrière autorisé · « À revoir » autorisé ·  │  │
+│  │ pauses interdites.                                               │  │
+│  │ ⚠️ La banque ne couvre pas entièrement 8 groupe(s) du blueprint : │  │
+│  │    un examen blanc complet sera réduit (RG-63).                  │  │
+│  └──────────────────────────────────────────────────────────────────┘  │
+│                                                                        │
+│  ── Examens blancs ───────────────────────────────────────────────────  │
+│  ┌──────────────────────────────────────────────────────────────────┐  │
+│  │ Examen blanc complet                                             │  │
+│  │ Strict · 95 questions · 182 min · correction à la fin            │  │
+│  │                          [ Lancer « Examen blanc complet » ]     │  │
+│  ├──────────────────────────────────────────────────────────────────┤  │
+│  │ Demi-examen par tranches                                         │  │
+│  │ Entraînement · 60 questions · 115 min · correction à la fin      │  │
+│  │                      [ Lancer « Demi-examen par tranches » ]     │  │
+│  └──────────────────────────────────────────────────────────────────┘  │
+│                                                                        │
+│  ── Entraînement libre · Examen EC-Council CEH 312-50 ───────────────  │
+│  Sections (20/20 · 95 questions)    [ tout sélectionner ] [ aucune ]   │
+│  [■ M01 Introduction au hacking éthique  n ] [■ M02 Footprinting…  n ]…│
+│  Nombre de questions :  ( ) 10  (•) 20  ( ) 40  ( ) Toutes             │
+│  [ commencer l’entraînement ]                                          │
+│  Correction et explication après chaque réponse, sans chrono.          │
+│                                                                        │
+│  ── Tes dernières sessions ──────────────────────────────────────────  │
+│  Demi-examen par tranches · 60 questions   01/12/2026 10:12   ✅ 73 %   │
+│  Entraînement · 20 questions               30/11/2026 18:40   ❌ 45 %   │
+│  Préparation CEH-V13 : Presque prêt · moyenne 68 %                     │
+│  Indication d’entraînement, sans valeur de prédiction officielle       │
+│  (RG-67).                                                              │
+│                                                  [ effacer l’historique ]│
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+**Comportements**
+- La fiche reprend l'examen réel décrit dans la taxonomie (RG-68) ; l'avertissement de couverture n'apparaît que si un groupe du blueprint manque de questions.
+- Le nombre de questions et la durée d'un examen blanc sont ceux de la taxonomie, réduits à la taille de la banque, durée au prorata (RG-62).
+- Les boutons de section sont des interrupteurs (`aria-pressed`) ; l'état est aussi donné en texte pour les lecteurs d'écran. « Commencer l'entraînement » est désactivé sans section : « Sélectionne au moins une section. »
+- L'entraînement libre n'est proposé que pour les œuvres qui ont des sections (CEH). Les banques v1 restent jouables depuis l'accueil.
+- Historique : 8 dernières sessions affichées, stockées sur ce navigateur uniquement (RG-45). L'indice de préparation suit RG-67 : *Données insuffisantes*, *Pas encore prêt*, *Presque prêt*, *Prêt*.
+
+---
+
+## Écran 11 — Examen blanc en cours
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│  🧠 React Quiz                                                          │
+├────────────────────────────────────────────────────────────────────────┤
+│  Examen blanc · strict · Examen blanc complet                          │
+│  12/95 répondues                      ⏱ 2:41:07          [ quitter ]   │
+│  ▓▓▓▓░░░░░░░░░░░░░░░░░░░░░░░░░░░░  Progression                        │
+│                                                                        │
+│  ┌──────────────────────────────────────────────────────────────────┐  │
+│  │ B3                                                               │  │
+│  │ Question 13 / 95 · FR (traduction indisponible)                  │  │
+│  │ Que fait l'option Nmap `-sS` ?                                   │  │
+│  │                                                                  │  │
+│  │  [ A ]  Scan TCP connect complet                                 │  │
+│  │  [ B ]  Scan SYN semi-ouvert : la poignée de main TCP n'est      │  │
+│  │         jamais terminée                           ◀ choisie       │  │
+│  │  [ C ]  Scan des ports UDP                                       │  │
+│  │  [ D ]  Ping ICMP sans scan de ports                             │  │
+│  │                                                                  │  │
+│  │  [ ] ? Je n’en savais rien (U)                                   │  │
+│  └──────────────────────────────────────────────────────────────────┘  │
+│                                                                        │
+│  [ ← précédente ]  [ ⚑ marquer à revoir ]  [ terminer ]  [ Suivante → ]│
+│                                                                        │
+│  Grille des questions                                                  │
+│  [1✓][2✓][3✓][4✓][5⚑][6✓]…[12✓][13 ][14 ][15 ] …              [95 ]    │
+│                                                                        │
+│  Clavier : A–D ou 1–4 pour choisir · U « Je n’en savais rien » ·       │
+│  F à revoir · Entrée pour valider ou avancer · ← → pour naviguer ·     │
+│  Échap pour quitter                                                    │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### Confirmation de fin
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│  83 question(s) sans réponse. 1 question(s) à revoir.                  │
+│  Terminer maintenant ?          [ continuer ]  [ Terminer et voir le   │
+│                                                  résultat ]            │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+### Correction immédiate (entraînement libre ou examen blanc en correction immédiate)
+
+```
+│  [ A ]  Scan TCP connect complet                  ❌ ta réponse         │
+│  [ B ]  Scan SYN semi-ouvert : la poignée de main TCP n'est   ✅        │
+│         jamais terminée                                                │
+│  ❌ Incorrect. La bonne réponse est : Scan SYN semi-ouvert…            │
+│     💡 (explication de la question)                                    │
+│                                                  [ Suivante → ]        │
+```
+
+**Comportements**
+- L'en-tête et le pied de page sont masqués pendant la session ; « Quitter » (ou Échap) demande une confirmation : « Quitter l'examen blanc ? Tes réponses ne seront pas enregistrées… » (écran 6).
+- Le chrono global (`role="timer"`) est recalculé depuis l'heure réelle ; il passe en orange sous 5 minutes. À zéro, l'examen se termine seul (« ⏱ temps écoulé » dans le résultat).
+- Les boutons « ← précédente », « ⚑ marquer à revoir » et le raccourci F n'existent que si l'examen les autorise (RG-64) ; « À revoir » est masqué en correction immédiate.
+- En correction immédiate, la réponse se valide en deux temps : choisir, puis « Valider » (ou Entrée) ; la correction s'annonce dans une zone `aria-live`.
+- Grille : chaque case donne son état en texte (`Question 5, répondue, à revoir`) ; les cases non atteignables sont désactivées quand le retour arrière est interdit.
+- La question s'affiche dans la langue de l'examen ; si la traduction manque, la langue de repli est indiquée « (traduction indisponible) » (RG-34).
+
+---
+
+## Écran 12 — Résultats d'un examen blanc
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│  🧠 React Quiz           [ Accueil ] [ Examens ] [ Scores ] [ Guide ]  │
+├────────────────────────────────────────────────────────────────────────┤
+│               Demi-examen par tranches · ⏱ temps écoulé                 │
+│                                 73 %                                   │
+│                🎉 RÉUSSI   ·   seuil de réussite : 70 %                │
+│        44 bonne(s) réponse(s) sur 60. À retravailler : B2, B7.         │
+│                                                                        │
+│  ── Matrice de maîtrise ─────────────────────────────────────────────  │
+│   ✅ Maîtrisé  38   🍀 Réussi par chance  6   🔀 Confusion  9   🕳️ Lacune 7 │
+│                                                                        │
+│  ── Par groupe du blueprint ─────────────────────────────────────────  │
+│   B1   ✅ 3/4 · 75 %     ▓▓▓▓▓▓▓▓░░░                                    │
+│   B2   ❌ 8/13 · 62 %    ▓▓▓▓▓▓░░░░░                                    │
+│   …                                                                    │
+│                                                                        │
+│  [ Retour aux examens ]  [ réviser mes erreurs et incertitudes (22) ]  │
+│  [■] Erreurs et « Je n’en savais rien » seulement                      │
+│                                                                        │
+│  ── Correction ──────────────────────────────────────────────────────  │
+│   B3 · 🔀 Confusion                                                     │
+│   Que fait l'option Nmap `-sS` ?                                       │
+│     Ta réponse : Scan TCP connect complet                              │
+│     Bonne réponse : Scan SYN semi-ouvert : la poignée de main TCP      │
+│     n'est jamais terminée                                              │
+│     💡 (explication de la question)                                    │
+│   …                                                                    │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+**Comportements**
+- Verdict par rapport au seuil de l'examen (70 % pour le CEH), avec icône et texte en plus de la couleur.
+- Matrice de maîtrise : juste et sûr = *Maîtrisé* ; juste avec « Je n'en savais rien » = *Réussi par chance* ; faux = *Confusion* ; sans réponse ou faux avec « Je n'en savais rien » = *Lacune*.
+- Les groupes sous le seuil sont listés dans le résumé (« À retravailler ») ; pour un entraînement libre, le titre devient « Par section ».
+- « Réviser mes erreurs et incertitudes » lance un entraînement en correction immédiate sur les seules questions fausses ou marquées « Je n'en savais rien ».
+- Si la banque ne couvre pas le blueprint : « ⚠️ Banque incomplète pour ce blueprint : examen réduit à N questions. »
+
+---
+
 ## Correspondance écrans ↔ composants
 
 | Écran | Page React | Composants principaux | Développeur |
@@ -380,3 +550,6 @@
 | 7 Résultats | `ResultPage` | `Verdict`, `ScoreSummary`, `Timeline`, `SegmentStats`, `ExportButtons`, `HighScoreForm`, `AnswerReview` | Marcel |
 | 8 Scores | `HighScoresPage` | `CategoryTabs`, `ScoreTable`, `ResultImport` | Marcel |
 | 9 États | — | `Loader`, `ErrorMessage`, `EmptyState` | Marcel |
+| 10 Examens | `ExamsPage` | `ExamOverview` (`ExamCard`, liste des examens blancs, formulaire d'entraînement, historique) | Marcel |
+| 11 Examen blanc | `ExamsPage` | `ExamSession`, `AnswerButton`, `ProgressBar`, `ConfirmModal`, hook `useExamSession` | Marcel |
+| 12 Résultats d'examen | `ExamsPage` | `ExamResults`, `Verdict`, `ProgressBar` | Marcel |

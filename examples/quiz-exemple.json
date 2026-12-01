@@ -1,0 +1,52 @@
+{
+  "format": "react-quiz/questions",
+  "version": 1,
+  "title": "Révision JavaScript — Chapitre 3",
+  "passThreshold": 60,
+  "createdAt": "2026-11-27T09:00:00.000Z",
+  "questions": [
+    {
+      "id": "chap3-01",
+      "category": "javascript",
+      "difficulty": "facile",
+      "question": "Quel mot-clé déclare une constante ?",
+      "options": ["var", "let", "const", "static"],
+      "correctIndex": 2,
+      "explanation": "const déclare une référence qui ne peut pas être réaffectée."
+    },
+    {
+      "category": "javascript",
+      "difficulty": "moyen",
+      "question": "Que renvoie typeof null ?",
+      "options": ["\"null\"", "\"object\"", "\"undefined\"", "\"number\""],
+      "correctIndex": 1
+    },
+    {
+      "id": "chap3-03",
+      "category": "javascript",
+      "difficulty": "moyen",
+      "question": "Que renvoie [1, 2, 3].indexOf(4) ?",
+      "options": ["0", "undefined", "-1", "null"],
+      "correctIndex": 2,
+      "explanation": "indexOf() renvoie -1 quand l'élément est absent."
+    },
+    {
+      "id": "chap3-04",
+      "category": "javascript",
+      "difficulty": "difficile",
+      "question": "Que renvoie Array.from({ length: 3 }, (_, i) => i * 2) ?",
+      "options": ["[0, 2, 4]", "[2, 4, 6]", "[0, 1, 2]", "[undefined, undefined, undefined]"],
+      "correctIndex": 0,
+      "explanation": "La fonction reçoit l'index i de 0 à 2 et renvoie i * 2."
+    },
+    {
+      "id": "chap3-05",
+      "category": "javascript",
+      "difficulty": "facile",
+      "question": "Quelle méthode retire le dernier élément d'un tableau ?",
+      "options": ["shift()", "pop()", "splice()", "slice()"],
+      "correctIndex": 1,
+      "explanation": "pop() retire le dernier élément et le renvoie."
+    }
+  ]
+}

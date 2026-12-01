@@ -49,12 +49,12 @@ Détails : [cahier des charges](docs/CAHIER-DES-CHARGES.md) · [guide d'utilisat
 | Règles métier partagées web + CLI | Tirage pondéré et reproductible des examens blancs, prorata, modes strict / entraînement, matrice de maîtrise, indice de préparation, langue et repli | `src/domain/` |
 | Formats | Validation du format v2 (questions, taxonomie, examens, examens blancs), conversion v1, CSV v2 protégé contre l'injection de formule | `src/formats/` |
 | CLI Quizy | `validate`, `taxonomy show`, `exam list/show/blueprint show`, `simu-exam list/show/run/report` ; résultats JSON v2 | `cli/` |
-| Application web | Fiche d'examen, examens blancs (chrono global, navigation, « À revoir »), entraînement libre par sections, validation en deux temps, « Je n'en savais rien », matrice de maîtrise, historique local, indice de préparation | `src/` |
-| Banque | CEH 312-50 : 95 questions, 20 sections, examen `CEH-V13`, 2 examens blancs | `public/banks/` |
-| Tests | 120 tests Vitest, couverture ≥ 90 % sur `domain/` et `formats/` | `tests/` |
+| Application web | Interface de la v1 (Tailwind, palette Nextmux, thème clair / sombre) : quiz par catégorie (dont CEH), 6 réglages, 2 présentations, 2 corrections, tranches et pauses, import / export JSON et CSV, meilleurs scores, guide. Page **Examens** : fiche d'examen, examens blancs (chrono global, grille, « À revoir »), entraînement libre par sections, validation en deux temps, « Je n'en savais rien », matrice de maîtrise, historique local, indice de préparation | `src/` |
+| Banques | 120 questions de la v1 converties (JavaScript, React, HTML et CSS, Culture générale : 4 × 3 difficultés × 10) ; CEH 312-50 : 95 questions, 20 sections, examen `CEH-V13`, 2 examens blancs | `public/banks/` |
+| Tests | 273 tests Vitest (domaine, formats, CLI, services, pages, parcours complets), couverture ≈ 96 % (≥ 90 % sur `domain/` et `formats/`) | `tests/` |
 | Sécurité et infrastructure | Pipeline CI/CD (SAST, SCA, secrets, IaC, DAST, SBOM), Docker, Compose, OpenTofu | `.github/`, `infra/` |
 
-**À venir** (décrit dans la documentation, pas encore codé) : commandes Quizy de création (`domain`, `course`, `work`, `section`, `keywords`, `exam create`, `simu-exam create`, `import`, `export`, `run`, `results`), import / export de fichiers dans le web, rappel actif, bascule EN / FR dans le web, tranches et pauses dans le web (déjà dans la CLI), Tailwind et charte Nextmux, plateforme (phase 3).
+**À venir** (décrit dans la documentation, pas encore codé) : commandes Quizy de création (`domain`, `course`, `work`, `section`, `keywords`, `exam create`, `simu-exam create`, `import`, `export`, `run`, `results`), rappel actif avec saisie, bascule EN / FR dans le web, tranches et pauses dans les examens blancs du web (déjà dans la CLI), ciblage par taxonomie et mots-clés sur l'accueil, unification des imports v1 et v2, plateforme (phase 3).
 
 ---
 

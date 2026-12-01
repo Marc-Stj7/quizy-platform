@@ -1,0 +1,617 @@
+{
+  "format": "react-quiz/questions",
+  "schema_version": "2.0",
+  "exported_at": "2026-11-30T12:00:00.000Z",
+  "title_en": "JavaScript — basics",
+  "title_fr": "JavaScript — les bases",
+  "language_primary": "fr",
+  "language_secondary": null,
+  "pass_threshold_percent": 50,
+  "taxonomy": {
+    "domain_code": "DEV",
+    "course_code": "JAVASCRIPT",
+    "work_code": "JAVASCRIPT-BASES"
+  },
+  "questions": [
+    {
+      "id": "js-001",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel mot-clé déclare une constante ?",
+      "options_en": null,
+      "options_fr": [
+        "var",
+        "let",
+        "const",
+        "static"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "const déclare une référence qui ne peut pas être réaffectée."
+    },
+    {
+      "id": "js-002",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle méthode ajoute un élément à la fin d'un tableau ?",
+      "options_en": null,
+      "options_fr": [
+        "push()",
+        "pop()",
+        "shift()",
+        "unshift()"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "push() ajoute un ou plusieurs éléments à la fin du tableau et renvoie sa nouvelle longueur."
+    },
+    {
+      "id": "js-003",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel opérateur compare à la fois la valeur et le type ?",
+      "options_en": null,
+      "options_fr": [
+        "==",
+        "===",
+        "=",
+        "=>"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "L'égalité stricte === ne fait aucune conversion de type."
+    },
+    {
+      "id": "js-004",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que renvoie typeof \"bonjour\" ?",
+      "options_en": null,
+      "options_fr": [
+        "\"string\"",
+        "\"text\"",
+        "\"object\"",
+        "\"char\""
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Une chaîne de caractères est de type \"string\"."
+    },
+    {
+      "id": "js-005",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle instruction affiche un message dans la console du navigateur ?",
+      "options_en": null,
+      "options_fr": [
+        "print()",
+        "echo()",
+        "document.log()",
+        "console.log()"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "console.log() écrit dans la console des outils de développement."
+    },
+    {
+      "id": "js-006",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment écrire un commentaire sur une seule ligne en JavaScript ?",
+      "options_en": null,
+      "options_fr": [
+        "<!-- commentaire -->",
+        "# commentaire",
+        "// commentaire",
+        "-- commentaire"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "// commente la fin de la ligne ; /* … */ sert aux commentaires sur plusieurs lignes."
+    },
+    {
+      "id": "js-007",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que vaut 2 + \"2\" en JavaScript ?",
+      "options_en": null,
+      "options_fr": [
+        "4",
+        "\"22\"",
+        "NaN",
+        "Une erreur"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Avec une chaîne, + concatène : le nombre 2 est converti en texte."
+    },
+    {
+      "id": "js-008",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel mot-clé permet de déclarer une fonction ?",
+      "options_en": null,
+      "options_fr": [
+        "function",
+        "func",
+        "def",
+        "fn"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "function déclare une fonction ; def et fn appartiennent à d’autres langages."
+    },
+    {
+      "id": "js-009",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle propriété donne le nombre d'éléments d'un tableau ?",
+      "options_en": null,
+      "options_fr": [
+        "size",
+        "length",
+        "count",
+        "total"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "length vaut le nombre d’éléments du tableau."
+    },
+    {
+      "id": "js-010",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle valeur représente l'absence volontaire de valeur ?",
+      "options_en": null,
+      "options_fr": [
+        "undefined",
+        "NaN",
+        "null",
+        "0"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "null est affecté volontairement ; undefined indique une valeur jamais définie."
+    },
+    {
+      "id": "js-011",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que renvoie typeof null ?",
+      "options_en": null,
+      "options_fr": [
+        "\"null\"",
+        "\"object\"",
+        "\"undefined\"",
+        "\"number\""
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Comportement historique du langage, conservé pour la compatibilité."
+    },
+    {
+      "id": "js-012",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle méthode crée un nouveau tableau avec les éléments qui passent un test ?",
+      "options_en": null,
+      "options_fr": [
+        "map()",
+        "reduce()",
+        "forEach()",
+        "filter()"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "filter() garde les éléments pour lesquels la fonction renvoie true."
+    },
+    {
+      "id": "js-013",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que renvoie [1, 2, 3].map(x => x * 2) ?",
+      "options_en": null,
+      "options_fr": [
+        "[2, 4, 6]",
+        "[1, 2, 3]",
+        "12",
+        "[1, 4, 9]"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "map() applique la fonction à chaque élément et renvoie un nouveau tableau."
+    },
+    {
+      "id": "js-014",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la principale différence entre let et var ?",
+      "options_en": null,
+      "options_fr": [
+        "var est plus rapide",
+        "let ne peut pas être réaffecté",
+        "let a une portée de bloc",
+        "Il n’y a aucune différence"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "let est limité au bloc { } ; var est limité à la fonction."
+    },
+    {
+      "id": "js-015",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que vaut 0.1 + 0.2 === 0.3 ?",
+      "options_en": null,
+      "options_fr": [
+        "true",
+        "false",
+        "undefined",
+        "Une erreur"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "0.1 + 0.2 vaut 0.30000000000000004 à cause de la représentation binaire des nombres."
+    },
+    {
+      "id": "js-016",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle méthode transforme un objet JavaScript en texte JSON ?",
+      "options_en": null,
+      "options_fr": [
+        "JSON.parse()",
+        "JSON.toText()",
+        "Object.toJSON()",
+        "JSON.stringify()"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "JSON.stringify() sérialise ; JSON.parse() fait l’inverse."
+    },
+    {
+      "id": "js-017",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que renvoie \"5\" * \"2\" ?",
+      "options_en": null,
+      "options_fr": [
+        "10",
+        "\"52\"",
+        "NaN",
+        "\"10\""
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "L'opérateur * convertit les chaînes en nombres."
+    },
+    {
+      "id": "js-018",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel mot-clé suspend une fonction async jusqu'à ce qu'une promesse soit résolue ?",
+      "options_en": null,
+      "options_fr": [
+        "yield",
+        "await",
+        "then",
+        "defer"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "await attend le résultat de la promesse sans bloquer le reste de la page."
+    },
+    {
+      "id": "js-019",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que renvoie Boolean(\"\") ?",
+      "options_en": null,
+      "options_fr": [
+        "\"\"",
+        "undefined",
+        "true",
+        "false"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "La chaîne vide fait partie des valeurs « falsy », comme 0, null, undefined et NaN."
+    },
+    {
+      "id": "js-020",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle méthode de tableau renvoie le premier élément qui vérifie une condition ?",
+      "options_en": null,
+      "options_fr": [
+        "find()",
+        "filter()",
+        "some()",
+        "indexOf()"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "find() renvoie l’élément trouvé, ou undefined s’il n’y en a pas."
+    },
+    {
+      "id": "js-021",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que renvoie [] + [] ?",
+      "options_en": null,
+      "options_fr": [
+        "Une chaîne vide \"\"",
+        "Un tableau vide []",
+        "0",
+        "undefined"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Chaque tableau vide est converti en chaîne vide, puis les deux chaînes sont concaténées."
+    },
+    {
+      "id": "js-022",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans quel ordre s'affichent les lettres ? console.log('A'); setTimeout(() => console.log('B'), 0); Promise.resolve().then(() => console.log('C'));",
+      "options_en": null,
+      "options_fr": [
+        "A B C",
+        "A C B",
+        "C A B",
+        "B A C"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Les promesses (micro-tâches) passent avant les minuteurs (macro-tâches)."
+    },
+    {
+      "id": "js-023",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que vaut NaN === NaN ?",
+      "options_en": null,
+      "options_fr": [
+        "true",
+        "NaN",
+        "false",
+        "undefined"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "NaN n’est égal à rien, pas même à lui-même : on utilise Number.isNaN()."
+    },
+    {
+      "id": "js-024",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Qu'est-ce qu'une fermeture (closure) ?",
+      "options_en": null,
+      "options_fr": [
+        "Une fonction qui garde l’accès aux variables de la portée où elle a été créée",
+        "Une fonction sans paramètre",
+        "Un objet figé par Object.freeze()",
+        "Une boucle qui s’arrête toute seule"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Une fonction interne « se souvient » des variables de la fonction qui l’a créée."
+    },
+    {
+      "id": "js-025",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que renvoie typeof function () {} ?",
+      "options_en": null,
+      "options_fr": [
+        "\"object\"",
+        "\"function\"",
+        "\"undefined\"",
+        "\"method\""
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Les fonctions sont des objets, mais typeof renvoie \"function\"."
+    },
+    {
+      "id": "js-026",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la valeur de this dans une fonction fléchée ?",
+      "options_en": null,
+      "options_fr": [
+        "Toujours l’objet window",
+        "Toujours undefined",
+        "L’objet qui appelle la fonction",
+        "Celle de la portée englobante"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Une fonction fléchée n’a pas son propre this : elle reprend celui de son contexte."
+    },
+    {
+      "id": "js-027",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que renvoie [10, 1, 2].sort() ?",
+      "options_en": null,
+      "options_fr": [
+        "[1, 2, 10]",
+        "[10, 2, 1]",
+        "[1, 10, 2]",
+        "[2, 1, 10]"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Sans fonction de comparaison, sort() compare les éléments comme des chaînes."
+    },
+    {
+      "id": "js-028",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que vaut l'expression \"b\" + \"a\" + +\"a\" + \"a\" ?",
+      "options_en": null,
+      "options_fr": [
+        "\"baaa\"",
+        "\"baNaNa\"",
+        "\"ba0a\"",
+        "Une erreur de syntaxe"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "+\"a\" convertit \"a\" en nombre : NaN, qui devient le texte \"NaN\"."
+    },
+    {
+      "id": "js-029",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle déclaration est remontée (hoisting) avec sa valeur, utilisable avant sa ligne ?",
+      "options_en": null,
+      "options_fr": [
+        "Une variable let",
+        "Une constante const",
+        "Une déclaration function f() {}",
+        "Une fonction fléchée affectée à const"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Les déclarations de fonction sont remontées entières ; let et const sont en « zone morte temporelle »."
+    },
+    {
+      "id": "js-030",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que renvoie Promise.all() si l'une des promesses est rejetée ?",
+      "options_en": null,
+      "options_fr": [
+        "Un tableau des seuls résultats réussis",
+        "Une promesse rejetée avec la première erreur",
+        "undefined",
+        "Une promesse qui ne se termine jamais"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Promise.all() échoue dès le premier rejet ; Promise.allSettled() attend tous les résultats."
+    }
+  ]
+}
