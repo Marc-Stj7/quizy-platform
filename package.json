@@ -1,6 +1,6 @@
 {
   "name": "quizy-platform",
-  "version": "2.0.0-alpha.1",
+  "version": "2.0.0",
   "private": true,
   "description": "React Quiz / Quizy — plateforme et CLI de quiz et d'examens blancs (projet académique).",
   "type": "module",
