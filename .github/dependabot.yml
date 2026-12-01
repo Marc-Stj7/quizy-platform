@@ -14,6 +14,11 @@ updates:
     groups:
       npm-mineures-correctives:
         update-types: [minor, patch]
+    # Une version majeure change la stack du DAT §3 : elle passe par un ticket et une ADR,
+    # pas par une PR automatique (MISE-EN-PLACE-OUTILS §4.4). Les alertes CVE restent visibles.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
 
   # Met aussi à jour les empreintes SHA des actions épinglées (guide §4.1).
   - package-ecosystem: github-actions
