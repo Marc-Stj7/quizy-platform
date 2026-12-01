@@ -1,6 +1,6 @@
 # 🩹 Fiches de remédiation (playbooks)
 
-> **Responsables :** Mickael (front : PB-02, PB-06, PB-09, PB-10) · Marcel (PB-01, PB-03, PB-04, PB-05, PB-07, PB-08) · relecture croisée
+> **Responsable :** Marcel (toutes les fiches, projet personnel)
 > **Version :** 1.0 (29/11/2026)
 
 Une fiche = **une vulnérabilité fréquente**, sur une page : comment on la repère, le code vulnérable, le code corrigé, comment le tester. Les exemples sont dans **notre** stack : React, Node.js, Fastify, PostgreSQL, Quizy, Azure.

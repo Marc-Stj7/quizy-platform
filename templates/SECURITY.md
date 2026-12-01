@@ -1,5 +1,5 @@
 <!--
-  Modèle générique de SECURITY.md pour les autres dépôts de l'équipe.
+  Modèle générique de SECURITY.md pour les autres dépôts du même auteur.
   1. Copier ce fichier à la RACINE du dépôt (GitHub l'affiche alors dans l'onglet Security).
   2. Remplacer chaque <…> ; supprimer ce commentaire.
   3. Activer : Settings → Code security → Private vulnerability reporting.

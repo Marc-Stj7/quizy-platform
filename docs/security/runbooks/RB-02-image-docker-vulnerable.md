@@ -1,7 +1,7 @@
 # 🚨 RB-02 — Image Docker vulnérable
 
 > **Gravité par défaut :** Haute (Critique si la faille est activement exploitée ou touche un composant exposé) · **Première action sous :** 24 h
-> **Responsable d'incident :** Marcel · **Suppléant :** Mickael · **Dernière revue :** 29/11/2026
+> **Responsable d'incident :** Marcel · **Dernière revue :** 29/11/2026
 
 ## Déclencheurs
 - Job `image` de `ci.yml` ou `trivy-main` de `security-scheduled.yml` en échec (vulnérabilité haute ou critique).

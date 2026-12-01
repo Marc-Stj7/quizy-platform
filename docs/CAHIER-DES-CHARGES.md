@@ -2,7 +2,7 @@
 
 > **Nom formel :** Cahier des charges fonctionnel et technique (CDC) consolidé
 > **Projet :** React Quiz — plateforme et CLI de création, simulation et suivi de quiz
-> **Auteurs :** Mickael & Marcel · **Version :** 2.1 (29/11/2026)
+> **Auteur :** Marcel · **Version :** 2.1 (29/11/2026)
 > **Statut :** Validé (décisions D1 à D7 acceptées le 29/11/2026, §8)
 > **Documents détaillés :** [DAF](DAF.md) · [DAT](DAT.md) · [Formats](FORMATS-IMPORT-EXPORT.md) · [CLI Quizy](CLI.md) · [Guide](GUIDE-UTILISATION.md) · [Sécurité](../SECURITY.md) · [Documentation sécurité](security/README.md) · [Migration Spring Boot](MIGRATION-SPRING-BOOT.md)
 
@@ -86,7 +86,7 @@ Principe directeur : **chaque fonctionnalité doit servir l'apprentissage**. Le 
 | Domaine | Exigence |
 |---------|----------|
 | Confidentialité | Phases 1-2 : aucune donnée ne quitte l'appareil (fichiers lus localement, historique dans le navigateur). Phase 3 : données personnelles minimisées, hébergement maîtrisé, conformité au RGPD ou à la loi de protection des données applicable. |
-| Sécurité | Démarche DevSecOps du [SECURITY.md](../SECURITY.md) : analyse de risques, `npm audit`, Gitleaks, CodeQL, relecture croisée. |
+| Sécurité | Démarche DevSecOps du [SECURITY.md](../SECURITY.md) : analyse de risques, `npm audit`, Gitleaks, CodeQL, auto-relecture à froid des PR. |
 | Accessibilité | WCAG 2.1 AA, utilisable entièrement au clavier, couleurs jamais seules porteuses de sens. |
 | Performance | Lighthouse ≥ 90, bundle < 250 Ko gzip (hors banques, chargées à la demande). |
 | Portabilité | Web : Chrome, Firefox, Edge, Safari (2 dernières versions), 360 à 1920 px. CLI : Node.js 24 LTS (22 minimum) sur Windows, macOS, Linux. |
@@ -100,7 +100,6 @@ Principe directeur : **chaque fonctionnalité doit servir l'apprentissage**. Le 
 | **1 — Noyau & CLI** | Taxonomie, mots-clés, format v2 bilingue, validation, **Quizy** (structure, examens, examens blancs, import, export, `run`), banques versionnées, chaîne de sécurité CI/CD | v2.0 | Phase 1 |
 | **2 — Web v2** | Page « Examens » et examens blancs dans le web, ciblage par taxonomie, rappel actif avec saisie, « Je n'en savais rien », marque « À revoir », chrono global, bascule EN / FR, badges vocabulaire, matrice de maîtrise, historique, exports filtrés et Markdown / PDF | v2.x | Phase 2 |
 | **3 — Plateforme** | API, base PostgreSQL, comptes, rôles, organisations, classes et groupes, quiz programmés, liens d'accès, demandes de détail des erreurs, tableaux de bord | v3.x | Phase 3 |
-
 | **4 — Spring Boot** (après le projet) | Réécriture éventuelle de l'API en Java (LTS du moment, 21 ou 25) + Spring Boot (version stable du moment), sans changer le front, les formats ni la base | v4.x | — |
 
 Chaque phase se termine par une release taguée qui respecte les critères de [SECURITY.md §9](../SECURITY.md#9-critères-de-sécurité-pour-une-release).
@@ -137,7 +136,7 @@ Les documents fusionnés se contredisaient sur plusieurs points. Voici les choix
 
 ## 8. Décisions validées
 
-Validées par l'équipe le 29/11/2026.
+Validées par l'auteur le 29/11/2026.
 
 | # | Décision | Statut |
 |---|----------|--------|
@@ -153,4 +152,4 @@ Validées par l'équipe le 29/11/2026.
 | D10 | Dépôt **public** (CodeQL et onglet Security gratuits), Gitleaks lancé en binaire | ✅ Validée |
 | D11 | Infrastructure de référence : **Docker Compose** ; cible cloud documentée : **Azure** (OpenTofu) | ✅ Validée |
 | D12 | Documentation de sécurité **et** fichiers de configuration prêts à l'emploi | ✅ Validée |
-| D13 | Répartition : Marcel (outils, SBOM, CI/CD, runbooks, Architecture as Code), Mickael (modèle de menaces, fiches de remédiation front) ; relecture croisée | ✅ Validée |
+| D13 | Dossier de sécurité réalisé par Marcel (projet personnel) : outils, SBOM, CI/CD, modèle de menaces, runbooks, playbooks, Architecture as Code ; auto-relecture à froid | ✅ Validée |
