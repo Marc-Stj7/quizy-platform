@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+*.gz binary
+# Scripts shell : toujours LF, même cloné sous Windows (sinon « bad interpreter »)
+*.sh text eol=lf
+.githooks/* text eol=lf

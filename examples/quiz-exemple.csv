@@ -1,0 +1,7 @@
+categorie;difficulte;question;option_a;option_b;option_c;option_d;bonne_reponse;explication
+javascript;facile;Quel mot-clé déclare une constante ?;var;let;const;static;C;const empêche la réaffectation.
+javascript;moyen;Que renvoie typeof null ?;"""null""";"""object""";"""undefined""";"""number""";B;Comportement historique du langage.
+culture;facile;Quelle est la capitale du Sénégal ?;Dakar;Thiès;Saint-Louis;Ziguinchor;A;
+culture;moyen;Quel est le plus long fleuve d'Afrique ?;Le Congo;Le Niger;Le Nil;Le Zambèze;C;Le Nil mesure environ 6 650 km.
+html-css;moyen;"Quel sélecteur cible les éléments de classe « carte » ; lequel est correct ?";#carte;.carte;carte;*carte;B;"Le point cible une classe ; le dièse cible un id."
+html-css;difficile;Quel rapport de contraste minimal demande le WCAG AA pour un texte normal ?;3 : 1;4,5 : 1;7 : 1;2 : 1;B;

@@ -1,23 +1,32 @@
 # SCA continue : mises à jour hebdomadaires groupées, alertes de sécurité traitées à part.
 # Politique : docs/security/MISE-EN-PLACE-OUTILS.md §4.4
+# Les PR de MISES À JOUR DE SÉCURITÉ suivent la branche par défaut du dépôt et ignorent target-branch :
+# d'où la branche par défaut « develop » (docs/settings_devsecops.md §2.1).
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly, day: monday, time: '06:00' }
+    target-branch: develop        # toutes les PR visent develop (CONTRIBUTING §2)
     open-pull-requests-limit: 10
     labels: [dependencies]
     commit-message: { prefix: 'chore(deps)' }
     groups:
       npm-mineures-correctives:
         update-types: [minor, patch]
+    # Une version majeure change la stack du DAT §3 : elle passe par un ticket et une ADR,
+    # pas par une PR automatique (MISE-EN-PLACE-OUTILS §4.4). Les alertes CVE restent visibles.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
 
   # Met aussi à jour les empreintes SHA des actions épinglées (guide §4.1).
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly, day: monday, time: '06:00' }
+    target-branch: develop
     labels: [dependencies, ci]
-    commit-message: { prefix: 'chore(ci)' }
+    commit-message: { prefix: 'ci' }
     groups:
       actions:
         patterns: ['*']
@@ -25,6 +34,7 @@ updates:
   - package-ecosystem: docker
     directory: /infra/docker
     schedule: { interval: weekly, day: monday, time: '06:00' }
+    target-branch: develop
     labels: [dependencies, docker]
     commit-message: { prefix: 'chore(docker)' }
 

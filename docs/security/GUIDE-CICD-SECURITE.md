@@ -1,7 +1,7 @@
 # 🛡️ Guide de sécurisation du pipeline CI/CD
 
-> **Projet :** React Quiz · **Responsable :** Marcel · **Relecteur :** Mickael
-> **Version :** 1.0 (29/11/2026)
+> **Projet :** React Quiz · **Auteur :** Marcel
+> **Version :** 1.1 (30/11/2026) — actions épinglées par empreinte (§4.1), incident `trivy-action` · 1.0 (29/11/2026)
 > **Fichiers concernés :** [`ci.yml`](../../.github/workflows/ci.yml) · [`codeql.yml`](../../.github/workflows/codeql.yml) · [`security-scheduled.yml`](../../.github/workflows/security-scheduled.yml) · [`dependabot.yml`](../../.github/dependabot.yml) · [`.semgrep/`](../../.semgrep/) · [`.zap/rules.tsv`](../../.zap/rules.tsv) · [`trivy.yaml`](../../trivy.yaml) · [`.gitleaks.toml`](../../.gitleaks.toml)
 
 Ce guide explique **où** chaque test de sécurité s'exécute dans le cycle de livraison, **quand** il bloque, **comment lire** son rapport et **que faire** d'une alerte. Les outils sont présentés dans [MISE-EN-PLACE-OUTILS.md](MISE-EN-PLACE-OUTILS.md).
@@ -92,11 +92,11 @@ Le pipeline a accès au code, aux secrets et au déploiement : c'est une cible. 
 | H3 | **Pas de `pull_request_target`** avec extraction du code de la PR | Aucun workflow ne l'utilise |
 | H4 | **Pas d'injection de script** : jamais de `${{ github.event.* }}` directement dans `run:` ; passer par une variable d'environnement | Voir l'exemple ci-dessous |
 | H5 | **Installation reproductible** : `npm ci` (jamais `npm install`) ; cache npm indexé sur le lockfile | `setup-node` avec `cache: npm` |
-| H6 | **Secrets dans des environnements** protégés (`github-pages`, phase 3 : `production`) avec relecteur requis | Réglages GitHub |
+| H6 | **Secrets dans des environnements** protégés (`github-pages`, phase 3 : `production`) avec approbation manuelle du déploiement | Réglages GitHub |
 | H7 | **OIDC plutôt que des secrets longs** pour le cloud (phase 3) : identité fédérée Azure, aucune clé stockée dans GitHub | Playbook [PB-03](playbooks/PB-03-mauvaise-configuration-iam.md) |
 | H8 | **Binaires téléchargés vérifiés** par somme de contrôle (Gitleaks) | Job `secrets` |
 | H9 | **Exécutions concurrentes annulées** (`concurrency`) | `ci.yml` |
-| H10 | **CODEOWNERS** sur `.github/`, `infra/` et `docs/security/` : toute modification du pipeline est relue | `.github/CODEOWNERS` |
+| H10 | Toute modification de `.github/`, `infra/` ou `docs/security/` passe par une PR relue à froid, avec la [liste de relecture d'infrastructure](architecture/ARCHITECTURE-AS-CODE.md#9-liste-de-relecture-dune-pr-dinfrastructure) (projet personnel : pas de `CODEOWNERS`) | [CONTRIBUTING §5](../../CONTRIBUTING.md) |
 | H11 | **Artefacts à durée limitée** (90 jours), sans secret | `retention-days` |
 | H12 | **Scorecard** chaque semaine pour vérifier H1, H2, H6, H10 | `security-scheduled.yml` |
 
@@ -112,13 +112,22 @@ Le pipeline a accès au code, aux secrets et au déploiement : c'est une cible. 
 
 ### 4.1 Épingler les actions par SHA
 
-Les workflows fournis référencent les actions par **version** (`actions/checkout@v4`), car les empreintes doivent être relevées sur GitHub au moment de la mise en place. À faire une fois :
+Toutes les actions des workflows sont épinglées par empreinte, avec la version en commentaire :
 
-1. Pour chaque action, ouvrir la page de la version sur GitHub (Releases) et copier l'empreinte complète du commit (40 caractères).
-2. Remplacer `uses: actions/checkout@v4` par `uses: actions/checkout@<sha40> # v4.x.y`.
+```yaml
+- uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+```
+
+Pour ajouter ou changer une action à la main :
+
+1. Relever l'empreinte du commit visé par le tag (40 caractères) : `git ls-remote --tags https://github.com/<propriétaire>/<action>`. Pour un tag annoté, prendre la ligne qui finit par `^{}` (le commit, pas l'objet tag).
+2. Écrire `uses: <propriétaire>/<action>@<sha40> # vX.Y.Z`, avec la version **exacte** en commentaire.
 3. Garder le commentaire de version : Dependabot (`package-ecosystem: github-actions`) met alors à jour **l'empreinte et le commentaire** ensemble.
+4. Avant d'accepter une mise à jour, lire les notes de version et l'avis de sécurité éventuel de l'action.
 
 Un outil comme `pinact` ou la page « Secure workflow » de StepSecurity peut automatiser l'étape 2 ; relire le résultat avant de committer.
+
+> **Pourquoi c'est obligatoire : l'incident `trivy-action` (mars 2026).** Un attaquant a réécrit presque tous les tags de `aquasecurity/trivy-action` (0.0.1 à 0.34.2) pour les faire pointer vers un code qui volait les secrets des pipelines ([GHSA-69fq-xp46-6x23](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)). Seule la **v0.35.0** (commit `57a97c7`) est restée saine ; elle installe Trivy **v0.69.3**, elle aussi saine. Un workflow qui référençait un tag exécutait le code de l'attaquant sans aucun changement dans le dépôt ; une empreinte, elle, ne peut pas être déplacée. Le projet utilise donc `trivy-action` v0.35.0 épinglée par empreinte, et ne doit jamais revenir à une version antérieure.
 
 ### 4.2 `npm ci --ignore-scripts`
 
@@ -145,8 +154,9 @@ Une alerte qu'on ne corrige pas tout de suite (faux positif, pas de correctif, r
 
 | ID | Date | Outil | Alerte | Emplacement | Décision | Justification | Atténuation | Expire le | Validé par |
 |----|------|-------|--------|-------------|----------|---------------|-------------|-----------|------------|
-| EX-001 | *exemple* | Trivy | CVE-AAAA-NNNNN (moyenne) | image `nginx-unprivileged` (`libxml2`) | Accepté temporairement | Pas de version corrigée publiée ; nginx n'utilise pas la fonction touchée | Rescan hebdomadaire | +90 j | Marcel, Mickael |
-| EX-002 | 29/11/2026 | Trivy config | `AVD-AZU-0013` : Key Vault sans liste de contrôle réseau qui refuse par défaut | `infra/opentofu/azure/main.tf` (`azurerm_key_vault.main`) | Accepté jusqu'à la mise en production phase 3 | La résolution des références de secrets par Container Apps derrière un pare-feu doit être testée sur un abonnement réel | Mode RBAC, aucune politique d'accès, identités managées seules, journal d'activité ; cible : point de terminaison privé (contrôle C-22, Architecture as Code §6.1) | 31/05/2027 | Marcel, Mickael |
+| EX-001 | *exemple* | Trivy | CVE-AAAA-NNNNN (moyenne) | image `nginx-unprivileged` (`libxml2`) | Accepté temporairement | Pas de version corrigée publiée ; nginx n'utilise pas la fonction touchée | Rescan hebdomadaire | +90 j | Marcel |
+| EX-002 | 29/11/2026 | Trivy config | `AVD-AZU-0013` : Key Vault sans liste de contrôle réseau qui refuse par défaut | `infra/opentofu/azure/main.tf` (`azurerm_key_vault.main`) | Accepté jusqu'à la mise en production phase 3 | La résolution des références de secrets par Container Apps derrière un pare-feu doit être testée sur un abonnement réel | Mode RBAC, aucune politique d'accès, identités managées seules, journal d'activité ; cible : point de terminaison privé (contrôle C-22, Architecture as Code §6.1) | 31/05/2027 | Marcel |
+| EX-003 | 30/11/2026 | Trivy image | 6 CVE nginx (4 critiques, 2 hautes) : CVE-2026-113425, -121810, -123007, -123633, -118899, -123634 | image `web` (`nginx` 1.30.6 de `nginx-unprivileged:1.30-alpine`) | Accepté temporairement | Corrigé en nginx 1.30.7, mais aucune image `nginx-unprivileged` publiée ne l'embarque encore (dernière : 19/10/2026) ; `apk upgrade` ne touche pas ce paquet (dépôt nginx.org absent de l'image) | Fonctions touchées non activées dans `infra/docker/nginx/default.conf.template` : pas de proxy mail, ni HTTP/2, ni HTTP/3, ni TLS (écoute en clair sur 8080 derrière Caddy), ni `resolver` ; Dependabot (docker) proposera la nouvelle image | 31/12/2026 | Marcel, 01/12/2026 (release 2.0.0) |
 
 Mécanisme technique, selon l'outil, avec **un commentaire qui renvoie à l'ID** :
 

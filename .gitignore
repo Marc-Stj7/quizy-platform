@@ -21,4 +21,8 @@ infra/compose/.env
 
 # Divers
 .DS_Store
+Thumbs.db
 *.log
+.vscode/*
+!.vscode/extensions.json
+.idea/

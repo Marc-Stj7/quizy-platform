@@ -1,7 +1,7 @@
 # 🚨 RB-02 — Image Docker vulnérable
 
 > **Gravité par défaut :** Haute (Critique si la faille est activement exploitée ou touche un composant exposé) · **Première action sous :** 24 h
-> **Responsable d'incident :** Marcel · **Suppléant :** Mickael · **Dernière revue :** 29/11/2026
+> **Responsable d'incident :** Marcel · **Dernière revue :** 29/11/2026
 
 ## Déclencheurs
 - Job `image` de `ci.yml` ou `trivy-main` de `security-scheduled.yml` en échec (vulnérabilité haute ou critique).
@@ -44,11 +44,11 @@ Classer chaque ligne :
 
 **a) Mettre à jour l'image de base** dans `infra/docker/*.Dockerfile` :
 ```dockerfile
-FROM nginxinc/nginx-unprivileged:1.28-alpine@sha256:<nouvelle-empreinte>
+FROM nginxinc/nginx-unprivileged:1.30-alpine@sha256:<nouvelle-empreinte>
 ```
 Relever l'empreinte de la nouvelle version :
 ```bash
-docker buildx imagetools inspect nginxinc/nginx-unprivileged:1.28-alpine
+docker buildx imagetools inspect nginxinc/nginx-unprivileged:1.30-alpine
 ```
 
 **b) Reconstruire sans cache** pour récupérer les derniers paquets :

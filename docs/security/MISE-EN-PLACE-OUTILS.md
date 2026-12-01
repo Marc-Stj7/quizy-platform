@@ -1,7 +1,7 @@
 # 🧰 Mise en place, choix des outils, dépendances et SBOM
 
-> **Projet :** React Quiz · **Responsable :** Marcel · **Relecteur :** Mickael
-> **Version :** 1.0 (29/11/2026) · **Décisions :** D10 à D13, ADR-25 à ADR-29 du [DAT](../DAT.md)
+> **Projet :** React Quiz · **Auteur :** Marcel
+> **Version :** 1.2 (01/12/2026) — §4.4 : versions majeures npm ignorées par Dependabot · 1.1 (30/11/2026) — §6 aligné sur les réglages du dépôt `quizy-platform` · 1.0 (29/11/2026) · **Décisions :** D10 à D13, ADR-25 à ADR-29 du [DAT](../DAT.md)
 > **Documents liés :** [Guide CI/CD](GUIDE-CICD-SECURITE.md) · [SECURITY.md](../../SECURITY.md) · [Modèle de menaces](THREAT-MODEL.md)
 
 ---
@@ -29,7 +29,7 @@ Un outil n'entre dans le projet que s'il respecte ces cinq critères :
 | **ESLint** | Qualité + pureté de `domain/` et `formats/` | Poste, CI | MIT | 9.x | `eslint.config.js` |
 | **Dependabot** | SCA continue, mises à jour automatiques | GitHub | Service GitHub | — | `.github/dependabot.yml` |
 | `npm audit` | SCA rapide sur le lockfile | Poste, CI | — | npm ≥ 10 | — |
-| **Trivy** | SCA, licences, images Docker, IaC, SBOM | Poste, CI | Apache-2.0 | action `0.28.0` | `trivy.yaml`, `.trivyignore` |
+| **Trivy** | SCA, licences, images Docker, IaC, SBOM | Poste, CI | Apache-2.0 | action `v0.35.0` épinglée par empreinte (Trivy v0.69.3, [incident de mars 2026](GUIDE-CICD-SECURITE.md#41-épingler-les-actions-par-sha)) | `trivy.yaml`, `.trivyignore` |
 | **Gitleaks** | Détection de secrets (historique et pré-commit) | Poste, CI | MIT | 8.21.2 | `.gitleaks.toml`, `.githooks/pre-commit` |
 | **OWASP ZAP** | DAST (scan « baseline ») | CI | Apache-2.0 | action `v0.14.0` | `.zap/rules.tsv` |
 | **OpenSSF Scorecard** | Hygiène du dépôt et du pipeline | CI (hebdo) | Apache-2.0 | action `v2.4.0` | `security-scheduled.yml` |
@@ -190,14 +190,16 @@ Les en-têtes HTTP de la phase 3 sont posés par **nginx** (conteneur web), ce q
 | Catégorie | Licences | Règle |
 |-----------|----------|-------|
 | Autorisées | MIT, ISC, BSD-2-Clause, BSD-3-Clause, Apache-2.0, 0BSD, CC0-1.0, BlueOak-1.0.0, Unlicense | Sans formalité |
-| À valider en PR | MPL-2.0, LGPL-2.1/3.0, CC-BY-4.0, Python-2.0 | Accord des deux membres, noté dans la PR |
+| À valider en PR | MPL-2.0, LGPL-2.1/3.0, CC-BY-4.0, Python-2.0 | Décision notée dans la PR, avec sa justification |
 | Interdites | GPL-2.0/3.0 et AGPL-3.0 dans le code livré au navigateur ou dans l'API ; licences « non commerciales » ; licence absente | Refus |
 
 Trivy contrôle les licences en CI (`--scanners license`, voir `trivy.yaml`).
 
 ### 4.4 Mises à jour
 
-- Dependabot ouvre chaque lundi une PR **groupée** pour les mises à jour mineures et correctives, une PR **par paquet** pour les majeures.
+- Dependabot ouvre chaque lundi une PR **groupée** pour les mises à jour mineures et correctives des paquets npm. Il **ignore les versions majeures** (`ignore` dans `.github/dependabot.yml`) : elles changent la stack décidée au [DAT §3](../DAT.md#3-stack-technique).
+- Une montée de version majeure (React, Vite, Vitest, ESLint…) passe par un **ticket dédié** : notes de migration lues, ADR dans le DAT, une PR par paquet ou par famille (ex. `vitest` et `@vitest/coverage-v8` ensemble), CI verte.
+- Les alertes de vulnérabilité restent affichées dans l'onglet **Security**, même pour une version majeure ignorée : si seule une version majeure corrige une CVE, on ouvre le ticket de migration dans les délais du guide CI/CD §5.
 - Une PR de sécurité Dependabot (alerte CVE) est traitée selon les délais du [guide CI/CD §5](GUIDE-CICD-SECURITE.md#5-délais-de-correction).
 - On ne fusionne jamais une mise à jour qui échoue en CI. On ne lance jamais `npm audit fix --force` sans relire les changements majeurs (voir ADR-10).
 
@@ -289,18 +291,21 @@ La dernière commande rescanne un SBOM **ancien** avec la base de vulnérabilit�
 
 ## 6. Réglages GitHub (une fois)
 
+Pas à pas détaillé, avec les vérifications : [settings_devsecops.md](../settings_devsecops.md).
+
 | Réglage | Où | Valeur |
 |---------|----|--------|
 | Visibilité | Settings → General | **Public** (D10) |
+| Branche par défaut | Settings → General | `develop` |
 | Dependency graph, Dependabot alerts, security updates | Settings → Code security | Activés |
 | Secret scanning + push protection | Settings → Code security | Activés |
 | Code scanning | Settings → Code security | « Advanced » (workflow `codeql.yml` fourni) |
 | Private vulnerability reporting | Settings → Code security | Activé |
 | Permissions des workflows | Settings → Actions → General | « Read repository contents » ; création de PR par Actions **interdite** |
-| Actions autorisées | Settings → Actions → General | « Allow actions created by GitHub » + liste : `aquasecurity/*`, `zaproxy/*`, `ossf/*`, `opentofu/*` |
-| Protection de `main` et `develop` | Settings → Rules | PR obligatoire, 1 approbation, contrôles requis : `lint`, `test`, `banks`, `sast`, `sca`, `secrets`, `iac`, `build`, `CodeQL` |
+| Actions autorisées | Settings → Actions → General | « Allow actions created by GitHub » + liste : `aquasecurity/trivy-action@*`, `zaproxy/action-baseline@*`, `ossf/scorecard-action@*`, `opentofu/setup-opentofu@*` |
+| Protection de `main` et `develop` | Settings → Branches | PR obligatoire, aucune approbation (projet personnel), contrôles requis : `lint`, `test`, `test-cli` (6 variantes), `banks`, `sast`, `sca`, `secrets`, `iac`, `build`, `analyze` (CodeQL) ; en plus sur `main` : `image`, `dast` |
 | Environnement `github-pages` | Settings → Environments | Déploiement depuis les tags `v*.*.*` uniquement |
-| CODEOWNERS | `.github/CODEOWNERS` | Ajouter : `/.github/ @Marc-Stj7 @<mickael>` · `/infra/ @Marc-Stj7` · `/docs/security/ @Marc-Stj7 @<mickael>` |
+| CODEOWNERS | — | Aucun : projet personnel, un seul propriétaire (`@Marc-Stj7`) |
 
 ### Mises à jour manuelles (chaque trimestre)
 

@@ -1,0 +1,83 @@
+# Journal des modifications
+
+Toutes les évolutions notables du projet sont consignées ici.
+Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage : [SemVer](https://semver.org/lang/fr/).
+
+## [Non publié]
+
+## [2.0.0] — 2026-12-01
+
+Première version publiée de `quizy-platform` : phase 1 (noyau et CLI) et début de la phase 2 (page Examens), voir le [plan projet §7](docs/PLAN-PROJET.md#7-phases-v2-et-suivantes). Site : <https://marc-stj7.github.io/quizy-platform/>.
+
+### Ajouté
+- Règles métier partagées par le web et la CLI (`src/domain/`) : taxonomie domaine → cours → œuvre → section, mots-clés, examens et blueprint pondéré, tirage reproductible des examens blancs (graine), durée au prorata, modes strict et entraînement, matrice de maîtrise, indice de préparation.
+- Formats v2 (`src/formats/`) : validation des questions, de la taxonomie, des examens et des examens blancs ; lecture des fichiers v1 ; CSV v2 protégé contre l'injection de formule.
+- CLI **Quizy** (`qz`, alias `quizy` et `quiz-cli`) : `validate`, `taxonomy show`, `exam list / show / blueprint show`, `simu-exam list / show / run / report` ; résultats JSON v2.
+- Banque CEH 312-50 : 95 questions, 20 sections, examen `CEH-V13` et 2 examens blancs.
+- Application web du socle : fiche d'examen, examens blancs, entraînement par sections, « Je n'en savais rien », marque « À revoir », matrice de maîtrise, historique local.
+- Chaîne de sécurité CI/CD : Semgrep, npm audit, Trivy, Gitleaks, CodeQL, OWASP ZAP, OpenSSF Scorecard, validation OpenTofu, SBOM CycloneDX ; Dockerfiles, Docker Compose et OpenTofu (Azure).
+- Documentation v2 : cahier des charges consolidé, DAF, DAT et formats 2.1, référence CLI, trajectoire Spring Boot, dossier de sécurité (outils et SBOM, guide CI/CD, modèle de menaces, 6 runbooks, 10 playbooks, Architecture as Code).
+- Reprise de la v1 dans `quizy-platform` : charte Git complète (CONTRIBUTING 2.0), wireframes, plan projet, types de documents, guide des réglages GitHub, modèles de tickets et de Pull Request, `.gitattributes`, ce journal.
+- Application v1 comme interface principale : React Router 7 (`HashRouter`), Tailwind CSS 4 (palette Nextmux, police Manrope auto-hébergée), thèmes clair / sombre / système, import / export v1, meilleurs scores, guide intégré.
+- Page **Examens** (`#/examens`) : fiche d'examen et couverture de la banque, examens blancs strict et entraînement (graine, chrono global recalculé depuis l'heure réelle), grille de navigation, « À revoir » (F), « Je n'en savais rien » (U), validation en deux temps en correction immédiate, entraînement libre par sections, matrice de maîtrise, score par groupe du blueprint, historique local et indice de préparation.
+- Banques v2 issues des 120 questions de la v1 : cours `JAVASCRIPT`, `REACT`, `HTML-CSS` et `CULTURE` (domaines `DEV` et `GEN`), œuvres `<COURS>-BASES`, identifiants v1 conservés.
+- Wireframes 1.3 : écrans 10 à 12 (page Examens, examen blanc en cours, résultats d'un examen blanc).
+- Scripts `format` et `format:check` (Prettier) ; `lint` refuse tout avertissement.
+
+### Modifié
+- Une seule source de questions : `public/banks/` (taxonomie + une banque par œuvre), chargée par `bankService` (seul module réseau, `fetch` injectable) puis convertie par `questionService`.
+- Règles métier fusionnées sans doublon : constantes v1 et v2 (`DIFFICULTY_KEYS`, `DEFAULT_PASS_THRESHOLD`, catégorie `ceh`), score v1 et matrice de maîtrise v2, meilleurs scores et historique local dans `storageService`.
+- Import : un fichier v1 est reconnu par `version: 1` ou un tableau nu ; identifiants `import-001`, `import-002`… générés s'ils manquent ; CSV v1 à en-têtes français accepté ; limites alignées (2 Mo, 1 000 questions, énoncé 500 caractères).
+- CSP : `form-action 'self'` (formulaires de l'application), identique dans `vite.config.js` et SECURITY.md §7.2.
+- Formats §9 (vrai format v1), DAT §4.1 (arborescence livrée), README (état du dépôt), CLAUDE.md v2.
+- Projet académique et **personnel**, mené par un seul auteur (Marcel) : documentation, modèles de tickets et de PR et réglages GitHub adaptés (auto-relecture à froid au lieu de la relecture croisée, aucune approbation requise, pas de `CODEOWNERS`).
+- Guide d'utilisation 2.2 : charte UX / UI de la v1 (palette Nextmux, typographie, microcopie au tutoiement, responsive), raccourcis clavier fusionnés, état d'implémentation.
+- DAF 2.2 : liens vers les wireframes et le plan projet, état des mises à jour du §14.
+- Dependabot vise la branche `develop` ; les mises à jour d'actions utilisent le préfixe `ci` ; les versions majeures npm sont ignorées et passent par un ticket dédié.
+- `.gitignore` : fichiers d'éditeurs et de systèmes d'exploitation.
+
+### Supprimé
+- Interface provisoire du socle (`Home`, `Quiz`, `Results`, `Rail`, `styles.css`), remplacée par la page Examens ; `public/questions.json` de la v1 n'est pas repris.
+
+### Corrigé
+- Cahier des charges §5 : la ligne « 4 — Spring Boot » était détachée du tableau de la feuille de route.
+- CI : scan de l'image web (vulnérabilités et licences) ; le DAST ne bloque plus que sur les règles ZAP classées `FAIL`.
+
+### Sécurité
+- Actions GitHub épinglées par empreinte SHA, avec la version en commentaire ; `aquasecurity/trivy-action` en v0.35.0 : en mars 2026, les tags 0.0.1 à 0.34.2 avaient été réécrits pour voler les secrets des pipelines (GHSA-69fq-xp46-6x23, [guide CI/CD §4.1](docs/security/GUIDE-CICD-SECURITE.md)).
+- Exception EX-003 consignée au registre : 6 CVE de nginx 1.30.6 dans l'image `web`, fonctions touchées non activées, échéance 31/12/2026.
+
+## Phase 0 — v1 (dépôt `react-quiz-projet`)
+
+Entrées reprises telles quelles du journal de la v1, qui n'a pas été publiée sous un numéro de version dans ce dépôt.
+
+### Ajouté
+- Documentation initiale : README, CONTRIBUTING (charte Git), SECURITY (charte DevSecOps), DAF, DAT, wireframes, plan projet.
+- Pipeline CI/CD GitHub Actions, CodeQL et Dependabot.
+- Modèles de tickets et de Pull Request, fichier CODEOWNERS (retiré en v2 : projet personnel).
+- Guide des réglages GitHub DevSecOps (`docs/settings_devsecops.md`).
+- DAF 1.1 : configuration de la partie, chronométrage activé / désactivé, présentations Interactif et Lecture puis réponse, correction immédiate ou à la fin, tranches et pauses de 10 minutes, seuil de réussite de 50 %, import / export, horodatage.
+- Spécification des formats d'import / export (`docs/FORMATS-IMPORT-EXPORT.md`).
+- Guide d'utilisation et charte UX / UI (`docs/GUIDE-UTILISATION.md`).
+- Wireframes 1.1 et DAT 1.1 (nouvel état, nouvelles actions, ADR-06 à ADR-09).
+- Squelette du projet : Vite, React 18, React Router (`HashRouter`), ESLint, Prettier, Vitest avec couverture (seuil 70 %), politique de sécurité du contenu (CSP) au build.
+- Logique métier pure (`src/domain/`) : tirage, mélange avec recalcul de la bonne réponse, tranches, points et bonus, verdict, appréciation, durées et horodatage.
+- Reducer `quizReducer` (16 actions, heure passée en paramètre) et `QuizContext`.
+- Import des questions (JSON, CSV) et des résultats (JSON, recalculés) ; export des questions et des résultats (JSON, CSV) avec neutralisation des formules.
+- Meilleurs scores par catégorie dans le `localStorage`, avec validation.
+- Banque de 120 questions en français (4 catégories × 3 difficultés × 10) et fichiers d'exemple dans `examples/`.
+- Écrans : accueil en 3 étapes, question (Interactif, Lecture puis réponse), correction immédiate ou à la fin, bilan de tranche, pause, confirmation de sortie, résultats, scores et guide ; thème sombre, navigation au clavier, affichage mobile.
+- 127 tests (domaine, reducer, services, parcours complets avec React Testing Library).
+- DAT 1.2 : guide « Ajouter un critère » (§4.9) et ADR-10.
+- Gestionnaire de thème : Clair, Sombre ou Système, au choix dans l'en-tête, mémorisé dans le navigateur et appliqué avant l'affichage.
+- Lien d'évitement « Aller au contenu » pour la navigation au clavier.
+
+### Modifié (design)
+- Interface refaite avec Tailwind CSS 4 et la charte Nextmux : vert sapin `#052425`, turquoise `#34867e`, fonds gris-vert, dégradés de marque, police Manrope hébergée localement, arrondis et flous de verre (DAT ADR-11, GUIDE B3).
+- Les CSS Modules sont remplacés par des classes Tailwind et des jetons de couleur (variables CSS), communs aux thèmes clair et sombre.
+
+### Modifié
+- `SECURITY.md` : risques liés aux fichiers importés et exportés (R8 à R11), exemple `loadHighScores()` aligné sur le top 10 par catégorie.
+- Dépendances : Vite 7, Vitest 4 et React Router 7 à la place de Vite 5, Vitest 1 et React Router 6, pour que `npm audit` ne remonte aucune vulnérabilité (ADR-10).
+- Formats : chaque réponse d'un résultat exporté contient sa difficulté, pour recalculer les points au réimport.
+- `CODEOWNERS` : vrais identifiants GitHub (fichier retiré en v2 : projet personnel).

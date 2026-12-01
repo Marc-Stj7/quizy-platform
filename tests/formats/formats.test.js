@@ -105,6 +105,23 @@ describe('validateQuestionsFile (RG-22, RG-23)', () => {
     expect(r.data.pass_threshold_percent).toBe(60);
     expect(r.data.questions[0]).toMatchObject({ question_fr: 'Quel mot-clé ?', correct_answer_index: 2 });
   });
+  it('reconnaît le vrai format v1 : version 1 ou tableau nu, identifiants générés (FORMATS §9)', () => {
+    const v1 = { id: undefined, difficulty: 'moyen', question: 'Q ?', options: ['a', 'b', 'c', 'd'], correctIndex: 1 };
+    const wrapped = validateQuestionsFile({ format: 'react-quiz/questions', version: 1, title: 'Ancien', questions: [v1, v1] });
+    expect(wrapped.ok).toBe(true);
+    expect(wrapped.convertedFromV1).toBe(true);
+    expect(wrapped.data.title_fr).toBe('Ancien');
+    expect(wrapped.data.questions.map((x) => x.id)).toEqual(['import-001', 'import-002']);
+    const bare = validateQuestionsFile([{ ...v1, id: 'q-1' }]);
+    expect(bare.ok).toBe(true);
+    expect(bare.data.questions[0]).toMatchObject({ id: 'q-1', options_fr: ['a', 'b', 'c', 'd'], correct_answer_index: 1 });
+  });
+  it('accepte le fichier d\'exemple de la v1 (examples/quiz-exemple.json)', () => {
+    const data = JSON.parse(readFileSync(path.join(ROOT, 'examples/quiz-exemple.json'), 'utf8'));
+    const r = validateQuestionsFile(data);
+    expect(r.errors).toEqual([]);
+    expect(r.ok).toBe(true);
+  });
   it('refuse un fichier qui n\'est pas un objet', () => {
     expect(validateQuestionsFile(null).ok).toBe(false);
   });
@@ -169,6 +186,19 @@ describe('validateTaxonomy (RG-31, RG-60 à RG-64)', () => {
 });
 
 describe('parseQuestionsCsv (Formats §4)', () => {
+  it('lit le CSV v1 à en-têtes français (examples/quiz-exemple.csv)', () => {
+    const r = parseQuestionsCsv(readFileSync(path.join(ROOT, 'examples/quiz-exemple.csv'), 'utf8'));
+    expect(r.errors).toEqual([]);
+    expect(r.data.questions[0]).toMatchObject({ id: 'import-001', difficulty: 'facile', options_fr: ['var', 'let', 'const', 'static'], correct_answer_index: 2 });
+    expect(r.data.questions[1].options_fr[0]).toBe('"null"');
+  });
+  it('refuse le CSV v1 invalide d\'exemple, ligne par ligne', () => {
+    const r = parseQuestionsCsv(readFileSync(path.join(ROOT, 'examples/quiz-invalide.csv'), 'utf8'));
+    expect(r.ok).toBe(false);
+    const lines = r.errors.map((e) => e.where.split(' (')[0]);
+    for (const l of ['Ligne 3', 'Ligne 4', 'Ligne 5', 'Ligne 6', 'Ligne 7']) expect(lines).toContain(l);
+    expect(r.errors.find((e) => e.where === 'Ligne 4').message).toMatch(/bonne_reponse vaut « E »/);
+  });
   const csvPath = path.join(ROOT, 'examples/python-doc-312.csv');
   it('lit l\'exemple Python bilingue', () => {
     const r = parseQuestionsCsv(readFileSync(csvPath, 'utf8'));

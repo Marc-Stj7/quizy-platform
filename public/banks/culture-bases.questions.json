@@ -1,0 +1,617 @@
+{
+  "format": "react-quiz/questions",
+  "schema_version": "2.0",
+  "exported_at": "2026-11-30T12:00:00.000Z",
+  "title_en": "General knowledge — basics",
+  "title_fr": "Culture générale — les bases",
+  "language_primary": "fr",
+  "language_secondary": null,
+  "pass_threshold_percent": 50,
+  "taxonomy": {
+    "domain_code": "GEN",
+    "course_code": "CULTURE",
+    "work_code": "CULTURE-BASES"
+  },
+  "questions": [
+    {
+      "id": "culture-001",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la capitale du Sénégal ?",
+      "options_en": null,
+      "options_fr": [
+        "Dakar",
+        "Thiès",
+        "Saint-Louis",
+        "Ziguinchor"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Dakar est la capitale et la plus grande ville du Sénégal."
+    },
+    {
+      "id": "culture-002",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la plus grande planète du système solaire ?",
+      "options_en": null,
+      "options_fr": [
+        "Saturne",
+        "Jupiter",
+        "Neptune",
+        "La Terre"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Jupiter est une géante gazeuse plus de dix fois plus large que la Terre."
+    },
+    {
+      "id": "culture-003",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel est le plus grand océan du monde ?",
+      "options_en": null,
+      "options_fr": [
+        "L’océan Atlantique",
+        "L’océan Indien",
+        "L’océan Arctique",
+        "L’océan Pacifique"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Le Pacifique couvre près d’un tiers de la surface de la Terre."
+    },
+    {
+      "id": "culture-004",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Combien de jours compte une année bissextile ?",
+      "options_en": null,
+      "options_fr": [
+        "364",
+        "365",
+        "366",
+        "367"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Un 29 février est ajouté environ tous les quatre ans."
+    },
+    {
+      "id": "culture-005",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel fleuve traverse Paris ?",
+      "options_en": null,
+      "options_fr": [
+        "La Loire",
+        "La Seine",
+        "Le Rhône",
+        "La Garonne"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "La Seine se jette dans la Manche au Havre."
+    },
+    {
+      "id": "culture-006",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Combien de côtés a un hexagone ?",
+      "options_en": null,
+      "options_fr": [
+        "8",
+        "5",
+        "6",
+        "7"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Hexa signifie six en grec."
+    },
+    {
+      "id": "culture-007",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle couleur obtient-on en mélangeant de la peinture bleue et jaune ?",
+      "options_en": null,
+      "options_fr": [
+        "Vert",
+        "Violet",
+        "Orange",
+        "Marron"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Le vert est une couleur secondaire, mélange de bleu et de jaune."
+    },
+    {
+      "id": "culture-008",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel est le plus lourd des animaux terrestres ?",
+      "options_en": null,
+      "options_fr": [
+        "La girafe",
+        "L’éléphant d’Afrique",
+        "Le rhinocéros blanc",
+        "L’hippopotame"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Un éléphant d’Afrique mâle peut dépasser 6 tonnes."
+    },
+    {
+      "id": "culture-009",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel gaz les plantes absorbent-elles pour la photosynthèse ?",
+      "options_en": null,
+      "options_fr": [
+        "L’oxygène",
+        "L’azote",
+        "L’hélium",
+        "Le dioxyde de carbone"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Les plantes absorbent du CO₂ et rejettent de l’oxygène."
+    },
+    {
+      "id": "culture-010",
+      "section_code": null,
+      "difficulty": "facile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Sur quel continent se trouve l’Égypte ?",
+      "options_en": null,
+      "options_fr": [
+        "L’Afrique",
+        "L’Asie",
+        "L’Europe",
+        "L’Amérique"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "L’Égypte est en Afrique du Nord ; seul le Sinaï est en Asie."
+    },
+    {
+      "id": "culture-011",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Qui a peint La Joconde ?",
+      "options_en": null,
+      "options_fr": [
+        "Michel-Ange",
+        "Léonard de Vinci",
+        "Raphaël",
+        "Botticelli"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Léonard de Vinci l’a peinte au début du XVIe siècle ; elle est au Louvre."
+    },
+    {
+      "id": "culture-012",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel est le symbole chimique de l'or ?",
+      "options_en": null,
+      "options_fr": [
+        "Ag",
+        "Or",
+        "Au",
+        "Fe"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Au vient du latin aurum ; Ag est l’argent et Fe le fer."
+    },
+    {
+      "id": "culture-013",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "En quelle année un être humain a-t-il marché sur la Lune pour la première fois ?",
+      "options_en": null,
+      "options_fr": [
+        "1965",
+        "1972",
+        "1959",
+        "1969"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Neil Armstrong a posé le pied sur la Lune le 21 juillet 1969 (heure de Paris)."
+    },
+    {
+      "id": "culture-014",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la capitale du Canada ?",
+      "options_en": null,
+      "options_fr": [
+        "Toronto",
+        "Ottawa",
+        "Montréal",
+        "Vancouver"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Ottawa est la capitale fédérale ; Toronto est la plus grande ville."
+    },
+    {
+      "id": "culture-015",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel est le plus long fleuve d'Afrique ?",
+      "options_en": null,
+      "options_fr": [
+        "Le Congo",
+        "Le Niger",
+        "Le Nil",
+        "Le Zambèze"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Le Nil mesure environ 6 650 km."
+    },
+    {
+      "id": "culture-016",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Combien d'États sont membres de l'ONU ?",
+      "options_en": null,
+      "options_fr": [
+        "193",
+        "150",
+        "205",
+        "175"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Le Soudan du Sud est le dernier État admis, en 2011."
+    },
+    {
+      "id": "culture-017",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel poète fut le premier président du Sénégal ?",
+      "options_en": null,
+      "options_fr": [
+        "Abdou Diouf",
+        "Léopold Sédar Senghor",
+        "Cheikh Anta Diop",
+        "Birago Diop"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Léopold Sédar Senghor a présidé le Sénégal de 1960 à 1980."
+    },
+    {
+      "id": "culture-018",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la vitesse approximative de la lumière dans le vide ?",
+      "options_en": null,
+      "options_fr": [
+        "30 000 km/s",
+        "3 000 km/s",
+        "300 000 km/s",
+        "3 000 000 km/s"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Elle vaut exactement 299 792,458 km/s."
+    },
+    {
+      "id": "culture-019",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Combien d'os compte le squelette d'un adulte ?",
+      "options_en": null,
+      "options_fr": [
+        "180",
+        "250",
+        "312",
+        "206"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Un nouveau-né en a davantage : certains os se soudent en grandissant."
+    },
+    {
+      "id": "culture-020",
+      "section_code": null,
+      "difficulty": "moyen",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel pays a la plus grande superficie au monde ?",
+      "options_en": null,
+      "options_fr": [
+        "Le Canada",
+        "La Chine",
+        "Les États-Unis",
+        "La Russie"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "La Russie couvre plus de 17 millions de km²."
+    },
+    {
+      "id": "culture-021",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "En quelle année a eu lieu la prise de la Bastille ?",
+      "options_en": null,
+      "options_fr": [
+        "1789",
+        "1792",
+        "1776",
+        "1804"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Le 14 juillet 1789 marque le début de la Révolution française."
+    },
+    {
+      "id": "culture-022",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel est l'élément chimique le plus abondant dans l'univers ?",
+      "options_en": null,
+      "options_fr": [
+        "L’oxygène",
+        "L’hydrogène",
+        "L’hélium",
+        "Le carbone"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "L’hydrogène représente environ les trois quarts de la masse de la matière ordinaire."
+    },
+    {
+      "id": "culture-023",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle île sénégalaise, inscrite au patrimoine mondial de l'UNESCO, est un lieu de mémoire de la traite négrière ?",
+      "options_en": null,
+      "options_fr": [
+        "L’île de Carabane",
+        "L’île à Morphil",
+        "L’île de Gorée",
+        "Les îles de la Madeleine"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "L’île de Gorée, face à Dakar, est inscrite au patrimoine mondial depuis 1978."
+    },
+    {
+      "id": "culture-024",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Qui a formulé la théorie de la relativité générale ?",
+      "options_en": null,
+      "options_fr": [
+        "Isaac Newton",
+        "Niels Bohr",
+        "Max Planck",
+        "Albert Einstein"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Albert Einstein l’a publiée en 1915."
+    },
+    {
+      "id": "culture-025",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel est le plus haut sommet d'Afrique ?",
+      "options_en": null,
+      "options_fr": [
+        "Le mont Kenya",
+        "Le Kilimandjaro",
+        "Le mont Cameroun",
+        "Le Ras Dashen"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Le Kilimandjaro, en Tanzanie, culmine à 5 895 m."
+    },
+    {
+      "id": "culture-026",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la plus petite unité d'information en informatique ?",
+      "options_en": null,
+      "options_fr": [
+        "Le bit",
+        "L’octet",
+        "Le pixel",
+        "Le hertz"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Un bit vaut 0 ou 1."
+    },
+    {
+      "id": "culture-027",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Combien de bits contient un octet ?",
+      "options_en": null,
+      "options_fr": [
+        "16",
+        "4",
+        "8",
+        "32"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Un octet peut donc prendre 256 valeurs différentes."
+    },
+    {
+      "id": "culture-028",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle civilisation a construit Machu Picchu ?",
+      "options_en": null,
+      "options_fr": [
+        "Les Aztèques",
+        "Les Mayas",
+        "Les Olmèques",
+        "Les Incas"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Machu Picchu a été bâtie au XVe siècle dans les Andes péruviennes."
+    },
+    {
+      "id": "culture-029",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel empire ouest-africain a été fondé par Soundiata Keïta au XIIIe siècle ?",
+      "options_en": null,
+      "options_fr": [
+        "L’empire du Ghana",
+        "L’empire du Mali",
+        "L’empire songhaï",
+        "Le royaume du Djolof"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Soundiata Keïta a fondé l’empire du Mali après la bataille de Kirina, vers 1235."
+    },
+    {
+      "id": "culture-030",
+      "section_code": null,
+      "difficulty": "difficile",
+      "keywords": [],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel scientifique a découvert la pénicilline en 1928 ?",
+      "options_en": null,
+      "options_fr": [
+        "Alexander Fleming",
+        "Louis Pasteur",
+        "Marie Curie",
+        "Robert Koch"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Alexander Fleming a observé l’effet d’une moisissure sur des bactéries."
+    }
+  ]
+}

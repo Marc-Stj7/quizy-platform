@@ -1,0 +1,195 @@
+/*
+ * Design system — Tailwind CSS v4 (ADR-11) avec la palette et la typographie Nextmux.
+ * Les couleurs sont des variables CSS : le thème clair et le thème sombre changent leurs valeurs,
+ * et les classes Tailwind (bg-surface, text-ink, bg-accent…) suivent automatiquement.
+ * Le thème est choisi par le gestionnaire de thème (services/themeService.js),
+ * qui pose data-theme="light" ou "dark" sur <html>.
+ */
+@import 'tailwindcss';
+
+/* La variante dark: de Tailwind suit data-theme, et non le réglage du système directement. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ─── Thème clair (palette Nextmux) ─────────────────────────────────────── */
+:root {
+  --brand-dark: #052425;
+  --vert-sombre: #032830;
+  --brand-teal: #34867e;
+  --brand-teal-bright: #5dd4c4;
+
+  /* Fonds */
+  --surface: #f8faf9; /* page */
+  --raised: #ffffff; /* cartes */
+  --wash: #eff2f0; /* encadrés, sections alternées */
+  --border: rgba(5, 36, 37, 0.14);
+
+  /* Textes (contraste ≥ 4,5 : 1 sur --surface et --raised) */
+  --ink: #0b0f13;
+  --ink-soft: #404448;
+  --muted: #6b728c;
+
+  /* Accent : #34867e pour les éléments graphiques (≥ 3 : 1),
+     #256a63 pour le texte et les boutons pleins (6,3 : 1 avec du blanc) */
+  --accent: #34867e;
+  --accent-strong: #256a63;
+  --accent-hover: #1d5853;
+  --accent-soft: #a6e7de;
+  --on-accent: #ffffff;
+
+  /* États (charte B3 : la couleur n'est jamais le seul indicateur) */
+  --success: #15803d;
+  --error: #b91c1c;
+  --warning: #b45309;
+  --info: #1d4ed8;
+
+  --gradient-text: linear-gradient(to right, #052425 0%, #34867e 50%, #256a63 100%);
+  --gradient-band: linear-gradient(90deg, #052425, #052425, #34867e);
+
+  color-scheme: light;
+}
+
+/* ─── Thème sombre ──────────────────────────────────────────────────────── */
+[data-theme='dark'] {
+  --surface: #052425;
+  --raised: #0a3133;
+  --wash: #0d3a3c;
+  --border: rgba(166, 231, 222, 0.16);
+
+  --ink: #e8f1ef;
+  --ink-soft: #c5d3d0;
+  --muted: #9fb5b1;
+
+  --accent: #5dd4c4;
+  --accent-strong: #5dd4c4;
+  --accent-hover: #a6e7de;
+  --accent-soft: #134b48;
+  --on-accent: #052425;
+
+  --success: #4ade80;
+  --error: #f87171;
+  --warning: #fbbf24;
+  --info: #93c5fd;
+
+  --gradient-text: linear-gradient(to right, #a6e7de 0%, #5dd4c4 50%, #34867e 100%);
+
+  color-scheme: dark;
+}
+
+/* ─── Jetons Tailwind ───────────────────────────────────────────────────── */
+@theme inline {
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-wash: var(--wash);
+  --color-line: var(--border);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-teal: var(--brand-teal);
+  --color-brand-teal-bright: var(--brand-teal-bright);
+}
+
+@theme {
+  /* Typographie Nextmux : Manrope (hébergée localement) et police à chasse fixe */
+  --font-sans: 'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Titre « hero » ; les autres tailles (xs à 5xl), arrondis et flous
+     de la charte correspondent déjà aux valeurs par défaut de Tailwind v4. */
+  --text-hero: 2.85rem;
+  --text-hero--line-height: 1.1;
+  --text-hero--letter-spacing: -0.035em;
+
+  --breakpoint-sm: 40rem; /* 640 px (B7) */
+  --breakpoint-lg: 64rem; /* 1024 px (B7) */
+}
+
+/* ─── Utilitaires de marque ─────────────────────────────────────────────── */
+@utility text-gradient-brand {
+  background-image: var(--gradient-text);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+@supports (background-image: linear-gradient(in oklab, red, blue)) {
+  :root {
+    --gradient-text: linear-gradient(to right in oklab, #052425 0%, #34867e 50%, #256a63 100%);
+  }
+
+  [data-theme='dark'] {
+    --gradient-text: linear-gradient(to right in oklab, #a6e7de 0%, #5dd4c4 50%, #34867e 100%);
+  }
+}
+
+@utility bg-gradient-band {
+  background-image: var(--gradient-band);
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    background-color: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    /* L'en-tête et la barre d'actions collants ne doivent pas masquer l'élément qui a le focus. */
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 6rem;
+  }
+
+  body {
+    min-height: 100vh;
+    font-feature-settings: 'cv11';
+  }
+
+  #root {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  label,
+  [role='tab'] {
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  /* Animations désactivées si l'utilisateur le demande (B4) */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

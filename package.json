@@ -1,6 +1,6 @@
 {
   "name": "quizy-platform",
-  "version": "2.0.0-alpha.1",
+  "version": "2.0.0",
   "private": true,
   "description": "React Quiz / Quizy — plateforme et CLI de quiz et d'examens blancs (projet académique).",
   "type": "module",
@@ -16,7 +16,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "lint": "eslint .",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
     "qz": "node cli/bin/quizy.js",
@@ -26,20 +28,28 @@
     "security:local": "npm audit --audit-level=high && gitleaks git --redact && trivy fs --config trivy.yaml ."
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.0",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
+    "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
     "@vitejs/plugin-react": "^5.2.0",
     "@vitest/coverage-v8": "4.1.12",
     "eslint": "^9.39.5",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.26",
     "globals": "^16.5.0",
     "jsdom": "^26.1.0",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^4.3.5",
     "vite": "7.3.8",
     "vitest": "4.1.12"
   }

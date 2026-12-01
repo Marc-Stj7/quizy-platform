@@ -1,6 +1,6 @@
-// Lecture d'un fichier de questions CSV v2 (FORMATS-IMPORT-EXPORT.md §4).
+// Lecture d'un fichier de questions CSV v2 (FORMATS-IMPORT-EXPORT.md §4) ou v1 à en-têtes français (§9).
 import { parseCsv } from './csv.js';
-import { validateQuestionsFile } from './validation.js';
+import { importId, validateQuestionsFile } from './validation.js';
 
 const LETTERS = { A: 0, B: 1, C: 2, D: 3 };
 
@@ -11,14 +11,21 @@ export function parseQuestionsCsv(text, options = {}) {
     return { ok: false, total: 1, errors: [{ where: 'fichier', field: '-', message: 'en-tête et au moins une ligne de question attendus.' }], data: null };
   }
   const header = rows[0].cells.map((h) => h.trim());
+  // En-tête v1 : categorie;difficulte;question;option_a;option_b;option_c;option_d;bonne_reponse;explication
+  const v1 = header.includes('bonne_reponse') && header.includes('question');
+  const V1_COLUMNS = {
+    difficulty: 'difficulte', question_fr: 'question', option_a_fr: 'option_a', option_b_fr: 'option_b',
+    option_c_fr: 'option_c', option_d_fr: 'option_d', correct: 'bonne_reponse', explanation_fr: 'explication',
+  };
   const col = (cells, name) => {
-    const i = header.indexOf(name);
+    const i = header.indexOf(v1 ? (V1_COLUMNS[name] ?? name) : name);
     return i >= 0 ? (cells[i] ?? '').trim() : '';
   };
+  const correctColumn = v1 ? 'bonne_reponse' : 'correct';
   const letterErrors = [];
-  const questions = rows.slice(1).map(({ line, cells }) => {
+  const questions = rows.slice(1).map(({ line, cells }, index) => {
     const q = { _line: line };
-    q.id = col(cells, 'id');
+    q.id = col(cells, 'id') || (v1 ? importId(index) : '');
     q.section_code = col(cells, 'section_code') || null;
     q.difficulty = col(cells, 'difficulty');
     const kw = col(cells, 'keywords');
@@ -35,7 +42,7 @@ export function parseQuestionsCsv(text, options = {}) {
     }
     const letter = col(cells, 'correct').toUpperCase();
     if (letter in LETTERS) q.correct_answer_index = LETTERS[letter];
-    else letterErrors.push({ where: `Ligne ${line}`, field: 'correct', message: `la colonne correct vaut « ${col(cells, 'correct')} » ; utilisez A, B, C ou D.` });
+    else letterErrors.push({ where: `Ligne ${line}`, field: correctColumn, message: `la colonne ${correctColumn} vaut « ${col(cells, 'correct')} » ; utilisez A, B, C ou D.` });
     return q;
   });
 

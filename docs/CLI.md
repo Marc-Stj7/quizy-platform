@@ -1,6 +1,6 @@
 # ⌨️ Quizy (`qz`) — Référence de la ligne de commande
 
-> **Projet :** React Quiz · **Responsable :** Marcel · **Relecteur :** Mickael
+> **Projet :** React Quiz · **Auteur :** Marcel
 > **Version :** 1.1 (29/11/2026) — nom **Quizy**, alias `qz` ; ajout des **examens** (`exam`) et des **examens blancs** (`simu-exam`)
 > 1.0 (29/11/2026) — première version (`quiz-cli`)
 > **Règles liées :** RG-31 à RG-33, RG-60 à RG-69 ([DAF](DAF.md)) · formats ([FORMATS-IMPORT-EXPORT.md](FORMATS-IMPORT-EXPORT.md)) · architecture ([DAT §5](DAT.md#5-architecture-de-la-cli))
