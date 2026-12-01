@@ -16,13 +16,26 @@ Version cible : `2.0.0` (phase 1 — noyau et CLI, voir le [plan projet §7](doc
 - Chaîne de sécurité CI/CD : Semgrep, npm audit, Trivy, Gitleaks, CodeQL, OWASP ZAP, OpenSSF Scorecard, validation OpenTofu, SBOM CycloneDX ; Dockerfiles, Docker Compose et OpenTofu (Azure).
 - Documentation v2 : cahier des charges consolidé, DAF, DAT et formats 2.1, référence CLI, trajectoire Spring Boot, dossier de sécurité (outils et SBOM, guide CI/CD, modèle de menaces, 6 runbooks, 10 playbooks, Architecture as Code).
 - Reprise de la v1 dans `quizy-platform` : charte Git complète (CONTRIBUTING 2.0), wireframes, plan projet, types de documents, guide des réglages GitHub, modèles de tickets et de Pull Request, `.gitattributes`, ce journal.
+- Application v1 comme interface principale : React Router 7 (`HashRouter`), Tailwind CSS 4 (palette Nextmux, police Manrope auto-hébergée), thèmes clair / sombre / système, import / export v1, meilleurs scores, guide intégré.
+- Page **Examens** (`#/examens`) : fiche d'examen et couverture de la banque, examens blancs strict et entraînement (graine, chrono global recalculé depuis l'heure réelle), grille de navigation, « À revoir » (F), « Je n'en savais rien » (U), validation en deux temps en correction immédiate, entraînement libre par sections, matrice de maîtrise, score par groupe du blueprint, historique local et indice de préparation.
+- Banques v2 issues des 120 questions de la v1 : cours `JAVASCRIPT`, `REACT`, `HTML-CSS` et `CULTURE` (domaines `DEV` et `GEN`), œuvres `<COURS>-BASES`, identifiants v1 conservés.
+- Wireframes 1.3 : écrans 10 à 12 (page Examens, examen blanc en cours, résultats d'un examen blanc).
+- Scripts `format` et `format:check` (Prettier) ; `lint` refuse tout avertissement.
 
 ### Modifié
+- Une seule source de questions : `public/banks/` (taxonomie + une banque par œuvre), chargée par `bankService` (seul module réseau, `fetch` injectable) puis convertie par `questionService`.
+- Règles métier fusionnées sans doublon : constantes v1 et v2 (`DIFFICULTY_KEYS`, `DEFAULT_PASS_THRESHOLD`, catégorie `ceh`), score v1 et matrice de maîtrise v2, meilleurs scores et historique local dans `storageService`.
+- Import : un fichier v1 est reconnu par `version: 1` ou un tableau nu ; identifiants `import-001`, `import-002`… générés s'ils manquent ; CSV v1 à en-têtes français accepté ; limites alignées (2 Mo, 1 000 questions, énoncé 500 caractères).
+- CSP : `form-action 'self'` (formulaires de l'application), identique dans `vite.config.js` et SECURITY.md §7.2.
+- Formats §9 (vrai format v1), DAT §4.1 (arborescence livrée), README (état du dépôt), CLAUDE.md v2.
 - Projet académique et **personnel**, mené par un seul auteur (Marcel) : documentation, modèles de tickets et de PR et réglages GitHub adaptés (auto-relecture à froid au lieu de la relecture croisée, aucune approbation requise, pas de `CODEOWNERS`).
 - Guide d'utilisation 2.2 : charte UX / UI de la v1 (palette Nextmux, typographie, microcopie au tutoiement, responsive), raccourcis clavier fusionnés, état d'implémentation.
 - DAF 2.2 : liens vers les wireframes et le plan projet, état des mises à jour du §14.
 - Dependabot vise la branche `develop` ; les mises à jour d'actions utilisent le préfixe `ci`.
 - `.gitignore` : fichiers d'éditeurs et de systèmes d'exploitation.
+
+### Supprimé
+- Interface provisoire du socle (`Home`, `Quiz`, `Results`, `Rail`, `styles.css`), remplacée par la page Examens ; `public/questions.json` de la v1 n'est pas repris.
 
 ### Corrigé
 - Cahier des charges §5 : la ligne « 4 — Spring Boot » était détachée du tableau de la feuille de route.
