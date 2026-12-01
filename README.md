@@ -1,6 +1,6 @@
 # 🧠 React Quiz — Projet académique
 
-Plateforme et ligne de commande (**Quizy**, alias `qz`) pour **créer, organiser, simuler et suivre des quiz et des examens blancs**, développée avec **React** et **Node.js** dans le cadre d'un projet académique réalisé en binôme par **Mickael** et **Marcel**.
+Plateforme et ligne de commande (**Quizy**, alias `qz`) pour **créer, organiser, simuler et suivre des quiz et des examens blancs**, développée avec **React** et **Node.js** dans le cadre d'un projet **académique et personnel** réalisé par **Marcel**.
 
 Les questions sont rangées par **domaine → cours → œuvre → section** et décrites par des **mots-clés**, en **anglais et en français**. L'apprenant cible ce qu'il veut travailler, choisit comment il veut apprendre (rappel actif, correction immédiate, examen chronométré…), signale ce qu'il **ne savait pas**, puis repart avec un **paquet de révision** de ses points faibles.
 
@@ -58,14 +58,13 @@ Détails : [cahier des charges](docs/CAHIER-DES-CHARGES.md) · [guide d'utilisat
 
 ---
 
-## 👥 Équipe
+## 👤 Auteur
 
-| Pseudo  | Rôle principal | Rôle secondaire |
-|---------|----------------|-----------------|
-| Mickael | Lead Front-end (UI, composants, styles, accessibilité) | Relecteur des PR de Marcel |
-| Marcel  | Lead Logique, CLI & DevOps (état, formats, CI/CD, sécurité) | Relecteur des PR de Mickael |
+| Pseudo | Rôle |
+|--------|------|
+| Marcel (`@Marc-Stj7`) | Conception, interface, logique, CLI, CI/CD, sécurité, contenu des banques |
 
-> Chaque membre est **auteur** de ses branches et **relecteur obligatoire** de celles de l'autre. Aucune fusion sur `main` sans relecture croisée. Une banque de questions se relit aussi : contenu **et** traduction.
+> Projet académique et personnel, mené seul. Chaque modification passe quand même par une Pull Request, une CI verte et une **auto-relecture à froid** ([CONTRIBUTING §5, étape 6](CONTRIBUTING.md#étape-6--auto-relecture-à-froid)). Une banque de questions se relit aussi : contenu **et** traduction.
 
 ---
 
@@ -163,7 +162,7 @@ Outils à installer : [docs/security/MISE-EN-PLACE-OUTILS.md](docs/security/MISE
 
 ```
 quizy-platform/
-├── .github/                      # Workflows CI/CD et sécurité, Dependabot, modèles, CODEOWNERS
+├── .github/                      # Workflows CI/CD et sécurité, Dependabot, modèles
 ├── .githooks/  .semgrep/  .zap/  # Crochet pre-commit, règles SAST maison, règles DAST
 ├── cli/                          # Quizy · qz (Node.js, sans dépendance)
 │   ├── bin/quizy.js
@@ -184,7 +183,8 @@ quizy-platform/
 │   └── main.jsx
 ├── tests/
 ├── trivy.yaml  .gitleaks.toml    # Configuration SCA / licences et détection de secrets
-├── CONTRIBUTING.md               # Charte Git
+├── CHANGELOG.md                  # Journal des versions
+├── CONTRIBUTING.md               # Charte Git (PGC)
 ├── SECURITY.md                   # Charte DevSecOps
 └── README.md
 ```
@@ -200,19 +200,20 @@ quizy-platform/
 | [DAT](docs/DAT.md) | Dossier d'Architecture Technique : architecture web + CLI, état, CI/CD, plateforme (phase 3), ADR-01 à ADR-29 | 2.1 |
 | [Formats d'import / export](docs/FORMATS-IMPORT-EXPORT.md) | Questions, résultats, taxonomie, examens, examens blancs, fiches de révision (JSON, CSV, Markdown) | 2.1 |
 | [CLI Quizy](docs/CLI.md) | Référence de `qz` (dont `exam` et `simu-exam`) et scénarios complets | 1.1 |
-| [Guide d'utilisation et charte UX](docs/GUIDE-UTILISATION.md) | Lancer un quiz, préparer un examen, réglages par usage, raccourcis, révision, règles UI | 2.1 |
+| [Guide d'utilisation et charte UX](docs/GUIDE-UTILISATION.md) | Lancer un quiz, préparer un examen, réglages par usage, raccourcis, révision ; charte UX / UI (palette Nextmux, microcopie) | 2.2 |
 | [Trajectoire Spring Boot](docs/MIGRATION-SPRING-BOOT.md) | Préparer dès la phase 3 un passage éventuel de l'API à Java | 1.0 |
 | [SECURITY.md](SECURITY.md) | Charte DevSecOps — Plan d'Assurance Sécurité ; signalement des failles, versions maintenues | 2.1 |
 | [Dossier de sécurité](docs/security/README.md) | Outils et SBOM, guide CI/CD (SAST, SCA, DAST), modèle de menaces, runbooks, playbooks, Architecture as Code | 1.0 |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Charte Git (version courte) | 2.0 |
-| Wireframes (`docs/WIREFRAMES.md`) | Maquettes des écrans | À migrer depuis `react-quiz-projet`, puis compléter (DAF §14) |
-| Plan projet (`docs/PLAN-PROJET.md`) | Répartition, jalons, planning | À migrer, puis compléter (DAF §14) |
-| Types de documents (`docs/TYPES-DE-DOCUMENTS.md`) | Nom courant ↔ nom formel | À migrer, puis compléter (DAF §14) |
-| Réglages DevSecOps (`docs/settings_devsecops.md`) | Réglages GitHub pas à pas | À migrer ; voir aussi [mise en place §6](docs/security/MISE-EN-PLACE-OUTILS.md#6-réglages-github-une-fois) |
+| [CONTRIBUTING.md](CONTRIBUTING.md) | Charte Git — Plan de Gestion de Configuration : branches, commits, Pull Requests, auto-relecture, releases, sécurité au quotidien | 2.0 |
+| [Wireframes](docs/WIREFRAMES.md) | Maquettes des écrans (interface v1 reprise en v2.0) | 1.2 |
+| [Plan projet](docs/PLAN-PROJET.md) | Rôles (RACI), tableau Kanban, sprints de la v1, phases 1 à 4 | 2.0 |
+| [Types de documents](docs/TYPES-DE-DOCUMENTS.md) | Nom courant ↔ nom formel, ordre de lecture | 2.0 |
+| [Réglages DevSecOps](docs/settings_devsecops.md) | Réglages GitHub pas à pas : comptes, protection des branches, Actions, Pages, CI obligatoire ; voir aussi [mise en place §6](docs/security/MISE-EN-PLACE-OUTILS.md#6-réglages-github-une-fois) | 2.0 |
+| [CHANGELOG.md](CHANGELOG.md) | Journal des versions | — |
 
 ---
 
 ## 📄 Licence
 
 Projet académique — usage pédagogique uniquement.
-Les banques de questions d'exemple sont des contenus d'entraînement rédigés par l'équipe ; elles ne reproduisent aucun examen officiel. CEH et EC-Council sont des marques de leurs propriétaires.
+Les banques de questions d'exemple sont des contenus d'entraînement rédigés par l'auteur ; elles ne reproduisent aucun examen officiel. CEH et EC-Council sont des marques de leurs propriétaires.

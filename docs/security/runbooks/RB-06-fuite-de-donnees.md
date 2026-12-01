@@ -1,8 +1,8 @@
 # 🚨 RB-06 — Fuite de données personnelles (phase 3)
 
 > **Gravité par défaut :** Critique · **Première action sous :** 1 h
-> **Responsable d'incident :** Marcel · **Suppléant :** Mickael · **Dernière revue :** 29/11/2026
-> **Rappel :** chaque organisation cliente est **responsable de traitement** ; l'équipe est **sous-traitante** ([SECURITY.md §8](../../../SECURITY.md#8-données-personnelles-phase-3)).
+> **Responsable d'incident :** Marcel · **Dernière revue :** 29/11/2026
+> **Rappel :** chaque organisation cliente est **responsable de traitement** ; l'éditeur de la plateforme (Marcel) est **sous-traitant** ([SECURITY.md §8](../../../SECURITY.md#8-données-personnelles-phase-3)).
 
 ## Déclencheurs
 - Accès non autorisé constaté aux données d'apprenants (journaux, alerte, signalement).
@@ -47,11 +47,11 @@ SELECT actor_id, action, target, created_at FROM audit_log WHERE created_at BETW
 | Qui | Délai | Contenu |
 |-----|-------|---------|
 | **Chaque organisation concernée** (responsable de traitement) | **Sans retard injustifié**, dès que la fuite est confirmée, même si l'enquête continue | Nature de la fuite, catégories et nombre approximatif de personnes et de données, conséquences probables, mesures prises et proposées, contact |
-| Autorité de protection des données | **Par l'organisation** (responsable de traitement), selon la loi applicable. Sous le RGPD : dans les **72 h** suivant la prise de connaissance | L'équipe fournit à l'organisation toutes les informations nécessaires |
+| Autorité de protection des données | **Par l'organisation** (responsable de traitement), selon la loi applicable. Sous le RGPD : dans les **72 h** suivant la prise de connaissance | L'éditeur fournit à l'organisation toutes les informations nécessaires |
 | Personnes concernées | Par l'organisation, si le risque pour elles est élevé | Message clair, mesures à prendre (ex. changer de mot de passe) |
 | Enseignant référent | Sous 24 h | Résumé |
 
-L'équipe **ne contacte pas directement** les apprenants d'une organisation sans l'accord de celle-ci, sauf urgence pour leur sécurité (ex. réutilisation de mot de passe).
+L'éditeur **ne contacte pas directement** les apprenants d'une organisation sans l'accord de celle-ci, sauf urgence pour leur sécurité (ex. réutilisation de mot de passe).
 
 ### 4. Éradiquer et rétablir
 1. Corriger la cause (ex. contrôle d'autorisation manquant : [PB-05](../playbooks/PB-05-idor-acces-croise.md)) avec un **test d'accès croisé** qui aurait détecté la faille.
