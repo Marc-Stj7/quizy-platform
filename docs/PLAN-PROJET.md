@@ -3,7 +3,7 @@
 > **Durée :** 4 semaines pour la v1 (4 sprints d'une semaine), puis une phase par version · **Méthode :** Scrum allégé · **Outil :** GitHub Projects (tableau Kanban)
 > **Auteur :** Marcel (`@Marc-Stj7`) — projet académique et personnel
 > **Version :** 2.1 (30/11/2026) — projet mené seul : rôles, rituels et risques adaptés
-> 2.0 (30/11/2026) — phases 1 à 4 (§7), d'après la [feuille de route du CDC](CAHIER-DES-CHARGES.md#5-feuille-de-route)
+> 2.0 (30/11/2026) — phases 1 à 4 (§7), d'après la [feuille de route du CDC](CAHIER-DES-CHARGES.md#7-feuille-de-route)
 
 ---
 
@@ -131,7 +131,7 @@ Un ticket est terminé lorsque :
 
 ## 7. Phases v2 et suivantes
 
-La v1 (phase 0) est livrée. La suite suit la [feuille de route du CDC](CAHIER-DES-CHARGES.md#5-feuille-de-route) : une phase se termine par une release taguée qui respecte [SECURITY.md §9](../SECURITY.md#9-critères-de-sécurité-pour-une-release). Les rituels (§4), la définition de « Terminé » (§5) et la charte Git restent les mêmes.
+La v1 (phase 0) est livrée. La suite suit la [feuille de route du CDC](CAHIER-DES-CHARGES.md#7-feuille-de-route) : une phase se termine par une release taguée qui respecte [SECURITY.md §9](../SECURITY.md#9-critères-de-sécurité-pour-une-release). Les rituels (§4), la définition de « Terminé » (§5) et la charte Git restent les mêmes.
 
 ### Phase 1 — Noyau & CLI · Jalon `v2.0.0`
 
