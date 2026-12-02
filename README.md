@@ -205,11 +205,12 @@ quizy-platform/
 | [SECURITY.md](SECURITY.md) | Charte DevSecOps — Plan d'Assurance Sécurité ; signalement des failles, versions maintenues | 2.1 |
 | [Dossier de sécurité](docs/security/README.md) | Outils et SBOM, guide CI/CD (SAST, SCA, DAST), modèle de menaces, runbooks, playbooks, Architecture as Code | 1.0 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Charte Git — Plan de Gestion de Configuration : branches, commits, Pull Requests, auto-relecture, releases, sécurité au quotidien | 2.0 |
-| [Wireframes](docs/WIREFRAMES.md) | Maquettes des écrans (interface v1 reprise en v2.0) | 1.2 |
+| [Wireframes](docs/WIREFRAMES.md) | Maquettes des écrans (interface v1 reprise en v2.0, page Examens : écrans 10 à 12) | 1.3 |
 | [Plan projet](docs/PLAN-PROJET.md) | Rôles (RACI), tableau Kanban, sprints de la v1, phases 1 à 4 | 2.0 |
 | [Types de documents](docs/TYPES-DE-DOCUMENTS.md) | Nom courant ↔ nom formel, ordre de lecture | 2.0 |
-| [Réglages DevSecOps](docs/settings_devsecops.md) | Réglages GitHub pas à pas : comptes, protection des branches, Actions, Pages, CI obligatoire ; voir aussi [mise en place §6](docs/security/MISE-EN-PLACE-OUTILS.md#6-réglages-github-une-fois) | 2.0 |
+| [Réglages DevSecOps](docs/settings_devsecops.md) | Réglages GitHub pas à pas : comptes, protection des branches, Actions, Pages, CI obligatoire ; voir aussi [mise en place §6](docs/security/MISE-EN-PLACE-OUTILS.md#6-réglages-github-une-fois) | 2.2 |
 | [CHANGELOG.md](CHANGELOG.md) | Journal des versions | — |
+| [pb4learn](docs/pb4learn.md) | Problèmes rencontrés (CI, Git, réglages GitHub, déploiement) : symptôme, cause, correction, leçon | 1.0 |
 
 ---
 
