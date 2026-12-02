@@ -1,7 +1,7 @@
 # 📘 Dossier d'Architecture Fonctionnelle (DAF)
 
 > **Projet :** React Quiz · **Auteur :** Marcel · **Version :** 2.2 (30/11/2026)
-> **Statut :** Validé pour le développement des phases 1 et 2 (décisions D1 à D7 validées le 29/11/2026, voir [cahier des charges §8](CAHIER-DES-CHARGES.md#8-décisions-validées))
+> **Statut :** Validé pour le développement des phases 1 et 2 (décisions D1 à D7 validées le 29/11/2026, voir [cahier des charges §11](CAHIER-DES-CHARGES.md#11-décisions-validées))
 > **Documents liés :** [Cahier des charges](CAHIER-DES-CHARGES.md) · [DAT](DAT.md) · [Formats](FORMATS-IMPORT-EXPORT.md) · [CLI](CLI.md) · [Guide](GUIDE-UTILISATION.md) · [Wireframes](WIREFRAMES.md) · [Plan projet](PLAN-PROJET.md)
 
 ### Historique des versions
@@ -21,7 +21,7 @@
 ## 1. Contexte et objectifs
 
 ### 1.1 Contexte
-Projet académique qui met en pratique React (composants, hooks, état, routage), Node.js (CLI) et les pratiques professionnelles : Git, CI/CD, DevSecOps. Le produit vise trois usages : personnel, scolaire / académique, professionnel ([CDC §2](CAHIER-DES-CHARGES.md#2-publics-et-usages)).
+Projet académique qui met en pratique React (composants, hooks, état, routage), Node.js (CLI) et les pratiques professionnelles : Git, CI/CD, DevSecOps. Le produit vise trois usages : personnel, scolaire / académique, professionnel ([CDC §1.3](CAHIER-DES-CHARGES.md#13-publics-et-usages)).
 
 ### 1.2 Objectifs fonctionnels
 - **Organiser** les questions par domaine, cours, œuvre, section et mots-clés.

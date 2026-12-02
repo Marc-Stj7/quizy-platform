@@ -257,7 +257,7 @@ git push origin v1.0.0
 | `v0.5.0` | Parcours de quiz complet (accueil → questions → résultat) |
 | `v1.0.0` | MVP livré : minuteur, correction, meilleurs scores, tests ≥ 70 % |
 
-**v2 (`quizy-platform`, feuille de route du [cahier des charges §5](docs/CAHIER-DES-CHARGES.md#5-feuille-de-route))**
+**v2 (`quizy-platform`, feuille de route du [cahier des charges §7](docs/CAHIER-DES-CHARGES.md#7-feuille-de-route))**
 
 | Version | Contenu |
 |---------|---------|
