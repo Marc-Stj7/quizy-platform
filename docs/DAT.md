@@ -482,7 +482,7 @@ Détail complet, lecture des rapports et durcissement : [GUIDE-CICD-SECURITE.md]
 | ADR-14 | Banques en **fichiers JSON versionnés dans Git** en phases 1-2, plutôt que SQLite | Proposée (D2) | Le web les lit sans conversion ; chaque modification passe en PR et se relit ; pas de base à installer |
 | ADR-15 | Format v2 **à plat** (`question_en`, `question_fr`), `snake_case`, conforme au cahier des charges ; v1 importable | Proposée | Conformité au schéma du CDC ; colonnes CSV directes ; deux langues suffisent jusqu'à la phase 3 |
 | ADR-16 | Index de réponse **dans l'ordre d'origine**, ordre affiché stocké à part (`displayed_order`) | Proposée | Un résultat reste interprétable quel que soit le mélange ; recalcul fiable |
-| ADR-17 | **Validation en deux temps** | Proposée (D1) | Rend « Je n'en savais rien » fiable en correction immédiate (CDC §3.6) |
+| ADR-17 | **Validation en deux temps** | Proposée (D1) | Rend « Je n'en savais rien » fiable en correction immédiate (CDC §10) |
 | ADR-18 | Phase 3 : API **Node.js + Fastify** et **PostgreSQL** | Acceptée (D5) | Même langage que le front et la CLI ; Fastify valide les entrées par schéma sans dépendance supplémentaire ; PostgreSQL gère bien les relations organisations / classes / tentatives |
 | ADR-19 | Session serveur en cookie `HttpOnly` plutôt que JWT dans `localStorage` | Acceptée | Jeton inaccessible au JavaScript (XSS), révocation immédiate |
 | ADR-20 | Multi-organisation par `organization_id` et contrôle d'autorisation centralisé | Acceptée | Un seul déploiement pour plusieurs établissements ; tests d'accès croisé systématiques |

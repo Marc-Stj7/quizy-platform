@@ -195,7 +195,7 @@ quizy-platform/
 
 | Document | Contenu | Version |
 |----------|---------|---------|
-| [Cahier des charges consolidé](docs/CAHIER-DES-CHARGES.md) | Vision, usages, périmètre, feuille de route, arbitrages, décisions validées | 2.1 |
+| [Cahier des charges (version finale)](docs/CAHIER-DES-CHARGES.md) | Objectifs, usages, exigences numérotées avec leur état à la v2.0.0, livrables, feuille de route, recette, risques, décisions, points ouverts | 3.0 |
 | [DAF](docs/DAF.md) | Dossier d'Architecture Fonctionnelle : acteurs, cas d'utilisation, règles RG-01 à RG-69 (dont examens), backlog, critères d'acceptation, fusion prototype ↔ CDC | 2.1 |
 | [DAT](docs/DAT.md) | Dossier d'Architecture Technique : architecture web + CLI, état, CI/CD, plateforme (phase 3), ADR-01 à ADR-29 | 2.1 |
 | [Formats d'import / export](docs/FORMATS-IMPORT-EXPORT.md) | Questions, résultats, taxonomie, examens, examens blancs, fiches de révision (JSON, CSV, Markdown) | 2.1 |
