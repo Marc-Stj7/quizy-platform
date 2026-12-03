@@ -155,7 +155,8 @@ Les examens blancs, « Je n'en savais rien », « À revoir », le chrono global
 | Lot |
 |-----|
 | Ciblage par taxonomie et mots-clés sur l'accueil, profils de réglages |
-| Rappel actif avec saisie, tranches et pauses dans les examens blancs du web |
+| Réponse de tête (Lecture puis réponse), tranches et pauses dans les examens blancs du web |
+| Préférences, styles d’interface (après la décision sur l’ADR-31), termes techniques anglais, notes personnelles |
 | Bascule EN / FR, badges vocabulaire |
 | Exports filtrés, fiches Markdown et PDF ; unification des imports v1 et v2 |
 

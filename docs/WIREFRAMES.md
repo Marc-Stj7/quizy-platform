@@ -1,9 +1,9 @@
 # 🖼️ Wireframes — React Quiz
 
 > Maquettes fil de fer (basse fidélité) présentées en Markdown. Elles fixent la **disposition** et le **contenu** des écrans, pas le style graphique final (voir la [charte UX / UI](GUIDE-UTILISATION.md#7-charte-ux--ui-règles-dinterface)).
-> **Auteur :** Marcel · **Version :** 1.3 (01/12/2026) — écrans 10 à 12 : page Examens, examen blanc, résultats d'examen · 1.2 (30/11/2026) — note sur les écrans v2
+> **Auteur :** Marcel · **Version :** 1.4 (03/12/2026) — écran 13 (Préférences), écran 14 (programmation d'un quiz, phase 3), capture de référence pour le style Épuré · 1.3 (01/12/2026) — écrans 10 à 12 : page Examens, examen blanc, résultats d'examen · 1.2 (30/11/2026) — note sur les écrans v2
 
-> **v2 :** les écrans 1 à 9 sont ceux de l'interface v1, reprise en v2.0 ; l'écran 1 propose en plus la catégorie CEH. Les écrans 10 à 12 décrivent la page **Examens** (fiche d'examen, examens blancs, entraînement libre, historique). Les écrans de la phase 2 (ciblage par taxonomie, rappel actif avec saisie, bascule EN / FR, historique) le seront au début de cette phase ; le [guide d'utilisation §3.1](GUIDE-UTILISATION.md#31-ce-que-voit-lapprenant) en donne déjà un aperçu.
+> **v2 :** les écrans 1 à 9 sont ceux de l'interface v1, reprise en v2.0 ; l'écran 1 propose en plus la catégorie CEH. Les écrans 10 à 12 décrivent la page **Examens** (fiche d'examen, examens blancs, entraînement libre, historique). L'écran 13 décrit les **Préférences** (phase 2) et l'écran 14 la **programmation d'un quiz** (phase 3). Les autres écrans de la phase 2 (ciblage par taxonomie, réponse de tête, bascule EN / FR, historique) le seront au début de cette phase ; le [guide d'utilisation §3.1](GUIDE-UTILISATION.md#31-ce-que-voit-lapprenant) en donne déjà un aperçu.
 
 **Légende :** `[ Bouton ]` action principale · `[ bouton ]` action secondaire · `( ) / (•)` choix unique · `[ ◯━ ]` interrupteur · `▓▓▓░░░` progression · `⏱` minuteur · `✅ ❌` retour visuel
 
@@ -21,6 +21,8 @@
 | 10 | Examens — fiches, examens blancs, entraînement, historique | `#/examens` | UC-31, UC-34 |
 | 11 | Examen blanc en cours | `#/examens` | UC-33 |
 | 12 | Résultats d'un examen blanc | `#/examens` | UC-33, UC-34 |
+| 13 | Préférences (phase 2) | `#/preferences` | UC-35 |
+| 14 | Programmer un quiz (phase 3) | plateforme | UC-45 |
 
 ---
 
@@ -539,6 +541,84 @@
 
 ---
 
+## Écran 13 — Préférences (phase 2)
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│  🧠 React Quiz   [ Accueil ] [ Examens ] [ Scores ] [ Guide ] [ ⚙ ]     │
+├────────────────────────────────────────────────────────────────────────┤
+│  Préférences                                                           │
+│  S'appliquent tout de suite et restent sur ce navigateur.              │
+│                                                                        │
+│  ── Apparence ─────────────────────────────────────────────────────────│
+│   Thème              ( ) Clair   ( ) Sombre   (•) Système              │
+│   Style d'interface  (•) Quizy v1   ( ) Sobre v2   ( ) Épuré           │
+│                      ┌──────────┐ ┌──────────┐ ┌──────────┐            │
+│                      │ aperçu   │ │ aperçu   │ │ aperçu   │            │
+│                      └──────────┘ └──────────┘ └──────────┘            │
+│  ── Langue et vocabulaire ─────────────────────────────────────────────│
+│   Langue des questions (•) EN   ( ) FR   ( ) EN+FR                     │
+│   Termes anglais       [ ◯━ ]  Scan SYN (SYN scan)                     │
+│   Mots-clés            (•) Après la réponse ( ) Toujours ( ) Jamais    │
+│  ── Quiz ──────────────────────────────────────────────────────────────│
+│   Présentation   (•) Interactif   ( ) Lecture puis réponse             │
+│                  [ ◯━ ] Réponse de tête (avec Lecture puis réponse)    │
+│   Correction     (•) Immédiate   ( ) À la fin                          │
+│   Profil         [ Aucun                                  ▾ ]          │
+│                                                                        │
+│  [ remettre les valeurs par défaut ]                                   │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+**Comportements**
+- Chaque choix s'applique immédiatement (thème et style sans rechargement) et est mémorisé dans le navigateur (DAF RG-71, RG-72).
+- Les aperçus montrent une question dans chaque style, dans le thème courant ; ce sont des boutons radio étiquetés, pas des images seules.
+- « Remettre les valeurs par défaut » demande une confirmation.
+- Une valeur enregistrée illisible est ignorée sans message bloquant.
+
+### Référence pour le style Épuré
+
+![Ancienne interface du socle : entraînement libre CEH, question 1 sur 10, réponse B fausse et D juste, grille des questions sur le côté](wireframes/w-quiz.png)
+
+*Ancienne interface du socle, référence à retravailler.* C'est sur ce wireframe qu'il faut réfléchir pour le style **Épuré** (et, pour la sobriété, **Sobre v2**) : grille des questions dans un rail latéral, puces d'état en haut à droite, étiquettes à chasse fixe, explication en encadré à filet coloré, raccourcis rappelés en bas. À améliorer : contraste des libellés gris, taille de la grille sur mobile, place des badges de mots-clés et de la case « Termes anglais ».
+
+---
+
+## Écran 14 — Programmer un quiz (phase 3)
+
+```
+┌────────────────────────────────────────────────────────────────────────┐
+│  Programmer un quiz                        Rôle : Admin (enseignant)   │
+├────────────────────────────────────────────────────────────────────────┤
+│  1. Contenu                                                            │
+│   Source   (•) Mes quiz   ( ) Quiz mis à disposition   ( ) Taxonomie   │
+│   Sélection [ CEH-312-50 · M03, M04 ▾ ]   (•) une par une ( ) hasard   │
+│   Questions [ 15 ]      ⓘ Copie de « Quiz B » (auteur : …) — source    │
+│                                                                        │
+│  2. Quand                                                              │
+│   Date [ 08/12/2026 ]  Fenêtre [ 08:00 ] → [ 20:00 ]  ( ) Permanente   │
+│   Cadence  4 quiz/semaine · 15 questions · 1 par matière [ modifier ]  │
+│                                                                        │
+│  3. Pour qui                                                           │
+│   [■] Classe « Promotion 2026 »   [ ] Groupe B   [ ] Une personne…     │
+│                                                                        │
+│  4. Résultats                                                          │
+│   Visibilité (•) Complète  ( ) Score seul  ( ) Différée                │
+│   L'apprenant reçoit sa note : à la fin du quiz                        │
+│                                                                        │
+│  Résumé : 15 questions · 08/12 08:00–20:00 · 32 apprenants             │
+│                                  [ annuler ]  [   Programmer   ]       │
+└────────────────────────────────────────────────────────────────────────┘
+```
+
+**Comportements**
+- Pour un **Utilisateur** (élève, étudiant), l'étape 3 est remplacée par « Pour moi » et seuls les sujets débloqués et ses propres contenus sont proposés (DAF RG-75, RG-78).
+- « Modifier » la cadence n'apparaît que pour un Admin ou le Super Admin (RG-77).
+- Un quiz d'autrui ne peut pas être modifié ici sans l'accord de son propriétaire ; une copie affiche sa source (RG-79).
+- Le caractère obligatoire de la cadence et le tirage par personne ne sont pas encore décidés (CDC P-08) : l'écran ne les montre pas.
+
+---
+
 ## Correspondance écrans ↔ composants
 
 | Écran | Page React | Composants principaux | Développeur |
@@ -553,3 +633,5 @@
 | 10 Examens | `ExamsPage` | `ExamOverview` (`ExamCard`, liste des examens blancs, formulaire d'entraînement, historique) | Marcel |
 | 11 Examen blanc | `ExamsPage` | `ExamSession`, `AnswerButton`, `ProgressBar`, `ConfirmModal`, hook `useExamSession` | Marcel |
 | 12 Résultats d'examen | `ExamsPage` | `ExamResults`, `Verdict`, `ProgressBar` | Marcel |
+| 13 Préférences *(à créer)* | `PreferencesPage` | `ThemeToggle`, sélecteur de style, `ChoiceGroup`, `Toggle` | Marcel |
+| 14 Programmer un quiz *(phase 3)* | — | À définir avec l'API (DAT §6) | Marcel |

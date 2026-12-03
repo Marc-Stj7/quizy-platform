@@ -23,7 +23,7 @@ Les questions sont rangées par **domaine → cours → œuvre → section** et 
 | ⌨️ CLI **Quizy** (`qz`) | Structure, mots-clés, examens, examens blancs, validation, import / export, sessions dans le terminal | 🟡 |
 | 🎓 Examens et examens blancs | Fiche de l'épreuve réelle (questions, durée, seuil, règles), blueprint pondéré, examens blancs strict / entraînement, tirage reproductible, indice de préparation | 🟡 |
 | 🧩 Profils | *Révision guidée*, *Rappel actif*, *Examen blanc*, profils propres à une œuvre (ex. CEH) | 🟡 |
-| 🖼️ 2 présentations | **Interactif** ou **Rappel actif** (énoncé seul, réponse de tête, puis propositions) | ✅ 🟡 |
+| 🖼️ 2 présentations | **Interactif** ou **Lecture puis réponse** (énoncé seul, puis propositions ; réponse de tête en option) | ✅ 🟡 |
 | ✅ 2 corrections | **Immédiate** ou **À la fin** (examen blanc, réponses modifiables dans la tranche, marque « À revoir ») | ✅ 🟡 |
 | ⏱ 3 chronométrages | **Aucun**, **par question** (30 s, 20 s en difficile, bonus de rapidité) ou **global** (durée d'examen) | ✅ 🟡 |
 | 🤔 « Je n'en savais rien » | Distingue la chance du savoir ; matrice *maîtrisé / par chance / confusion / lacune* | 🟡 |
@@ -54,7 +54,7 @@ Détails : [cahier des charges](docs/CAHIER-DES-CHARGES.md) · [guide d'utilisat
 | Tests | 273 tests Vitest (domaine, formats, CLI, services, pages, parcours complets), couverture ≈ 96 % (≥ 90 % sur `domain/` et `formats/`) | `tests/` |
 | Sécurité et infrastructure | Pipeline CI/CD (SAST, SCA, secrets, IaC, DAST, SBOM), Docker, Compose, OpenTofu | `.github/`, `infra/` |
 
-**À venir** (décrit dans la documentation, pas encore codé) : commandes Quizy de création (`domain`, `course`, `work`, `section`, `keywords`, `exam create`, `simu-exam create`, `import`, `export`, `run`, `results`), rappel actif avec saisie, bascule EN / FR dans le web, tranches et pauses dans les examens blancs du web (déjà dans la CLI), ciblage par taxonomie et mots-clés sur l'accueil, unification des imports v1 et v2, plateforme (phase 3).
+**À venir** (décrit dans la documentation, pas encore codé) : commandes Quizy de création (`domain`, `course`, `work`, `section`, `keywords`, `exam create`, `simu-exam create`, `import`, `export`, `run`, `results`), réponse de tête, Préférences et styles d’interface, termes techniques anglais, notes personnelles, bascule EN / FR dans le web, tranches et pauses dans les examens blancs du web (déjà dans la CLI), ciblage par taxonomie et mots-clés sur l'accueil, unification des imports v1 et v2, plateforme (phase 3).
 
 ---
 
@@ -195,17 +195,17 @@ quizy-platform/
 
 | Document | Contenu | Version |
 |----------|---------|---------|
-| [Cahier des charges (version finale)](docs/CAHIER-DES-CHARGES.md) | Objectifs, usages, exigences numérotées avec leur état à la v2.0.0, livrables, feuille de route, recette, risques, décisions, points ouverts | 3.0 |
-| [DAF](docs/DAF.md) | Dossier d'Architecture Fonctionnelle : acteurs, cas d'utilisation, règles RG-01 à RG-69 (dont examens), backlog, critères d'acceptation, fusion prototype ↔ CDC | 2.1 |
-| [DAT](docs/DAT.md) | Dossier d'Architecture Technique : architecture web + CLI, état, CI/CD, plateforme (phase 3), ADR-01 à ADR-29 | 2.1 |
-| [Formats d'import / export](docs/FORMATS-IMPORT-EXPORT.md) | Questions, résultats, taxonomie, examens, examens blancs, fiches de révision (JSON, CSV, Markdown) | 2.1 |
+| [Cahier des charges (version finale)](docs/CAHIER-DES-CHARGES.md) | Objectifs, usages, exigences numérotées avec leur état à la v2.0.0, livrables, feuille de route, recette, risques, décisions D1 à D21, points ouverts | 3.1 |
+| [DAF](docs/DAF.md) | Dossier d'Architecture Fonctionnelle : acteurs, cas d'utilisation, règles RG-01 à RG-81 (dont examens, Préférences, quiz programmés), backlog, critères d'acceptation, fusion prototype ↔ CDC | 2.3 |
+| [DAT](docs/DAT.md) | Dossier d'Architecture Technique : architecture web + CLI, état, CI/CD, plateforme (phase 3), ADR-01 à ADR-30, ADR-31 proposée | 2.3 |
+| [Formats d'import / export](docs/FORMATS-IMPORT-EXPORT.md) | Questions, résultats, taxonomie, examens, examens blancs, fiches de révision (JSON, CSV, Markdown), note personnelle | 2.3 |
 | [CLI Quizy](docs/CLI.md) | Référence de `qz` (dont `exam` et `simu-exam`) et scénarios complets | 1.1 |
-| [Guide d'utilisation et charte UX](docs/GUIDE-UTILISATION.md) | Lancer un quiz, préparer un examen, réglages par usage, raccourcis, révision ; charte UX / UI (palette Nextmux, microcopie) | 2.2 |
+| [Guide d'utilisation et charte UX](docs/GUIDE-UTILISATION.md) | Lancer un quiz, préparer un examen, réglages par usage, raccourcis, révision, Préférences ; charte UX / UI (palette Nextmux, microcopie, styles d’interface) | 2.3 |
 | [Trajectoire Spring Boot](docs/MIGRATION-SPRING-BOOT.md) | Préparer dès la phase 3 un passage éventuel de l'API à Java | 1.0 |
 | [SECURITY.md](SECURITY.md) | Charte DevSecOps — Plan d'Assurance Sécurité ; signalement des failles, versions maintenues | 2.1 |
 | [Dossier de sécurité](docs/security/README.md) | Outils et SBOM, guide CI/CD (SAST, SCA, DAST), modèle de menaces, runbooks, playbooks, Architecture as Code | 1.0 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Charte Git — Plan de Gestion de Configuration : branches, commits, Pull Requests, auto-relecture, releases, sécurité au quotidien | 2.0 |
-| [Wireframes](docs/WIREFRAMES.md) | Maquettes des écrans (interface v1 reprise en v2.0) | 1.2 |
+| [Wireframes](docs/WIREFRAMES.md) | Maquettes des écrans (interface v1 reprise en v2.0, page Examens, Préférences, programmation d’un quiz) | 1.4 |
 | [Plan projet](docs/PLAN-PROJET.md) | Rôles (RACI), tableau Kanban, sprints de la v1, phases 1 à 4 | 2.0 |
 | [Types de documents](docs/TYPES-DE-DOCUMENTS.md) | Nom courant ↔ nom formel, ordre de lecture | 2.0 |
 | [Réglages DevSecOps](docs/settings_devsecops.md) | Réglages GitHub pas à pas : comptes, protection des branches, Actions, Pages, CI obligatoire ; voir aussi [mise en place §6](docs/security/MISE-EN-PLACE-OUTILS.md#6-réglages-github-une-fois) | 2.0 |
