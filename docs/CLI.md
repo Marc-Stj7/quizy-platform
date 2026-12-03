@@ -360,7 +360,7 @@ Avec `--simu-exam`, les réglages viennent de l'examen blanc : les options contr
 | `1`-`4`, `↑` `↓` | Sélectionner |
 | `Entrée` | Valider / suivante |
 | `U` | « Je n'en savais rien » |
-| `R` | Afficher les propositions (rappel actif) |
+| `R` | Afficher les propositions (Lecture puis réponse) |
 | `L` | Basculer EN / FR / EN+FR (si autorisé) |
 | `F` | Marquer « À revoir » (si l'examen l'autorise) |
 | `←` `→` | Naviguer (si l'examen autorise le retour) |
