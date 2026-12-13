@@ -1,10 +1,8 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { initialState } from '../../src/context/quizReducer.js';
 import { makeQuestions } from '../helpers.js';
-import { makeBank, option, renderApp } from '../renderApp.jsx';
-
-afterEach(() => vi.useRealTimers());
+import { freezeClock, makeBank, option, renderApp } from '../renderApp.jsx';
 
 /** Choisit la catégorie JavaScript et règle les options demandées sur l'accueil. */
 async function setUp(user, { choices = [], timerOff = false } = {}) {
@@ -23,6 +21,7 @@ async function setUp(user, { choices = [], timerOff = false } = {}) {
 
 describe('partie complète', () => {
   it('Interactif + correction immédiate : retour immédiat puis résultats', async () => {
+    freezeClock();
     const { user } = renderApp();
     await setUp(user);
 
