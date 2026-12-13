@@ -22,6 +22,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - En-tête du DAF (décisions D1 à D21), CLAUDE.md (CDC 3.1, RG-01 à RG-81, ADR-01 à ADR-30, R1 à R31), README (versions des documents).
 - README : version des réglages GitHub corrigée (2.2).
 
+### Corrigé
+- CLI : un fichier est contrôlé et lu par le même descripteur, et la lecture s'arrête à 2 Mo même s'il grossit entre-temps ; deux écritures simultanées ne s'écrasent plus (alerte CodeQL `js/file-system-race`).
+
 ## [2.0.0] — 2026-12-01
 
 Première version publiée de `quizy-platform` : phase 1 (noyau et CLI) et début de la phase 2 (page Examens), voir le [plan projet §7](docs/PLAN-PROJET.md#7-phases-v2-et-suivantes). Site : <https://marc-stj7.github.io/quizy-platform/>.

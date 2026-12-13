@@ -36,15 +36,29 @@ export async function resolveInside(root, relative) {
   return target;
 }
 
-/** Lit un fichier texte en refusant ce qui dépasse la limite (2 Mo, RG-21). */
+const tooBig = (bytes) => new CliError(
+  `Le fichier fait ${(bytes / 1048576).toFixed(1).replace('.', ',')} Mo ; la limite est de 2 Mo.`, 2);
+
+/**
+ * Lit un fichier texte en refusant ce qui dépasse la limite (2 Mo, RG-21).
+ * Contrôle et lecture passent par le même descripteur : le fichier ne peut pas être échangé entre
+ * les deux. La lecture s'arrête juste après la limite, même si le fichier grossit (R8).
+ */
 export async function readTextFile(file) {
-  let stat;
-  try { stat = await fs.stat(file); } catch { throw new CliError(`Fichier introuvable : ${file}`, 4); }
-  if (!stat.isFile()) throw new CliError(`Ce n'est pas un fichier : ${file}`, 4);
-  if (stat.size > LIMITS.maxFileBytes) {
-    throw new CliError(`Le fichier fait ${(stat.size / 1048576).toFixed(1).replace('.', ',')} Mo ; la limite est de 2 Mo.`, 2);
+  let handle;
+  try { handle = await fs.open(file, 'r'); } catch { throw new CliError(`Fichier introuvable ou illisible : ${file}`, 4); }
+  try {
+    const stat = await handle.stat();
+    if (!stat.isFile()) throw new CliError(`Ce n'est pas un fichier : ${file}`, 4);
+    if (stat.size > LIMITS.maxFileBytes) throw tooBig(stat.size);
+    const chunks = [];
+    for await (const chunk of handle.createReadStream({ autoClose: false, end: LIMITS.maxFileBytes })) chunks.push(chunk);
+    const content = Buffer.concat(chunks);
+    if (content.length > LIMITS.maxFileBytes) throw tooBig(content.length);
+    return content.toString('utf8');
+  } finally {
+    await handle.close();
   }
-  return fs.readFile(file, 'utf8');
 }
 
 export async function readJsonFile(file) {
@@ -72,15 +86,29 @@ export async function loadWorkspace(root) {
   return { root, taxonomy, banks, bankFiles };
 }
 
+/** Réserve le nom : la création exclusive échoue si le fichier existe, sans délai entre contrôle et création. */
+async function reserve(target) {
+  try {
+    await (await fs.open(target, 'wx')).close();
+  } catch (e) {
+    if (e.code === 'EEXIST') throw new CliError(`Le fichier existe déjà : ${target} (utilisez --force)`, 4);
+    throw e;
+  }
+}
+
 /** Écrit un fichier sans jamais écraser (sauf --force), de façon atomique (R15). */
 export async function writeNewFile(dir, name, content, { force = false } = {}) {
   await fs.mkdir(dir, { recursive: true });
   const target = await resolveInside(dir, name);
-  if (!force) {
-    try { await fs.access(target); throw new CliError(`Le fichier existe déjà : ${target} (utilisez --force)`, 4); } catch (e) { if (e instanceof CliError) throw e; }
-  }
+  if (!force) await reserve(target);
   const tmp = `${target}.${process.pid}.tmp`;
-  await fs.writeFile(tmp, content, { mode: 0o644 });
-  await fs.rename(tmp, target);
+  try {
+    await fs.writeFile(tmp, content, { mode: 0o644 });
+    await fs.rename(tmp, target);
+  } catch (e) {
+    await fs.rm(tmp, { force: true });
+    if (!force) await fs.rm(target, { force: true });
+    throw e;
+  }
   return target;
 }
