@@ -34,3 +34,11 @@ export const stack = 'flex flex-col gap-4';
 
 /** Titre de section (étapes ①②③, Correction…). */
 export const sectionTitle = 'text-2xl font-bold tracking-tight text-ink';
+
+/** Carte d'une source (accueil), partagée par la carte cliquable et sa place pendant le chargement. */
+export function sourceCard(wide = false) {
+  const base =
+    'relative flex min-h-12 min-w-0 items-center gap-3 rounded-2xl border border-line bg-raised p-4 ' +
+    'text-left shadow-sm sm:min-h-32 sm:flex-col sm:justify-center sm:text-center';
+  return wide ? `${base} sm:col-span-2` : base;
+}
