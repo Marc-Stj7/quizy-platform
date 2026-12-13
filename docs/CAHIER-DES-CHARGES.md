@@ -299,7 +299,7 @@ Les risques de sécurité (R1 à R31) sont dans [SECURITY.md §3](../SECURITY.md
 
 | # | Point | Action | Échéance |
 |---|-------|--------|----------|
-| P-01 | Pondérations du blueprint CEH v13 indicatives | Vérifier sur le blueprint officiel en vigueur | Avant v2.1 |
+| P-01 | ✅ Réglé (#47) — pondérations du CEH alignées sur le [CEH Exam Blueprint v5.0](https://cert.eccouncil.org/wp-content/uploads/2024/04/CEH-Exam-Blueprint-v5.pdf) (EC-Council, avril 2024) | Revoir à chaque nouvelle version du blueprint | Fait le 13/12/2026 |
 | P-02 | Banques en français seulement, alors que l'anglais est la langue par défaut (RG-34) | Ajouter les traductions EN (EF-02), en commençant par le CEH | Phase 2 |
 | P-03 | Contacts d'incident à compléter (runbooks) | Renseigner téléphone, messagerie chiffrée, enseignant référent | Avant v2.1 |
 | P-04 | ✅ Clos — exception EX-003 (6 CVE nginx 1.30.6) | Image de base remplacée par l'image officielle `nginx:1.30-alpine-slim` (1.30.9) | Clos le 13/12/2026 |
