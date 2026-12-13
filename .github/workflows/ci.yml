@@ -36,6 +36,7 @@ jobs:
         with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
       - run: npm ci
       - run: npm run lint
+      - run: npm run format:check
 
   test:
     runs-on: ubuntu-latest
@@ -363,7 +364,7 @@ jobs:
     needs: [build, image, dast]
     runs-on: ubuntu-latest
     permissions:
-      contents: write     # attacher les SBOM à la release
+      contents: write # attacher les SBOM à la release
       pages: write
       id-token: write
     environment:

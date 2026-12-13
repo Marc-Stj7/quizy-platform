@@ -2,13 +2,25 @@
 import path from 'node:path';
 import { validateQuestionsFile, validateTaxonomy } from '../../src/formats/validation.js';
 import { parseQuestionsCsv } from '../../src/formats/questionsCsv.js';
-import { CliError, loadWorkspace, readJsonFile, readTextFile, resolveWorkspace } from '../workspace.js';
+import {
+  CliError,
+  loadWorkspace,
+  readJsonFile,
+  readTextFile,
+  resolveWorkspace,
+} from '../workspace.js';
 
 function report(out, label, result) {
-  if (result.ok) { out.line(`${out.c.green('✓')} ${label}`); return; }
+  if (result.ok) {
+    out.line(`${out.c.green('✓')} ${label}`);
+    return;
+  }
   out.line(`${out.c.red('✗')} ${label} : ${result.total} erreur(s)`);
   for (const e of result.errors) out.text(`  - ${e.where} · ${e.field} : ${e.message}`);
-  if (result.total > result.errors.length) out.line(`  … et ${result.total - result.errors.length} autre(s) (RG-23 : 20 affichées au plus).`);
+  if (result.total > result.errors.length)
+    out.line(
+      `  … et ${result.total - result.errors.length} autre(s) (RG-23 : 20 affichées au plus).`,
+    );
 }
 
 async function validateFile(file, out, json) {
@@ -17,9 +29,17 @@ async function validateFile(file, out, json) {
   if (ext === '.csv') result = parseQuestionsCsv(await readTextFile(file));
   else if (ext === '.json') {
     const data = await readJsonFile(file);
-    result = data?.format === 'react-quiz/taxonomy' ? validateTaxonomy(data) : validateQuestionsFile(data);
-  } else throw new CliError(`Extension non prise en charge : ${ext || '(aucune)'} (.json ou .csv attendu).`, 1);
-  if (json) out.line(JSON.stringify({ file, ok: result.ok, total: result.total, errors: result.errors }, null, 2));
+    result =
+      data?.format === 'react-quiz/taxonomy' ? validateTaxonomy(data) : validateQuestionsFile(data);
+  } else
+    throw new CliError(
+      `Extension non prise en charge : ${ext || '(aucune)'} (.json ou .csv attendu).`,
+      1,
+    );
+  if (json)
+    out.line(
+      JSON.stringify({ file, ok: result.ok, total: result.total, errors: result.errors }, null, 2),
+    );
   else report(out, file, result);
   return result.ok;
 }
@@ -28,7 +48,11 @@ export async function validate({ positionals, values, out }) {
   const json = Boolean(values.json);
   if (!values.all) {
     const file = positionals[0];
-    if (!file) throw new CliError('Précisez un fichier, ou --all pour tout l\'espace de travail. Exemple : qz validate examples/ceh-312-50.questions.json', 1);
+    if (!file)
+      throw new CliError(
+        "Précisez un fichier, ou --all pour tout l'espace de travail. Exemple : qz validate examples/ceh-312-50.questions.json",
+        1,
+      );
     return (await validateFile(file, out, json)) ? 0 : 2;
   }
 
@@ -40,14 +64,43 @@ export async function validate({ positionals, values, out }) {
     const bank = ws.banks[work.code];
     const label = path.basename(ws.bankFiles[work.code] ?? `${work.code} (banque)`);
     if (bank == null) {
-      results.push({ label, result: { ok: false, total: 1, errors: [{ where: label, field: '-', message: `banque absente pour l'œuvre « ${work.code} ».` }] } });
+      results.push({
+        label,
+        result: {
+          ok: false,
+          total: 1,
+          errors: [
+            { where: label, field: '-', message: `banque absente pour l'œuvre « ${work.code} ».` },
+          ],
+        },
+      });
       continue;
     }
-    results.push({ label, result: validateQuestionsFile(bank, { taxonomy: ws.taxonomy, workCode: work.code }) });
+    results.push({
+      label,
+      result: validateQuestionsFile(bank, { taxonomy: ws.taxonomy, workCode: work.code }),
+    });
   }
-  if (json) out.line(JSON.stringify(results.map((r) => ({ file: r.label, ok: r.result.ok, total: r.result.total, errors: r.result.errors })), null, 2));
+  if (json)
+    out.line(
+      JSON.stringify(
+        results.map((r) => ({
+          file: r.label,
+          ok: r.result.ok,
+          total: r.result.total,
+          errors: r.result.errors,
+        })),
+        null,
+        2,
+      ),
+    );
   else for (const r of results) report(out, r.label, r.result);
   const ok = results.every((r) => r.result.ok);
-  if (!json) out.line(ok ? out.c.green(`Espace de travail valide : ${ws.root}`) : out.c.red('Espace de travail invalide.'));
+  if (!json)
+    out.line(
+      ok
+        ? out.c.green(`Espace de travail valide : ${ws.root}`)
+        : out.c.red('Espace de travail invalide.'),
+    );
   return ok ? 0 : 2;
 }

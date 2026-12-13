@@ -17,33 +17,49 @@ async function run(args, input = []) {
   const stderr = new PassThrough();
   let out = '';
   let err = '';
-  stdout.on('data', (d) => { out += d; });
-  stderr.on('data', (d) => { err += d; });
+  stdout.on('data', (d) => {
+    out += d;
+  });
+  stderr.on('data', (d) => {
+    err += d;
+  });
   const stdin = Readable.from(input.map((l) => `${l}\n`));
   const code = await main(args, { stdin, stdout, stderr });
   return { code, out, err };
 }
 
 let tmp;
-beforeEach(async () => { tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'quizy-')); });
+beforeEach(async () => {
+  tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'quizy-'));
+});
 afterEach(async () => {
   vi.restoreAllMocks();
   await fs.rm(tmp, { recursive: true, force: true });
 });
 
 describe('qz validate', () => {
-  it('--all valide l\'espace de travail livré (code 0)', async () => {
+  it("--all valide l'espace de travail livré (code 0)", async () => {
     const r = await run(['validate', '--all', '--workspace', WS, '--no-color']);
     expect(r.code).toBe(0);
     expect(r.out).toMatch(/Espace de travail valide/);
   });
   it('valide un CSV et un JSON', async () => {
     expect((await run(['validate', path.join(ROOT, 'examples/python-doc-312.csv')])).code).toBe(0);
-    expect((await run(['validate', path.join(ROOT, 'examples/ceh-312-50.taxonomy.json'), '--json'])).out).toMatch(/"ok": true/);
+    expect(
+      (await run(['validate', path.join(ROOT, 'examples/ceh-312-50.taxonomy.json'), '--json'])).out,
+    ).toMatch(/"ok": true/);
   });
   it('fichier invalide : code 2 et erreurs listées', async () => {
     const f = path.join(tmp, 'bad.json');
-    await fs.writeFile(f, JSON.stringify({ format: 'react-quiz/questions', schema_version: '2.0', title_fr: 'x', questions: [{ id: 'a' }] }));
+    await fs.writeFile(
+      f,
+      JSON.stringify({
+        format: 'react-quiz/questions',
+        schema_version: '2.0',
+        title_fr: 'x',
+        questions: [{ id: 'a' }],
+      }),
+    );
     const r = await run(['validate', f, '--no-color']);
     expect(r.code).toBe(2);
     expect(r.out).toMatch(/difficulty/);
@@ -73,55 +89,172 @@ describe('qz exam / taxonomy', () => {
     expect(r.out).toMatch(/CEH-312-50/);
     expect(r.out).toMatch(/M20/);
     expect(r.out).toMatch(/Examen blanc CEH-BLANC-60/);
-    expect((await run(['taxonomy', 'show', '--json', '--workspace', WS])).out).toMatch(/react-quiz\/taxonomy/);
+    expect((await run(['taxonomy', 'show', '--json', '--workspace', WS])).out).toMatch(
+      /react-quiz\/taxonomy/,
+    );
   });
   it('exam list et show (RG-68)', async () => {
-    expect((await run(['exam', 'list', '--workspace', WS])).out).toMatch(/CEH-V13 .* 125 questions/);
-    expect((await run(['exam', 'list', '--course', 'AUTRE', '--workspace', WS])).out).toMatch(/Aucun examen/);
+    expect((await run(['exam', 'list', '--workspace', WS])).out).toMatch(
+      /CEH-V13 .* 125 questions/,
+    );
+    expect((await run(['exam', 'list', '--course', 'AUTRE', '--workspace', WS])).out).toMatch(
+      /Aucun examen/,
+    );
     const s = await run(['exam', 'show', '--code', 'CEH-V13', '--workspace', WS]);
     expect(s.out).toMatch(/allure ≈ 1 min 55/);
-    expect((await run(['exam', 'show', '--code', 'CEH-V13', '--json', '--workspace', WS])).out).toMatch(/"pace_seconds": 115/);
+    expect(
+      (await run(['exam', 'show', '--code', 'CEH-V13', '--json', '--workspace', WS])).out,
+    ).toMatch(/"pace_seconds": 115/);
     expect((await run(['exam', 'show', '--code', 'NOPE', '--workspace', WS])).code).toBe(3);
     expect((await run(['exam', 'show', '--workspace', WS])).code).toBe(1);
   });
   it('exam blueprint show : couverture et réduction annoncée', async () => {
-    const r = await run(['exam', 'blueprint', 'show', '--exam', 'CEH-V13', '--workspace', WS, '--no-color']);
+    const r = await run([
+      'exam',
+      'blueprint',
+      'show',
+      '--exam',
+      'CEH-V13',
+      '--workspace',
+      WS,
+      '--no-color',
+    ]);
     expect(r.code).toBe(0);
     expect(r.out).toMatch(/B8\s+Cloud\s+6 %\s+7\s+3\s+⚠ 43 %/);
     expect(r.out).toMatch(/réduit à 95 questions/);
-    expect(JSON.parse((await run(['exam', 'blueprint', 'show', '--exam', 'CEH-V13', '--json', '--workspace', WS])).out).available).toBe(95);
+    expect(
+      JSON.parse(
+        (await run(['exam', 'blueprint', 'show', '--exam', 'CEH-V13', '--json', '--workspace', WS]))
+          .out,
+      ).available,
+    ).toBe(95);
     expect((await run(['exam', 'blueprint', 'show', '--workspace', WS])).code).toBe(1);
   });
 });
 
 describe('qz simu-exam', () => {
   it('list et show', async () => {
-    expect((await run(['simu-exam', 'list', '--workspace', WS])).out).toMatch(/CEH-BLANC-COMPLET\s+strict/);
-    expect((await run(['simu-exam', 'list', '--exam', 'AUTRE', '--workspace', WS])).out).toMatch(/Aucun/);
-    expect((await run(['simu-exam', 'show', '--code', 'CEH-BLANC-60', '--workspace', WS])).out).toMatch(/tranches 20/);
-    expect((await run(['simu-exam', 'show', '--code', 'CEH-BLANC-60', '--json', '--workspace', WS])).out).toMatch(/"segmentSize": 20/);
+    expect((await run(['simu-exam', 'list', '--workspace', WS])).out).toMatch(
+      /CEH-BLANC-COMPLET\s+strict/,
+    );
+    expect((await run(['simu-exam', 'list', '--exam', 'AUTRE', '--workspace', WS])).out).toMatch(
+      /Aucun/,
+    );
+    expect(
+      (await run(['simu-exam', 'show', '--code', 'CEH-BLANC-60', '--workspace', WS])).out,
+    ).toMatch(/tranches 20/);
+    expect(
+      (await run(['simu-exam', 'show', '--code', 'CEH-BLANC-60', '--json', '--workspace', WS])).out,
+    ).toMatch(/"segmentSize": 20/);
     expect((await run(['simu-exam', 'show', '--code', 'X', '--workspace', WS])).code).toBe(3);
   });
   it('run --dry-run : tirage reproductible avec la même graine (RG-66)', async () => {
-    const a = JSON.parse((await run(['simu-exam', 'run', '--code', 'CEH-BLANC-60', '--seed', '42', '--dry-run', '--json', '--workspace', WS])).out);
-    const b = JSON.parse((await run(['simu-exam', 'run', '--code', 'CEH-BLANC-60', '--seed', '42', '--dry-run', '--json', '--workspace', WS])).out);
+    const a = JSON.parse(
+      (
+        await run([
+          'simu-exam',
+          'run',
+          '--code',
+          'CEH-BLANC-60',
+          '--seed',
+          '42',
+          '--dry-run',
+          '--json',
+          '--workspace',
+          WS,
+        ])
+      ).out,
+    );
+    const b = JSON.parse(
+      (
+        await run([
+          'simu-exam',
+          'run',
+          '--code',
+          'CEH-BLANC-60',
+          '--seed',
+          '42',
+          '--dry-run',
+          '--json',
+          '--workspace',
+          WS,
+        ])
+      ).out,
+    );
     expect(a.questions).toEqual(b.questions);
     expect(a.groups).toEqual({ B1: 4, B2: 13, B3: 8, B4: 10, B5: 10, B6: 3, B7: 5, B8: 3, B9: 4 });
     expect(a.duration_minutes).toBe(115);
     expect(a.bank_hash).toMatch(/^sha256:[0-9a-f]{12}$/);
-    const txt = await run(['simu-exam', 'run', '--code', 'CEH-BLANC-COMPLET', '--seed', '1', '--dry-run', '--workspace', WS, '--no-color']);
+    const txt = await run([
+      'simu-exam',
+      'run',
+      '--code',
+      'CEH-BLANC-COMPLET',
+      '--seed',
+      '1',
+      '--dry-run',
+      '--workspace',
+      WS,
+      '--no-color',
+    ]);
     expect(txt.out).toMatch(/95\/125 questions · 182 min/);
     expect(txt.out).toMatch(/Banque : 95 questions disponibles pour 125/);
   });
   it('RG-64 : options refusées en strict, contrôle des valeurs', async () => {
-    expect((await run(['simu-exam', 'run', '--code', 'CEH-BLANC-COMPLET', '--questions', '5', '--workspace', WS])).code).toBe(1);
-    expect((await run(['simu-exam', 'run', '--code', 'CEH-BLANC-60', '--questions', '0', '--workspace', WS])).code).toBe(1);
-    expect((await run(['simu-exam', 'run', '--code', 'CEH-BLANC-60', '--seed', '-3', '--workspace', WS])).code).toBe(1);
+    expect(
+      (
+        await run([
+          'simu-exam',
+          'run',
+          '--code',
+          'CEH-BLANC-COMPLET',
+          '--questions',
+          '5',
+          '--workspace',
+          WS,
+        ])
+      ).code,
+    ).toBe(1);
+    expect(
+      (
+        await run([
+          'simu-exam',
+          'run',
+          '--code',
+          'CEH-BLANC-60',
+          '--questions',
+          '0',
+          '--workspace',
+          WS,
+        ])
+      ).code,
+    ).toBe(1);
+    expect(
+      (await run(['simu-exam', 'run', '--code', 'CEH-BLANC-60', '--seed', '-3', '--workspace', WS]))
+        .code,
+    ).toBe(1);
     expect((await run(['simu-exam', 'run', '--workspace', WS])).code).toBe(1);
   });
   it('run interactif : réponses, incertitude, marque, retour, langue, résultat JSON v2', async () => {
     const input = ['b', 'c?', '!', 'x', '<', '', 'l', 'd', 't', 'n'];
-    const r = await run(['simu-exam', 'run', '--code', 'CEH-BLANC-60', '--questions', '3', '--seed', '7', '--out', tmp, '--workspace', WS, '--no-color'], input);
+    const r = await run(
+      [
+        'simu-exam',
+        'run',
+        '--code',
+        'CEH-BLANC-60',
+        '--questions',
+        '3',
+        '--seed',
+        '7',
+        '--out',
+        tmp,
+        '--workspace',
+        WS,
+        '--no-color',
+      ],
+      input,
+    );
     expect(r.code).toBe(0);
     expect(r.out).toMatch(/Saisie non reconnue/);
     expect(r.out).toMatch(/Résultat enregistré/);
@@ -129,16 +262,50 @@ describe('qz simu-exam', () => {
     expect(name).toMatch(/^quiz-resultats-\d{8}-\d{6}\.json$/);
     const data = JSON.parse(await fs.readFile(path.join(tmp, name), 'utf8'));
     const m = data.session_metadata;
-    expect(m.exam).toMatchObject({ exam_code: 'CEH-V13', simu_exam_code: 'CEH-BLANC-60', seed: 7, delivered_questions: 3, ended_by: 'submit' });
+    expect(m.exam).toMatchObject({
+      exam_code: 'CEH-V13',
+      simu_exam_code: 'CEH-BLANC-60',
+      seed: 7,
+      delivered_questions: 3,
+      ended_by: 'submit',
+    });
     expect(m.total_questions).toBe(3);
     expect(m.language_switches).toBe(1);
     expect(data.items.some((i) => i.dont_know_checked)).toBe(true);
     expect(data.items.some((i) => i.flagged)).toBe(true);
-    for (const it of data.items) if (it.user_answer_index != null) expect(it.is_correct).toBe(it.user_answer_index === it.correct_answer_index);
+    for (const it of data.items)
+      if (it.user_answer_index != null)
+        expect(it.is_correct).toBe(it.user_answer_index === it.correct_answer_index);
 
-    const rep = await run(['simu-exam', 'report', '--exam', 'CEH-V13', '--dir', tmp, '--workspace', WS, '--no-color']);
+    const rep = await run([
+      'simu-exam',
+      'report',
+      '--exam',
+      'CEH-V13',
+      '--dir',
+      tmp,
+      '--workspace',
+      WS,
+      '--no-color',
+    ]);
     expect(rep.out).toMatch(/DONNÉES INSUFFISANTES/);
-    expect(JSON.parse((await run(['simu-exam', 'report', '--exam', 'CEH-V13', '--dir', tmp, '--json', '--workspace', WS])).out).sessions).toHaveLength(1);
+    expect(
+      JSON.parse(
+        (
+          await run([
+            'simu-exam',
+            'report',
+            '--exam',
+            'CEH-V13',
+            '--dir',
+            tmp,
+            '--json',
+            '--workspace',
+            WS,
+          ])
+        ).out,
+      ).sessions,
+    ).toHaveLength(1);
     expect((await run(['simu-exam', 'report', '--workspace', WS])).code).toBe(1);
   });
   it('run en strict : pas de retour en arrière ni de bascule refusés à tort, fin sur entrée épuisée', async () => {
@@ -147,9 +314,27 @@ describe('qz simu-exam', () => {
     t.exams[0].allow_flagging = false;
     t.simu_exams[0].question_count = 2;
     await fs.writeFile(path.join(tmp, 'taxonomy.json'), JSON.stringify(t));
-    await fs.copyFile(path.join(WS, 'ceh-312-50.questions.json'), path.join(tmp, 'ceh-312-50.questions.json'));
+    await fs.copyFile(
+      path.join(WS, 'ceh-312-50.questions.json'),
+      path.join(tmp, 'ceh-312-50.questions.json'),
+    );
     const out = path.join(tmp, 'res');
-    const r = await run(['simu-exam', 'run', '--code', 'CEH-BLANC-COMPLET', '--seed', '3', '--out', out, '--workspace', tmp, '--no-color'], ['a', '<', 'l', '!']);
+    const r = await run(
+      [
+        'simu-exam',
+        'run',
+        '--code',
+        'CEH-BLANC-COMPLET',
+        '--seed',
+        '3',
+        '--out',
+        out,
+        '--workspace',
+        tmp,
+        '--no-color',
+      ],
+      ['a', '<', 'l', '!'],
+    );
     expect(r.out).toMatch(/Retour arrière interdit/);
     expect(r.out).toMatch(/Bascule de langue indisponible/);
     expect(r.out).toMatch(/« À revoir » interdite/);
@@ -159,9 +344,29 @@ describe('qz simu-exam', () => {
     const t = cehTaxonomy();
     Object.assign(t.simu_exams[1], { feedback_mode: 'immediate', segment_size: 10 });
     await fs.writeFile(path.join(tmp, 'taxonomy.json'), JSON.stringify(t));
-    await fs.copyFile(path.join(WS, 'ceh-312-50.questions.json'), path.join(tmp, 'ceh-312-50.questions.json'));
+    await fs.copyFile(
+      path.join(WS, 'ceh-312-50.questions.json'),
+      path.join(tmp, 'ceh-312-50.questions.json'),
+    );
     const answers = [...Array(10).fill('a'), 'o', '', 'a', 't', 'o'];
-    const r = await run(['simu-exam', 'run', '--code', 'CEH-BLANC-60', '--questions', '12', '--seed', '4', '--out', path.join(tmp, 'res'), '--workspace', tmp, '--no-color'], answers);
+    const r = await run(
+      [
+        'simu-exam',
+        'run',
+        '--code',
+        'CEH-BLANC-60',
+        '--questions',
+        '12',
+        '--seed',
+        '4',
+        '--out',
+        path.join(tmp, 'res'),
+        '--workspace',
+        tmp,
+        '--no-color',
+      ],
+      answers,
+    );
     expect(r.out).toMatch(/Correct\.|Incorrect\. Bonne réponse/);
     expect(r.out).toMatch(/Tranche 1 terminée/);
     const [name] = await fs.readdir(path.join(tmp, 'res'));
@@ -181,7 +386,11 @@ describe('aiguillage et options', () => {
     expect((await run(['validate', '--option-inconnue'])).code).toBe(1);
   });
   it('le binaire se lance (alias qz)', () => {
-    const out = execFileSync(process.execPath, [path.join(ROOT, 'cli/bin/quizy.js'), 'exam', 'list', '--workspace', WS], { encoding: 'utf8' });
+    const out = execFileSync(
+      process.execPath,
+      [path.join(ROOT, 'cli/bin/quizy.js'), 'exam', 'list', '--workspace', WS],
+      { encoding: 'utf8' },
+    );
     expect(out).toMatch(/CEH-V13/);
   });
 });
@@ -194,7 +403,7 @@ describe('espace de travail (PB-07)', () => {
     await fs.symlink('/etc/hosts', path.join(tmp, 'piege.questions.json'));
     await expect(resolveInside(tmp, 'piege.questions.json')).rejects.toThrow(/Lien symbolique/);
   });
-  it('dérive le nom de banque d\'un code validé', () => {
+  it("dérive le nom de banque d'un code validé", () => {
     expect(bankFileName('CEH-312-50')).toBe('ceh-312-50.questions.json');
     expect(() => bankFileName('../x')).toThrow(/invalide/);
   });
@@ -207,11 +416,13 @@ describe('espace de travail (PB-07)', () => {
   it('applique la limite de 2 Mo au contenu lu, même si le fichier grossit après le contrôle (R8)', async () => {
     const file = path.join(tmp, 'grossit.json');
     await fs.writeFile(file, '{}');
-    const thenGrow = (stat) => async (...args) => {
-      const result = await stat(...args);
-      await fs.appendFile(file, 'x'.repeat(2 * 1024 * 1024));
-      return result;
-    };
+    const thenGrow =
+      (stat) =>
+      async (...args) => {
+        const result = await stat(...args);
+        await fs.appendFile(file, 'x'.repeat(2 * 1024 * 1024));
+        return result;
+      };
     const { stat, open } = fs;
     vi.spyOn(fs, 'stat').mockImplementation(thenGrow(stat));
     vi.spyOn(fs, 'open').mockImplementation(async (...args) => {
@@ -221,7 +432,7 @@ describe('espace de travail (PB-07)', () => {
     });
     await expect(readTextFile(file)).rejects.toThrow(/2 Mo/);
   });
-  it('deux écritures simultanées du même fichier : une seule réussit, rien n\'est écrasé (R15)', async () => {
+  it("deux écritures simultanées du même fichier : une seule réussit, rien n'est écrasé (R15)", async () => {
     const contents = ['1', '2'];
     const results = await Promise.allSettled(contents.map((c) => writeNewFile(tmp, 'a.json', c)));
     const winners = results.flatMap((r, i) => (r.status === 'fulfilled' ? [contents[i]] : []));
@@ -234,7 +445,7 @@ describe('espace de travail (PB-07)', () => {
     await expect(writeNewFile(tmp, 'a.json', '1')).rejects.toThrow(/disque plein/);
     expect(await fs.readdir(tmp)).toEqual([]);
   });
-  it('n\'écrase pas un fichier existant sans --force', async () => {
+  it("n'écrase pas un fichier existant sans --force", async () => {
     await writeNewFile(tmp, 'a.json', '1');
     await expect(writeNewFile(tmp, 'a.json', '2')).rejects.toThrow(/existe déjà/);
     await writeNewFile(tmp, 'a.json', '3', { force: true });

@@ -25,7 +25,7 @@ Chaque fiche suit le même plan : **symptôme** (ce qu'on voit), **cause** (ce q
 | [P13](#p13--opération-en-cours-pendant-une-fusion) | Opération en cours pendant une fusion | Processus | ℹ️ Leçon |
 | [P14](#p14--site-introuvable-erreur-404) | Site introuvable (erreur 404) | Déploiement | ✅ Corrigé et vérifié (release 2.0.0, 02/12/2026) |
 | [P15](#p15--test-instable-dans-pagestestjsx) | Test instable dans `pages.test.jsx` | Tests | 🔴 Ticket `fix` à ouvrir |
-| [P16](#p16--prettier--faux-positifs-crlf-et-fichiers-non-formatés) | Prettier : faux positifs CRLF et fichiers non formatés | Qualité | 🟡 Ticket à ouvrir |
+| [P16](#p16--prettier--faux-positifs-crlf-et-fichiers-non-formatés) | Prettier : faux positifs CRLF et fichiers non formatés | Qualité | ✅ Corrigé (#41) |
 | [P17](#p17--dépôt-git-imbriqué-sur-le-poste) | Dépôt Git imbriqué sur le poste | Poste | 🟡 À nettoyer |
 
 ---
@@ -143,7 +143,8 @@ Chaque fiche suit le même plan : **symptôme** (ce qu'on voit), **cause** (ce q
 
 - **Symptôme :** `npm run format:check` signale 119 fichiers sur un poste Windows.
 - **Cause :** `core.autocrlf=true` met les fichiers en CRLF dans la copie de travail, alors que `.prettierrc` impose `endOfLine: lf` : 91 faux positifs. Les 28 restants (CLI, `domain/`, `formats/`, workflows) datent d'avant Prettier. `format:check` ne tourne pas en CI.
-- **Leçon / à faire :** vérifier avec `npx prettier --check --end-of-line auto .` ; ticket pour reformater les 28 fichiers, puis ajouter `format:check` à la CI.
+- **Correction :** les 28 fichiers sont reformatés (bundle JavaScript et CSS identique avant et après) ; `npm run format:check` tourne dans le job `lint` de la CI.
+- **Leçon :** `.gitattributes` impose LF, mais ne convertit pas une copie de travail déjà extraite. Si `format:check` signale encore des dizaines de fichiers, lancer `npm run format` : il remet les fins de ligne en LF sans créer de différence dans Git.
 
 ## P17 — Dépôt Git imbriqué sur le poste
 

@@ -183,6 +183,7 @@ export function groupStats(items, keyOf) {
       if (i.answered && i.correct) out[k].correct++;
     }
   }
-  for (const k of Object.keys(out)) out[k].percent = round1((out[k].correct / out[k].questions) * 100);
+  for (const k of Object.keys(out))
+    out[k].percent = round1((out[k].correct / out[k].questions) * 100);
   return out;
 }

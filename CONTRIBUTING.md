@@ -156,6 +156,10 @@ git rebase origin/develop
 Avant de pousser, lancez en local ce que la CI vérifiera :
 
 ```powershell
+npm run format
+```
+
+```powershell
 npm run lint
 ```
 

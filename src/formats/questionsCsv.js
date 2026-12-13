@@ -8,14 +8,31 @@ const LETTERS = { A: 0, B: 1, C: 2, D: 3 };
 export function parseQuestionsCsv(text, options = {}) {
   const rows = parseCsv(text);
   if (rows.length < 2) {
-    return { ok: false, total: 1, errors: [{ where: 'fichier', field: '-', message: 'en-tête et au moins une ligne de question attendus.' }], data: null };
+    return {
+      ok: false,
+      total: 1,
+      errors: [
+        {
+          where: 'fichier',
+          field: '-',
+          message: 'en-tête et au moins une ligne de question attendus.',
+        },
+      ],
+      data: null,
+    };
   }
   const header = rows[0].cells.map((h) => h.trim());
   // En-tête v1 : categorie;difficulte;question;option_a;option_b;option_c;option_d;bonne_reponse;explication
   const v1 = header.includes('bonne_reponse') && header.includes('question');
   const V1_COLUMNS = {
-    difficulty: 'difficulte', question_fr: 'question', option_a_fr: 'option_a', option_b_fr: 'option_b',
-    option_c_fr: 'option_c', option_d_fr: 'option_d', correct: 'bonne_reponse', explanation_fr: 'explication',
+    difficulty: 'difficulte',
+    question_fr: 'question',
+    option_a_fr: 'option_a',
+    option_b_fr: 'option_b',
+    option_c_fr: 'option_c',
+    option_d_fr: 'option_d',
+    correct: 'bonne_reponse',
+    explanation_fr: 'explication',
   };
   const col = (cells, name) => {
     const i = header.indexOf(v1 ? (V1_COLUMNS[name] ?? name) : name);
@@ -29,20 +46,31 @@ export function parseQuestionsCsv(text, options = {}) {
     q.section_code = col(cells, 'section_code') || null;
     q.difficulty = col(cells, 'difficulty');
     const kw = col(cells, 'keywords');
-    q.keywords = kw ? kw.split('|').map((k) => k.trim()).filter(Boolean) : [];
+    q.keywords = kw
+      ? kw
+          .split('|')
+          .map((k) => k.trim())
+          .filter(Boolean)
+      : [];
     for (const lang of ['en', 'fr']) {
       const text = col(cells, `question_${lang}`);
       const opts = ['a', 'b', 'c', 'd'].map((l) => col(cells, `option_${l}_${lang}`));
       if (text || opts.some(Boolean)) {
         q[`question_${lang}`] = text;
-        q[`options_${lang}`] = opts.filter((o) => o !== '').length === 4 ? opts : opts.filter((o) => o !== '');
+        q[`options_${lang}`] =
+          opts.filter((o) => o !== '').length === 4 ? opts : opts.filter((o) => o !== '');
       }
       q[`explanation_${lang}`] = col(cells, `explanation_${lang}`) || null;
       q[`context_${lang}`] = col(cells, `context_${lang}`) || null;
     }
     const letter = col(cells, 'correct').toUpperCase();
     if (letter in LETTERS) q.correct_answer_index = LETTERS[letter];
-    else letterErrors.push({ where: `Ligne ${line}`, field: correctColumn, message: `la colonne ${correctColumn} vaut « ${col(cells, 'correct')} » ; utilisez A, B, C ou D.` });
+    else
+      letterErrors.push({
+        where: `Ligne ${line}`,
+        field: correctColumn,
+        message: `la colonne ${correctColumn} vaut « ${col(cells, 'correct')} » ; utilisez A, B, C ou D.`,
+      });
     return q;
   });
 
@@ -52,7 +80,13 @@ export function parseQuestionsCsv(text, options = {}) {
     format: 'react-quiz/questions',
     schema_version: '2.0',
     title_fr: options.title ?? `Import CSV${workCode ? ` — ${workCode}` : ''}`,
-    taxonomy: workCode ? { domain_code: col(first, 'domain_code') || null, course_code: col(first, 'course_code') || null, work_code: workCode } : undefined,
+    taxonomy: workCode
+      ? {
+          domain_code: col(first, 'domain_code') || null,
+          course_code: col(first, 'course_code') || null,
+          work_code: workCode,
+        }
+      : undefined,
     questions,
   };
   const result = validateQuestionsFile(data, {
@@ -62,7 +96,8 @@ export function parseQuestionsCsv(text, options = {}) {
   });
   // Une lettre invalide produit déjà son message : on retire l'erreur d'index qui en découle.
   const letterLines = new Set(letterErrors.map((e) => e.where));
-  const isDuplicate = (e) => e.field === 'correct_answer_index' && letterLines.has(e.where.split(' (')[0]);
+  const isDuplicate = (e) =>
+    e.field === 'correct_answer_index' && letterLines.has(e.where.split(' (')[0]);
   const kept = result.errors.filter((e) => !isDuplicate(e));
   const removed = result.errors.length - kept.length;
   const errors = [...letterErrors, ...kept].slice(0, 20);
