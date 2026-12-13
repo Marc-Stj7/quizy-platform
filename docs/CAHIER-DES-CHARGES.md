@@ -56,7 +56,7 @@ React Quiz est né comme un **projet académique** de quiz en React (v1, phase 0
 
 ## 2. Exigences fonctionnelles
 
-Les règles de gestion détaillées (RG-01 à RG-69), les cas d'utilisation (UC-01 à UC-48) et le backlog (US) sont dans le [DAF](DAF.md). Priorités MoSCoW : **M** (Must), **S** (Should), **C** (Could).
+Les règles de gestion détaillées (RG-01 à RG-81), les cas d'utilisation (UC-01 à UC-51) et le backlog (US) sont dans le [DAF](DAF.md). Priorités MoSCoW : **M** (Must), **S** (Should), **C** (Could).
 
 ### 2.1 Contenus et banques
 
