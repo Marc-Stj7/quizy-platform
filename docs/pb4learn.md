@@ -26,7 +26,7 @@ Chaque fiche suit le même plan : **symptôme** (ce qu'on voit), **cause** (ce q
 | [P14](#p14--site-introuvable-erreur-404) | Site introuvable (erreur 404) | Déploiement | ✅ Corrigé et vérifié (release 2.0.0, 02/12/2026) |
 | [P15](#p15--test-instable-dans-pagestestjsx) | Test instable dans `pages.test.jsx` | Tests | ✅ Corrigé (#40) |
 | [P16](#p16--prettier--faux-positifs-crlf-et-fichiers-non-formatés) | Prettier : faux positifs CRLF et fichiers non formatés | Qualité | ✅ Corrigé (#41) |
-| [P17](#p17--dépôt-git-imbriqué-sur-le-poste) | Dépôt Git imbriqué sur le poste | Poste | 🟡 À nettoyer |
+| [P17](#p17--dépôt-git-imbriqué-sur-le-poste) | Dépôt Git imbriqué sur le poste | Poste | ✅ Corrigé (13/12/2026) |
 
 ---
 
@@ -150,5 +150,5 @@ Chaque fiche suit le même plan : **symptôme** (ce qu'on voit), **cause** (ce q
 
 - **Symptôme :** `Downloads/quizy-platform/` est un dépôt Git vide, sans commit ; le vrai projet est dans `Downloads/quizy-platform/quizy-platform/`, avec son propre `.git`.
 - **Cause :** clonage dans un dossier déjà initialisé avec `git init`.
-- **À faire :** supprimer le `.git` du dossier extérieur, ou remonter le projet d'un niveau.
+- **Correction :** le `.git` extérieur, vérifié vide (aucun commit, objet ni référence), est renommé `.git-vide-a-supprimer` : Git ne le voit plus.
 - **Leçon :** `git status` dans le dossier parent avant de cloner.
