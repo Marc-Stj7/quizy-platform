@@ -24,6 +24,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - Code entièrement au format Prettier ; `npm run format:check` fait partie du job `lint` de la CI.
 
 ### Corrigé
+- Examen `CEH-V13` : poids des groupes alignés sur le CEH Exam Blueprint v5.0 d'EC-Council (ils suivaient à peu près la v4.0) ; l'analyse de vulnérabilités (M05) passe du groupe Reconnaissance au groupe Hacking de systèmes. Une même graine ne donne plus le même tirage qu'avant.
 - Image `web` : base officielle `nginx:1.30-alpine-slim` (nginx 1.30.9) au lieu de `nginx-unprivileged`, restée en 1.30.6 ; toujours sans root, avec une configuration explicite (`infra/docker/nginx/nginx.conf`). Exception EX-003 close (6 CVE) et 4 CVE moyennes corrigées.
 - `.dockerignore` : les dépendances du poste, l'historique Git et les fichiers locaux n'entrent plus dans le contexte de build.
 - Dependabot ne propose plus de version majeure de Node pour les images Docker (le projet suit les LTS).

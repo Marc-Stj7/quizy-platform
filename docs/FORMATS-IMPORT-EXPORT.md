@@ -324,8 +324,8 @@ Une session lancée depuis un examen blanc ajoute le bloc `exam` à `session_met
   "ended_by": "submit",
   "coverage_warnings": [],
   "blueprint": [
-    { "group_code": "B2", "weight_percent": 21, "questions": 13, "correct": 9, "score_percent": 69.2 },
-    { "group_code": "B5", "weight_percent": 16, "questions": 10, "correct": 6, "score_percent": 60.0 }
+    { "group_code": "B2", "weight_percent": 17, "questions": 10, "correct": 7, "score_percent": 70.0 },
+    { "group_code": "B5", "weight_percent": 14, "questions": 8, "correct": 5, "score_percent": 62.5 }
   ]
 }
 ```
@@ -439,15 +439,15 @@ Le web lit `taxonomy.json` au démarrage, puis le fichier de questions d'une œu
     "allow_flagging": true,
     "breaks_allowed": false,
     "source_works": ["CEH-312-50"],
-    "note_fr": "Seuil variable selon la forme d'examen ; 70 % retenu pour l'entraînement. Pondérations indicatives.",
+    "note_fr": "Seuil variable selon la forme d'examen ; 70 % retenu pour l'entraînement. Poids du CEH Exam Blueprint v5.0.",
     "note_en": null,
     "blueprint": [
       {
         "group_code": "B2",
         "name_en": "Reconnaissance",
         "name_fr": "Reconnaissance",
-        "weight_percent": 21,
-        "selectors": [ { "work_code": "CEH-312-50", "section_codes": ["M02", "M03", "M04", "M05"], "keywords": [] } ]
+        "weight_percent": 17,
+        "selectors": [ { "work_code": "CEH-312-50", "section_codes": ["M02", "M03", "M04"], "keywords": [] } ]
       }
     ]
   }

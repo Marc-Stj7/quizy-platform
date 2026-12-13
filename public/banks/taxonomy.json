@@ -1,7 +1,7 @@
 {
   "format": "react-quiz/taxonomy",
   "schema_version": "2.0",
-  "updated_at": "2026-11-30T12:00:00.000Z",
+  "updated_at": "2026-12-13T12:00:00.000Z",
   "domains": [
     {
       "code": "SEC",
@@ -260,8 +260,8 @@
       "source_works": [
         "CEH-312-50"
       ],
-      "note_fr": "Seuil variable selon la forme d'examen ; 70 % retenu pour l'entraînement. Pondérations indicatives, à vérifier sur le blueprint officiel en vigueur.",
-      "note_en": "Passing score varies by exam form; 70% is used for practice. Indicative weights: check the current official blueprint.",
+      "note_fr": "Seuil variable selon la forme d'examen ; 70 % retenu pour l'entraînement. Poids du CEH Exam Blueprint v5.0 d'EC-Council (en vigueur depuis le 10/04/2024), ramenés à un total de 100 %.",
+      "note_en": "Passing score varies by exam form; 70% is used for practice. Weights from the EC-Council CEH Exam Blueprint v5.0 (effective April 10, 2024), adjusted to total 100%.",
       "blueprint": [
         {
           "group_code": "B1",
@@ -282,15 +282,14 @@
           "group_code": "B2",
           "name_en": "Reconnaissance",
           "name_fr": "Reconnaissance",
-          "weight_percent": 21,
+          "weight_percent": 17,
           "selectors": [
             {
               "work_code": "CEH-312-50",
               "section_codes": [
                 "M02",
                 "M03",
-                "M04",
-                "M05"
+                "M04"
               ],
               "keywords": []
             }
@@ -300,11 +299,12 @@
           "group_code": "B3",
           "name_en": "System hacking",
           "name_fr": "Hacking de systèmes",
-          "weight_percent": 14,
+          "weight_percent": 15,
           "selectors": [
             {
               "work_code": "CEH-312-50",
               "section_codes": [
+                "M05",
                 "M06",
                 "M07"
               ],
@@ -316,7 +316,7 @@
           "group_code": "B4",
           "name_en": "Network and perimeter hacking",
           "name_fr": "Réseau et périmètre",
-          "weight_percent": 16,
+          "weight_percent": 24,
           "selectors": [
             {
               "work_code": "CEH-312-50",
@@ -335,7 +335,7 @@
           "group_code": "B5",
           "name_en": "Web application hacking",
           "name_fr": "Applications web",
-          "weight_percent": 16,
+          "weight_percent": 14,
           "selectors": [
             {
               "work_code": "CEH-312-50",
@@ -352,7 +352,7 @@
           "group_code": "B6",
           "name_en": "Wireless network hacking",
           "name_fr": "Réseaux sans fil",
-          "weight_percent": 6,
+          "weight_percent": 5,
           "selectors": [
             {
               "work_code": "CEH-312-50",
@@ -367,7 +367,7 @@
           "group_code": "B7",
           "name_en": "Mobile, IoT and OT hacking",
           "name_fr": "Mobile, IoT et OT",
-          "weight_percent": 8,
+          "weight_percent": 9,
           "selectors": [
             {
               "work_code": "CEH-312-50",
@@ -383,7 +383,7 @@
           "group_code": "B8",
           "name_en": "Cloud computing",
           "name_fr": "Cloud",
-          "weight_percent": 6,
+          "weight_percent": 5,
           "selectors": [
             {
               "work_code": "CEH-312-50",
@@ -398,7 +398,7 @@
           "group_code": "B9",
           "name_en": "Cryptography",
           "name_fr": "Cryptographie",
-          "weight_percent": 7,
+          "weight_percent": 5,
           "selectors": [
             {
               "work_code": "CEH-312-50",

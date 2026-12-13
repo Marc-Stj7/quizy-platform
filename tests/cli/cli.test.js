@@ -120,7 +120,7 @@ describe('qz exam / taxonomy', () => {
       '--no-color',
     ]);
     expect(r.code).toBe(0);
-    expect(r.out).toMatch(/B8\s+Cloud\s+6 %\s+7\s+3\s+⚠ 43 %/);
+    expect(r.out).toMatch(/B8\s+Cloud\s+5 %\s+6\s+3\s+⚠ 50 %/);
     expect(r.out).toMatch(/réduit à 95 questions/);
     expect(
       JSON.parse(
@@ -182,7 +182,7 @@ describe('qz simu-exam', () => {
       ).out,
     );
     expect(a.questions).toEqual(b.questions);
-    expect(a.groups).toEqual({ B1: 4, B2: 13, B3: 8, B4: 10, B5: 10, B6: 3, B7: 5, B8: 3, B9: 4 });
+    expect(a.groups).toEqual({ B1: 4, B2: 10, B3: 9, B4: 15, B5: 8, B6: 3, B7: 5, B8: 3, B9: 3 });
     expect(a.duration_minutes).toBe(115);
     expect(a.bank_hash).toMatch(/^sha256:[0-9a-f]{12}$/);
     const txt = await run([
