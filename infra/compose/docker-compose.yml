@@ -9,8 +9,8 @@ services:
     image: caddy:2.10-alpine
     restart: unless-stopped
     ports:
-      - "80:80"
-      - "443:443"            # C-10 : seuls ports publiés
+      - '80:80'
+      - '443:443' # C-10 : seuls ports publiés
     environment:
       QUIZY_DOMAIN: ${QUIZY_DOMAIN:?définir QUIZY_DOMAIN dans .env}
     volumes:
@@ -23,10 +23,10 @@ services:
         condition: service_healthy
     cap_drop: [ALL]
     cap_add: [NET_BIND_SERVICE]
-    security_opt: ["no-new-privileges:true"]
+    security_opt: ['no-new-privileges:true']
     logging: &logging
       driver: json-file
-      options: { max-size: "10m", max-file: "5" }
+      options: { max-size: '10m', max-file: '5' }
 
   web:
     build:
@@ -41,7 +41,7 @@ services:
       api:
         condition: service_healthy
     cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
+    security_opt: ['no-new-privileges:true']
     logging: *logging
 
   api:
@@ -55,8 +55,8 @@ services:
       PUBLIC_ORIGIN: https://${QUIZY_DOMAIN}
       DATABASE_HOST: db
       DATABASE_NAME: quizy
-      DATABASE_USER: quiz_app                               # C-32 : rôle sans droit de schéma
-      DATABASE_PASSWORD_FILE: /run/secrets/db_password      # C-12 : lu dans un fichier, jamais en clair
+      DATABASE_USER: quiz_app # C-32 : rôle sans droit de schéma
+      DATABASE_PASSWORD_FILE: /run/secrets/db_password # C-12 : lu dans un fichier, jamais en clair
       SESSION_SECRET_FILE: /run/secrets/session_secret
       SMTP_HOST: ${SMTP_HOST:-}
       SMTP_PORT: ${SMTP_PORT:-587}
@@ -65,10 +65,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
-    read_only: true                                         # C-14
+    read_only: true # C-14
     tmpfs: [/tmp]
     cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
+    security_opt: ['no-new-privileges:true']
     logging: *logging
 
   db:
@@ -76,28 +76,28 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_DB: quizy
-      POSTGRES_USER: quizy_admin                             # superutilisateur : migrations seulement
+      POSTGRES_USER: quizy_admin # superutilisateur : migrations seulement
       POSTGRES_PASSWORD_FILE: /run/secrets/db_admin_password
     secrets: [db_admin_password, db_password]
     volumes:
       - db_data:/var/lib/postgresql/data
-      - ./initdb:/docker-entrypoint-initdb.d:ro               # crée le rôle applicatif quiz_app (C-32)
+      - ./initdb:/docker-entrypoint-initdb.d:ro # crée le rôle applicatif quiz_app (C-32)
     networks: [data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
       interval: 10s
       timeout: 5s
       retries: 5
-    security_opt: ["no-new-privileges:true"]
+    security_opt: ['no-new-privileges:true']
     logging: *logging
 
 networks:
-  edge: {}                 # Caddy ↔ web
+  edge: {} # Caddy ↔ web
   app:
-    internal: true         # C-11 : web ↔ api, aucun accès depuis l'extérieur
+    internal: true # C-11 : web ↔ api, aucun accès depuis l'extérieur
   data:
-    internal: true         # C-11 / C-20 : api ↔ db uniquement
-  egress: {}               # Sortie de l'API (SMTP, OIDC) ; aucun port publié
+    internal: true # C-11 / C-20 : api ↔ db uniquement
+  egress: {} # Sortie de l'API (SMTP, OIDC) ; aucun port publié
 
 secrets:
   db_admin_password:

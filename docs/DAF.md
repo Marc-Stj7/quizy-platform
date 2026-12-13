@@ -83,7 +83,7 @@ En phase 3, le rôle **Utilisateur** regroupe les **élèves** et les **étudian
 | **Matrice de maîtrise** | Classement de chaque réponse en 4 cas : maîtrisé, réussi par chance, confusion, lacune (RG-37). |
 | **Profil** | Préréglage nommé de tous les réglages (« Révision guidée », « Rappel actif »…), pour réviser une œuvre. |
 | **Examen** | Description d'une épreuve réelle : organisme, code officiel, nombre de questions, durée, seuil, règles de passage, **blueprint**. Rattaché à un cours. |
-| **Blueprint** | Répartition pondérée des questions d'un examen en **groupes** (ex. B2 Reconnaissance, 21 %), chaque groupe piochant dans des sections et mots-clés. |
+| **Blueprint** | Répartition pondérée des questions d'un examen en **groupes** (ex. B2 Reconnaissance, 17 %), chaque groupe piochant dans des sections et mots-clés. |
 | **Examen blanc** | Simulation paramétrée d'un examen, en mode **strict** (conditions réelles) ou **entraînement** (tranches, pauses, langue libre). |
 | **Indice de préparation** | Indication *Pas encore prêt / Presque prêt / Prêt* calculée sur les derniers examens blancs (RG-67). |
 | **Paquet de révision** | Fichier de questions issu d'un export filtré, rejouable tel quel. |
@@ -109,8 +109,8 @@ Domaine  SEC  Cybersécurité                       mots-clés : malware, crypto
 
 Cours CEH
 └─ Examen  CEH-V13  (EC-Council 312-50 · 125 questions · 240 min · seuil 70 %)
-   ├─ Blueprint  B2 Reconnaissance 21 % → CEH-312-50 : M02, M03, M04, M05
-   │             B5 Applications web 16 % → CEH-312-50 : M13, M14, M15  …
+   ├─ Blueprint  B2 Reconnaissance 17 % → CEH-312-50 : M02, M03, M04
+   │             B5 Applications web 14 % → CEH-312-50 : M13, M14, M15  …
    ├─ Examen blanc  CEH-BLANC-COMPLET  (strict)
    └─ Examen blanc  CEH-BLANC-60       (entraînement, 60 questions, tranches de 20)
 ```
@@ -601,7 +601,7 @@ La banque CEH est fournie au format v2 dans [`examples/ceh-312-50.questions.json
 
 ### Examens et examens blancs (phases 1-2)
 - [x] `qz exam blueprint show` affiche la couverture exacte de la banque CEH (95 questions pour un besoin de 125, 8 groupes sur 9 en manque). *(socle, test `tests/cli/cli.test.js`)*
-- [x] Un examen blanc de 60 questions sur la banque CEH tire 4 / 13 / 8 / 10 / 10 / 3 / 5 / 3 / 4 questions dans les groupes B1 à B9 (RG-63). *(socle)*
+- [x] Un examen blanc de 60 questions sur la banque CEH tire 4 / 10 / 9 / 15 / 8 / 3 / 5 / 3 / 3 questions dans les groupes B1 à B9 (RG-63). *(socle)*
 - [x] La même graine et la même banque redonnent le même examen blanc, dans le web et dans la CLI (même module `src/domain/exams.js`). *(socle)*
 - [ ] En mode strict, la bascule de langue, les badges et la correction immédiate sont indisponibles pendant l'épreuve ; mots-clés et glossaire apparaissent sur la page de résultats (RG-70) ; les règles de retour arrière et de marque suivent l'examen.
 - [ ] En mode entraînement, les badges de mots-clés s'affichent après chaque réponse (RG-70).

@@ -201,12 +201,14 @@ L'historique (`react-quiz:history`) passe par `formats/resultsJson.js` : chaque 
 
 ### 7.1 Dépôt GitHub
 
+Cases cochées après lecture des réglages par l'API GitHub, le 13/12/2026.
+
 - [ ] 2FA sur le compte GitHub `Marc-Stj7`
-- [ ] Protection de `main` et `develop` (voir [CONTRIBUTING.md](CONTRIBUTING.md))
-- [ ] Dependabot alerts et security updates
-- [ ] Secret scanning et push protection
-- [ ] Private vulnerability reporting
-- [ ] `permissions: contents: read` par défaut dans les workflows
+- [x] Protection de `main` et `develop` (voir [CONTRIBUTING.md](CONTRIBUTING.md))
+- [x] Dependabot alerts et security updates
+- [x] Secret scanning et push protection
+- [x] Private vulnerability reporting
+- [x] `permissions: contents: read` par défaut dans les workflows
 - [ ] Commits signés (recommandé)
 
 ### 7.2 En-têtes HTTP

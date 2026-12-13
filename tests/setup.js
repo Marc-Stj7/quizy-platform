@@ -6,10 +6,11 @@ import { cleanup } from '@testing-library/react';
 if (!URL.createObjectURL) URL.createObjectURL = () => 'blob:test';
 if (!URL.revokeObjectURL) URL.revokeObjectURL = () => {};
 
-// Démonte les composants rendus, restaure les simulations et vide le localStorage
+// Démonte les composants rendus, restaure les simulations et l’horloge, vide le localStorage
 // (absent dans les tests de la CLI, qui tournent dans l’environnement node).
 afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
+  vi.useRealTimers();
   if (typeof window !== 'undefined') window.localStorage.clear();
 });

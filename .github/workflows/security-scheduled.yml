@@ -5,7 +5,7 @@ name: Sécurité hebdomadaire
 
 on:
   schedule:
-    - cron: '17 5 * * 1'   # lundi 05:17 UTC
+    - cron: '17 5 * * 1' # lundi 05:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -68,7 +68,7 @@ jobs:
     permissions:
       contents: read
       security-events: write
-      id-token: write       # publication des résultats OpenSSF
+      id-token: write # publication des résultats OpenSSF
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }

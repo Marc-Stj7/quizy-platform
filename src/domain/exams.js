@@ -37,7 +37,9 @@ export function groupQuestions(exam, banks) {
   const groups = exam.blueprint.map((g) => ({ ...g, items: [] }));
   for (const workCode of exam.source_works) {
     for (const question of banks[workCode] ?? []) {
-      const g = groups.find((grp) => grp.selectors.some((s) => matchesSelector(question, workCode, s)));
+      const g = groups.find((grp) =>
+        grp.selectors.some((s) => matchesSelector(question, workCode, s)),
+      );
       if (g) g.items.push({ workCode, question });
     }
   }
@@ -49,7 +51,10 @@ export const blueprintSum = (exam) => exam.blueprint.reduce((a, g) => a + g.weig
 /** Couverture de la banque pour n questions (UC-31, `qz exam blueprint show`). */
 export function coverage(exam, banks, n = exam.question_count) {
   const groups = groupQuestions(exam, banks);
-  const need = allocate(groups.map((g) => g.weight_percent), n);
+  const need = allocate(
+    groups.map((g) => g.weight_percent),
+    n,
+  );
   const rows = groups.map((g, i) => ({
     group_code: g.group_code,
     name_fr: g.name_fr,
@@ -60,7 +65,13 @@ export function coverage(exam, banks, n = exam.question_count) {
     percent: need[i] ? Math.min(100, Math.round((g.items.length / need[i]) * 100)) : 100,
   }));
   const available = rows.reduce((a, r) => a + r.available, 0);
-  return { rows, requested: n, available, deliverable: Math.min(n, available), usable: blueprintSum(exam) === 100 };
+  return {
+    rows,
+    requested: n,
+    available,
+    deliverable: Math.min(n, available),
+    usable: blueprintSum(exam) === 100,
+  };
 }
 
 /** RG-62 et RG-64 : réglages effectifs d'un examen blanc. */
@@ -71,7 +82,11 @@ export function effectiveSimuSettings(exam, simu) {
     feedbackMode: strict ? 'end' : (simu.feedback_mode ?? 'end'),
     presentationMode: strict ? 'interactive' : (simu.presentation_mode ?? 'interactive'),
     timerMode: 'global',
-    segmentSize: strict ? (exam.breaks_allowed ? (simu.segment_size ?? 0) : 0) : (simu.segment_size ?? 20),
+    segmentSize: strict
+      ? exam.breaks_allowed
+        ? (simu.segment_size ?? 0)
+        : 0
+      : (simu.segment_size ?? 20),
     maxBreakMinutes: simu.max_break_minutes ?? 10,
     allowLanguageSwitch: !strict,
     keywordHints: strict ? 'never' : 'after-answer',
@@ -122,7 +137,12 @@ export function drawSimuExam({ exam, simu, banks, seed, seenIds = new Set() }) {
     const need = allocate(weights, n);
     const counts = need.map((k, i) => Math.min(k, groups[i].items.length));
     groups.forEach((g, i) => {
-      if (need[i] > g.items.length) coverageWarnings.push({ group_code: g.group_code, required: need[i], available: g.items.length });
+      if (need[i] > g.items.length)
+        coverageWarnings.push({
+          group_code: g.group_code,
+          required: need[i],
+          available: g.items.length,
+        });
     });
     // Manque réparti sur les groupes qui ont encore des questions, au prorata de leur poids.
     let deficit = n - counts.reduce((a, b) => a + b, 0);
@@ -162,7 +182,15 @@ export function drawSimuExam({ exam, simu, banks, seed, seenIds = new Set() }) {
   }));
 
   const durationMinutes = simu.duration_minutes ?? proratedMinutes(exam, items.length);
-  return { items, requested, delivered: items.length, durationMinutes, coverageWarnings, settings, seed };
+  return {
+    items,
+    requested,
+    delivered: items.length,
+    durationMinutes,
+    coverageWarnings,
+    settings,
+    seed,
+  };
 }
 
 /** Secondes par question pour un chrono global hors examen (RG-41). */
@@ -178,9 +206,11 @@ export function readiness(exam, sessions, threshold = exam.pass_threshold_percen
     .filter((s) => s.delivered >= min)
     .sort((a, b) => String(a.date).localeCompare(String(b.date)))
     .slice(-READINESS.window);
-  if (eligible.length < READINESS.window) return { status: 'insufficient', mean: null, weakGroups: [], sessions: eligible.length };
+  if (eligible.length < READINESS.window)
+    return { status: 'insufficient', mean: null, weakGroups: [], sessions: eligible.length };
 
-  const mean = Math.round((eligible.reduce((a, s) => a + s.percent, 0) / eligible.length) * 10) / 10;
+  const mean =
+    Math.round((eligible.reduce((a, s) => a + s.percent, 0) / eligible.length) * 10) / 10;
   const agg = {};
   for (const s of eligible) {
     for (const [code, g] of Object.entries(s.groups ?? {})) {

@@ -24,9 +24,9 @@ Chaque fiche suit le même plan : **symptôme** (ce qu'on voit), **cause** (ce q
 | [P12](#p12--pr-fusionnée-avec-une-ci-incomplète) | PR fusionnée avec une CI incomplète | Processus | ✅ Empêché par la protection de branche |
 | [P13](#p13--opération-en-cours-pendant-une-fusion) | Opération en cours pendant une fusion | Processus | ℹ️ Leçon |
 | [P14](#p14--site-introuvable-erreur-404) | Site introuvable (erreur 404) | Déploiement | ✅ Corrigé et vérifié (release 2.0.0, 02/12/2026) |
-| [P15](#p15--test-instable-dans-pagestestjsx) | Test instable dans `pages.test.jsx` | Tests | 🔴 Ticket `fix` à ouvrir |
-| [P16](#p16--prettier--faux-positifs-crlf-et-fichiers-non-formatés) | Prettier : faux positifs CRLF et fichiers non formatés | Qualité | 🟡 Ticket à ouvrir |
-| [P17](#p17--dépôt-git-imbriqué-sur-le-poste) | Dépôt Git imbriqué sur le poste | Poste | 🟡 À nettoyer |
+| [P15](#p15--test-instable-dans-pagestestjsx) | Test instable dans `pages.test.jsx` | Tests | ✅ Corrigé (#40) |
+| [P16](#p16--prettier--faux-positifs-crlf-et-fichiers-non-formatés) | Prettier : faux positifs CRLF et fichiers non formatés | Qualité | ✅ Corrigé (#41) |
+| [P17](#p17--dépôt-git-imbriqué-sur-le-poste) | Dépôt Git imbriqué sur le poste | Poste | ✅ Corrigé (13/12/2026) |
 
 ---
 
@@ -135,19 +135,20 @@ Chaque fiche suit le même plan : **symptôme** (ce qu'on voit), **cause** (ce q
 ## P15 — Test instable dans `pages.test.jsx`
 
 - **Symptôme :** `tests/pages/pages.test.jsx` › « enregistre un meilleur score, l'affiche, puis rouvre un résultat exporté » échoue 1 fois sur 4 en local, puis passe sans changement.
-- **Cause :** non analysée. Piste : attente d'un élément après une navigation (React Router navigue dans une transition, voir CLAUDE.md).
-- **Correction :** aucune pour l'instant.
-- **À faire :** ticket `fix` ; reproduire avec `npx vitest run tests/pages/pages.test.jsx` en boucle.
+- **Cause :** le test attend 50 points, donc le bonus de rapidité (RG-06) sur chaque réponse, c'est-à-dire une réponse en moins de 10 s **d'horloge réelle**. Un test de `quizFlow.test.jsx` avait le même défaut, avec en plus « Temps restant : 30 secondes » à la seconde près. L'échec d'origine n'a pas été revu (aucun échec sur plus de 30 essais, même en charge), mais une horloge qui avance de 11 s par appel fait échouer les deux tests à chaque fois. Piste écartée : des attentes `findBy…` trop courtes (le test passe même avec un rendu très ralenti).
+- **Correction :** `freezeClock()` (`tests/renderApp.jsx`) arrête `Date` dans ces tests, sans toucher aux minuteries ; `tests/setup.js` rétablit l'horloge après chaque test.
+- **Leçon :** un test qui vérifie un score ou un temps exact fixe l'horloge. Pour un échec rare, rendre la cause supposée certaine (ici, une horloge faussée) plutôt que relancer en boucle.
 
 ## P16 — Prettier : faux positifs CRLF et fichiers non formatés
 
 - **Symptôme :** `npm run format:check` signale 119 fichiers sur un poste Windows.
 - **Cause :** `core.autocrlf=true` met les fichiers en CRLF dans la copie de travail, alors que `.prettierrc` impose `endOfLine: lf` : 91 faux positifs. Les 28 restants (CLI, `domain/`, `formats/`, workflows) datent d'avant Prettier. `format:check` ne tourne pas en CI.
-- **Leçon / à faire :** vérifier avec `npx prettier --check --end-of-line auto .` ; ticket pour reformater les 28 fichiers, puis ajouter `format:check` à la CI.
+- **Correction :** les 28 fichiers sont reformatés (bundle JavaScript et CSS identique avant et après) ; `npm run format:check` tourne dans le job `lint` de la CI.
+- **Leçon :** `.gitattributes` impose LF, mais ne convertit pas une copie de travail déjà extraite. Si `format:check` signale encore des dizaines de fichiers, lancer `npm run format` : il remet les fins de ligne en LF sans créer de différence dans Git.
 
 ## P17 — Dépôt Git imbriqué sur le poste
 
 - **Symptôme :** `Downloads/quizy-platform/` est un dépôt Git vide, sans commit ; le vrai projet est dans `Downloads/quizy-platform/quizy-platform/`, avec son propre `.git`.
 - **Cause :** clonage dans un dossier déjà initialisé avec `git init`.
-- **À faire :** supprimer le `.git` du dossier extérieur, ou remonter le projet d'un niveau.
+- **Correction :** le `.git` extérieur, vérifié vide (aucun commit, objet ni référence), est renommé `.git-vide-a-supprimer` : Git ne le voit plus.
 - **Leçon :** `git status` dans le dossier parent avant de cloner.

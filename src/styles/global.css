@@ -23,10 +23,10 @@
   --wash: #eff2f0; /* encadrés, sections alternées */
   --border: rgba(5, 36, 37, 0.14);
 
-  /* Textes (contraste ≥ 4,5 : 1 sur --surface et --raised) */
+  /* Textes et états : contraste ≥ 4,5 : 1 sur les trois fonds (tests/styles/contrast.test.js) */
   --ink: #0b0f13;
   --ink-soft: #404448;
-  --muted: #6b728c;
+  --muted: #636a83;
 
   /* Accent : #34867e pour les éléments graphiques (≥ 3 : 1),
      #256a63 pour le texte et les boutons pleins (6,3 : 1 avec du blanc) */
@@ -37,9 +37,9 @@
   --on-accent: #ffffff;
 
   /* États (charte B3 : la couleur n'est jamais le seul indicateur) */
-  --success: #15803d;
+  --success: #147a3b;
   --error: #b91c1c;
-  --warning: #b45309;
+  --warning: #ad5008;
   --info: #1d4ed8;
 
   --gradient-text: linear-gradient(to right, #052425 0%, #34867e 50%, #256a63 100%);
@@ -66,7 +66,7 @@
   --on-accent: #052425;
 
   --success: #4ade80;
-  --error: #f87171;
+  --error: #f97979;
   --warning: #fbbf24;
   --info: #93c5fd;
 

@@ -1,8 +1,8 @@
 import { CATEGORIES, DEFAULT_PASS_THRESHOLD, categoryLabel } from '../domain/constants.js';
 import { sectionTitle, stack } from '../styles/ui.js';
 import ErrorMessage from './ErrorMessage.jsx';
-import Loader from './Loader.jsx';
 import SourceCard from './SourceCard.jsx';
+import SourceCardPlaceholder from './SourceCardPlaceholder.jsx';
 
 /** Catégories présentes dans la banque, dans l'ordre de CATEGORIES puis les autres. */
 function bankCategories(bank) {
@@ -30,7 +30,11 @@ export default function SourcePicker({ bank, loading, source, onSelect, onReload
       <h2 id="etape-source" className={sectionTitle}>
         <span className="text-accent-strong">①</span> Source
       </h2>
-      {loading && <Loader label="Chargement des questions…" />}
+      {loading && (
+        <p role="status" className="sr-only">
+          Chargement des questions…
+        </p>
+      )}
       {!loading && bank.length === 0 && (
         <ErrorMessage
           message="Impossible de charger les questions. Tu peux réessayer ou importer ton propre fichier."
@@ -39,6 +43,11 @@ export default function SourcePicker({ bank, loading, source, onSelect, onReload
         />
       )}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {loading &&
+          Object.entries(CATEGORIES).map(([key, { icon, label }]) => (
+            <SourceCardPlaceholder key={key} icon={icon} label={label} />
+          ))}
+        {loading && <SourceCardPlaceholder wide icon="📚" label={categoryLabel(null)} />}
         {bankCategories(bank).map((category) => (
           <SourceCard
             key={category}
