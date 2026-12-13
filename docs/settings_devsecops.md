@@ -2,7 +2,8 @@
 
 > **Projet :** React Quiz / Quizy · **Réalisé par :** Marcel (`Marc-Stj7`), projet académique et personnel
 > **Dépôt :** `Marc-Stj7/quizy-platform` (public)
-> **Version :** 2.2 (01/12/2026) — §5.1 : `aquasecurity/setup-trivy` autorisée (appelée par `trivy-action` v0.35)
+> **Version :** 2.3 (13/12/2026) — états vérifiés sur le dépôt par l'API (§3, §9, §10)
+> 2.2 (01/12/2026) — §5.1 : `aquasecurity/setup-trivy` autorisée (appelée par `trivy-action` v0.35)
 > 2.1 (30/11/2026) — projet mené seul : aucune approbation requise, pas de `CODEOWNERS`
 > 2.0 (30/11/2026) — reprise de `react-quiz-projet` : comptes, actions autorisées, contrôles CI v2, adresses
 > **Documents liés :** [CONTRIBUTING.md](../CONTRIBUTING.md) · [SECURITY.md](../SECURITY.md) · [DAT](DAT.md) · [Plan projet](PLAN-PROJET.md) · [Mise en place des outils](security/MISE-EN-PLACE-OUTILS.md) · [Guide CI/CD](security/GUIDE-CICD-SECURITE.md)
@@ -78,7 +79,7 @@ Créez **deux règles identiques** : la première avec *Branch name pattern* = `
 | **Require a pull request before merging** | ✅ | Personne ne pousse directement (CONTRIBUTING §1) |
 | ↳ Require approvals | ❌ | Projet personnel : GitHub refuse l'approbation de sa propre PR, la fusion serait impossible |
 | ↳ Require review from Code Owners | ❌ | Pas de `CODEOWNERS` |
-| **Require status checks to pass before merging** | ⏳ **plus tard** (§8) | Une vérification n'apparaît dans la liste qu'après une première exécution de la CI |
+| **Require status checks to pass before merging** | ✅ (§8) | Sur un nouveau dépôt, à activer après une première exécution de la CI : avant, les vérifications n'apparaissent pas dans la liste |
 | **Require conversation resolution before merging** | ✅ | Les commentaires laissés pendant l'auto-relecture, ou par un outil, sont traités |
 | **Require linear history** | ❌ | Incompatible avec les merge commits de release sur `main` |
 | **Do not allow bypassing the above settings** | ✅ | S'applique aussi à l'administrateur |
@@ -221,9 +222,9 @@ Cliquez sur **Save changes**.
 | 3 | Ouvrir une PR de test vers `develop` avec un test qui échoue | Bouton *Merge* bloqué tant que la CI est rouge (après §8) | ☐ |
 | 4 | Corriger le test et pousser | CI verte, fusion possible sans approbation | ☐ |
 | 5 | Committer un faux jeton (ex. `ghp_` + 36 caractères) sur une branche de test | Push bloqué par *Push protection* | ☐ |
-| 6 | Onglet **Security** | Dependabot, Code scanning et Secret scanning actifs | ☐ |
-| 7 | Onglet **Actions** après un push sur une branche | Workflow `CI` exécuté | ☐ |
-| 8 | Après le premier tag `v2.0.0` | Site accessible sur `https://marc-stj7.github.io/quizy-platform/` | ☐ |
+| 6 | Onglet **Security** | Dependabot, Code scanning et Secret scanning actifs | ✅ |
+| 7 | Onglet **Actions** après un push sur une branche | Workflow `CI` exécuté | ✅ |
+| 8 | Après le premier tag `v2.0.0` | Site accessible sur `https://marc-stj7.github.io/quizy-platform/` | ✅ |
 | 9 | Compte `Marc-Stj7` | 2FA active | ☐ |
 
 > Pour le test 1, annulez ensuite le commit local avec `git reset --hard origin/develop`.
@@ -236,11 +237,11 @@ Cliquez sur **Save changes**.
 | Réglage | Emplacement | Charte | État |
 |---------|-------------|--------|------|
 | 2FA | Compte → Password and authentication | SECURITY §6 | ☐ |
-| Branche par défaut `develop` | Settings → General | CONTRIBUTING §2 | ☐ |
-| Squash / merge commit, suppression auto des branches | Settings → General → Pull Requests | CONTRIBUTING §5–6 | ☐ |
-| Protection `main` + `develop` | Settings → Branches | CONTRIBUTING §3 | ☐ |
-| Dependabot, Secret scanning, Push protection, signalement privé | Settings → Advanced Security | SECURITY §6 | ☐ |
-| Actions autorisées + jeton en lecture seule | Settings → Actions → General | SECURITY R6 | ☐ |
-| Pages = GitHub Actions + tags `v*.*.*` autorisés | Settings → Pages / Environments | DAT §7 | ☐ |
-| Socle et reprise de la v1 fusionnés, CI verte | PR vers `develop` | DAT §8 | ☐ |
-| Vérifications CI obligatoires | Settings → Branches | CONTRIBUTING §3 | ☐ |
+| Branche par défaut `develop` | Settings → General | CONTRIBUTING §2 | ✅ |
+| Squash / merge commit, suppression auto des branches | Settings → General → Pull Requests | CONTRIBUTING §5–6 | ✅ |
+| Protection `main` + `develop` | Settings → Branches | CONTRIBUTING §3 | ✅ |
+| Dependabot, Secret scanning, Push protection, signalement privé | Settings → Advanced Security | SECURITY §6 | ✅ |
+| Actions autorisées + jeton en lecture seule | Settings → Actions → General | SECURITY R6 | ✅ |
+| Pages = GitHub Actions + tags `v*.*.*` autorisés | Settings → Pages / Environments | DAT §7 | ✅ |
+| Socle et reprise de la v1 fusionnés, CI verte | PR vers `develop` | DAT §8 | ✅ |
+| Vérifications CI obligatoires | Settings → Branches | CONTRIBUTING §3 | ✅ |
