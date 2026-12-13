@@ -14,35 +14,35 @@ Les questions sont rangées par **domaine → cours → œuvre → section** et 
 
 ## ✨ Fonctionnalités
 
-✅ disponible (v1) · 🟡 prévu en v2 (phases 1-2) · 🔵 plateforme (phase 3)
+✅ disponible · 🟡 en partie · 🔜 phase 2, à venir · 🔵 plateforme (phase 3)
 
 | Fonctionnalité | Détail | État |
 |----------------|--------|:----:|
-| 🎯 Configuration | Difficulté (dont *Mixte*), nombre de questions (10 à 100, toutes, ou personnalisé jusqu'à 1 000), taille des tranches | ✅ 🟡 |
-| 🗂️ Taxonomie | Domaine → cours → œuvre → section, mots-clés normalisés avec glossaire EN / FR | 🟡 |
-| ⌨️ CLI **Quizy** (`qz`) | Structure, mots-clés, examens, examens blancs, validation, import / export, sessions dans le terminal | 🟡 |
-| 🎓 Examens et examens blancs | Fiche de l'épreuve réelle (questions, durée, seuil, règles), blueprint pondéré, examens blancs strict / entraînement, tirage reproductible, indice de préparation | 🟡 |
-| 🧩 Profils | *Révision guidée*, *Rappel actif*, *Examen blanc*, profils propres à une œuvre (ex. CEH) | 🟡 |
-| 🖼️ 2 présentations | **Interactif** ou **Lecture puis réponse** (énoncé seul, puis propositions ; réponse de tête en option) | ✅ 🟡 |
-| ✅ 2 corrections | **Immédiate** ou **À la fin** (examen blanc, réponses modifiables dans la tranche, marque « À revoir ») | ✅ 🟡 |
-| ⏱ 3 chronométrages | **Aucun**, **par question** (30 s, 20 s en difficile, bonus de rapidité) ou **global** (durée d'examen) | ✅ 🟡 |
-| 🤔 « Je n'en savais rien » | Distingue la chance du savoir ; matrice *maîtrisé / par chance / confusion / lacune* | 🟡 |
-| 🌍 Bilingue | EN prioritaire, bascule FR ou EN+FR à tout moment, badges de vocabulaire | 🟡 |
-| 🧩 Tranches et pauses | 100 questions = 5 tranches de 20 ; pause facultative de **10 minutes au plus** | ✅ |
-| 🏁 Seuil de réussite | **50 %** par défaut ; seuil de l'œuvre, du profil ou du fichier | ✅ |
-| 📊 Analyse | Score par section et par mot-clé, sections à retravailler | 🟡 |
-| 📥 Import | Questions JSON / CSV (v1 et v2) ; résultats JSON (recalculés) | ✅ 🟡 |
-| 📤 Export | Questions et résultats JSON / CSV, fiche Markdown / PDF ; filtres *erreurs*, *Je n'en savais rien*, *à revoir* | ✅ 🟡 |
+| 🎯 Configuration | Difficulté (dont *Mixte*), 10, 20, 50, 100 questions ou toutes, taille des tranches. *Reste : nombre personnalisé, jusqu'à 1 000* | 🟡 |
+| 🗂️ Taxonomie | Domaine → cours → œuvre → section. *Reste : mots-clés et glossaire EN / FR (format prêt, contenus à écrire)* | 🟡 |
+| ⌨️ CLI **Quizy** (`qz`) | Validation, consultation des examens, examens blancs dans le terminal et suivi. *Reste : création, mots-clés, import / export, `run`, `results`* | 🟡 |
+| 🎓 Examens et examens blancs | Fiche de l'épreuve réelle (questions, durée, seuil, règles), blueprint pondéré, examens blancs strict / entraînement, tirage reproductible, indice de préparation | ✅ |
+| 🧩 Profils | *Révision guidée*, *Rappel actif*, *Examen blanc*, profils propres à une œuvre (ex. CEH) | 🔜 |
+| 🖼️ 2 présentations | **Interactif** ou **Lecture puis réponse** (énoncé seul, puis propositions). *Reste : réponse de tête en option* | 🟡 |
+| ✅ 2 corrections | **Immédiate** ou **À la fin** | ✅ |
+| ⏱ 3 chronométrages | **Aucun**, **par question** (30 s, 20 s en difficile, bonus de rapidité) ou **global** (durée d'examen, page Examens) | ✅ |
+| 🤔 « Je n'en savais rien » | Distingue la chance du savoir ; matrice *maîtrisé / par chance / confusion / lacune* (page Examens). *Reste : quiz de l'accueil* | 🟡 |
+| 🌍 Bilingue | EN par défaut, bascule FR ou EN+FR à tout moment, badges de vocabulaire. *Aujourd'hui : questions en français seulement* | 🔜 |
+| 🧩 Tranches et pauses | 100 questions = 5 tranches de 20 ; pause facultative de **10 minutes au plus**. *Reste : examens blancs du web* | 🟡 |
+| 🏁 Seuil de réussite | **50 %** par défaut ; seuil de l'œuvre, de l'examen ou du fichier | ✅ |
+| 📊 Analyse | Score par section et par groupe du blueprint, groupes à retravailler (page Examens). *Reste : score par mot-clé* | 🟡 |
+| 📥 Import | Questions JSON / CSV (v1 et v2) ; résultats JSON (recalculés) | ✅ |
+| 📤 Export | Questions et résultats JSON / CSV. *Reste : filtres (erreurs, « Je n'en savais rien », à revoir), fiches Markdown et PDF* | 🟡 |
 | 🕒 Horodatage | Début, fin, chaque question affichée et validée, chaque pause, chaque export (ISO 8601) | ✅ |
-| 🏆 Scores et historique | Top 10 par cours ; 50 dernières sessions, stockés dans le navigateur | ✅ 🟡 |
-| ♿ Accessibilité | Clavier complet, thème clair / sombre / système, contrastes AA | ✅ |
+| 🏆 Scores et historique | Top 10 par cours ; 50 dernières sessions de la page Examens, stockés dans le navigateur | ✅ |
+| ♿ Accessibilité | Clavier, thème clair / sombre / système, contrastes AA | ✅ |
 | 👥 Plateforme | Comptes, rôles (Super Admin, Admin, Utilisateur), classes, groupes, quiz programmés, liens d'accès, demandes de détail des erreurs | 🔵 |
 
 Détails : [cahier des charges](docs/CAHIER-DES-CHARGES.md) · [guide d'utilisation](docs/GUIDE-UTILISATION.md) · [formats](docs/FORMATS-IMPORT-EXPORT.md) · [CLI](docs/CLI.md)
 
 ---
 
-## 🧱 État du dépôt (socle phase 1)
+## 🧱 État du dépôt (v2.0.0)
 
 | Partie | Livré | Où |
 |--------|-------|----|
@@ -51,7 +51,7 @@ Détails : [cahier des charges](docs/CAHIER-DES-CHARGES.md) · [guide d'utilisat
 | CLI Quizy | `validate`, `taxonomy show`, `exam list/show/blueprint show`, `simu-exam list/show/run/report` ; résultats JSON v2 | `cli/` |
 | Application web | Interface de la v1 (Tailwind, palette Nextmux, thème clair / sombre) : quiz par catégorie (dont CEH), 6 réglages, 2 présentations, 2 corrections, tranches et pauses, import / export JSON et CSV, meilleurs scores, guide. Page **Examens** : fiche d'examen, examens blancs (chrono global, grille, « À revoir »), entraînement libre par sections, validation en deux temps, « Je n'en savais rien », matrice de maîtrise, historique local, indice de préparation | `src/` |
 | Banques | 120 questions de la v1 converties (JavaScript, React, HTML et CSS, Culture générale : 4 × 3 difficultés × 10) ; CEH 312-50 : 95 questions, 20 sections, examen `CEH-V13`, 2 examens blancs | `public/banks/` |
-| Tests | 273 tests Vitest (domaine, formats, CLI, services, pages, parcours complets), couverture ≈ 96 % (≥ 90 % sur `domain/` et `formats/`) | `tests/` |
+| Tests | 276 tests Vitest (domaine, formats, CLI, services, pages, parcours complets), couverture ≈ 96 % (≥ 90 % sur `domain/` et `formats/`) | `tests/` |
 | Sécurité et infrastructure | Pipeline CI/CD (SAST, SCA, secrets, IaC, DAST, SBOM), Docker, Compose, OpenTofu | `.github/`, `infra/` |
 
 **À venir** (décrit dans la documentation, pas encore codé) : commandes Quizy de création (`domain`, `course`, `work`, `section`, `keywords`, `exam create`, `simu-exam create`, `import`, `export`, `run`, `results`), réponse de tête, Préférences et styles d’interface, termes techniques anglais, notes personnelles, bascule EN / FR dans le web, tranches et pauses dans les examens blancs du web (déjà dans la CLI), ciblage par taxonomie et mots-clés sur l'accueil, unification des imports v1 et v2, plateforme (phase 3).
@@ -206,9 +206,9 @@ quizy-platform/
 | [Dossier de sécurité](docs/security/README.md) | Outils et SBOM, guide CI/CD (SAST, SCA, DAST), modèle de menaces, runbooks, playbooks, Architecture as Code | 1.0 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Charte Git — Plan de Gestion de Configuration : branches, commits, Pull Requests, auto-relecture, releases, sécurité au quotidien | 2.0 |
 | [Wireframes](docs/WIREFRAMES.md) | Maquettes des écrans (interface v1 reprise en v2.0, page Examens, Préférences, programmation d’un quiz) | 1.4 |
-| [Plan projet](docs/PLAN-PROJET.md) | Rôles (RACI), tableau Kanban, sprints de la v1, phases 1 à 4 | 2.0 |
+| [Plan projet](docs/PLAN-PROJET.md) | Rôles (RACI), tableau Kanban, sprints de la v1, phases 1 à 4 | 2.2 |
 | [Types de documents](docs/TYPES-DE-DOCUMENTS.md) | Nom courant ↔ nom formel, ordre de lecture | 2.0 |
-| [Réglages DevSecOps](docs/settings_devsecops.md) | Réglages GitHub pas à pas : comptes, protection des branches, Actions, Pages, CI obligatoire ; voir aussi [mise en place §6](docs/security/MISE-EN-PLACE-OUTILS.md#6-réglages-github-une-fois) | 2.2 |
+| [Réglages DevSecOps](docs/settings_devsecops.md) | Réglages GitHub pas à pas : comptes, protection des branches, Actions, Pages, CI obligatoire ; voir aussi [mise en place §6](docs/security/MISE-EN-PLACE-OUTILS.md#6-réglages-github-une-fois) | 2.3 |
 | [CHANGELOG.md](CHANGELOG.md) | Journal des versions | — |
 | [pb4learn](docs/pb4learn.md) | Problèmes rencontrés (CI, Git, réglages GitHub, déploiement) : symptôme, cause, correction, leçon | 1.0 |
 

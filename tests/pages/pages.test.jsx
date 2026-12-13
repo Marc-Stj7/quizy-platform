@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
+import { CATEGORIES } from '../../src/domain/constants.js';
 import { resultToJson } from '../../src/services/exportService.js';
 import { makeFile } from '../helpers.js';
 import { freezeClock, makeBank, option, renderApp } from '../renderApp.jsx';
@@ -49,6 +50,25 @@ describe('accueil', () => {
     await user.click(screen.getByLabelText('Facile'));
     expect(resume).toHaveTextContent('Aucune question ne correspond à cette difficulté');
     expect(screen.getByRole('button', { name: 'Commencer le quiz' })).toBeDisabled();
+  });
+
+  it('réserve la place des cartes pendant le chargement, sans les rendre cliquables', async () => {
+    let finish;
+    const pending = new Promise((resolve) => {
+      finish = resolve;
+    });
+    renderApp({ loadQuestions: () => pending });
+
+    expect(screen.getByRole('status')).toHaveTextContent('Chargement des questions…');
+    // Une place par catégorie connue, plus « Toutes les catégories ».
+    expect(screen.getAllByTestId('carte-en-attente')).toHaveLength(
+      Object.keys(CATEGORIES).length + 1,
+    );
+    expect(screen.queryByRole('button', { name: /JavaScript/ })).not.toBeInTheDocument();
+
+    finish(makeBank());
+    expect(await screen.findByRole('button', { name: /JavaScript/ })).toBeVisible();
+    expect(screen.queryByTestId('carte-en-attente')).not.toBeInTheDocument();
   });
 
   it('affiche une erreur et « Réessayer » si la banque ne se charge pas', async () => {

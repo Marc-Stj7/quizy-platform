@@ -1,3 +1,5 @@
+import { sourceCard } from '../styles/ui.js';
+
 /** Carte cliquable d'une source de questions (écran 1). `wide` : occupe deux colonnes. */
 export default function SourceCard({ icon, label, count, selected, onSelect, wide = false }) {
   return (
@@ -5,7 +7,7 @@ export default function SourceCard({ icon, label, count, selected, onSelect, wid
       type="button"
       aria-pressed={selected}
       onClick={onSelect}
-      className={`group relative flex min-h-12 min-w-0 cursor-pointer items-center gap-3 rounded-2xl border border-line bg-raised p-4 text-left shadow-sm transition-[border-color,box-shadow] duration-200 hover:border-accent hover:shadow-md aria-pressed:border-accent aria-pressed:ring-2 aria-pressed:ring-accent sm:min-h-32 sm:flex-col sm:justify-center sm:text-center ${wide ? 'sm:col-span-2' : ''}`}
+      className={`group cursor-pointer transition-[border-color,box-shadow] duration-200 hover:border-accent hover:shadow-md aria-pressed:border-accent aria-pressed:ring-2 aria-pressed:ring-accent ${sourceCard(wide)}`}
     >
       <span aria-hidden="true" className="text-2xl sm:text-3xl">
         {icon}

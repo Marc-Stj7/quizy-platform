@@ -48,6 +48,19 @@ describe('blueprint et couverture', () => {
   it('la somme des poids CEH vaut 100', () => {
     expect(blueprintSum(cehExam())).toBe(100);
   });
+  it('suit le CEH Exam Blueprint v5.0 à une question près par domaine', () => {
+    // Nombre de questions par domaine dans le document officiel (avril 2024), 125 au total.
+    const official = [7, 21, 19, 30, 18, 6, 12, 6, 6];
+    const { rows } = coverage(cehExam(), cehBanks());
+    rows.forEach((row, i) => {
+      expect(Math.abs(row.required - official[i]), row.group_code).toBeLessThanOrEqual(1);
+    });
+    // « Vulnerability Analysis » (M05) relève du domaine 3, et non de la reconnaissance.
+    const sections = (code) =>
+      cehExam().blueprint.find((g) => g.group_code === code).selectors[0].section_codes;
+    expect(sections('B2')).toEqual(['M02', 'M03', 'M04']);
+    expect(sections('B3')).toEqual(['M05', 'M06', 'M07']);
+  });
   it('couverture exacte de la banque CEH (95 questions pour 125)', () => {
     const cov = coverage(cehExam(), cehBanks());
     expect(cov.available).toBe(95);
@@ -55,16 +68,16 @@ describe('blueprint et couverture', () => {
     expect(cov.usable).toBe(true);
     expect(cov.rows.map((r) => [r.group_code, r.required, r.available])).toEqual([
       ['B1', 8, 6],
-      ['B2', 26, 25],
-      ['B3', 18, 11],
-      ['B4', 20, 20],
-      ['B5', 20, 13],
-      ['B6', 7, 5],
-      ['B7', 10, 6],
-      ['B8', 7, 3],
-      ['B9', 9, 6],
+      ['B2', 21, 21],
+      ['B3', 19, 15],
+      ['B4', 30, 20],
+      ['B5', 18, 13],
+      ['B6', 6, 5],
+      ['B7', 11, 6],
+      ['B8', 6, 3],
+      ['B9', 6, 6],
     ]);
-    expect(cov.rows.filter((r) => r.available < r.required)).toHaveLength(8);
+    expect(cov.rows.filter((r) => r.available < r.required)).toHaveLength(7);
   });
   it('une question est comptée dans le premier groupe qui la sélectionne (RG-61)', () => {
     const exam = {
@@ -96,7 +109,7 @@ describe('blueprint et couverture', () => {
 });
 
 describe('drawSimuExam', () => {
-  it('demi-examen de 60 : répartition B1 à B9 = 4/13/8/10/10/3/5/3/4 et 115 min', () => {
+  it('demi-examen de 60 : répartition B1 à B9 = 4/10/9/15/8/3/5/3/3 et 115 min', () => {
     const d = drawSimuExam({
       exam: cehExam(),
       simu: simu('CEH-BLANC-60'),
@@ -109,7 +122,7 @@ describe('drawSimuExam', () => {
         d.items.filter((i) => i.groupCode === g.group_code).length,
       ]),
     );
-    expect(Object.values(per)).toEqual([4, 13, 8, 10, 10, 3, 5, 3, 4]);
+    expect(Object.values(per)).toEqual([4, 10, 9, 15, 8, 3, 5, 3, 3]);
     expect(d.delivered).toBe(60);
     expect(d.durationMinutes).toBe(115);
     expect(d.coverageWarnings).toEqual([]);

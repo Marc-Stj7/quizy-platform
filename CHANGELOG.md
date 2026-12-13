@@ -7,6 +7,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 
 ### Ajouté
 - Journal des problèmes rencontrés et des leçons retenues ([`docs/pb4learn.md`](docs/pb4learn.md)) : 17 fiches (CI, Git, réglages GitHub, déploiement).
+- Sources du prototype « Banc d'essai CEH » ([`docs/banc-ceh.zip`](docs/banc-ceh.zip)), référence du style d'interface Épuré.
 - Cahier des charges 3.1 : décisions **D20** (page Préférences et trois styles d’interface sur un seul jeu de composants : Quizy v1 par défaut, Sobre v2, Épuré) et **D21** (quiz programmés et droits en phase 3 : cadence par défaut de 4 quiz de 15 questions par semaine, programmation selon le rôle, visibilité, accord du propriétaire, copie avec source, réutilisation) ; exigences EF-25 à EF-29, EF-45, EF-55 à EF-61 ; points ouverts P-08 à P-10.
 - DAF 2.3 : règles RG-70 à RG-81, cas d’utilisation UC-35, UC-36, UC-49 à UC-51, récits US-49 et US-57 à US-67, matrice des rôles complétée.
 - DAT 2.3 : ADR-31 **proposée** (shadcn/ui), avec un essai mesuré hors du dépôt : compatibilité, licences, taille gzip avant et après.
@@ -20,10 +21,14 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - RG-34 : langue des Préférences d’abord, **anglais par défaut**, bascule EN / FR / EN+FR avec `L`.
 - RG-42 : le profil Examen blanc affiche les mots-clés « après la réponse » (page de résultats en strict) au lieu de « jamais ».
 - En-tête du DAF (décisions D1 à D21), CLAUDE.md (CDC 3.1, RG-01 à RG-81, ADR-01 à ADR-30, R1 à R31), README (versions des documents).
-- README : version des réglages GitHub corrigée (2.2).
+- README : tableau des fonctionnalités aligné sur l'état livré, avec ce qui reste ; version des réglages GitHub corrigée (2.2).
+- SECURITY.md §7.1 et réglages DevSecOps 2.3 : cases cochées après lecture des réglages du dépôt par l'API GitHub.
 - Code entièrement au format Prettier ; `npm run format:check` fait partie du job `lint` de la CI.
 
 ### Corrigé
+- Examen `CEH-V13` : poids des groupes alignés sur le CEH Exam Blueprint v5.0 d'EC-Council (ils suivaient à peu près la v4.0) ; l'analyse de vulnérabilités (M05) passe du groupe Reconnaissance au groupe Hacking de systèmes. Une même graine ne donne plus le même tirage qu'avant.
+- Contraste : le texte secondaire et les états succès, erreur et avertissement atteignent 4,5 : 1 sur les trois fonds, dans les deux thèmes ; un test le vérifie.
+- Accueil : la place des cartes est réservée pendant le chargement de la banque, la page ne bouge plus à l'arrivée des questions.
 - Image `web` : base officielle `nginx:1.30-alpine-slim` (nginx 1.30.9) au lieu de `nginx-unprivileged`, restée en 1.30.6 ; toujours sans root, avec une configuration explicite (`infra/docker/nginx/nginx.conf`). Exception EX-003 close (6 CVE) et 4 CVE moyennes corrigées.
 - `.dockerignore` : les dépendances du poste, l'historique Git et les fichiers locaux n'entrent plus dans le contexte de build.
 - Dependabot ne propose plus de version majeure de Node pour les images Docker (le projet suit les LTS).

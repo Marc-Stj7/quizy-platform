@@ -257,14 +257,14 @@ La palette reprend l'identité Nextmux (DAT ADR-11) : un **vert sapin très prof
 | Accent doux | `--accent-soft` | `#a6e7de` | `#134b48` | Fond d'une option choisie, badges |
 | Encre | `--ink` | `#0b0f13` | `#e8f1ef` | Titres et textes principaux |
 | Encre douce | `--ink-soft` | `#404448` | `#c5d3d0` | Paragraphes |
-| Texte secondaire | `--muted` | `#6b728c` | `#9fb5b1` | Légendes, métadonnées |
+| Texte secondaire | `--muted` | `#636a83` | `#9fb5b1` | Légendes, métadonnées |
 | Fond de page | `--surface` | `#f8faf9` | `#052425` | Page |
 | Carte | `--raised` | `#ffffff` | `#0a3133` | Cartes, propositions |
 | Encadré | `--wash` | `#eff2f0` | `#0d3a3c` | Résumé, sections alternées |
 | Bordure | `--border` | `rgba(5, 36, 37, 0.14)` | `rgba(166, 231, 222, 0.16)` | Séparateurs fins |
-| Succès | `--success` | `#15803d` | `#4ade80` | Bonne réponse, « Réussi » |
-| Erreur | `--error` | `#b91c1c` | `#f87171` | Mauvaise réponse, « Non réussi » |
-| Avertissement | `--warning` | `#b45309` | `#fbbf24` | Minuteur ≤ 10 s, temps écoulé |
+| Succès | `--success` | `#147a3b` | `#4ade80` | Bonne réponse, « Réussi » |
+| Erreur | `--error` | `#b91c1c` | `#f97979` | Mauvaise réponse, « Non réussi » |
+| Avertissement | `--warning` | `#ad5008` | `#fbbf24` | Minuteur ≤ 10 s, temps écoulé |
 | Information | `--info` | `#1d4ed8` | `#93c5fd` | « Réponse enregistrée » (correction à la fin) |
 
 Les états ajoutés par la v2 réutilisent ces variables : une seule palette à maintenir.
@@ -281,7 +281,7 @@ Les états ajoutés par la v2 réutilisent ces variables : une seule palette à 
 - **Dégradé de bandeau** (`bg-gradient-band`) : `#052425 → #052425 → #34867e`, pour le liseré de l'en-tête et l'écran de pause.
 - Le turquoise `#34867e` n'atteint que 4,3 : 1 avec du blanc : il sert aux éléments graphiques (≥ 3 : 1). Les textes et boutons pleins utilisent `#256a63` (6,3 : 1).
 - La couleur n'est **jamais le seul indicateur** : chaque état a aussi une icône (✅ ❌ ⏱ ? ⚑) et un texte.
-- Contraste minimum **4,5 : 1** pour le texte et **3 : 1** pour les contours (WCAG AA), dans les deux thèmes.
+- Contraste minimum **4,5 : 1** pour le texte et **3 : 1** pour les contours (WCAG AA), dans les deux thèmes ; le texte est vérifié sur les trois fonds par `tests/styles/contrast.test.js`.
 - **Thème** : le joueur choisit *Clair*, *Sombre* ou *Système* dans l'en-tête. *Système* (par défaut) suit le réglage de l'appareil (`prefers-color-scheme`). Le choix est mémorisé dans le navigateur.
 
 #### Typographie

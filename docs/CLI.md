@@ -199,8 +199,8 @@ qz exam delete --code "CEH-V13"
 
 ```bash
 qz exam blueprint set --exam "CEH-V13" --group "B2" --name "Reconnaissance" --name-en "Reconnaissance" \
-  --weight 21 --sections "CEH-312-50:M02,M03,M04,M05"
-qz exam blueprint set --exam "CEH-V13" --group "B5" --name "Applications web" --weight 16 \
+  --weight 17 --sections "CEH-312-50:M02,M03,M04"
+qz exam blueprint set --exam "CEH-V13" --group "B5" --name "Applications web" --weight 14 \
   --sections "CEH-312-50:M13,M14,M15" --keywords "sql-injection"
 qz exam blueprint remove --exam "CEH-V13" --group "B5"
 qz exam blueprint show --exam "CEH-V13"
@@ -214,9 +214,9 @@ qz exam blueprint show --exam "CEH-V13"
  CEH-V13 · 125 questions · 240 min · seuil 70 %          Banque : 95 questions
  Groupe  Nom                     Poids  Requises  Disponibles  Couverture
  B1      Vue d'ensemble            6 %       8          6       ⚠ 75 %
- B2      Reconnaissance           21 %      26         25       ⚠ 96 %
- B4      Réseau et périmètre      16 %      20         20       ✓
- B5      Applications web         16 %      20         13       ⚠ 65 %
+ B2      Reconnaissance           17 %      21         21       ✓
+ B4      Réseau et périmètre      24 %      30         20       ⚠ 67 %
+ B5      Applications web         14 %      18         13       ⚠ 72 %
  …
  Un examen blanc complet sera réduit à 95 questions (RG-63).
 ```

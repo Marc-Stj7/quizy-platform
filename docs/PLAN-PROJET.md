@@ -2,7 +2,8 @@
 
 > **Durée :** 4 semaines pour la v1 (4 sprints d'une semaine), puis une phase par version · **Méthode :** Scrum allégé · **Outil :** GitHub Projects (tableau Kanban)
 > **Auteur :** Marcel (`@Marc-Stj7`) — projet académique et personnel
-> **Version :** 2.1 (30/11/2026) — projet mené seul : rôles, rituels et risques adaptés
+> **Version :** 2.2 (13/12/2026) — tickets et jalons des phases 1 et 2 (§7)
+> 2.1 (30/11/2026) — projet mené seul : rôles, rituels et risques adaptés
 > 2.0 (30/11/2026) — phases 1 à 4 (§7), d'après la [feuille de route du CDC](CAHIER-DES-CHARGES.md#7-feuille-de-route)
 
 ---
@@ -142,9 +143,9 @@ La v1 (phase 0) est livrée. La suite suit la [feuille de route du CDC](CAHIER-D
 | Fusionner l'application v1 avec le socle v2 (banques v2, page « Examens ») | `feature/2-fusion-application-v1` | #2 |
 | Épingler les actions GitHub par empreinte SHA | `chore/3-epingle-actions-sha` | #3 |
 | Protéger `main` et `develop`, rendre la CI obligatoire | — | — |
-| Pondérations du blueprint de l'examen CEH (312-50) | `content/blueprint-ceh` | à créer |
-| Traductions anglaises des banques | `content/traductions-en` | à créer |
-| Contacts d'incident (SECURITY.md, runbooks) | `docs/contacts-incident` | à créer |
+| Pondérations du blueprint de l'examen CEH (312-50) | `content/blueprint-ceh` | #47 |
+| Traductions anglaises des banques | `content/traductions-en` | #54 |
+| Contacts d'incident (SECURITY.md, runbooks) | `docs/contacts-incident` | #48 |
 | Verrou des fournisseurs OpenTofu (`.terraform.lock.hcl`) | `chore/verrou-opentofu` | à créer |
 | Release `v2.0.0` et déploiement | `release/v2.0.0` | — |
 
@@ -152,13 +153,15 @@ La v1 (phase 0) est livrée. La suite suit la [feuille de route du CDC](CAHIER-D
 
 Les examens blancs, « Je n'en savais rien », « À revoir », le chrono global, la matrice de maîtrise et l'historique sont déjà livrés en v2.0 dans la page Examens. Restent :
 
-| Lot |
-|-----|
-| Ciblage par taxonomie et mots-clés sur l'accueil, profils de réglages |
-| Réponse de tête (Lecture puis réponse), tranches et pauses dans les examens blancs du web |
-| Préférences, styles d’interface (après la décision sur l’ADR-31), termes techniques anglais, notes personnelles |
-| Bascule EN / FR, badges vocabulaire |
-| Exports filtrés, fiches Markdown et PDF ; unification des imports v1 et v2 |
+| Lot | Tickets |
+|-----|---------|
+| Ciblage par taxonomie et mots-clés sur l'accueil, profils de réglages | #57 |
+| Réponse de tête (Lecture puis réponse), tranches et pauses dans les examens blancs du web | #60, #59 |
+| Préférences, styles d’interface (après la décision sur l’ADR-31), termes techniques anglais, notes personnelles | #56, #63, #60, #62 |
+| Bascule EN / FR, badges vocabulaire ; « Je n'en savais rien » dans le quiz de l'accueil | #55, #58 |
+| Exports filtrés, fiches Markdown et PDF ; unification des imports v1 et v2 | #61, #64 |
+
+Les commandes de création de la CLI, restées de la phase 1, sont suivies dans #50, #51, #52 et #53. Les [jalons GitHub](https://github.com/Marc-Stj7/quizy-platform/milestones) `v2.1.0`, `v2.2.0` et `v2.3.0` donnent l'ordre proposé.
 
 ### Phase 3 — Plateforme · Jalons `v3.x`
 
