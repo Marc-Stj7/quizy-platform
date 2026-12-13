@@ -20,7 +20,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - RG-34 : langue des Préférences d’abord, **anglais par défaut**, bascule EN / FR / EN+FR avec `L`.
 - RG-42 : le profil Examen blanc affiche les mots-clés « après la réponse » (page de résultats en strict) au lieu de « jamais ».
 - En-tête du DAF (décisions D1 à D21), CLAUDE.md (CDC 3.1, RG-01 à RG-81, ADR-01 à ADR-30, R1 à R31), README (versions des documents).
-- README : version des réglages GitHub corrigée (2.2).
+- README : tableau des fonctionnalités aligné sur l'état livré, avec ce qui reste ; version des réglages GitHub corrigée (2.2).
 - Code entièrement au format Prettier ; `npm run format:check` fait partie du job `lint` de la CI.
 
 ### Corrigé
