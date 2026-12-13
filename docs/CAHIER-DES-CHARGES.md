@@ -327,6 +327,6 @@ Ce document est la **version finale** du besoin pour la durée du projet. Une é
 |--------|------------------|
 | Mini cahier des charges « Plateforme & CLI » | Taxonomie, CLI, rappel actif, « Je n'en savais rien », bilinguisme, filtres d'export, rôles |
 | DAF 1.1, DAT 1.3, SECURITY.md 1.x (v1) | Parcours de jeu, RG-01 à RG-30, architecture SPA, CI/CD, risques R1 à R11 |
-| Prototype « Banc d'essai CEH » | Chrono global, « À revoir », grille, score par section, révision des erreurs, banque CEH |
+| Prototype « Banc d'essai CEH » ([sources](banc-ceh.zip)) | Chrono global, « À revoir », grille, score par section, révision des erreurs, banque CEH |
 | Dépôt `react-quiz-projet` (v1) | Application, 120 questions, charte Git, wireframes, plan projet, réglages GitHub |
 | Demandes complémentaires de l'auteur (02 et 03/12/2026) | Notes personnelles, termes techniques anglais, Préférences et styles d'interface, noms des présentations, mots-clés en examen blanc, quiz programmés et droits (D20, D21) |
