@@ -4,7 +4,7 @@ import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { resultToJson } from '../../src/services/exportService.js';
 import { makeFile } from '../helpers.js';
-import { makeBank, option, renderApp } from '../renderApp.jsx';
+import { freezeClock, makeBank, option, renderApp } from '../renderApp.jsx';
 
 const example = (name) => readFileSync(resolve(process.cwd(), 'examples', name), 'utf8');
 
@@ -109,6 +109,7 @@ describe('accueil', () => {
 
 describe('résultats, meilleurs scores et import de résultat', () => {
   it('enregistre un meilleur score, l’affiche, puis rouvre un résultat exporté', async () => {
+    freezeClock();
     const { user } = renderApp({ bank: makeBank(2) });
     await playToResults(user);
 

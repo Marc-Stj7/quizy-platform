@@ -5,7 +5,7 @@ import { vi } from 'vitest';
 import App from '../src/App.jsx';
 import { QuizProvider } from '../src/context/QuizContext.jsx';
 import { initialState } from '../src/context/quizReducer.js';
-import { makeQuestions } from './helpers.js';
+import { T0, makeQuestions } from './helpers.js';
 
 /** Banque de test : `count` questions JavaScript de difficulté moyenne. */
 export const makeBank = (count = 4) => makeQuestions(count);
@@ -25,6 +25,15 @@ export function renderApp({ route = '/', bank = makeBank(), state, loadQuestions
     </MemoryRouter>,
   );
   return { ...view, user, load };
+}
+
+/**
+ * Arrête l'horloge (`Date`) sans toucher aux minuteries, dont React et user-event ont besoin.
+ * À appeler quand un test attend le bonus de rapidité ou un temps restant exact : sinon le résultat
+ * dépend de la vitesse de la machine. L'horloge est rétablie après chaque test (tests/setup.js).
+ */
+export function freezeClock() {
+  vi.useFakeTimers({ toFake: ['Date'], now: T0 });
 }
 
 /** Numéro de la question affichée (« Question numéro 7 ? » → 7). */
