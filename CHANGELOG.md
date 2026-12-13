@@ -6,6 +6,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 ## [Non publié]
 
 ### Ajouté
+- Journal des problèmes rencontrés et des leçons retenues ([`docs/pb4learn.md`](docs/pb4learn.md)) : 17 fiches (CI, Git, réglages GitHub, déploiement).
 - Cahier des charges 3.1 : décisions **D20** (page Préférences et trois styles d’interface sur un seul jeu de composants : Quizy v1 par défaut, Sobre v2, Épuré) et **D21** (quiz programmés et droits en phase 3 : cadence par défaut de 4 quiz de 15 questions par semaine, programmation selon le rôle, visibilité, accord du propriétaire, copie avec source, réutilisation) ; exigences EF-25 à EF-29, EF-45, EF-55 à EF-61 ; points ouverts P-08 à P-10.
 - DAF 2.3 : règles RG-70 à RG-81, cas d’utilisation UC-35, UC-36, UC-49 à UC-51, récits US-49 et US-57 à US-67, matrice des rôles complétée.
 - DAT 2.3 : ADR-31 **proposée** (shadcn/ui), avec un essai mesuré hors du dépôt : compatibilité, licences, taille gzip avant et après.
@@ -19,6 +20,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - RG-34 : langue des Préférences d’abord, **anglais par défaut**, bascule EN / FR / EN+FR avec `L`.
 - RG-42 : le profil Examen blanc affiche les mots-clés « après la réponse » (page de résultats en strict) au lieu de « jamais ».
 - En-tête du DAF (décisions D1 à D21), CLAUDE.md (CDC 3.1, RG-01 à RG-81, ADR-01 à ADR-30, R1 à R31), README (versions des documents).
+- README : version des réglages GitHub corrigée (2.2).
 
 ## [2.0.0] — 2026-12-01
 

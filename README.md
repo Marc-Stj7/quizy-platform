@@ -208,8 +208,9 @@ quizy-platform/
 | [Wireframes](docs/WIREFRAMES.md) | Maquettes des écrans (interface v1 reprise en v2.0, page Examens, Préférences, programmation d’un quiz) | 1.4 |
 | [Plan projet](docs/PLAN-PROJET.md) | Rôles (RACI), tableau Kanban, sprints de la v1, phases 1 à 4 | 2.0 |
 | [Types de documents](docs/TYPES-DE-DOCUMENTS.md) | Nom courant ↔ nom formel, ordre de lecture | 2.0 |
-| [Réglages DevSecOps](docs/settings_devsecops.md) | Réglages GitHub pas à pas : comptes, protection des branches, Actions, Pages, CI obligatoire ; voir aussi [mise en place §6](docs/security/MISE-EN-PLACE-OUTILS.md#6-réglages-github-une-fois) | 2.0 |
+| [Réglages DevSecOps](docs/settings_devsecops.md) | Réglages GitHub pas à pas : comptes, protection des branches, Actions, Pages, CI obligatoire ; voir aussi [mise en place §6](docs/security/MISE-EN-PLACE-OUTILS.md#6-réglages-github-une-fois) | 2.2 |
 | [CHANGELOG.md](CHANGELOG.md) | Journal des versions | — |
+| [pb4learn](docs/pb4learn.md) | Problèmes rencontrés (CI, Git, réglages GitHub, déploiement) : symptôme, cause, correction, leçon | 1.0 |
 
 ---
 
