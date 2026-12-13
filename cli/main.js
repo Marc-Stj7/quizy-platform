@@ -40,9 +40,26 @@ const ROUTES = {
 };
 
 // Commandes décrites dans docs/CLI.md, pas encore livrées dans ce socle.
-const PLANNED = ['init', 'domain', 'course', 'work', 'section', 'keywords', 'taxonomy import', 'taxonomy export',
-  'exam create', 'exam delete', 'exam blueprint set', 'exam blueprint remove', 'simu-exam create', 'simu-exam delete',
-  'import', 'export', 'run', 'results'];
+const PLANNED = [
+  'init',
+  'domain',
+  'course',
+  'work',
+  'section',
+  'keywords',
+  'taxonomy import',
+  'taxonomy export',
+  'exam create',
+  'exam delete',
+  'exam blueprint set',
+  'exam blueprint remove',
+  'simu-exam create',
+  'simu-exam delete',
+  'import',
+  'export',
+  'run',
+  'results',
+];
 
 const HELP = `Quizy (qz) — quiz et examens blancs en ligne de commande
 
@@ -69,7 +86,10 @@ function route(positionals) {
   return null;
 }
 
-export async function main(argv, io = { stdin: process.stdin, stdout: process.stdout, stderr: process.stderr }) {
+export async function main(
+  argv,
+  io = { stdin: process.stdin, stdout: process.stdout, stderr: process.stderr },
+) {
   const err = makeOutput(io.stderr);
   let parsed;
   try {
@@ -86,21 +106,29 @@ export async function main(argv, io = { stdin: process.stdin, stdout: process.st
     out.line(pkg.version);
     return 0;
   }
-  if (values.help || positionals.length === 0) { out.line(HELP); return positionals.length === 0 && !values.help ? 1 : 0; }
+  if (values.help || positionals.length === 0) {
+    out.line(HELP);
+    return positionals.length === 0 && !values.help ? 1 : 0;
+  }
 
   const r = route(positionals);
   if (!r) {
     const cmd = positionals.slice(0, 3).join(' ');
     const planned = PLANNED.find((p) => cmd === p || cmd.startsWith(`${p} `));
-    err.line(planned
-      ? `La commande « ${planned} » est décrite dans docs/CLI.md mais n'est pas encore livrée dans ce socle.`
-      : `Commande inconnue : « ${cmd} ». Voir qz --help.`);
+    err.line(
+      planned
+        ? `La commande « ${planned} » est décrite dans docs/CLI.md mais n'est pas encore livrée dans ce socle.`
+        : `Commande inconnue : « ${cmd} ». Voir qz --help.`,
+    );
     return 1;
   }
   try {
     return await r.handler({ positionals: r.rest, values, out, io });
   } catch (e) {
-    if (e instanceof CliError) { err.line(`Erreur : ${e.message}`); return e.exitCode; }
+    if (e instanceof CliError) {
+      err.line(`Erreur : ${e.message}`);
+      return e.exitCode;
+    }
     throw e;
   }
 }

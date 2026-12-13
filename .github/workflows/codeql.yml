@@ -9,7 +9,7 @@ on:
   pull_request:
     branches: [main, develop]
   schedule:
-    - cron: '23 4 * * 1'   # chaque lundi : nouvelles requêtes sur du code inchangé
+    - cron: '23 4 * * 1' # chaque lundi : nouvelles requêtes sur du code inchangé
 
 permissions:
   contents: read

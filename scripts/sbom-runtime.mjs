@@ -26,7 +26,10 @@ const runtime = new Set();
 
 const keyOf = (c) => `${c.group ? `${c.group}/` : ''}${c.name}@${c.version}`;
 const components = full.components.filter((c) => runtime.has(keyOf(c)));
-const refs = new Set([full.metadata?.component?.['bom-ref'], ...components.map((c) => c['bom-ref'])]);
+const refs = new Set([
+  full.metadata?.component?.['bom-ref'],
+  ...components.map((c) => c['bom-ref']),
+]);
 const dependencies = (full.dependencies ?? [])
   .filter((d) => refs.has(d.ref))
   .map((d) => ({ ...d, dependsOn: (d.dependsOn ?? []).filter((r) => refs.has(r)) }));

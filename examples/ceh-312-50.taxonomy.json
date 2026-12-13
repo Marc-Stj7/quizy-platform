@@ -163,9 +163,7 @@
       "version": "v13",
       "name_en": "Certified Ethical Hacker v13 exam",
       "name_fr": "Examen Certified Ethical Hacker v13",
-      "languages": [
-        "en"
-      ],
+      "languages": ["en"],
       "question_count": 125,
       "duration_minutes": 240,
       "pass_threshold_percent": 70,
@@ -173,9 +171,7 @@
       "allow_back_navigation": true,
       "allow_flagging": true,
       "breaks_allowed": false,
-      "source_works": [
-        "CEH-312-50"
-      ],
+      "source_works": ["CEH-312-50"],
       "note_fr": "Seuil variable selon la forme d'examen ; 70 % retenu pour l'entraînement. Pondérations indicatives, à vérifier sur le blueprint officiel en vigueur.",
       "note_en": "Passing score varies by exam form; 70% is used for practice. Indicative weights: check the current official blueprint.",
       "blueprint": [
@@ -187,9 +183,7 @@
           "selectors": [
             {
               "work_code": "CEH-312-50",
-              "section_codes": [
-                "M01"
-              ],
+              "section_codes": ["M01"],
               "keywords": []
             }
           ]
@@ -202,12 +196,7 @@
           "selectors": [
             {
               "work_code": "CEH-312-50",
-              "section_codes": [
-                "M02",
-                "M03",
-                "M04",
-                "M05"
-              ],
+              "section_codes": ["M02", "M03", "M04", "M05"],
               "keywords": []
             }
           ]
@@ -220,10 +209,7 @@
           "selectors": [
             {
               "work_code": "CEH-312-50",
-              "section_codes": [
-                "M06",
-                "M07"
-              ],
+              "section_codes": ["M06", "M07"],
               "keywords": []
             }
           ]
@@ -236,13 +222,7 @@
           "selectors": [
             {
               "work_code": "CEH-312-50",
-              "section_codes": [
-                "M08",
-                "M09",
-                "M10",
-                "M11",
-                "M12"
-              ],
+              "section_codes": ["M08", "M09", "M10", "M11", "M12"],
               "keywords": []
             }
           ]
@@ -255,11 +235,7 @@
           "selectors": [
             {
               "work_code": "CEH-312-50",
-              "section_codes": [
-                "M13",
-                "M14",
-                "M15"
-              ],
+              "section_codes": ["M13", "M14", "M15"],
               "keywords": []
             }
           ]
@@ -272,9 +248,7 @@
           "selectors": [
             {
               "work_code": "CEH-312-50",
-              "section_codes": [
-                "M16"
-              ],
+              "section_codes": ["M16"],
               "keywords": []
             }
           ]
@@ -287,10 +261,7 @@
           "selectors": [
             {
               "work_code": "CEH-312-50",
-              "section_codes": [
-                "M17",
-                "M18"
-              ],
+              "section_codes": ["M17", "M18"],
               "keywords": []
             }
           ]
@@ -303,9 +274,7 @@
           "selectors": [
             {
               "work_code": "CEH-312-50",
-              "section_codes": [
-                "M19"
-              ],
+              "section_codes": ["M19"],
               "keywords": []
             }
           ]
@@ -318,9 +287,7 @@
           "selectors": [
             {
               "work_code": "CEH-312-50",
-              "section_codes": [
-                "M20"
-              ],
+              "section_codes": ["M20"],
               "keywords": []
             }
           ]

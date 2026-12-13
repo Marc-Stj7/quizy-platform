@@ -5,7 +5,10 @@ import path from 'node:path';
 import { CODE_RE, LIMITS, bankFileName as deriveBankFileName } from '../src/domain/constants.js';
 
 export class CliError extends Error {
-  constructor(message, code = 1) { super(message); this.exitCode = code; }
+  constructor(message, code = 1) {
+    super(message);
+    this.exitCode = code;
+  }
 }
 export const UsageError = (m) => new CliError(m, 1);
 
@@ -25,10 +28,16 @@ export async function resolveInside(root, relative) {
   const target = path.resolve(rootReal, relative);
   const inside = (p) => p === rootReal || p.startsWith(rootReal + path.sep);
   let parentReal;
-  try { parentReal = await fs.realpath(path.dirname(target)); } catch { parentReal = path.dirname(target); }
-  if (!inside(target) || !inside(parentReal)) throw UsageError(`Chemin hors de l'espace de travail refusé : ${relative}`);
   try {
-    if ((await fs.lstat(target)).isSymbolicLink()) throw UsageError(`Lien symbolique refusé : ${relative}`);
+    parentReal = await fs.realpath(path.dirname(target));
+  } catch {
+    parentReal = path.dirname(target);
+  }
+  if (!inside(target) || !inside(parentReal))
+    throw UsageError(`Chemin hors de l'espace de travail refusé : ${relative}`);
+  try {
+    if ((await fs.lstat(target)).isSymbolicLink())
+      throw UsageError(`Lien symbolique refusé : ${relative}`);
   } catch (e) {
     if (e instanceof CliError) throw e;
     if (e.code !== 'ENOENT') throw e;
@@ -36,8 +45,11 @@ export async function resolveInside(root, relative) {
   return target;
 }
 
-const tooBig = (bytes) => new CliError(
-  `Le fichier fait ${(bytes / 1048576).toFixed(1).replace('.', ',')} Mo ; la limite est de 2 Mo.`, 2);
+const tooBig = (bytes) =>
+  new CliError(
+    `Le fichier fait ${(bytes / 1048576).toFixed(1).replace('.', ',')} Mo ; la limite est de 2 Mo.`,
+    2,
+  );
 
 /**
  * Lit un fichier texte en refusant ce qui dépasse la limite (2 Mo, RG-21).
@@ -46,13 +58,21 @@ const tooBig = (bytes) => new CliError(
  */
 export async function readTextFile(file) {
   let handle;
-  try { handle = await fs.open(file, 'r'); } catch { throw new CliError(`Fichier introuvable ou illisible : ${file}`, 4); }
+  try {
+    handle = await fs.open(file, 'r');
+  } catch {
+    throw new CliError(`Fichier introuvable ou illisible : ${file}`, 4);
+  }
   try {
     const stat = await handle.stat();
     if (!stat.isFile()) throw new CliError(`Ce n'est pas un fichier : ${file}`, 4);
     if (stat.size > LIMITS.maxFileBytes) throw tooBig(stat.size);
     const chunks = [];
-    for await (const chunk of handle.createReadStream({ autoClose: false, end: LIMITS.maxFileBytes })) chunks.push(chunk);
+    for await (const chunk of handle.createReadStream({
+      autoClose: false,
+      end: LIMITS.maxFileBytes,
+    }))
+      chunks.push(chunk);
     const content = Buffer.concat(chunks);
     if (content.length > LIMITS.maxFileBytes) throw tooBig(content.length);
     return content.toString('utf8');
@@ -63,7 +83,11 @@ export async function readTextFile(file) {
 
 export async function readJsonFile(file) {
   const text = await readTextFile(file);
-  try { return JSON.parse(text); } catch (e) { throw new CliError(`JSON invalide dans ${file} : ${e.message}`, 2); }
+  try {
+    return JSON.parse(text);
+  } catch (e) {
+    throw new CliError(`JSON invalide dans ${file} : ${e.message}`, 2);
+  }
 }
 
 /** Charge taxonomy.json et les banques des œuvres déclarées. */
@@ -79,7 +103,8 @@ export async function loadWorkspace(root) {
     try {
       banks[work.code] = await readJsonFile(file);
     } catch (e) {
-      if (e.exitCode === 4) banks[work.code] = null; // banque absente : signalée par validate
+      if (e.exitCode === 4)
+        banks[work.code] = null; // banque absente : signalée par validate
       else throw e;
     }
   }
@@ -91,7 +116,8 @@ async function reserve(target) {
   try {
     await (await fs.open(target, 'wx')).close();
   } catch (e) {
-    if (e.code === 'EEXIST') throw new CliError(`Le fichier existe déjà : ${target} (utilisez --force)`, 4);
+    if (e.code === 'EEXIST')
+      throw new CliError(`Le fichier existe déjà : ${target} (utilisez --force)`, 4);
     throw e;
   }
 }

@@ -11,7 +11,12 @@ export function makeOutput(stream, { color = true } = {}) {
   const useColor = color && Boolean(stream.isTTY) && !process.env.NO_COLOR;
   const paint = (code) => (s) => (useColor ? `\u001b[${code}m${s}\u001b[0m` : String(s));
   const c = {
-    bold: paint('1'), dim: paint('2'), red: paint('31'), green: paint('32'), yellow: paint('33'), cyan: paint('36'),
+    bold: paint('1'),
+    dim: paint('2'),
+    red: paint('31'),
+    green: paint('32'),
+    yellow: paint('33'),
+    cyan: paint('36'),
   };
   return {
     c,

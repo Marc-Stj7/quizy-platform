@@ -7,15 +7,26 @@ import { readJson } from '../helpers.js';
 const rules = readJson('tests/fixtures/rules/exams.json');
 
 describe('mastery (RG-37)', () => {
-  it.each(rules.mastery)('$answered/$correct/$dontKnow → $expected', ({ answered, correct, dontKnow, expected }) => {
-    expect(mastery({ answered, correct, dontKnow })).toBe(expected);
-  });
+  it.each(rules.mastery)(
+    '$answered/$correct/$dontKnow → $expected',
+    ({ answered, correct, dontKnow, expected }) => {
+      expect(mastery({ answered, correct, dontKnow })).toBe(expected);
+    },
+  );
 });
 
 describe('scoreSession (RG-13)', () => {
   it('verdict au seuil inclus', () => {
-    const items = [{ answered: true, correct: true }, { answered: true, correct: false }];
-    expect(scoreSession(items, 50)).toMatchObject({ total: 2, correct: 1, percent: 50, passed: true });
+    const items = [
+      { answered: true, correct: true },
+      { answered: true, correct: false },
+    ];
+    expect(scoreSession(items, 50)).toMatchObject({
+      total: 2,
+      correct: 1,
+      percent: 50,
+      passed: true,
+    });
     expect(scoreSession(items, 51).passed).toBe(false);
   });
   it('session vide', () => {
@@ -31,12 +42,18 @@ describe('scoreSession (RG-13)', () => {
     expect(r.percent).toBe(66.7);
   });
   it('statistiques par groupe, y compris plusieurs clés', () => {
-    const g = groupStats([
-      { answered: true, correct: true, k: ['a', 'b'] },
-      { answered: true, correct: false, k: 'a' },
-      { answered: false, correct: false, k: null },
-    ], (i) => i.k);
-    expect(g).toEqual({ a: { questions: 2, correct: 1, percent: 50 }, b: { questions: 1, correct: 1, percent: 100 } });
+    const g = groupStats(
+      [
+        { answered: true, correct: true, k: ['a', 'b'] },
+        { answered: true, correct: false, k: 'a' },
+        { answered: false, correct: false, k: null },
+      ],
+      (i) => i.k,
+    );
+    expect(g).toEqual({
+      a: { questions: 2, correct: 1, percent: 50 },
+      b: { questions: 1, correct: 1, percent: 100 },
+    });
   });
   it('appréciation (RG-09)', () => {
     expect(appreciation(85)).toBe('Excellent !');
@@ -47,12 +64,13 @@ describe('scoreSession (RG-13)', () => {
 
 describe('random (RG-66)', () => {
   it('mulberry32 est déterministe et dans [0, 1)', () => {
-    const a = mulberry32(42); const b = mulberry32(42);
+    const a = mulberry32(42);
+    const b = mulberry32(42);
     const xs = [a(), a(), a()];
     expect([b(), b(), b()]).toEqual(xs);
     expect(xs.every((x) => x >= 0 && x < 1)).toBe(true);
   });
-  it('shuffle ne modifie pas l\'entrée et garde les éléments', () => {
+  it("shuffle ne modifie pas l'entrée et garde les éléments", () => {
     const src = [1, 2, 3, 4, 5];
     const out = shuffle(src, mulberry32(1));
     expect(src).toEqual([1, 2, 3, 4, 5]);
@@ -66,12 +84,18 @@ describe('random (RG-66)', () => {
 });
 
 describe('i18n (RG-34)', () => {
-  const bi = { question_en: 'Q?', options_en: ['a', 'b', 'c', 'd'], question_fr: 'Q ?', options_fr: ['A', 'B', 'C', 'D'], explanation_fr: 'E' };
+  const bi = {
+    question_en: 'Q?',
+    options_en: ['a', 'b', 'c', 'd'],
+    question_fr: 'Q ?',
+    options_fr: ['A', 'B', 'C', 'D'],
+    explanation_fr: 'E',
+  };
   it('langue demandée', () => {
     expect(pick(bi, 'question', 'en')).toEqual({ text: 'Q?', lang: 'en', fallback: false });
     expect(pickOptions(bi, 'fr')).toEqual(['A', 'B', 'C', 'D']);
   });
-  it('repli sur l\'autre langue', () => {
+  it("repli sur l'autre langue", () => {
     expect(pick(bi, 'explanation', 'en')).toEqual({ text: 'E', lang: 'fr', fallback: true });
     expect(pick({ question_fr: 'x', options_fr: [] }, 'question', 'en').fallback).toBe(true);
   });

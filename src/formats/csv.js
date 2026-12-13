@@ -31,7 +31,10 @@ export function parseCsv(text) {
     const c = src[i];
     if (quoted) {
       if (c === '"') {
-        if (src[i + 1] === '"') { cell += '"'; i++; } else quoted = false;
+        if (src[i + 1] === '"') {
+          cell += '"';
+          i++;
+        } else quoted = false;
       } else {
         if (c === '\n') line++;
         cell += c;
@@ -39,11 +42,14 @@ export function parseCsv(text) {
     } else if (c === '"' && cell === '') {
       quoted = true;
     } else if (c === ';') {
-      cells.push(cell); cell = '';
+      cells.push(cell);
+      cell = '';
     } else if (c === '\n' || c === '\r') {
       if (c === '\r' && src[i + 1] === '\n') i++;
-      cells.push(cell); cell = '';
-      if (cells.some((x) => x !== '')) rows.push({ line: rowStart, cells: cells.map(unescapeCell) });
+      cells.push(cell);
+      cell = '';
+      if (cells.some((x) => x !== ''))
+        rows.push({ line: rowStart, cells: cells.map(unescapeCell) });
       cells = [];
       line++;
       rowStart = line;
