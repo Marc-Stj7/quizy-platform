@@ -23,6 +23,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - README : version des réglages GitHub corrigée (2.2).
 
 ### Corrigé
+- Image `web` : base officielle `nginx:1.30-alpine-slim` (nginx 1.30.9) au lieu de `nginx-unprivileged`, restée en 1.30.6 ; toujours sans root, avec une configuration explicite (`infra/docker/nginx/nginx.conf`). Exception EX-003 close (6 CVE) et 4 CVE moyennes corrigées.
+- `.dockerignore` : les dépendances du poste, l'historique Git et les fichiers locaux n'entrent plus dans le contexte de build.
+- Dependabot ne propose plus de version majeure de Node pour les images Docker (le projet suit les LTS).
 - CLI : un fichier est contrôlé et lu par le même descripteur, et la lecture s'arrête à 2 Mo même s'il grossit entre-temps ; deux écritures simultanées ne s'écrasent plus (alerte CodeQL `js/file-system-race`).
 
 ## [2.0.0] — 2026-12-01

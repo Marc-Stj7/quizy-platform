@@ -170,7 +170,7 @@ flowchart TB
 
 | ID | Contrôle | Où | Statut |
 |----|----------|----|--------|
-| C-14 | Conteneurs non root, `cap_drop: ALL`, `no-new-privileges`, système de fichiers en lecture seule pour l'API | Dockerfiles, `docker-compose.yml` | ✅ Décrit |
+| C-14 | Conteneurs non root, `cap_drop: ALL`, `no-new-privileges`, système de fichiers en lecture seule pour l'API ; `web` n'écrit que dans `/tmp` et `conf.d` | Dockerfiles, `nginx.conf`, `docker-compose.yml` | ✅ Décrit |
 | C-21 | Identités managées à rôle minimal (`AcrPull`, `Key Vault Secrets User`) | `main.tf` | ✅ Décrit |
 | C-31 | Compte admin ACR désactivé | `main.tf` | ✅ Décrit |
 | C-32 | Rôle PostgreSQL applicatif sans droit de schéma (`quiz_app`), compte admin (`quizy_admin`) réservé aux migrations | Compose : `infra/compose/initdb/01-app-role.sh` ; Azure : même script lancé une fois par le pipeline de migration | ✅ Compose · ⏳ Azure |

@@ -223,7 +223,7 @@ Chaque phase se termine par une release taguée qui respecte les [critères de s
 | R-04 | La même banque est **créée avec la CLI** puis jouée dans le web, sans conversion | 🔜 création en CLI (EF-43) · ✅ déjà vrai pour la validation par la CLI et la lecture par le web (`npm run validate:banks`, `bankService`) |
 | R-05 | Un fichier de résultats retouché à la main ne peut pas afficher un faux « Réussi » | ✅ (réimport recalculé) |
 | R-06 | Lighthouse ≥ 90 en performance et en accessibilité | ⏳ à mesurer (point ouvert P-06) |
-| R-07 | CI verte sur `main` : aucun résultat bloquant de Semgrep, CodeQL, `npm audit`, Trivy, Gitleaks et ZAP | ✅ ; exception EX-003 en cours (nginx, expire le 31/12/2026) |
+| R-07 | CI verte sur `main` : aucun résultat bloquant de Semgrep, CodeQL, `npm audit`, Trivy, Gitleaks et ZAP | ✅ ; exception EX-003 (nginx) close le 13/12/2026 |
 | R-08 | Couverture ≥ 70 % global et ≥ 90 % sur `domain/` et `formats/` | ✅ ≈ 96 % des lignes |
 
 ---
@@ -302,7 +302,7 @@ Les risques de sécurité (R1 à R31) sont dans [SECURITY.md §3](../SECURITY.md
 | P-01 | Pondérations du blueprint CEH v13 indicatives | Vérifier sur le blueprint officiel en vigueur | Avant v2.1 |
 | P-02 | Banques en français seulement, alors que l'anglais est la langue par défaut (RG-34) | Ajouter les traductions EN (EF-02), en commençant par le CEH | Phase 2 |
 | P-03 | Contacts d'incident à compléter (runbooks) | Renseigner téléphone, messagerie chiffrée, enseignant référent | Avant v2.1 |
-| P-04 | Exception EX-003 (6 CVE nginx 1.30.6) | Retirer dès qu'une image `nginx-unprivileged` avec nginx ≥ 1.30.7 est publiée | 31/12/2026 |
+| P-04 | ✅ Clos — exception EX-003 (6 CVE nginx 1.30.6) | Image de base remplacée par l'image officielle `nginx:1.30-alpine-slim` (1.30.9) | Clos le 13/12/2026 |
 | P-05 | `.terraform.lock.hcl` absent ; images de l'API et de Compose non épinglées | Générer le verrou OpenTofu ; épingler les images par empreinte | Phase 3 |
 | P-06 | Audit Lighthouse et recette sur 4 navigateurs non faits | Mesurer sur le site publié (R-06, ENF-04, ENF-07) | Avant v2.1 |
 | P-07 | Deux chemins d'import dans le web (v1 et v2) | Unifier (EF-35) | Phase 2 |

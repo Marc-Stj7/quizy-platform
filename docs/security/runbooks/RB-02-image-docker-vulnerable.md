@@ -44,11 +44,11 @@ Classer chaque ligne :
 
 **a) Mettre à jour l'image de base** dans `infra/docker/*.Dockerfile` :
 ```dockerfile
-FROM nginxinc/nginx-unprivileged:1.30-alpine@sha256:<nouvelle-empreinte>
+FROM nginx:1.30-alpine-slim@sha256:<nouvelle-empreinte>
 ```
 Relever l'empreinte de la nouvelle version :
 ```bash
-docker buildx imagetools inspect nginxinc/nginx-unprivileged:1.30-alpine
+docker buildx imagetools inspect nginx:1.30-alpine-slim
 ```
 
 **b) Reconstruire sans cache** pour récupérer les derniers paquets :

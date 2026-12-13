@@ -1,7 +1,7 @@
 # 🛡️ Guide de sécurisation du pipeline CI/CD
 
 > **Projet :** React Quiz · **Auteur :** Marcel
-> **Version :** 1.1 (30/11/2026) — actions épinglées par empreinte (§4.1), incident `trivy-action` · 1.0 (29/11/2026)
+> **Version :** 1.2 (13/12/2026) — EX-003 close (§6), versions d'actions à jour (§4.1) · 1.1 (30/11/2026) — actions épinglées par empreinte (§4.1), incident `trivy-action` · 1.0 (29/11/2026)
 > **Fichiers concernés :** [`ci.yml`](../../.github/workflows/ci.yml) · [`codeql.yml`](../../.github/workflows/codeql.yml) · [`security-scheduled.yml`](../../.github/workflows/security-scheduled.yml) · [`dependabot.yml`](../../.github/dependabot.yml) · [`.semgrep/`](../../.semgrep/) · [`.zap/rules.tsv`](../../.zap/rules.tsv) · [`trivy.yaml`](../../trivy.yaml) · [`.gitleaks.toml`](../../.gitleaks.toml)
 
 Ce guide explique **où** chaque test de sécurité s'exécute dans le cycle de livraison, **quand** il bloque, **comment lire** son rapport et **que faire** d'une alerte. Les outils sont présentés dans [MISE-EN-PLACE-OUTILS.md](MISE-EN-PLACE-OUTILS.md).
@@ -115,7 +115,7 @@ Le pipeline a accès au code, aux secrets et au déploiement : c'est une cible. 
 Toutes les actions des workflows sont épinglées par empreinte, avec la version en commentaire :
 
 ```yaml
-- uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+- uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 ```
 
 Pour ajouter ou changer une action à la main :
@@ -127,7 +127,7 @@ Pour ajouter ou changer une action à la main :
 
 Un outil comme `pinact` ou la page « Secure workflow » de StepSecurity peut automatiser l'étape 2 ; relire le résultat avant de committer.
 
-> **Pourquoi c'est obligatoire : l'incident `trivy-action` (mars 2026).** Un attaquant a réécrit presque tous les tags de `aquasecurity/trivy-action` (0.0.1 à 0.34.2) pour les faire pointer vers un code qui volait les secrets des pipelines ([GHSA-69fq-xp46-6x23](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)). Seule la **v0.35.0** (commit `57a97c7`) est restée saine ; elle installe Trivy **v0.69.3**, elle aussi saine. Un workflow qui référençait un tag exécutait le code de l'attaquant sans aucun changement dans le dépôt ; une empreinte, elle, ne peut pas être déplacée. Le projet utilise donc `trivy-action` v0.35.0 épinglée par empreinte, et ne doit jamais revenir à une version antérieure.
+> **Pourquoi c'est obligatoire : l'incident `trivy-action` (mars 2026).** Un attaquant a réécrit presque tous les tags de `aquasecurity/trivy-action` (0.0.1 à 0.34.2) pour les faire pointer vers un code qui volait les secrets des pipelines ([GHSA-69fq-xp46-6x23](https://github.com/aquasecurity/trivy/security/advisories/GHSA-69fq-xp46-6x23)). Seule la **v0.35.0** (commit `57a97c7`) est restée saine ; elle installe Trivy **v0.69.3**, elle aussi saine. Un workflow qui référençait un tag exécutait le code de l'attaquant sans aucun changement dans le dépôt ; une empreinte, elle, ne peut pas être déplacée. Le projet utilise donc `trivy-action` épinglée par empreinte (v0.36.0 depuis le 13/12/2026, qui installe Trivy v0.70.0), et ne doit jamais revenir en dessous de la v0.35.0, ni utiliser Trivy v0.69.4 à v0.69.6.
 
 ### 4.2 `npm ci --ignore-scripts`
 
@@ -156,7 +156,7 @@ Une alerte qu'on ne corrige pas tout de suite (faux positif, pas de correctif, r
 |----|------|-------|--------|-------------|----------|---------------|-------------|-----------|------------|
 | EX-001 | *exemple* | Trivy | CVE-AAAA-NNNNN (moyenne) | image `nginx-unprivileged` (`libxml2`) | Accepté temporairement | Pas de version corrigée publiée ; nginx n'utilise pas la fonction touchée | Rescan hebdomadaire | +90 j | Marcel |
 | EX-002 | 29/11/2026 | Trivy config | `AVD-AZU-0013` : Key Vault sans liste de contrôle réseau qui refuse par défaut | `infra/opentofu/azure/main.tf` (`azurerm_key_vault.main`) | Accepté jusqu'à la mise en production phase 3 | La résolution des références de secrets par Container Apps derrière un pare-feu doit être testée sur un abonnement réel | Mode RBAC, aucune politique d'accès, identités managées seules, journal d'activité ; cible : point de terminaison privé (contrôle C-22, Architecture as Code §6.1) | 31/05/2027 | Marcel |
-| EX-003 | 30/11/2026 | Trivy image | 6 CVE nginx (4 critiques, 2 hautes) : CVE-2026-113425, -121810, -123007, -123633, -118899, -123634 | image `web` (`nginx` 1.30.6 de `nginx-unprivileged:1.30-alpine`) | Accepté temporairement | Corrigé en nginx 1.30.7, mais aucune image `nginx-unprivileged` publiée ne l'embarque encore (dernière : 19/10/2026) ; `apk upgrade` ne touche pas ce paquet (dépôt nginx.org absent de l'image) | Fonctions touchées non activées dans `infra/docker/nginx/default.conf.template` : pas de proxy mail, ni HTTP/2, ni HTTP/3, ni TLS (écoute en clair sur 8080 derrière Caddy), ni `resolver` ; Dependabot (docker) proposera la nouvelle image | 31/12/2026 | Marcel, 01/12/2026 (release 2.0.0) |
+| EX-003 | 30/11/2026 | Trivy image | 6 CVE nginx (4 critiques, 2 hautes) : CVE-2026-113425, -121810, -123007, -123633, -118899, -123634 | image `web` (`nginx` 1.30.6 de `nginx-unprivileged:1.30-alpine`) | ✅ **Close le 13/12/2026** : image de base remplacée par l'image officielle `nginx:1.30-alpine-slim` (nginx 1.30.9) | Corrigé en nginx 1.30.7, mais aucune image `nginx-unprivileged` publiée ne l'embarque encore (dernière : 19/10/2026) ; `apk upgrade` ne touche pas ce paquet (dépôt nginx.org absent de l'image) | Fonctions touchées non activées dans `infra/docker/nginx/default.conf.template` : pas de proxy mail, ni HTTP/2, ni HTTP/3, ni TLS (écoute en clair sur 8080 derrière Caddy), ni `resolver` ; Dependabot (docker) proposera la nouvelle image | — (était : 31/12/2026) | Marcel, 01/12/2026 (release 2.0.0) |
 
 Mécanisme technique, selon l'outil, avec **un commentaire qui renvoie à l'ID** :
 

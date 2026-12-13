@@ -1,7 +1,7 @@
 # 🧰 Mise en place, choix des outils, dépendances et SBOM
 
 > **Projet :** React Quiz · **Auteur :** Marcel
-> **Version :** 1.2 (01/12/2026) — §4.4 : versions majeures npm ignorées par Dependabot · 1.1 (30/11/2026) — §6 aligné sur les réglages du dépôt `quizy-platform` · 1.0 (29/11/2026) · **Décisions :** D10 à D13, ADR-25 à ADR-29 du [DAT](../DAT.md)
+> **Version :** 1.3 (13/12/2026) — versions des actions ; majeures de Node ignorées aussi dans les images Docker (§4.4) · 1.2 (01/12/2026) — §4.4 : versions majeures npm ignorées par Dependabot · 1.1 (30/11/2026) — §6 aligné sur les réglages du dépôt `quizy-platform` · 1.0 (29/11/2026) · **Décisions :** D10 à D13, ADR-25 à ADR-29 du [DAT](../DAT.md)
 > **Documents liés :** [Guide CI/CD](GUIDE-CICD-SECURITE.md) · [SECURITY.md](../../SECURITY.md) · [Modèle de menaces](THREAT-MODEL.md)
 
 ---
@@ -29,10 +29,10 @@ Un outil n'entre dans le projet que s'il respecte ces cinq critères :
 | **ESLint** | Qualité + pureté de `domain/` et `formats/` | Poste, CI | MIT | 9.x | `eslint.config.js` |
 | **Dependabot** | SCA continue, mises à jour automatiques | GitHub | Service GitHub | — | `.github/dependabot.yml` |
 | `npm audit` | SCA rapide sur le lockfile | Poste, CI | — | npm ≥ 10 | — |
-| **Trivy** | SCA, licences, images Docker, IaC, SBOM | Poste, CI | Apache-2.0 | action `v0.35.0` épinglée par empreinte (Trivy v0.69.3, [incident de mars 2026](GUIDE-CICD-SECURITE.md#41-épingler-les-actions-par-sha)) | `trivy.yaml`, `.trivyignore` |
+| **Trivy** | SCA, licences, images Docker, IaC, SBOM | Poste, CI | Apache-2.0 | action `v0.36.0` épinglée par empreinte (Trivy v0.70.0, [incident de mars 2026](GUIDE-CICD-SECURITE.md#41-épingler-les-actions-par-sha)) | `trivy.yaml`, `.trivyignore` |
 | **Gitleaks** | Détection de secrets (historique et pré-commit) | Poste, CI | MIT | 8.21.2 | `.gitleaks.toml`, `.githooks/pre-commit` |
-| **OWASP ZAP** | DAST (scan « baseline ») | CI | Apache-2.0 | action `v0.14.0` | `.zap/rules.tsv` |
-| **OpenSSF Scorecard** | Hygiène du dépôt et du pipeline | CI (hebdo) | Apache-2.0 | action `v2.4.0` | `security-scheduled.yml` |
+| **OWASP ZAP** | DAST (scan « baseline ») | CI | Apache-2.0 | action `v0.15.0` | `.zap/rules.tsv` |
+| **OpenSSF Scorecard** | Hygiène du dépôt et du pipeline | CI (hebdo) | Apache-2.0 | action `v2.6.0` | `security-scheduled.yml` |
 | `npm sbom` | SBOM CycloneDX de l'application | Poste, CI | — | npm ≥ 10 | — |
 | **Docker** + Compose | Conteneurs (phase 3), DAST d'image | Poste, CI | Apache-2.0 | Engine ≥ 27, Compose v2 | `infra/` |
 | **OpenTofu** | Infrastructure as Code (cible Azure) | Poste, CI | MPL-2.0 | 1.8 | `infra/opentofu/azure/` |
@@ -197,7 +197,7 @@ Trivy contrôle les licences en CI (`--scanners license`, voir `trivy.yaml`).
 
 ### 4.4 Mises à jour
 
-- Dependabot ouvre chaque lundi une PR **groupée** pour les mises à jour mineures et correctives des paquets npm. Il **ignore les versions majeures** (`ignore` dans `.github/dependabot.yml`) : elles changent la stack décidée au [DAT §3](../DAT.md#3-stack-technique).
+- Dependabot ouvre chaque lundi une PR **groupée** pour les mises à jour mineures et correctives des paquets npm. Il **ignore les versions majeures** (`ignore` dans `.github/dependabot.yml`) : elles changent la stack décidée au [DAT §3](../DAT.md#3-stack-technique). Même règle pour l'image Docker `node` : le projet suit les versions LTS, et une version impaire (25, 27…) ne le devient jamais.
 - Une montée de version majeure (React, Vite, Vitest, ESLint…) passe par un **ticket dédié** : notes de migration lues, ADR dans le DAT, une PR par paquet ou par famille (ex. `vitest` et `@vitest/coverage-v8` ensemble), CI verte.
 - Les alertes de vulnérabilité restent affichées dans l'onglet **Security**, même pour une version majeure ignorée : si seule une version majeure corrige une CVE, on ouvre le ticket de migration dans les délais du guide CI/CD §5.
 - Une PR de sécurité Dependabot (alerte CVE) est traitée selon les délais du [guide CI/CD §5](GUIDE-CICD-SECURITE.md#5-délais-de-correction).
