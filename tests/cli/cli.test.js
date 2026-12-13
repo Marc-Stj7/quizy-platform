@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PassThrough, Readable } from 'node:stream';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -26,7 +26,10 @@ async function run(args, input = []) {
 
 let tmp;
 beforeEach(async () => { tmp = await fs.mkdtemp(path.join(os.tmpdir(), 'quizy-')); });
-afterEach(async () => { await fs.rm(tmp, { recursive: true, force: true }); });
+afterEach(async () => {
+  vi.restoreAllMocks();
+  await fs.rm(tmp, { recursive: true, force: true });
+});
 
 describe('qz validate', () => {
   it('--all valide l\'espace de travail livré (code 0)', async () => {
@@ -200,6 +203,36 @@ describe('espace de travail (PB-07)', () => {
     await fs.writeFile(big, 'x'.repeat(2 * 1024 * 1024 + 1));
     await expect(readTextFile(big)).rejects.toThrow(/2 Mo/);
     await expect(readTextFile(tmp)).rejects.toThrow(/pas un fichier/);
+  });
+  it('applique la limite de 2 Mo au contenu lu, même si le fichier grossit après le contrôle (R8)', async () => {
+    const file = path.join(tmp, 'grossit.json');
+    await fs.writeFile(file, '{}');
+    const thenGrow = (stat) => async (...args) => {
+      const result = await stat(...args);
+      await fs.appendFile(file, 'x'.repeat(2 * 1024 * 1024));
+      return result;
+    };
+    const { stat, open } = fs;
+    vi.spyOn(fs, 'stat').mockImplementation(thenGrow(stat));
+    vi.spyOn(fs, 'open').mockImplementation(async (...args) => {
+      const handle = await open(...args);
+      handle.stat = thenGrow(handle.stat.bind(handle));
+      return handle;
+    });
+    await expect(readTextFile(file)).rejects.toThrow(/2 Mo/);
+  });
+  it('deux écritures simultanées du même fichier : une seule réussit, rien n\'est écrasé (R15)', async () => {
+    const contents = ['1', '2'];
+    const results = await Promise.allSettled(contents.map((c) => writeNewFile(tmp, 'a.json', c)));
+    const winners = results.flatMap((r, i) => (r.status === 'fulfilled' ? [contents[i]] : []));
+    expect(winners).toHaveLength(1);
+    expect(results.find((r) => r.status === 'rejected').reason.message).toMatch(/existe déjà/);
+    expect(await fs.readFile(path.join(tmp, 'a.json'), 'utf8')).toBe(winners[0]);
+  });
+  it('une écriture en échec ne laisse pas de fichier vide', async () => {
+    vi.spyOn(fs, 'rename').mockRejectedValue(new Error('disque plein'));
+    await expect(writeNewFile(tmp, 'a.json', '1')).rejects.toThrow(/disque plein/);
+    expect(await fs.readdir(tmp)).toEqual([]);
   });
   it('n\'écrase pas un fichier existant sans --force', async () => {
     await writeNewFile(tmp, 'a.json', '1');

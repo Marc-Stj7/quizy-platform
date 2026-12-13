@@ -66,7 +66,7 @@ Ce document décrit comment la sécurité est intégrée **à chaque étape** du
 | R5 | Modification non relue sur `main` | Moyenne | Élevé | Protection de branches, PR obligatoire, CI bloquante, auto-relecture à froid (pas de second relecteur) |
 | R6 | Workflow GitHub Actions compromis | Faible | Élevé | `permissions: contents: read`, actions officielles épinglées |
 | R7 | Perte du code source | Faible | Élevé | Dépôt distant GitHub + clone local + sauvegarde personnelle régulière |
-| R8 *(modifié)* | Fichier importé malveillant ou trop gros | Moyenne | Moyen | ≤ 2 Mo et ≤ 1 000 questions, vérifiés **avant** lecture ; validation stricte (type, longueur, format) ; reconstruction d'un nouvel objet avec les seuls champs connus |
+| R8 *(modifié)* | Fichier importé malveillant ou trop gros | Moyenne | Moyen | ≤ 2 Mo et ≤ 1 000 questions, vérifiés **avant** lecture (CLI : sur le même descripteur, lecture bornée) ; validation stricte (type, longueur, format) ; reconstruction d'un nouvel objet avec les seuls champs connus |
 | R9 | Résultat modifié pour afficher un faux « Réussi » | Moyenne | Faible | Score, verdict et matrice de maîtrise **recalculés** au réimport |
 | R10 | Injection de formule dans un CSV exporté | Faible | Moyen | Cellules commençant par `=`, `+`, `-`, `@` (et tabulation, retour chariot) préfixées par `'` |
 | R11 | Fuite de données par un fichier importé | Faible | Moyen | Lecture locale (`FileReader`) ; aucun envoi réseau |
