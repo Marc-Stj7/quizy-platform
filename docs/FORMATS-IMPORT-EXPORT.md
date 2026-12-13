@@ -1,9 +1,9 @@
 # 📦 Formats d'import et d'export
 
 > **Projet :** React Quiz · **Auteur :** Marcel
-> **Version :** 2.2 (30/11/2026) — §9 : vrai format v1 (`version: 1`, tableau nu, CSV à en-têtes français), banque v1 convertie · 2.1 (29/11/2026) — examens (`exams`) et examens blancs (`simu_exams`) dans la taxonomie, champs d'examen dans les résultats
+> **Version :** 2.3 (03/12/2026) — champ `note` (note personnelle, RG-74) dans les questions exportées, les résultats et la fiche de révision ; `recall` = présentation « Lecture puis réponse » · 2.2 (30/11/2026) — §9 : vrai format v1 (`version: 1`, tableau nu, CSV à en-têtes français), banque v1 convertie · 2.1 (29/11/2026) — examens (`exams`) et examens blancs (`simu_exams`) dans la taxonomie, champs d'examen dans les résultats
 > 2.0 (29/11/2026) — schéma bilingue conforme au cahier des charges, taxonomie, filtres d'export, Markdown / PDF
-> **Règles liées :** RG-20 à RG-23, RG-27 à RG-30, RG-43, RG-44, RG-60 à RG-69 du [DAF](DAF.md)
+> **Règles liées :** RG-20 à RG-23, RG-27 à RG-30, RG-43, RG-44, RG-60 à RG-70, RG-74 du [DAF](DAF.md)
 
 ---
 
@@ -114,6 +114,7 @@
 | `options_en`, `options_fr` | 4 chaînes | Avec la langue de l'énoncé | 1 à 200 caractères, distinctes, non vides |
 | `correct_answer_index` | entier | ✅ | 0 à 3 |
 | `explanation_en`, `explanation_fr` | chaîne \| `null` | — | ≤ 1 000 caractères |
+| `note` | chaîne \| `null` | — | **Note personnelle** de l’apprenant (RG-74) : texte brut, 200 mots au plus et 2 000 caractères au plus. Présente seulement dans un **paquet de révision** exporté ; absente des banques livrées. À l’import, validée comme les autres champs puis réaffichée dans la correction. |
 
 Une langue est **complète** si l'énoncé et les 4 propositions sont présents. Une langue partielle (énoncé sans propositions) est une erreur.
 
@@ -123,8 +124,8 @@ Une langue est **complète** si l'énoncé et les 4 propositions sont présents.
 "profiles": [
   {
     "code": "py-sprint",
-    "name_fr": "Sprint Python — 20 questions en rappel actif",
-    "name_en": "Python sprint — 20 questions, active recall",
+    "name_fr": "Sprint Python — 20 questions en lecture puis réponse",
+    "name_en": "Python sprint — 20 questions, read then answer",
     "settings": {
       "question_count": 20,
       "presentation_mode": "recall",
@@ -159,6 +160,7 @@ Un profil sert à **réviser** une œuvre. Pour **simuler une épreuve** (nombre
 | `question_en`, `option_a_en`, `option_b_en`, `option_c_en`, `option_d_en`, `explanation_en`, `context_en` | Au moins une langue complète |
 | `question_fr`, `option_a_fr`, `option_b_fr`, `option_c_fr`, `option_d_fr`, `explanation_fr`, `context_fr` | |
 | `correct` | ✅ (`A`, `B`, `C` ou `D`) |
+| `note` | — (paquet de révision : note personnelle, RG-74) |
 
 ```csv
 id;domain_code;course_code;work_code;section_code;difficulty;keywords;question_fr;option_a_fr;option_b_fr;option_c_fr;option_d_fr;correct;explanation_fr
@@ -242,6 +244,7 @@ Structure du cahier des charges (§4.2), complétée pour la traçabilité.
       "timed_out": false,
       "mastery": "gap",
       "recall_text": "scan furtif ?",
+      "note": "SYN sans ACK final : la connexion n’est jamais établie, d’où « furtif ».",
       "language_displayed": "fr",
       "time_spent_seconds": 41,
       "points": 0,
@@ -263,7 +266,7 @@ Structure du cahier des charges (§4.2), complétée pour la traçabilité.
 | `domain_code` … `work_code`, `section_codes` | codes | Ciblage (vide pour un quiz importé sans taxonomie) |
 | `keyword_filter` | `{ mode: "any" \| "all", keywords: [] }` | |
 | `language_switches` | entier ≥ 0 | RG-35 |
-| `settings.presentation_mode` | `interactive` \| `recall` | |
+| `settings.presentation_mode` | `interactive` \| `recall` | `recall` = présentation **Lecture puis réponse** (nom de valeur conservé pour la compatibilité) |
 | `settings.feedback_mode` | `immediate` \| `end` | |
 | `settings.timer_mode` | `off` \| `per-question` \| `global` | |
 | `settings.keyword_hints` | `after-answer` \| `always` \| `never` | RG-46 |
@@ -280,8 +283,9 @@ Structure du cahier des charges (§4.2), complétée pour la traçabilité.
 | `user_answer_index` | Index **d'origine** 0 à 3, ou `null` (sans réponse ou temps écoulé) |
 | `is_correct` | **Recalculé** : `user_answer_index === correct_answer_index` |
 | `mastery` | `mastered` \| `lucky` \| `confused` \| `gap`, **recalculé** |
-| `recall_text` | Réponse de tête (rappel actif), ≤ 200 caractères, ou `null` |
-| `time_spent_seconds` | Temps entre `timestamp_shown` (ou l'affichage des propositions en rappel actif) et `timestamp_answered`, arrondi |
+| `recall_text` | Réponse de tête (option de Lecture puis réponse, RG-40), ≤ 200 caractères, ou `null` |
+| `note` | Note personnelle de l’apprenant sur la question (RG-74), 200 mots et 2 000 caractères au plus, ou `null` |
+| `time_spent_seconds` | Temps entre `timestamp_shown` (ou l'affichage des propositions en Lecture puis réponse) et `timestamp_answered`, arrondi |
 
 ### 5.4 Contrôles à la réimport (RG-29)
 
@@ -342,8 +346,8 @@ Une session lancée depuis un examen blanc ajoute le bloc `exam` à `session_met
 Une ligne par question, précédée d'aucune ligne de métadonnées (les métadonnées vont dans le JSON).
 
 ```csv
-session_id;started_at;work_code;question_id;segment;section_code;keywords;question;your_answer;correct_answer;is_correct;dont_know_checked;flagged;timed_out;mastery;time_spent_seconds;points;timestamp_answered
-8f3c…;2026-11-29T10:58:12.004Z;CEH-312-50;CEH-M03-001;1;M03;nmap|syn-scan;Que fait l'option Nmap `-sS` ?;B;A;false;true;false;false;gap;41;0;2026-11-29T11:12:45.120Z
+session_id;started_at;work_code;question_id;segment;section_code;keywords;question;your_answer;correct_answer;is_correct;dont_know_checked;flagged;timed_out;mastery;time_spent_seconds;points;timestamp_answered;note
+8f3c…;2026-11-29T10:58:12.004Z;CEH-312-50;CEH-M03-001;1;M03;nmap|syn-scan;Que fait l'option Nmap `-sS` ?;B;A;false;true;false;false;gap;41;0;2026-11-29T11:12:45.120Z;SYN sans ACK final : connexion jamais établie
 ```
 
 `your_answer` et `correct_answer` sont des lettres dans l'**ordre d'origine**. Toute cellule commençant par `=`, `+`, `-` ou `@` est préfixée d'une apostrophe (SECURITY.md R10).
@@ -362,6 +366,7 @@ Session du 29/11/2026 11:58 · Filtre : erreurs + « Je n'en savais rien » · 7
 - **Bonne réponse :** Scan SYN semi-ouvert : la poignée de main TCP n'est jamais terminée
 - **Votre réponse :** Scan TCP connect complet · ☑ Je n'en savais rien
 - **Votre réponse de tête :** scan furtif ?
+- **Ma note :** SYN sans ACK final : la connexion n’est jamais établie, d’où « furtif ».
 - **Explication :** Sur un port ouvert, la cible répond SYN/ACK et Nmap envoie RST…
 - **Mots-clés :** `nmap` · `syn-scan`
 
@@ -372,6 +377,7 @@ Session du 29/11/2026 11:58 · Filtre : erreurs + « Je n'en savais rien » · 7
 ```
 
 - Questions groupées par section, dans l'ordre des sections.
+- La ligne « Ma note » n’apparaît que si l’apprenant a écrit une note personnelle (RG-74) ; son texte est échappé comme le reste.
 - Les caractères spéciaux Markdown du texte (`*`, `_`, `[`, `]`, `<`, `>`, `#`, `|`) sont **échappés**, sauf le code en ligne.
 - **PDF** : la même fiche est affichée dans une page dédiée avec une feuille de style d'impression ; « Exporter en PDF » ouvre l'impression du navigateur (« Enregistrer au format PDF »). Aucune bibliothèque PDF n'est ajoutée.
 

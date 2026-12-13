@@ -262,7 +262,7 @@ git push origin v1.0.0
 | Version | Contenu |
 |---------|---------|
 | `v2.0.0` | Phase 1 : noyau partagé, format v2 et banques, CLI Quizy, examens blancs, chaîne de sécurité CI/CD |
-| `v2.x` | Phase 2 : web v2 (ciblage par taxonomie, rappel actif, « Je n'en savais rien », bascule EN / FR, exports filtrés) |
+| `v2.x` | Phase 2 : web v2 (ciblage par taxonomie, réponse de tête, « Je n'en savais rien », bascule EN / FR, exports filtrés, Préférences et styles d’interface) |
 | `v3.x` | Phase 3 : plateforme multi-utilisateurs (API, comptes, classes, liens d'accès) |
 | `v4.x` | Facultatif, après le projet : API en Spring Boot ([trajectoire](docs/MIGRATION-SPRING-BOOT.md)) |
 

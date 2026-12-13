@@ -14,17 +14,17 @@ The repository holds:
 
 Everything that people read is in **French**: docs, UI text, commit messages, PR descriptions and question content. The specs in `docs/` are the source of truth:
 
-- `docs/CAHIER-DES-CHARGES.md` (2.1): vision, roadmap by phase, validated decisions D1–D13.
-- `docs/DAF.md`: use cases (UC-xx), business rules RG-01–RG-69, backlog (US-xx).
+- `docs/CAHIER-DES-CHARGES.md` (3.1): objectives, numbered requirements (EF / ENF) with their state at v2.0.0, roadmap by phase, acceptance criteria, risks, validated decisions D1–D21, open points P-01–P-10.
+- `docs/DAF.md`: use cases (UC-xx), business rules RG-01–RG-81, backlog (US-xx).
 - `docs/DAT.md`:
   - architecture; §4.1 is the target tree plus what v2.0 actually ships;
   - reducer state and actions (§4.4–4.8);
   - how to add a criterion (§4.9);
-  - CLI (§5), platform (§6), CI/CD (§8), ADR-01–ADR-29.
+  - CLI (§5), platform (§6), CI/CD (§8), ADR-01–ADR-30, plus ADR-31 (shadcn/ui, proposed, not decided).
 - `docs/FORMATS-IMPORT-EXPORT.md`: JSON/CSV v2 formats, taxonomy, exams, v1 compatibility (§9), error messages.
 - `docs/CLI.md`: the `qz` reference. Commands that are not yet built are listed as « à venir » (see `PLANNED` in `cli/main.js`).
 - `docs/GUIDE-UTILISATION.md`: user guide; §7 is the UX/UI charter (Nextmux tokens, informal « tu » in the UI, accessibility).
-- `SECURITY.md` and `docs/security/`: risks R1–R14, tools, CI/CD guide, threat model, runbooks, playbooks.
+- `SECURITY.md` and `docs/security/`: risks R1–R31, tools, CI/CD guide, threat model, runbooks, playbooks.
 
 ## Commands
 

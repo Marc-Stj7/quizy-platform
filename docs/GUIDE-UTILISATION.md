@@ -1,17 +1,20 @@
 # 🧭 Guide d'utilisation et charte UX / UI
 
 > **Projet :** React Quiz · **Auteur :** Marcel
-> **Version :** 2.2 (30/11/2026) — charte UX / UI de la v1 reprise (palette Nextmux, typographie, microcopie au tutoiement, responsive), raccourcis fusionnés, état d'implémentation
+> **Version :** 2.3 (03/12/2026) — présentations « Interactif » et « Lecture puis réponse » (réponse de tête en option), langue par défaut anglaise, mots-clés en examen blanc, termes techniques anglais, note personnelle, Préférences et styles d'interface (§8, charte §7.8)
+> 2.2 (30/11/2026) — charte UX / UI de la v1 reprise (palette Nextmux, typographie, microcopie au tutoiement, responsive), raccourcis fusionnés, état d'implémentation
 > 2.1 (29/11/2026) — examens et examens blancs, indice de préparation
 > 2.0 (29/11/2026) — ciblage par taxonomie, profils, rappel actif, « Je n'en savais rien », bilinguisme, révision ciblée
-> **Pour qui :** apprenants, enseignants et formateurs (§1 à §6) ; l'auteur pour la charte d'interface (§7). La ligne de commande **Quizy** (`qz`) est décrite dans [CLI.md](CLI.md).
+> **Pour qui :** apprenants, enseignants et formateurs (§1 à §6, §8) ; l'auteur pour la charte d'interface (§7). La ligne de commande **Quizy** (`qz`) est décrite dans [CLI.md](CLI.md).
 > **Documents liés :** [DAF](DAF.md) · [Wireframes](WIREFRAMES.md) · [Formats d'import / export](FORMATS-IMPORT-EXPORT.md)
 
-> **État d'implémentation (v2.0).** L'application web reprend l'interface de la v1 : choix d'une catégorie (dont CEH), réglages, présentations *Interactif* et *Lecture puis réponse*, correction immédiate ou à la fin, tranches et pauses, import / export, meilleurs scores. Elle y ajoute la page **Examens** : fiche d'examen, couverture de la banque, examens blancs dans le navigateur avec « Je n'en savais rien », « À revoir », matrice de maîtrise et indice de préparation. Le reste de ce guide décrit la **cible de la phase 2** (v2.x) : ciblage par taxonomie et mots-clés, profils, rappel actif avec saisie, bascule EN / FR, historique, exports filtrés, Markdown et PDF. Côté ligne de commande, `qz --help` liste les commandes livrées ; [CLI.md](CLI.md) décrit aussi celles à venir.
+> **État d'implémentation (v2.0).** L'application web reprend l'interface de la v1 : choix d'une catégorie (dont CEH), réglages, présentations *Interactif* et *Lecture puis réponse*, correction immédiate ou à la fin, tranches et pauses, import / export, meilleurs scores. Elle y ajoute la page **Examens** : fiche d'examen, couverture de la banque, examens blancs dans le navigateur avec « Je n'en savais rien », « À revoir », matrice de maîtrise et indice de préparation. Le reste de ce guide décrit la **cible de la phase 2** (v2.x) : ciblage par taxonomie et mots-clés, profils, réponse de tête, bascule EN / FR, termes techniques anglais, notes personnelles, Préférences et styles d'interface, historique, exports filtrés, Markdown et PDF. Côté ligne de commande, `qz --help` liste les commandes livrées ; [CLI.md](CLI.md) décrit aussi celles à venir.
 
 ---
 
 ## 1. Lancer un quiz en 3 étapes
+
+**La stratégie en une phrase :** choisissez un **profil**, ajustez les **réglages**, lisez le **résumé**, puis **lancez**. Vos [Préférences](#8-préférences-et-styles-dinterface) servent de valeurs de départ : vous n'avez rien à régler à chaque fois.
 
 ### Étape 1 — Ciblage
 1. Choisissez un **domaine**, puis un **cours**, puis une **œuvre** (le nombre de questions disponibles s'affiche à chaque niveau).
@@ -25,14 +28,14 @@ Choisissez un **profil**, puis ajustez si besoin :
 
 | Réglage | Choix | Conseil |
 |---------|-------|---------|
-| Langue | EN · FR · EN+FR | EN+FR pour apprendre le vocabulaire technique dans les deux langues |
+| Langue | EN · FR · EN+FR | Anglais par défaut, ou la langue de vos Préférences ; EN+FR pour apprendre le vocabulaire technique dans les deux langues |
 | Nombre de questions | 10 · 20 · 50 · 100 · Toutes · Personnalisé | 20 pour une séance courte |
-| Présentation | Interactif · Rappel actif | Rappel actif pour mémoriser, Interactif pour s'entraîner à l'examen |
+| Présentation | Interactif · Lecture puis réponse (option : réponse de tête) | Lecture puis réponse avec réponse de tête pour mémoriser, Interactif pour s'entraîner à l'examen |
 | Correction | Immédiate · À la fin | Immédiate pour apprendre, À la fin pour se mettre en condition |
 | Chronométrage | Aucun · Par question · Global | Global pour simuler un examen |
 | Tranches | Aucune · 10 · 20 · 25 | 20 au-delà de 40 questions |
 | Seuil | 0 à 100 % | 50 % par défaut ; celui de l'examen visé sinon |
-| Mots-clés | Après la réponse · Toujours · Jamais | « Jamais » en examen blanc |
+| Mots-clés | Après la réponse · Toujours · Jamais | « Après la réponse » : en examen blanc d'entraînement, après chaque réponse ; en examen strict, sur la page de résultats |
 
 ### Étape 3 — Résumé et lancement
 Le résumé rappelle la sélection, les modes, le nombre de tranches, le seuil et la **durée estimée**. Cliquez sur **Commencer**.
@@ -44,12 +47,12 @@ Le résumé rappelle la sélection, les modes, le nombre de tranches, le seuil e
 | Usage | Profil | Réglages clés |
 |-------|--------|---------------|
 | Découvrir une notion | *Révision guidée* | Correction immédiate, sans chrono, mots-clés toujours visibles, EN+FR |
-| Mémoriser durablement | *Rappel actif* | Rappel actif avec réponse de tête, correction immédiate, sans chrono |
+| Mémoriser durablement | *Rappel actif* | Lecture puis réponse avec réponse de tête, correction immédiate, sans chrono |
 | Réviser avant un contrôle (scolaire) | *Rappel actif* puis *Examen blanc* | 20 questions, tranches de 20, seuil 50 % |
 | Préparer une certification (CEH, CCNA…) | Examens blancs **entraînement**, puis **stricts** (§4) | Blueprint de l'examen, chrono à l'allure réelle, correction à la fin, seuil et langue de l'examen |
 | Simulation stricte | Examen blanc **strict** complet (ex. *CEH — Examen blanc complet*) | Nombre réel de questions, durée réelle, règles de l'examen |
-| Combler ses lacunes | Paquet de révision | Rejouer « Erreurs + Je n'en savais rien » en rappel actif |
-| Évaluer une classe (phase 3) | Quiz programmé | Correction à la fin, visibilité *score seul* ou *différée*, fenêtre fixe |
+| Combler ses lacunes | Paquet de révision | Rejouer « Erreurs + Je n'en savais rien » avec le profil *Rappel actif* ; relire ses notes personnelles |
+| Évaluer une classe (phase 3) | Quiz programmé | Correction à la fin, visibilité *score seul* ou *différée*, fenêtre fixe ; cadence par défaut de 4 quiz de 15 questions par semaine (DAF RG-77) |
 
 ---
 
@@ -80,7 +83,7 @@ Le résumé rappelle la sélection, les modes, le nombre de tranches, le seuil e
 └────────────────────────────────────────────────────────────────────┘
 ```
 
-Le **mode Focus** masque l'en-tête du site, le pied de page et tout ce qui n'aide pas à répondre.
+Le **mode Focus** masque l'en-tête du site, le pied de page et tout ce qui n'aide pas à répondre. Une case **« Termes anglais »** reste accessible sur la question (§3.6), sauf pendant un examen blanc strict.
 
 ### 3.2 Raccourcis clavier
 
@@ -94,18 +97,24 @@ Le **mode Focus** masque l'en-tête du site, le pied de page et tout ce qui n'ai
 | `U` | Cocher / décocher « Je n'en savais rien » | Examens |
 | `F` | Marquer « À revoir » (correction à la fin, si l'examen l'autorise) | Examens |
 | `←` `→` | Question précédente / suivante (si le retour arrière est autorisé) | Examens |
-| `R` | Afficher les propositions (rappel actif avec saisie) | Phase 2 |
+| `R` | Afficher les propositions (Lecture puis réponse, y compris avec la réponse de tête) | Phase 2 |
 | `L` | Basculer EN / FR / EN+FR | Phase 2 |
-| `K` | Ouvrir les définitions des mots-clés de la question | Phase 2 |
+| `K` | Ouvrir les définitions des mots-clés de la question ; `Échap` les referme | Phase 2 |
 | `G` | Grille des questions (examen blanc) | Phase 2 (en v2.0, la grille est toujours visible et se clique) |
 | `T` | Terminer l'examen blanc (confirmation) | Phase 2 |
 
 Les raccourcis ne se déclenchent pas pendant une saisie (champ de texte, réponse de tête), ni avec `Ctrl`, `Alt` ou `Cmd`. `Entrée` et `Espace` gardent leur rôle normal sur un bouton ou un lien qui a le focus.
 
-### 3.3 Rappel actif
-1. Lisez l'énoncé. Formulez la réponse **avant** de voir les propositions ; tapez-la si vous voulez.
-2. `R` affiche les propositions. Votre réponse de tête est figée.
-3. Choisissez, cochez « Je n'en savais rien » si votre réponse était un pari, validez.
+### 3.3 Les deux présentations
+
+| | **Interactif** | **Lecture puis réponse** |
+|---|---|---|
+| Ce que vous voyez d'abord | Le contexte éventuel, l'énoncé, les 4 propositions A à D, la case « Je n'en savais rien », la progression et le minuteur | Le contexte éventuel et l'énoncé **seuls** ; le minuteur par question est arrêté (le chrono global, lui, continue) |
+| Ce que vous faites | Choisissez une proposition (clic, `1` à `4` ou `A` à `D`), cochez « Je n'en savais rien » si c'est un pari, puis validez (`Entrée`) | Formulez la réponse **avant** de voir les propositions ; avec l'option **réponse de tête**, tapez-la (200 caractères au plus). Puis `R` (ou « Afficher les propositions ») : la suite est celle d'Interactif |
+| Après la validation | Correction immédiate (bonne réponse, explication, case de la matrice) ou « Réponse enregistrée » en correction à la fin | Idem ; la correction place votre réponse de tête à côté de la bonne réponse |
+| Pour quoi faire | S'entraîner aux conditions de l'examen | Mémoriser durablement : chercher la réponse de mémoire fixe mieux la notion |
+
+« Rappel actif » est le nom d'un **profil** (Lecture puis réponse avec réponse de tête, correction immédiate, sans chrono), pas d'une troisième présentation.
 
 ### 3.4 « Je n'en savais rien » : à quoi ça sert ?
 Une bonne réponse trouvée au hasard n'est pas un acquis. Cocher la case **ne change pas le score** mais classe la réponse dans la bonne case de la matrice :
@@ -121,6 +130,14 @@ Soyez honnête avec la case : c'est elle qui rend le paquet de révision utile.
 À la fin d'une tranche :
 - en correction à la fin, un **bilan** liste les questions *À revoir* et *sans réponse* ; « Clôturer la tranche » fige les réponses ;
 - vous pouvez **prendre une pause** (10 minutes au plus, reprise automatique) ou **continuer**. Les chronos s'arrêtent pendant la pause.
+
+Exemple : 100 questions en tranches de 20 font 5 tranches, et jusqu'à 4 pauses de 10 minutes au plus.
+
+### 3.6 Termes techniques anglais
+Quand la question s'affiche en français, cochez **« Termes anglais »** (sur la question ou dans les [Préférences](#8-préférences-et-styles-dinterface)) : chaque terme du glossaire est suivi de son équivalent anglais, par exemple « Scan SYN (*SYN scan*) ». Passez la souris dessus, touchez-le ou atteignez-le avec `Tab` pour lire sa définition. La bulle reste ouverte tant que vous ne l'avez pas fermée (`Échap`, ou un clic ailleurs), même quand la souris passe dessus.
+
+### 3.7 Note personnelle
+Sur une question corrigée, **« Ma note »** vous permet d'écrire, en 200 mots au plus, l'explication que vous vous donnez à vous-même. La note reste sur ce navigateur, réapparaît à chaque correction de la question et part avec vos exports (paquet de révision, fiche Markdown). Ce n'est ni la réponse de tête, ni l'explication de l'auteur de la banque.
 
 ---
 
@@ -174,6 +191,8 @@ Avec la même **graine** (`--seed 42` en ligne de commande) et la même version 
 | Rejouer mes points faibles | Erreurs + Je n'en savais rien | Questions JSON (paquet de révision) |
 | Imprimer une fiche | Erreurs + Je n'en savais rien | Markdown ou PDF |
 | Revoir ce que j'avais marqué | À revoir | Questions JSON ou Markdown |
+
+Vos **notes personnelles** sont incluses dans ces exports. Le PDF sert à imprimer : il ne se réimporte pas. Pour garder une trace réimportable, exportez les **résultats en JSON**.
 
 ### 5.3 La boucle de révision conseillée
 ```
@@ -308,3 +327,39 @@ Le ton est **bienveillant**, au **tutoiement** pour le joueur dans l'interface, 
 | < 640 px | 1 colonne, propositions empilées, boutons pleine largeur |
 | 640 à 1024 px | Propositions sur 2 colonnes |
 | > 1024 px | Contenu centré, largeur maximale de 880 px |
+
+### 7.8 Styles d'interface
+
+Trois styles, **un seul jeu de composants** (CDC D20, DAF RG-72). Le style ne change que des variables CSS et un attribut sur la page, appliqués avant l'affichage, comme le thème ; il se combine avec le thème clair, sombre ou système.
+
+| Style | Caractère | Repères |
+|-------|-----------|---------|
+| **Quizy v1** (par défaut) | Charte Nextmux de ce guide (§7.3) | Vert sapin et turquoise, Manrope, arrondis généreux, flous de verre |
+| **Sobre v2** | Sobre et technique | Étiquettes à chasse fixe en petites capitales, grille des questions sur le côté, aplats sans dégradé ([capture de référence](wireframes/w-quiz.png)) |
+| **Épuré** | Ludique, simple, peu chargé, éducatif | Reprend, en mieux, l'ancienne interface du banc d'essai CEH : rail latéral (sections, historique), puces d'état, beaucoup d'espace, une seule couleur d'accent |
+
+Règles communes :
+- **Direction de design** : une plateforme éducative claire et attirante. On peut s'inspirer de la sobriété de l'interface de Claude (espaces, retenue des couleurs, typographie lisible), **sans en reprendre l'identité** : ni logo, ni polices sous licence, ni palette identique.
+- Polices **hébergées avec l'application** uniquement (CSP, aucune requête externe) : Manrope, ou une police libre (licence OFL) ajoutée par une PR justifiée.
+- Chaque style respecte les contrastes de §7.3 et l'accessibilité de §7.5, dans les deux thèmes ; les états gardent couleur **et** icône **et** texte.
+- Les tests de parcours passent dans les trois styles.
+- Le choix d'une bibliothèque de composants (shadcn/ui) n'est pas fait : voir DAT ADR-31 (proposée).
+
+---
+
+## 8. Préférences et styles d'interface
+
+La page **Préférences** (`#/preferences`, lien dans l'en-tête) regroupe vos réglages personnels. Ils s'appliquent dès que vous les choisissez et restent sur ce navigateur ; chaque session part de ces valeurs, que vous pouvez encore changer avant de lancer.
+
+| Préférence | Choix | Par défaut |
+|------------|-------|------------|
+| Thème | Clair · Sombre · Système | Système |
+| Style d'interface | Quizy v1 · Sobre v2 · Épuré (§7.8) | Quizy v1 |
+| Langue des questions | EN · FR · EN+FR | EN (si la question n'existe pas en anglais : français, avec « Traduction indisponible ») |
+| Termes anglais | Afficher ou non le terme anglais après chaque terme technique (§3.6) | Non |
+| Mots-clés | Après la réponse · Toujours · Jamais | Après la réponse |
+| Présentation | Interactif · Lecture puis réponse, avec ou sans réponse de tête | Interactif |
+| Correction | Immédiate · À la fin | Immédiate |
+| Profil | Révision guidée · Rappel actif · Examen blanc · profils d'une œuvre | Aucun |
+
+Effacer les données du site remet toutes les préférences à leur valeur par défaut. Si une valeur enregistrée est illisible, l'application l'ignore et reprend la valeur par défaut.
