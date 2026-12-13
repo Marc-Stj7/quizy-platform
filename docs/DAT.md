@@ -2,7 +2,7 @@
 
 > **Nom courant :** Architecture technique et CI/CD
 > **Projet :** React Quiz · **Auteur :** Marcel
-> **Version :** 2.2 (30/11/2026) : état réel de l'arborescence en v2.0 (§4.1), application v1 reprise et page Examens · 2.1 (29/11/2026) : CLI **Quizy** (`qz`), examens et examens blancs, chaîne de sécurité CI/CD (SAST, SCA, DAST, SBOM, IaC), Docker Compose et cible Azure, front et API sur la même origine, trajectoire Spring Boot (ADR-18 à ADR-28)
+> **Version :** 2.3 (03/12/2026) : ADR-31 proposée (shadcn/ui, essai mesuré, §11.1) · 2.2 (30/11/2026) : état réel de l'arborescence en v2.0 (§4.1), application v1 reprise et page Examens · 2.1 (29/11/2026) : CLI **Quizy** (`qz`), examens et examens blancs, chaîne de sécurité CI/CD (SAST, SCA, DAST, SBOM, IaC), Docker Compose et cible Azure, front et API sur la même origine, trajectoire Spring Boot (ADR-18 à ADR-28)
 > 2.0 (29/11/2026) : noyau partagé web / CLI, banques versionnées, format v2, nouveaux réglages, architecture de la plateforme (phase 3)
 > 1.3 (28/11/2026) : Tailwind CSS, palette Nextmux, gestionnaire de thème (ADR-11)
 > 1.2 (28/11/2026) : versions mises à jour après `npm audit` (ADR-10), guide « Ajouter un critère »
@@ -209,7 +209,7 @@ const initialState = {
   profileCode: null,
   questions: [],           // tirées ; chacune avec displayedOrder
   index: 0,
-  phase: 'answering',      // 'statement' (rappel actif) | 'answering' | 'validated'
+  phase: 'answering',      // 'statement' (Lecture puis réponse) | 'answering' | 'validated'
   selection: null,         // position affichée sélectionnée, non validée (RG-39)
   questionStartedAt: null, // ms : affichage des propositions
   secondsRemaining: null,  // chrono par question
@@ -496,3 +496,54 @@ Détail complet, lecture des rapports et durcissement : [GUIDE-CICD-SECURITE.md]
 | ADR-28 | Infrastructure : **Docker Compose** comme référence, **Azure** (OpenTofu) comme cible cloud | Acceptée (D11) | Compose fonctionne sur un poste ou un serveur d'établissement sans compte cloud ; Azure for Students permet un déploiement gratuit ; OpenTofu est la version libre de Terraform |
 | ADR-29 | **Node.js 24 LTS** (22 minimum) au lieu de Node 20 | Acceptée | Node 20 est en fin de vie depuis le 30/04/2026 : plus de correctifs de sécurité. Node 24 est maintenu jusqu'en avril 2028 ; Vitest 4, Vite 7 et Fastify 5 le prennent en charge. La CI teste 22 et 24. |
 | ADR-30 | **ESLint 9** (configuration `eslint.config.js`) au lieu d'ESLint 8 ; la pureté de `domain/` et `formats/` est imposée par `no-restricted-globals` et `no-restricted-imports` | Acceptée | ESLint 8 est en fin de vie ; la règle d'or du §4.1 devient un contrôle automatique |
+| ADR-31 | **shadcn/ui** (composants copiés dans le dépôt, sur primitives Radix et Tailwind 4) pour les trois styles d'interface (D20, EF-27) | **Proposée** — non décidée (CDC P-10) | Styles par variables CSS, comme nos jetons ; primitives accessibles (focus, `Échap`, WCAG 1.4.13). Coût mesuré : +44 % de JS initial et environ 250 paquets de plus dans le verrou si l'on garde la configuration par défaut. Détail : §11.1 |
+
+### 11.1 ADR-31 en détail : shadcn/ui (proposée)
+
+**Contexte.** D20 demande trois styles d'interface (*Quizy v1*, *Sobre v2*, *Épuré*) sur un seul jeu de composants, et l'auteur a envisagé Tailwind + shadcn/ui. La décision dépend de la compatibilité avec la pile (React 18.3.1, Tailwind CSS 4.3, Vite 7, CSP) et du budget de 250 Ko gzip de JS initial (ENF-05).
+
+**Essai (03/12/2026).** Copie de `develop` dans un dossier temporaire **hors du dépôt**, supprimé ensuite. `shadcn@4.23.1 init` (modèle `vite`, base `radix`, préréglage *Nova*), puis `shadcn add tooltip dialog switch` ; les 4 composants (bouton, bulle, fenêtre, interrupteur) sont affichés dans l'application pour être inclus dans le bundle ; tailles mesurées avec `gzip` comme le job `build`.
+
+| Mesure | Avant (`develop`) | Après (4 composants) | Écart |
+|--------|------------------:|---------------------:|------:|
+| JS initial, gzip | 96 539 o (≈ 94 Ko) | 139 095 o (≈ 136 Ko) | +42 556 o (**+44 %**) |
+| CSS, gzip | 8 138 o | 12 168 o | +4 030 o (+50 %) |
+| Paquets dans `package-lock.json` | 457 | 709 | +252 |
+
+Le budget de 250 Ko reste respecté (≈ 136 Ko), mais l'essai consomme à lui seul près d'un cinquième du budget.
+
+**Compatibilité constatée.**
+
+| Point | Résultat |
+|-------|----------|
+| Tailwind CSS 4 | ✅ Détecté par `shadcn init` (« Found v4 ») ; configuration par variables CSS (`@theme`), comme nos jetons |
+| React 18.3.1 | ✅ `radix-ui` et `lucide-react` acceptent React 16.8 à 19 (`peerDependencies`) ; le build passe ; 272 tests sur 273 passent, le seul échec vient de l'interrupteur d'essai affiché sur toutes les pages (deux éléments `switch` au lieu d'un), pas d'une incompatibilité |
+| Vite 7 | ✅ À condition d'ajouter l'alias `@` (`jsconfig.json` et `resolve.alias`), absent aujourd'hui |
+| CSP (`style-src 'self' 'unsafe-inline'`, `script-src 'self'`) | ✅ Aucun script en ligne ; les styles en ligne de Radix sont déjà autorisés |
+| ESLint (`--max-warnings 0`) | ❌ 4 erreurs (`React` importé sans usage) et 1 avertissement (`react-refresh` : `buttonVariants` exporté d'un `.jsx`) : le code généré doit être adapté à nos règles |
+| Fichier CSS | ⚠️ `init` a modifié un autre fichier CSS que `src/styles/global.css` : chemin à corriger dans `components.json` |
+| Police | ⚠️ `init` ajoute la police **Geist** et remplace `--font-sans` : à retirer pour garder Manrope (Guide §7.3) |
+| Dépendances d'exécution | ⚠️ `shadcn` (le CLI, 32 dépendances directes) est ajouté aux `dependencies` pour une seule feuille CSS ; `cn` remplace `clsx` + `tailwind-merge` |
+
+**Licences des dépendances ajoutées.**
+
+| Paquet | Version essayée | Licence |
+|--------|-----------------|---------|
+| `radix-ui` | 1.8.1 | MIT |
+| `class-variance-authority` | 0.7.1 | Apache-2.0 |
+| `cn` | 0.5.2 | MIT |
+| `lucide-react` | 1.87.0 | ISC |
+| `tw-animate-css` | 1.4.0 | MIT |
+| `shadcn` (CLI) | 4.23.1 | MIT |
+| `@fontsource-variable/geist` | 5.3.0 | OFL-1.1 (à retirer) |
+
+Toutes ces licences sont compatibles avec un dépôt public et la politique de [SECURITY.md](../SECURITY.md).
+
+**Avis.** shadcn/ui est **compatible** avec la pile, mais pas en configuration par défaut. Deux options :
+
+1. **shadcn/ui « à la carte » (recommandé si l'on veut des primitives prêtes)** : copier seulement les composants utiles (bulle ou *popover* pour les définitions, fenêtre, interrupteur) ; dépendances limitées à `radix-ui`, `class-variance-authority` et `cn` ; ni `shadcn` en dépendance d'exécution, ni Geist ; code adapté à ESLint ; variables de shadcn (`--primary`, `--background`…) branchées sur nos jetons pour que les trois styles s'appliquent partout. Coût attendu : nettement moins que les 42 Ko mesurés, à vérifier par le job `build`.
+2. **Tailwind seul, composants maison sur variables CSS** (alternative sans dépendance) : les trois styles ne changent que des variables CSS et un attribut `data-ui` sur `<html>`, comme le thème ; aucun ajout au bundle ; les comportements d'accessibilité (focus piégé, `Échap`, WCAG 1.4.13) sont à écrire et à tester nous-mêmes, comme `ConfirmModal` aujourd'hui.
+
+Point d'attention pour les définitions des termes (EF-28) : la bulle (*tooltip*) de Radix ne s'ouvre pas au toucher. Il faut une bulle qui s'ouvre au clic, au toucher et au focus (*toggletip* ou *popover*), quelle que soit l'option.
+
+**Décision attendue** : P-10 du cahier des charges, avant de coder EF-27.

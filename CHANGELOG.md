@@ -5,6 +5,21 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 
 ## [Non publié]
 
+### Ajouté
+- Cahier des charges 3.1 : décisions **D20** (page Préférences et trois styles d’interface sur un seul jeu de composants : Quizy v1 par défaut, Sobre v2, Épuré) et **D21** (quiz programmés et droits en phase 3 : cadence par défaut de 4 quiz de 15 questions par semaine, programmation selon le rôle, visibilité, accord du propriétaire, copie avec source, réutilisation) ; exigences EF-25 à EF-29, EF-45, EF-55 à EF-61 ; points ouverts P-08 à P-10.
+- DAF 2.3 : règles RG-70 à RG-81, cas d’utilisation UC-35, UC-36, UC-49 à UC-51, récits US-49 et US-57 à US-67, matrice des rôles complétée.
+- DAT 2.3 : ADR-31 **proposée** (shadcn/ui), avec un essai mesuré hors du dépôt : compatibilité, licences, taille gzip avant et après.
+- Wireframes 1.4 : écran 13 (Préférences), écran 14 (programmation d’un quiz) et capture de l’ancienne interface du socle, référence du style Épuré (`docs/wireframes/w-quiz.png`).
+- Guide 2.3 : les deux présentations décrites précisément, termes techniques anglais, note personnelle, Préférences (§8), styles d’interface (§7.8).
+- Formats 2.3 : champ `note` (note personnelle) dans les paquets de révision, les résultats JSON et CSV et la fiche de révision.
+
+### Modifié
+- Cahier des charges 3.0 (version finale, exigences numérotées avec leur état à la v2.0.0), puis 3.1 : R-04 rétabli (« même banque créée en CLI puis jouée dans le web », 🔜) ; EF-43 et EF-44 alignées sur le DAF et la CLI (`run` et `results` en priorité S, EF-45) ; D18 et D19 remises dans l’ordre chronologique.
+- Présentations nommées **Interactif** et **Lecture puis réponse** partout ; la réponse de tête devient une option ; « Rappel actif » reste un nom de profil.
+- RG-34 : langue des Préférences d’abord, **anglais par défaut**, bascule EN / FR / EN+FR avec `L`.
+- RG-42 : le profil Examen blanc affiche les mots-clés « après la réponse » (page de résultats en strict) au lieu de « jamais ».
+- En-tête du DAF (décisions D1 à D21), CLAUDE.md (CDC 3.1, RG-01 à RG-81, ADR-01 à ADR-30, R1 à R31), README (versions des documents).
+
 ## [2.0.0] — 2026-12-01
 
 Première version publiée de `quizy-platform` : phase 1 (noyau et CLI) et début de la phase 2 (page Examens), voir le [plan projet §7](docs/PLAN-PROJET.md#7-phases-v2-et-suivantes). Site : <https://marc-stj7.github.io/quizy-platform/>.
