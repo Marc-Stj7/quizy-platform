@@ -24,6 +24,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - Code entièrement au format Prettier ; `npm run format:check` fait partie du job `lint` de la CI.
 
 ### Corrigé
+- Contraste : le texte secondaire et les états succès, erreur et avertissement atteignent 4,5 : 1 sur les trois fonds, dans les deux thèmes ; un test le vérifie.
+- Accueil : la place des cartes est réservée pendant le chargement de la banque, la page ne bouge plus à l'arrivée des questions.
 - Image `web` : base officielle `nginx:1.30-alpine-slim` (nginx 1.30.9) au lieu de `nginx-unprivileged`, restée en 1.30.6 ; toujours sans root, avec une configuration explicite (`infra/docker/nginx/nginx.conf`). Exception EX-003 close (6 CVE) et 4 CVE moyennes corrigées.
 - `.dockerignore` : les dépendances du poste, l'historique Git et les fichiers locaux n'entrent plus dans le contexte de build.
 - Dependabot ne propose plus de version majeure de Node pour les images Docker (le projet suit les LTS).
