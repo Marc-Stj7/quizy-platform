@@ -34,7 +34,7 @@ jobs:
           format: sarif
           output: trivy-weekly.sarif
           exit-code: '0'
-      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         if: always()
         with: { sarif_file: trivy-weekly.sarif, category: trivy-weekly }
       - name: Trivy (échec visible si haute ou critique corrigeable)
@@ -77,5 +77,5 @@ jobs:
           results_file: scorecard.sarif
           results_format: sarif
           publish_results: true
-      - uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+      - uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         with: { sarif_file: scorecard.sarif, category: scorecard }
