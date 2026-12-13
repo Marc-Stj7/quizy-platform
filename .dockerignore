@@ -1,0 +1,12 @@
+# Ce qui ne doit pas entrer dans le contexte de build : dépendances du poste (binaires d'un autre
+# système), résultats de build, historique Git et fichiers locaux.
+.git
+node_modules
+dist
+coverage
+sbom
+.env
+.env.*
+!.env.example
+*.txt
+*.zip

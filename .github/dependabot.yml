@@ -37,6 +37,10 @@ updates:
     target-branch: develop
     labels: [dependencies, docker]
     commit-message: { prefix: 'chore(docker)' }
+    # Node suit les LTS (ADR-29) : une version majeure passe par un ticket, comme pour npm (D19).
+    ignore:
+      - dependency-name: node
+        update-types: ['version-update:semver-major']
 
   # Phase 3 : décommenter quand le dossier api/ existe.
   # - package-ecosystem: npm

@@ -13,10 +13,15 @@ COPY . .
 RUN npm run build -- --base=/
 
 # --- Étape 2 : image d'exécution ----------------------------------------------------------------
-# nginx stable (branche paire). Les correctifs Alpine publiés depuis l'image sont appliqués au build (RB-02).
-FROM nginxinc/nginx-unprivileged:1.30-alpine@sha256:f5116ed4606f3eb015dd4a8e28cb9b351476dc0ad4bc6e9f93b19cec130cdf03
-USER root
-RUN apk upgrade --no-cache
+# Image officielle, branche stable (paire), variante sans module dynamique. Elle suit les versions de
+# nginx en quelques heures ; `nginx-unprivileged` avait deux mois de retard (EX-003, close).
+FROM nginx:1.30-alpine-slim@sha256:2192246648c6f5e77d39051cc572201eca0eb006a4bad0347eeab4768415b682
+# Les correctifs Alpine publiés depuis l'image sont appliqués au build (RB-02).
+# L'utilisateur 101 n'écrit que dans conf.d (gabarit transformé au démarrage) et /tmp.
+RUN apk upgrade --no-cache \
+    && rm /etc/nginx/conf.d/default.conf \
+    && chown 101:101 /etc/nginx/conf.d
+COPY infra/docker/nginx/nginx.conf /etc/nginx/nginx.conf
 # Le gabarit est transformé au démarrage (envsubst) en /etc/nginx/conf.d/default.conf.
 COPY infra/docker/nginx/default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
