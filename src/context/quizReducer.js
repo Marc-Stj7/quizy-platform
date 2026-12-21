@@ -14,6 +14,8 @@ export const ACTIONS = {
   DATA_RECEIVED: 'DATA_RECEIVED',
   DATA_FAILED: 'DATA_FAILED',
   SELECT_SOURCE: 'SELECT_SOURCE',
+  BANK_RECEIVED: 'BANK_RECEIVED',
+  BANK_FAILED: 'BANK_FAILED',
   UPDATE_SETTINGS: 'UPDATE_SETTINGS',
   START_QUIZ: 'START_QUIZ',
   REVEAL_OPTIONS: 'REVEAL_OPTIONS',
@@ -45,8 +47,10 @@ const EMPTY_GAME = {
 export const initialState = {
   // 'idle' | 'loading' | 'ready' | 'error' | 'active' | 'segment-break' | 'paused' | 'finished'
   status: 'idle',
-  bank: [],
+  sources: [], // catégories de la banque : { category, count }
   source: null, // { type: 'banque' | 'import', category, title, questions, passThreshold }
+  bank: [], // questions de la catégorie choisie
+  bankStatus: 'idle', // 'idle' | 'loading' | 'ready' | 'error'
   settings: { ...DEFAULT_SETTINGS },
   ...EMPTY_GAME,
 };
@@ -67,6 +71,10 @@ function showQuestion(state, index, now) {
     secondsRemaining: reading ? null : timeLimitFor(question, state.settings.timerEnabled),
   };
 }
+
+/** Vrai si la réponse du chargement concerne encore le dernier choix (sinon, elle est ignorée). */
+const isCurrentBank = ({ source }, { category }) =>
+  source?.type === 'banque' && source.category === category;
 
 function startGame(state, questions, now) {
   if (!questions?.length) return state;
@@ -141,13 +149,27 @@ export function quizReducer(state, action) {
       return { ...state, status: 'loading' };
 
     case ACTIONS.DATA_RECEIVED:
-      return { ...state, status: 'ready', bank: action.questions };
+      return { ...state, status: 'ready', sources: action.sources };
 
     case ACTIONS.DATA_FAILED:
       return { ...state, status: 'error' };
 
     case ACTIONS.SELECT_SOURCE:
-      return { ...state, source: action.source };
+      // Les questions d'une catégorie arrivent ensuite, par BANK_RECEIVED ou BANK_FAILED.
+      return {
+        ...state,
+        source: action.source,
+        bank: [],
+        bankStatus: action.source?.type === 'banque' ? 'loading' : 'idle',
+      };
+
+    case ACTIONS.BANK_RECEIVED:
+      if (!isCurrentBank(state, action)) return state;
+      return { ...state, bank: action.questions, bankStatus: 'ready' };
+
+    case ACTIONS.BANK_FAILED:
+      if (!isCurrentBank(state, action)) return state;
+      return { ...state, bankStatus: 'error' };
 
     case ACTIONS.UPDATE_SETTINGS:
       return { ...state, settings: { ...state.settings, ...validSettings(action.settings) } };

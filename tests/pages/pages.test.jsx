@@ -4,7 +4,9 @@ import { screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { CATEGORIES } from '../../src/domain/constants.js';
 import { resultToJson } from '../../src/services/exportService.js';
-import { makeFile } from '../helpers.js';
+import { clearBankCache } from '../../src/services/bankService.js';
+import { loadCategory, loadSources } from '../../src/services/questionService.js';
+import { filesRead, makeFile, servePublicBanks } from '../helpers.js';
 import { freezeClock, makeBank, option, renderApp } from '../renderApp.jsx';
 
 const example = (name) => readFileSync(resolve(process.cwd(), 'examples', name), 'utf8');
@@ -57,7 +59,7 @@ describe('accueil', () => {
     const pending = new Promise((resolve) => {
       finish = resolve;
     });
-    renderApp({ loadQuestions: () => pending });
+    renderApp({ loadSources: () => pending });
 
     expect(screen.getByRole('status')).toHaveTextContent('Chargement des questions…');
     // Une place par catégorie connue, plus « Toutes les catégories ».
@@ -66,14 +68,59 @@ describe('accueil', () => {
     );
     expect(screen.queryByRole('button', { name: /JavaScript/ })).not.toBeInTheDocument();
 
-    finish(makeBank());
+    finish([{ category: 'javascript', count: 4 }]);
     expect(await screen.findByRole('button', { name: /JavaScript/ })).toBeVisible();
     expect(screen.queryByTestId('carte-en-attente')).not.toBeInTheDocument();
   });
 
-  it('affiche une erreur et « Réessayer » si la banque ne se charge pas', async () => {
-    const load = vi.fn().mockRejectedValueOnce(new Error('réseau')).mockResolvedValue(makeBank());
-    const { user } = renderApp({ loadQuestions: load });
+  it('ne lit que la taxonomie à l’ouverture, puis les œuvres de la catégorie choisie', async () => {
+    clearBankCache();
+    const fetchFn = servePublicBanks();
+    const { user } = renderApp({
+      loadSources: () => loadSources(fetchFn),
+      loadQuestions: (category) => loadCategory(category, fetchFn),
+    });
+    await user.click(await screen.findByRole('button', { name: /React.*30 questions/ }));
+    expect(await screen.findByText(/questions disponibles/)).toBeVisible();
+    expect(filesRead(fetchFn)).toEqual(['taxonomy.json', 'react-bases.questions.json']);
+
+    // Une catégorie déjà lue n'est pas demandée une deuxième fois.
+    await user.click(screen.getByRole('button', { name: /HTML/ }));
+    await user.click(screen.getByRole('button', { name: /React.*30 questions/ }));
+    expect(await screen.findByText(/questions disponibles/)).toBeVisible();
+    expect(filesRead(fetchFn)).toHaveLength(3);
+  });
+
+  it('annonce le chargement d’une catégorie, puis garde le choix et les réglages après une erreur', async () => {
+    let fail;
+    const loadQuestions = vi
+      .fn()
+      .mockImplementationOnce(() => new Promise((_, reject) => (fail = reject)))
+      .mockResolvedValue(makeBank(30));
+    const { user } = renderApp({ bank: makeBank(30), loadQuestions });
+    await user.click(await screen.findByRole('button', { name: /JavaScript/ }));
+    const resume = screen.getByTestId('resume');
+    expect(resume).toHaveTextContent('Chargement des questions : JavaScript…');
+    expect(screen.getByRole('button', { name: 'Commencer le quiz' })).toBeDisabled();
+    const counts = screen.getByRole('group', { name: 'Questions' });
+    await user.click(within(counts).getByLabelText('20'));
+
+    fail(new Error('réseau'));
+    await user.click(await within(resume).findByRole('button', { name: 'Réessayer' }));
+    expect(await within(resume).findByText('20 questions')).toBeVisible();
+    expect(screen.getByRole('button', { name: /JavaScript/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(loadQuestions.mock.calls).toEqual([['javascript'], ['javascript']]);
+  });
+
+  it('affiche une erreur et « Réessayer » si les catégories ne se chargent pas', async () => {
+    const loadSources = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('réseau'))
+      .mockResolvedValue([{ category: 'javascript', count: 4 }]);
+    const { user } = renderApp({ loadSources });
     expect(await screen.findByText(/Impossible de charger les questions/)).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Réessayer' }));
     expect(await screen.findByRole('button', { name: /JavaScript/ })).toBeInTheDocument();

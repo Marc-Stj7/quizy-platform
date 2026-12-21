@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { formatTime } from '../domain/time.js';
 import { sectionTitle } from '../styles/ui.js';
 import ChoiceGroup from './ChoiceGroup.jsx';
+import Rich from './Rich.jsx';
 
 const FILTERS = [
   { value: 'all', label: 'Toutes' },
@@ -53,23 +54,29 @@ export default function AnswerReview({ answers }) {
               <p className="font-semibold break-words text-ink">
                 <span aria-hidden="true">{icon} </span>
                 <span className="sr-only">{status} : </span>
-                {a.number}. {a.question}
+                {a.number}. <Rich t={a.question} />
               </p>
               <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-soft tabular-nums">
                 {a.timedOut ? (
                   <span>Temps écoulé</span>
                 ) : (
-                  <span className="break-words">Ta réponse : {a.options[a.choiceIndex]}</span>
+                  <span className="break-words">
+                    Ta réponse : <Rich t={a.options[a.choiceIndex]} />
+                  </span>
                 )}
                 {!a.correct && (
-                  <span className="break-words">Bonne réponse : {a.options[a.correctIndex]}</span>
+                  <span className="break-words">
+                    Bonne réponse : <Rich t={a.options[a.correctIndex]} />
+                  </span>
                 )}
                 <span>{a.seconds}&nbsp;s</span>
                 <span>{formatTime(a.answeredAt)}</span>
                 <span>{a.points}&nbsp;pts</span>
               </p>
               {a.explanation && (
-                <p className="text-sm break-words text-ink-soft">💡 {a.explanation}</p>
+                <p className="text-sm break-words text-ink-soft">
+                  💡 <Rich t={a.explanation} />
+                </p>
               )}
             </li>
           );
