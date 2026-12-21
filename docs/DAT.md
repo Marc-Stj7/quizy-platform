@@ -96,12 +96,11 @@ quizy-platform/
 ├── src/
 │   ├── domain/                         # PUR : ni React, ni DOM, ni fs (partagé web + CLI)
 │   │   ├── constants.js                # SETTINGS, PROFILES, points, durées, limites
-│   │   ├── taxonomy.js                 # Résolution domaine→cours→œuvre, héritage des mots-clés
+│   │   ├── taxonomy.js                 # Noms affichés, nombres de questions, sources de l'accueil
 │   │   ├── quizEngine.js               # QUESTION_FILTERS, tirage, mélange, tranches
 │   │   ├── scoring.js                  # SCORING_RULES, verdict, appréciation, maîtrise, par section
 │   │   ├── exams.js                    # Blueprint, tirage pondéré (RG-63), prorata (RG-62), modes (RG-64),
 │   │   │                               # graine (RG-66), indice de préparation (RG-67)
-│   │   ├── taxonomy.js                 # Noms affichés, nombres de questions, sources de l'accueil
 │   │   ├── random.js                   # Générateur pseudo-aléatoire à graine (mulberry32), mélange
 │   │   ├── i18n.js                     # Langue d'affichage, repli (RG-34)
 │   │   └── time.js                     # Horodatage, durées, formats
