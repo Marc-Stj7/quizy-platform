@@ -15,7 +15,7 @@ RUN npm run build -- --base=/
 # --- Étape 2 : image d'exécution ----------------------------------------------------------------
 # Image officielle, branche stable (paire), variante sans module dynamique. Elle suit les versions de
 # nginx en quelques heures ; `nginx-unprivileged` avait deux mois de retard (EX-003, close).
-FROM nginx:1.30-alpine-slim@sha256:2192246648c6f5e77d39051cc572201eca0eb006a4bad0347eeab4768415b682
+FROM nginx:1.31-alpine-slim@sha256:16e1ee2677b0d3bd86f318c5d92e53e77fd84ee60a51313f712b805367059865
 # Les correctifs Alpine publiés depuis l'image sont appliqués au build (RB-02).
 # L'utilisateur 101 n'écrit que dans conf.d (gabarit transformé au démarrage) et /tmp.
 RUN apk upgrade --no-cache \
