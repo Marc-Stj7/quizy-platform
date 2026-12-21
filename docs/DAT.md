@@ -101,6 +101,7 @@ quizy-platform/
 │   │   ├── scoring.js                  # SCORING_RULES, verdict, appréciation, maîtrise, par section
 │   │   ├── exams.js                    # Blueprint, tirage pondéré (RG-63), prorata (RG-62), modes (RG-64),
 │   │   │                               # graine (RG-66), indice de préparation (RG-67)
+│   │   ├── taxonomy.js                 # Noms affichés, nombres de questions, sources de l'accueil
 │   │   ├── random.js                   # Générateur pseudo-aléatoire à graine (mulberry32), mélange
 │   │   ├── i18n.js                     # Langue d'affichage, repli (RG-34)
 │   │   └── time.js                     # Horodatage, durées, formats
@@ -146,7 +147,8 @@ quizy-platform/
 > - banques `javascript-bases`, `react-bases`, `html-css-bases`, `culture-bases` (les 120 questions de la v1, domaines `DEV` et `GEN`) et `ceh-312-50` ;
 > - `formats/` : `validation.js` (v2 + lecture v1), `questionsCsv.js` (CSV v2 et v1), `csv.js` ;
 > - l'interface v1 (`pages/`, `components/`, `context/`, `hooks/`) et ses services `importService.js`, `exportService.js`, `csv.js` (format v1, à unifier avec `formats/`) ;
-> - `services/questionService.js` : toutes les banques v2 converties au format du quiz (une catégorie par cours) ;
+> - `services/dataProvider.js` (§4.10), au-dessus de `bankService.js` ;
+> - `services/questionService.js` : catégories de l'accueil (une par cours) et questions de la catégorie choisie, converties au format du quiz ;
 > - la page **Examens** (`#/examens`) : `pages/ExamsPage.jsx`, `components/exams/`, `hooks/useExamSession.js`, `services/examService.js`.
 
 **Règle d'or :** `src/domain/` et `src/formats/` n'importent **rien** du navigateur ni de Node. Une règle ESLint (`no-restricted-globals`, `no-restricted-imports`) l'impose : `window`, `document`, `localStorage`, `fetch`, `node:*` y sont interdits.
@@ -235,7 +237,9 @@ Toutes les actions qui dépendent de l'heure reçoivent `now` (ADR-09).
 | `SET_TARGET` | `{ domain?, course?, work?, sections?, keywords?, keywordMode? }` | Ciblage |
 | `START_SIMU_EXAM` | `simuExam`, `questions`, `coverage`, `seed`, `bankHash`, `now` | Applique les règles du mode (RG-64), verrouille les réglages interdits en strict ; questions tirées par `exams.drawSimuExam()` |
 | `SUBMIT_EXAM` | `now` | « Terminer » : fige toutes les tranches et termine (`ended_by: submit`) |
-| `SELECT_SOURCE` | `source` | Banque chargée, fichier importé ou paquet de révision |
+| `SELECT_SOURCE` | `source` | Catégorie de la banque (ses questions arrivent ensuite), fichier importé ou paquet de révision |
+| `BANK_RECEIVED` | `category, questions` | Questions de la catégorie choisie ; ignorée si le choix a changé (§4.10) |
+| `BANK_FAILED` | `category` | Échec du chargement ; le choix et les réglages sont gardés |
 | `APPLY_PROFILE` | `code` | Copie les réglages du profil |
 | `UPDATE_SETTINGS` | `{ clé: valeur }` | Validé contre `SETTINGS` ; met `profileCode` à « modifié » |
 | `START_QUIZ` | `questions`, `now` | `status = 'active'` ; `globalDeadline` si chrono global |
@@ -313,7 +317,22 @@ Toutes les actions qui dépendent de l'heure reçoivent `now` (ADR-09).
 - **Local** (phases 0-2) : `bankService` + `storageService`.
 - **Distant** (phase 3) : appels à l'API.
 
-Les pages n'appellent que `dataProvider` : passer à la phase 3 ne touche pas aux écrans.
+Les écrans passent par `questionService` et `examService`, qui n'appellent que `dataProvider` : passer à la phase 3 ne touche pas aux écrans.
+
+**Livré :** `getTaxonomy()` et `getQuestions(workCode)`. L'historique et les meilleurs scores passent encore directement par `storageService`.
+
+**Lecture à la demande (ADR-03) :**
+
+| Moment | Fichiers lus |
+|--------|--------------|
+| Ouverture de l'accueil ou de la page Examens | `taxonomy.json` seulement (`question_count` donne les nombres affichés) |
+| Choix d'une catégorie | Banques des œuvres de ce cours (`loadCategory`) |
+| Lancement d'un examen blanc | Banques de ses `source_works` (`loadExamBanks`) |
+| Lancement d'un entraînement libre | Banque de l'œuvre |
+
+- Un fichier n'est lu qu'une fois par visite. Après une erreur, le cache est vidé : « Réessayer » relit aussi la taxonomie.
+- Si plusieurs catégories sont choisies à la suite, seules les questions du dernier choix sont gardées (`BANK_RECEIVED` porte sa catégorie).
+- La couverture d'un examen se calcule avec `coverageFromCounts`. Avec un sélecteur par mots-clés, le nombre affiché est un minimum (« au moins »).
 
 ---
 

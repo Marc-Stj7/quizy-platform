@@ -1,51 +1,70 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { CATEGORIES, DIFFICULTIES } from '../../src/domain/constants.js';
 import { BANKS_URL, clearBankCache } from '../../src/services/bankService.js';
-import { loadBank, toQuizQuestion } from '../../src/services/questionService.js';
-import { readJson } from '../helpers.js';
-
-/** Faux `fetch` qui sert les fichiers de public/banks/. */
-const servePublicBanks = () =>
-  vi.fn(async (url) => {
-    const file = url.slice(BANKS_URL.length);
-    try {
-      const data = readJson(`public/banks/${file}`);
-      return { ok: true, status: 200, json: async () => data };
-    } catch {
-      return { ok: false, status: 404 };
-    }
-  });
+import { loadCategory, loadSources, toQuizQuestion } from '../../src/services/questionService.js';
+import { filesRead, servePublicBanks } from '../helpers.js';
 
 beforeEach(() => clearBankCache());
 
-describe('banque intégrée (UC-15)', () => {
-  it('charge toutes les œuvres de la taxonomie depuis le chemin de base de l’application', async () => {
+describe('sources de l’accueil (UC-01, UC-15)', () => {
+  it('donne les catégories et leurs nombres en lisant seulement la taxonomie', async () => {
     const fetchFn = servePublicBanks();
-    const questions = await loadBank(fetchFn);
-    const taxonomy = readJson('public/banks/taxonomy.json');
-    expect(fetchFn).toHaveBeenCalledTimes(1 + taxonomy.works.length);
-    expect(fetchFn.mock.calls[0][0]).toBe(`${BANKS_URL}taxonomy.json`);
-    expect(new Set(questions.map((q) => q.id)).size).toBe(questions.length);
-    const ceh = readJson('public/banks/ceh-312-50.questions.json').questions.length;
-    expect(questions.length).toBe(120 + ceh + 400 + 677);
-    expect(questions.filter((q) => q.category === 'sysadmin')).toHaveLength(400);
-    expect(questions.filter((q) => q.category === 'pentest')).toHaveLength(677);
+    const sources = await loadSources(fetchFn);
+    expect(fetchFn.mock.calls.map(([url]) => url)).toEqual([`${BANKS_URL}taxonomy.json`]);
+    expect(Object.fromEntries(sources.map((s) => [s.category, s.count]))).toEqual({
+      ceh: 95,
+      javascript: 30,
+      react: 30,
+      'html-css': 30,
+      culture: 30,
+      sysadmin: 400,
+      pentest: 677,
+    });
+  });
+
+  it('annonce le nombre exact de questions de chaque catégorie', async () => {
+    const fetchFn = servePublicBanks();
+    for (const { category, count } of await loadSources(fetchFn)) {
+      expect(await loadCategory(category, fetchFn), category).toHaveLength(count);
+    }
+  });
+
+  it('échoue si un fichier est absent ou invalide', async () => {
+    await expect(loadSources(async () => ({ ok: false, status: 404 }))).rejects.toThrow('404');
+    const broken = servePublicBanks({ 'taxonomy.json': { format: 'x' } });
+    await expect(loadSources(broken)).rejects.toThrow('taxonomy.json invalide');
+  });
+});
+
+describe('questions d’une catégorie', () => {
+  it('ne lit que les œuvres de la catégorie, dans l’ordre de la taxonomie', async () => {
+    const fetchFn = servePublicBanks();
+    const questions = await loadCategory('sysadmin', fetchFn);
+    expect(questions).toHaveLength(400);
+    expect(questions.every((q) => q.category === 'sysadmin')).toBe(true);
+    expect(filesRead(fetchFn)).toEqual([
+      'taxonomy.json',
+      'sysadmin-bases.questions.json',
+      'sysadmin-prod.questions.json',
+    ]);
   });
 
   it('garde les 120 questions v1 : 4 catégories × 3 difficultés × 10', async () => {
-    const questions = await loadBank(servePublicBanks());
+    const fetchFn = servePublicBanks();
     for (const category of ['javascript', 'react', 'html-css', 'culture']) {
+      const questions = await loadCategory(category, fetchFn);
       for (const difficulty of Object.keys(DIFFICULTIES)) {
-        const count = questions.filter(
-          (q) => q.category === category && q.difficulty === difficulty,
-        ).length;
+        const count = questions.filter((q) => q.difficulty === difficulty).length;
         expect(count, `${category} / ${difficulty}`).toBe(10);
       }
     }
   });
 
-  it('chaque question a une catégorie connue, 4 propositions, une explication et ses points', async () => {
-    for (const q of await loadBank(servePublicBanks())) {
+  it('« Toutes les catégories » : identifiants uniques, catégorie connue, 4 propositions, explication', async () => {
+    const questions = await loadCategory(null, servePublicBanks());
+    expect(questions).toHaveLength(1292);
+    expect(new Set(questions.map((q) => q.id)).size).toBe(questions.length);
+    for (const q of questions) {
       expect(Object.keys(CATEGORIES), q.id).toContain(q.category);
       expect(q.options, q.id).toHaveLength(4);
       expect(q.explanation.length, q.id).toBeGreaterThan(0);
@@ -53,14 +72,9 @@ describe('banque intégrée (UC-15)', () => {
     }
   });
 
-  it('échoue si un fichier est absent ou invalide', async () => {
-    await expect(loadBank(async () => ({ ok: false, status: 404 }))).rejects.toThrow('404');
-    const broken = vi.fn(async () => ({
-      ok: true,
-      status: 200,
-      json: async () => ({ format: 'x' }),
-    }));
-    await expect(loadBank(broken)).rejects.toThrow('taxonomy.json invalide');
+  it('signale une banque invalide', async () => {
+    const fetchFn = servePublicBanks({ 'react-bases.questions.json': { questions: [] } });
+    await expect(loadCategory('react', fetchFn)).rejects.toThrow('Banque REACT-BASES invalide');
   });
 });
 

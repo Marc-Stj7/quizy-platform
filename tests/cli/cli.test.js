@@ -58,6 +58,18 @@ describe('qz validate', () => {
     expect(r.code).toBe(0);
     expect(r.out).toMatch(/Espace de travail valide/);
   });
+  it('--all refuse un nombre de questions faux dans la taxonomie', async () => {
+    const petit = await petitEspace();
+    const file = path.join(petit, 'taxonomy.json');
+    const tax = JSON.parse(await fs.readFile(file, 'utf8'));
+    tax.works[0].question_count = 96;
+    tax.works[0].sections[0].question_count = 7;
+    await fs.writeFile(file, JSON.stringify(tax));
+    const r = await run(['validate', '--all', '--workspace', petit, '--no-color']);
+    expect(r.code).toBe(2);
+    expect(r.out).toMatch(/Œuvre CEH-312-50 · question_count : vaut 96, mais la banque en a 95/);
+    expect(r.out).toMatch(/section M01 · question_count : vaut 7, mais la banque en a 6/);
+  });
   it('valide un CSV et un JSON', async () => {
     expect((await run(['validate', path.join(ROOT, 'examples/python-doc-312.csv')])).code).toBe(0);
     expect(

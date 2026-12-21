@@ -94,123 +94,144 @@
           "code": "M01",
           "name_en": "Introduction to Ethical Hacking",
           "name_fr": "Introduction au hacking éthique",
-          "order": 1
+          "order": 1,
+          "question_count": 6
         },
         {
           "code": "M02",
           "name_en": "Footprinting and Reconnaissance",
           "name_fr": "Footprinting et reconnaissance",
-          "order": 2
+          "order": 2,
+          "question_count": 5
         },
         {
           "code": "M03",
           "name_en": "Scanning Networks",
           "name_fr": "Scan de réseaux",
-          "order": 3
+          "order": 3,
+          "question_count": 10
         },
         {
           "code": "M04",
           "name_en": "Enumeration",
           "name_fr": "Énumération",
-          "order": 4
+          "order": 4,
+          "question_count": 6
         },
         {
           "code": "M05",
           "name_en": "Vulnerability Analysis",
           "name_fr": "Analyse de vulnérabilités",
-          "order": 5
+          "order": 5,
+          "question_count": 4
         },
         {
           "code": "M06",
           "name_en": "System Hacking",
           "name_fr": "Hacking de systèmes",
-          "order": 6
+          "order": 6,
+          "question_count": 6
         },
         {
           "code": "M07",
           "name_en": "Malware Threats",
           "name_fr": "Menaces malware",
-          "order": 7
+          "order": 7,
+          "question_count": 5
         },
         {
           "code": "M08",
           "name_en": "Sniffing",
           "name_fr": "Sniffing",
-          "order": 8
+          "order": 8,
+          "question_count": 5
         },
         {
           "code": "M09",
           "name_en": "Social Engineering",
           "name_fr": "Ingénierie sociale",
-          "order": 9
+          "order": 9,
+          "question_count": 4
         },
         {
           "code": "M10",
           "name_en": "Denial-of-Service",
           "name_fr": "Déni de service",
-          "order": 10
+          "order": 10,
+          "question_count": 4
         },
         {
           "code": "M11",
           "name_en": "Session Hijacking",
           "name_fr": "Détournement de session",
-          "order": 11
+          "order": 11,
+          "question_count": 3
         },
         {
           "code": "M12",
           "name_en": "Evading IDS, Firewalls, and Honeypots",
           "name_fr": "Évasion IDS, pare-feu, honeypots",
-          "order": 12
+          "order": 12,
+          "question_count": 4
         },
         {
           "code": "M13",
           "name_en": "Hacking Web Servers",
           "name_fr": "Hacking de serveurs web",
-          "order": 13
+          "order": 13,
+          "question_count": 3
         },
         {
           "code": "M14",
           "name_en": "Hacking Web Applications",
           "name_fr": "Hacking d'applications web",
-          "order": 14
+          "order": 14,
+          "question_count": 5
         },
         {
           "code": "M15",
           "name_en": "SQL Injection",
           "name_fr": "Injection SQL",
-          "order": 15
+          "order": 15,
+          "question_count": 5
         },
         {
           "code": "M16",
           "name_en": "Hacking Wireless Networks",
           "name_fr": "Réseaux sans fil",
-          "order": 16
+          "order": 16,
+          "question_count": 5
         },
         {
           "code": "M17",
           "name_en": "Hacking Mobile Platforms",
           "name_fr": "Plateformes mobiles",
-          "order": 17
+          "order": 17,
+          "question_count": 3
         },
         {
           "code": "M18",
           "name_en": "IoT and OT Hacking",
           "name_fr": "IoT et OT",
-          "order": 18
+          "order": 18,
+          "question_count": 3
         },
         {
           "code": "M19",
           "name_en": "Cloud Computing",
           "name_fr": "Cloud computing",
-          "order": 19
+          "order": 19,
+          "question_count": 3
         },
         {
           "code": "M20",
           "name_en": "Cryptography",
           "name_fr": "Cryptographie",
-          "order": 20
+          "order": 20,
+          "question_count": 6
         }
-      ]
+      ],
+      "question_count": 95
     },
     {
       "code": "JAVASCRIPT-BASES",
@@ -221,7 +242,8 @@
       "pass_threshold_percent": 50,
       "file": "javascript-bases.questions.json",
       "keywords": [],
-      "sections": []
+      "sections": [],
+      "question_count": 30
     },
     {
       "code": "REACT-BASES",
@@ -232,7 +254,8 @@
       "pass_threshold_percent": 50,
       "file": "react-bases.questions.json",
       "keywords": [],
-      "sections": []
+      "sections": [],
+      "question_count": 30
     },
     {
       "code": "HTML-CSS-BASES",
@@ -243,7 +266,8 @@
       "pass_threshold_percent": 50,
       "file": "html-css-bases.questions.json",
       "keywords": [],
-      "sections": []
+      "sections": [],
+      "question_count": 30
     },
     {
       "code": "CULTURE-BASES",
@@ -254,7 +278,8 @@
       "pass_threshold_percent": 50,
       "file": "culture-bases.questions.json",
       "keywords": [],
-      "sections": []
+      "sections": [],
+      "question_count": 30
     },
     {
       "code": "SYSADMIN-BASES",
@@ -443,51 +468,60 @@
           "code": "PERM",
           "name_en": "Permissions and files",
           "name_fr": "Permissions et fichiers",
-          "order": 1
+          "order": 1,
+          "question_count": 25
         },
         {
           "code": "CMD",
           "name_en": "Commands and Linux kernel",
           "name_fr": "Commandes et noyau Linux",
-          "order": 2
+          "order": 2,
+          "question_count": 25
         },
         {
           "code": "NET",
           "name_en": "Network and firewall",
           "name_fr": "Réseau et pare-feu",
-          "order": 3
+          "order": 3,
+          "question_count": 25
         },
         {
           "code": "STO",
           "name_en": "Storage and LVM",
           "name_fr": "Stockage et LVM",
-          "order": 4
+          "order": 4,
+          "question_count": 25
         },
         {
           "code": "SVC",
           "name_en": "Systemd and services",
           "name_fr": "Systemd et services",
-          "order": 5
+          "order": 5,
+          "question_count": 25
         },
         {
           "code": "SEC",
           "name_en": "Security and hardening",
           "name_fr": "Sécurité et durcissement",
-          "order": 6
+          "order": 6,
+          "question_count": 25
         },
         {
           "code": "VIRT",
           "name_en": "Containers and virtualization",
           "name_fr": "Conteneurs et virtualisation",
-          "order": 7
+          "order": 7,
+          "question_count": 25
         },
         {
           "code": "AUTO",
           "name_en": "Automation and performance",
           "name_fr": "Automatisation et performance",
-          "order": 8
+          "order": 8,
+          "question_count": 25
         }
-      ]
+      ],
+      "question_count": 200
     },
     {
       "code": "SYSADMIN-PROD",
@@ -700,63 +734,74 @@
           "code": "LNX",
           "name_en": "Accounts, packages and permissions",
           "name_fr": "Comptes, paquets et permissions",
-          "order": 1
+          "order": 1,
+          "question_count": 20
         },
         {
           "code": "DIA",
           "name_en": "Network and troubleshooting",
           "name_fr": "Réseau et diagnostic",
-          "order": 2
+          "order": 2,
+          "question_count": 20
         },
         {
           "code": "SYD",
           "name_en": "Systemd and services",
           "name_fr": "Systemd et services",
-          "order": 3
+          "order": 3,
+          "question_count": 20
         },
         {
           "code": "SSH",
           "name_en": "Security and SSH",
           "name_fr": "Sécurité et SSH",
-          "order": 4
+          "order": 4,
+          "question_count": 20
         },
         {
           "code": "VOL",
           "name_en": "Storage and LVM",
           "name_fr": "Stockage et LVM",
-          "order": 5
+          "order": 5,
+          "question_count": 20
         },
         {
           "code": "DOC",
           "name_en": "Containers and Docker",
           "name_fr": "Conteneurs et Docker",
-          "order": 6
+          "order": 6,
+          "question_count": 20
         },
         {
           "code": "KRN",
           "name_en": "Kernel and performance",
           "name_fr": "Noyau et performance",
-          "order": 7
+          "order": 7,
+          "question_count": 20
         },
         {
           "code": "BKP",
           "name_en": "Backup and transfer",
           "name_fr": "Sauvegarde et transfert",
-          "order": 8
+          "order": 8,
+          "question_count": 20
         },
         {
           "code": "FWL",
           "name_en": "Firewall and Netfilter",
           "name_fr": "Pare-feu et Netfilter",
-          "order": 9
+          "order": 9,
+          "question_count": 20
         },
         {
           "code": "PRO",
           "name_en": "Processes and signals",
           "name_fr": "Processus et signaux",
-          "order": 10
+          "order": 10,
+          "question_count": 20
         }
-      ]
+      ],
+      "question_count": 200
     },
     {
       "code": "PENTEST-CEH",
@@ -973,57 +1018,67 @@
           "code": "VUE",
           "name_en": "Overview and framework",
           "name_fr": "Vue d'ensemble et cadre",
-          "order": 1
+          "order": 1,
+          "question_count": 12
         },
         {
           "code": "REC",
           "name_en": "Reconnaissance and enumeration",
           "name_fr": "Reconnaissance et énumération",
-          "order": 2
+          "order": 2,
+          "question_count": 34
         },
         {
           "code": "SYS",
           "name_en": "System hacking",
           "name_fr": "Hacking de systèmes",
-          "order": 3
+          "order": 3,
+          "question_count": 30
         },
         {
           "code": "NET",
           "name_en": "Network and perimeter",
           "name_fr": "Réseau et périmètre",
-          "order": 4
+          "order": 4,
+          "question_count": 48
         },
         {
           "code": "WEB",
           "name_en": "Web applications",
           "name_fr": "Applications web",
-          "order": 5
+          "order": 5,
+          "question_count": 28
         },
         {
           "code": "WIF",
           "name_en": "Wireless networks",
           "name_fr": "Réseaux sans fil",
-          "order": 6
+          "order": 6,
+          "question_count": 10
         },
         {
           "code": "MOB",
           "name_en": "Mobile, IoT and OT",
           "name_fr": "Mobile, IoT et OT",
-          "order": 7
+          "order": 7,
+          "question_count": 18
         },
         {
           "code": "CLD",
           "name_en": "Cloud",
           "name_fr": "Cloud",
-          "order": 8
+          "order": 8,
+          "question_count": 10
         },
         {
           "code": "CRY",
           "name_en": "Cryptography",
           "name_fr": "Cryptographie",
-          "order": 9
+          "order": 9,
+          "question_count": 10
         }
-      ]
+      ],
+      "question_count": 200
     },
     {
       "code": "PENTEST-CADRE",
@@ -1090,21 +1145,25 @@
           "code": "CAD",
           "name_en": "Legal framework and contract",
           "name_fr": "Cadre légal et contrat",
-          "order": 1
+          "order": 1,
+          "question_count": 17
         },
         {
           "code": "MET",
           "name_en": "Testing methodologies",
           "name_fr": "Méthodes de test",
-          "order": 2
+          "order": 2,
+          "question_count": 17
         },
         {
           "code": "RAP",
           "name_en": "Reporting and follow-up",
           "name_fr": "Rapport et suivi",
-          "order": 3
+          "order": 3,
+          "question_count": 16
         }
-      ]
+      ],
+      "question_count": 50
     },
     {
       "code": "PENTEST-OUTILS",
@@ -1322,39 +1381,46 @@
           "code": "SCN",
           "name_en": "Scanning and reading results",
           "name_fr": "Scan et lecture des résultats",
-          "order": 1
+          "order": 1,
+          "question_count": 40
         },
         {
           "code": "VUL",
           "name_en": "Vulnerability scanners",
           "name_fr": "Scanners de vulnérabilités",
-          "order": 2
+          "order": 2,
+          "question_count": 45
         },
         {
           "code": "MSF",
           "name_en": "Metasploit basics",
           "name_fr": "Bases de Metasploit",
-          "order": 3
+          "order": 3,
+          "question_count": 20
         },
         {
           "code": "WEB",
           "name_en": "Web applications",
           "name_fr": "Applications web",
-          "order": 4
+          "order": 4,
+          "question_count": 45
         },
         {
           "code": "DET",
           "name_en": "Detection and hardening",
           "name_fr": "Détection et durcissement",
-          "order": 5
+          "order": 5,
+          "question_count": 35
         },
         {
           "code": "GRV",
           "name_en": "Severity and findings",
           "name_fr": "Gravité et constats",
-          "order": 6
+          "order": 6,
+          "question_count": 16
         }
-      ]
+      ],
+      "question_count": 201
     },
     {
       "code": "PENTEST-CAS",
@@ -1572,45 +1638,53 @@
           "code": "CAD",
           "name_en": "Legal framework and contract",
           "name_fr": "Cadre légal et contrat",
-          "order": 1
+          "order": 1,
+          "question_count": 30
         },
         {
           "code": "MET",
           "name_en": "Testing methodologies",
           "name_fr": "Méthodes de test",
-          "order": 2
+          "order": 2,
+          "question_count": 35
         },
         {
           "code": "OSI",
           "name_en": "Open-source intelligence",
           "name_fr": "Sources ouvertes",
-          "order": 3
+          "order": 3,
+          "question_count": 35
         },
         {
           "code": "NWC",
           "name_en": "Network, wireless and cloud",
           "name_fr": "Réseau, sans-fil et cloud",
-          "order": 4
+          "order": 4,
+          "question_count": 25
         },
         {
           "code": "IDC",
           "name_en": "Identity and cryptography",
           "name_fr": "Identités et cryptographie",
-          "order": 5
+          "order": 5,
+          "question_count": 20
         },
         {
           "code": "API",
           "name_en": "APIs and web logic",
           "name_fr": "API et logique web",
-          "order": 6
+          "order": 6,
+          "question_count": 36
         },
         {
           "code": "REP",
           "name_en": "Report and defence",
           "name_fr": "Rapport et soutenance",
-          "order": 7
+          "order": 7,
+          "question_count": 20
         }
-      ]
+      ],
+      "question_count": 201
     },
     {
       "code": "PENTEST-DEPART",
@@ -1652,45 +1726,53 @@
           "code": "LEG",
           "name_en": "Legal framework",
           "name_fr": "Cadre légal",
-          "order": 1
+          "order": 1,
+          "question_count": 3
         },
         {
           "code": "MTH",
           "name_en": "Methodologies",
           "name_fr": "Méthodes",
-          "order": 2
+          "order": 2,
+          "question_count": 3
         },
         {
           "code": "OSI",
           "name_en": "Open-source intelligence",
           "name_fr": "Sources ouvertes",
-          "order": 3
+          "order": 3,
+          "question_count": 4
         },
         {
           "code": "SCN",
           "name_en": "Scanning and enumeration",
           "name_fr": "Scan et énumération",
-          "order": 4
+          "order": 4,
+          "question_count": 4
         },
         {
           "code": "EXP",
           "name_en": "Exploitation basics",
           "name_fr": "Bases de l'exploitation",
-          "order": 5
+          "order": 5,
+          "question_count": 4
         },
         {
           "code": "WEB",
           "name_en": "Web applications",
           "name_fr": "Applications web",
-          "order": 6
+          "order": 6,
+          "question_count": 4
         },
         {
           "code": "RAP",
           "name_en": "Reporting",
           "name_fr": "Rapport",
-          "order": 7
+          "order": 7,
+          "question_count": 3
         }
-      ]
+      ],
+      "question_count": 25
     }
   ],
   "glossary": [],

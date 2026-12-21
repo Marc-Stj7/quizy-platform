@@ -167,11 +167,14 @@ describe('tranches et pauses', () => {
 describe('minuteur', () => {
   it('« Temps écoulé » au bout de 30 secondes, et la bonne réponse est révélée', async () => {
     vi.useFakeTimers();
-    const { load } = renderApp({ bank: makeBank(2) });
+    const { loadSources, loadQuestions } = renderApp({ bank: makeBank(2) });
     await act(async () => {
-      await load.mock.results[0].value;
+      await loadSources.mock.results[0].value;
     });
     fireEvent.click(screen.getByRole('button', { name: /JavaScript/ }));
+    await act(async () => {
+      await loadQuestions.mock.results[0].value;
+    });
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Commencer le quiz' }));
     });

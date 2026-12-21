@@ -171,6 +171,8 @@ npm test
 npm run validate:banks
 ```
 
+Si des questions ont été ajoutées ou retirées, lancer d'abord `npm run count:banks`, qui met à jour les nombres de la taxonomie.
+
 ```powershell
 git push -u origin feature/12-ecran-accueil
 ```
