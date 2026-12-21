@@ -6,6 +6,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 ## [Non publié]
 
 ### Ajouté
+- Cours « Test d'intrusion » (677 questions, nouvelle catégorie sur l'accueil) : `PENTEST-DEPART` (25, test de départ), `PENTEST-CEH` (200), `PENTEST-CADRE` (50), `PENTEST-OUTILS` (201) et `PENTEST-CAS` (201).
+- Examen `AFP-PE-FOUNDATION` et son examen blanc : 50 questions, 60 minutes, seuil de 70 %. L'ACRC ne publie pas de poids : ils suivent la durée de ses modules de formation. L'examen `CEH-V13` puise aussi dans `PENTEST-CEH`, ce qui permet un examen blanc complet de 125 questions.
+- Banques `SYSADMIN-BASES` (200 questions, 8 sections) et `SYSADMIN-PROD` (200 questions, 10 sections) : administration système Linux, domaine `SYS`, nouvelle catégorie sur l'accueil.
 - Journal des problèmes rencontrés et des leçons retenues ([`docs/pb4learn.md`](docs/pb4learn.md)) : 17 fiches (CI, Git, réglages GitHub, déploiement).
 - Sources du prototype « Banc d'essai CEH » ([`docs/banc-ceh.zip`](docs/banc-ceh.zip)), référence du style d'interface Épuré.
 - Cahier des charges 3.1 : décisions **D20** (page Préférences et trois styles d’interface sur un seul jeu de composants : Quizy v1 par défaut, Sobre v2, Épuré) et **D21** (quiz programmés et droits en phase 3 : cadence par défaut de 4 quiz de 15 questions par semaine, programmation selon le rôle, visibilité, accord du propriétaire, copie avec source, réutilisation) ; exigences EF-25 à EF-29, EF-45, EF-55 à EF-61 ; points ouverts P-08 à P-10.
@@ -16,6 +19,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - Formats 2.3 : champ `note` (note personnelle) dans les paquets de révision, les résultats JSON et CSV et la fiche de révision.
 
 ### Modifié
+- Chargement à la demande : l'accueil et la page Examens ne lisent plus que `taxonomy.json` à l'ouverture. Les banques d'une catégorie se lisent quand elle est choisie, celles d'un examen blanc ou d'un entraînement quand il est lancé, avec un message de chargement et « Réessayer » en cas d'erreur.
+- Taxonomie : nombre de questions par œuvre et par section (`question_count`), écrit par `npm run count:banks` et contrôlé par `qz validate --all`.
 - Cahier des charges 3.0 (version finale, exigences numérotées avec leur état à la v2.0.0), puis 3.1 : R-04 rétabli (« même banque créée en CLI puis jouée dans le web », 🔜) ; EF-43 et EF-44 alignées sur le DAF et la CLI (`run` et `results` en priorité S, EF-45) ; D18 et D19 remises dans l’ordre chronologique.
 - Présentations nommées **Interactif** et **Lecture puis réponse** partout ; la réponse de tête devient une option ; « Rappel actif » reste un nom de profil.
 - RG-34 : langue des Préférences d’abord, **anglais par défaut**, bascule EN / FR / EN+FR avec `L`.
@@ -26,6 +31,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - Code entièrement au format Prettier ; `npm run format:check` fait partie du job `lint` de la CI.
 
 ### Corrigé
+- Quiz et correction : le code entre accents graves s'affiche comme du code, comme sur la page Examens (FORMATS §2), au lieu de montrer les accents.
 - Examen `CEH-V13` : poids des groupes alignés sur le CEH Exam Blueprint v5.0 d'EC-Council (ils suivaient à peu près la v4.0) ; l'analyse de vulnérabilités (M05) passe du groupe Reconnaissance au groupe Hacking de systèmes. Une même graine ne donne plus le même tirage qu'avant.
 - Contraste : le texte secondaire et les états succès, erreur et avertissement atteignent 4,5 : 1 sur les trois fonds, dans les deux thèmes ; un test le vérifie.
 - Accueil : la place des cartes est réservée pendant le chargement de la banque, la page ne bouge plus à l'arrivée des questions.

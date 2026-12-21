@@ -329,6 +329,12 @@ function checkNames(errors, where, o) {
     errors.add(where, 'name_fr / name_en', 'au moins un nom attendu.');
 }
 
+/** `question_count` est facultatif ; l'écart avec la banque est contrôlé par `qz validate --all`. */
+function checkQuestionCount(errors, where, { question_count: count }) {
+  if (count != null && !isInt(count, 0, LIMITS.maxQuestions))
+    errors.add(where, 'question_count', `entier de 0 à ${LIMITS.maxQuestions} attendu.`);
+}
+
 /** Valide taxonomy.json : structure, références, examens et examens blancs. */
 export function validateTaxonomy(tax) {
   const errors = new Errors();
@@ -390,11 +396,13 @@ export function validateTaxonomy(tax) {
       errors.add(w, 'language_primary', 'en ou fr attendu.');
     if (wk.pass_threshold_percent != null && !isInt(wk.pass_threshold_percent, 0, 100))
       errors.add(w, 'pass_threshold_percent', 'entier de 0 à 100 attendu.');
+    checkQuestionCount(errors, w, wk);
     const secs = new Set();
     for (const s of wk.sections ?? []) {
       if (checkCode(errors, `${w} section`, s.code)) {
         if (secs.has(s.code)) errors.add(w, 'sections', `section « ${s.code} » en double.`);
         secs.add(s.code);
+        checkQuestionCount(errors, `${w} section ${s.code}`, s);
       }
     }
     sectionsOf[wk.code] = secs;

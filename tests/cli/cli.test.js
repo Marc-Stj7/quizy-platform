@@ -37,11 +37,38 @@ afterEach(async () => {
   await fs.rm(tmp, { recursive: true, force: true });
 });
 
+/** Espace réduit à la banque CEH d'origine (95 questions), pour tester une banque trop petite. */
+async function petitEspace() {
+  const tax = JSON.parse(await fs.readFile(path.join(WS, 'taxonomy.json'), 'utf8'));
+  tax.works = tax.works.filter((w) => w.code === 'CEH-312-50');
+  for (const e of tax.exams) {
+    e.source_works = ['CEH-312-50'];
+    for (const g of e.blueprint)
+      g.selectors = g.selectors.filter((x) => x.work_code === 'CEH-312-50');
+  }
+  await fs.writeFile(path.join(tmp, 'taxonomy.json'), JSON.stringify(tax));
+  const banque = 'ceh-312-50.questions.json';
+  await fs.copyFile(path.join(WS, banque), path.join(tmp, banque));
+  return tmp;
+}
+
 describe('qz validate', () => {
   it("--all valide l'espace de travail livré (code 0)", async () => {
     const r = await run(['validate', '--all', '--workspace', WS, '--no-color']);
     expect(r.code).toBe(0);
     expect(r.out).toMatch(/Espace de travail valide/);
+  });
+  it('--all refuse un nombre de questions faux dans la taxonomie', async () => {
+    const petit = await petitEspace();
+    const file = path.join(petit, 'taxonomy.json');
+    const tax = JSON.parse(await fs.readFile(file, 'utf8'));
+    tax.works[0].question_count = 96;
+    tax.works[0].sections[0].question_count = 7;
+    await fs.writeFile(file, JSON.stringify(tax));
+    const r = await run(['validate', '--all', '--workspace', petit, '--no-color']);
+    expect(r.code).toBe(2);
+    expect(r.out).toMatch(/Œuvre CEH-312-50 · question_count : vaut 96, mais la banque en a 95/);
+    expect(r.out).toMatch(/section M01 · question_count : vaut 7, mais la banque en a 6/);
   });
   it('valide un CSV et un JSON', async () => {
     expect((await run(['validate', path.join(ROOT, 'examples/python-doc-312.csv')])).code).toBe(0);
@@ -109,6 +136,7 @@ describe('qz exam / taxonomy', () => {
     expect((await run(['exam', 'show', '--workspace', WS])).code).toBe(1);
   });
   it('exam blueprint show : couverture et réduction annoncée', async () => {
+    const petit = await petitEspace();
     const r = await run([
       'exam',
       'blueprint',
@@ -116,7 +144,7 @@ describe('qz exam / taxonomy', () => {
       '--exam',
       'CEH-V13',
       '--workspace',
-      WS,
+      petit,
       '--no-color',
     ]);
     expect(r.code).toBe(0);
@@ -124,8 +152,18 @@ describe('qz exam / taxonomy', () => {
     expect(r.out).toMatch(/réduit à 95 questions/);
     expect(
       JSON.parse(
-        (await run(['exam', 'blueprint', 'show', '--exam', 'CEH-V13', '--json', '--workspace', WS]))
-          .out,
+        (
+          await run([
+            'exam',
+            'blueprint',
+            'show',
+            '--exam',
+            'CEH-V13',
+            '--json',
+            '--workspace',
+            petit,
+          ])
+        ).out,
       ).available,
     ).toBe(95);
     expect((await run(['exam', 'blueprint', 'show', '--workspace', WS])).code).toBe(1);
@@ -185,18 +223,21 @@ describe('qz simu-exam', () => {
     expect(a.groups).toEqual({ B1: 4, B2: 10, B3: 9, B4: 15, B5: 8, B6: 3, B7: 5, B8: 3, B9: 3 });
     expect(a.duration_minutes).toBe(115);
     expect(a.bank_hash).toMatch(/^sha256:[0-9a-f]{12}$/);
-    const txt = await run([
-      'simu-exam',
-      'run',
-      '--code',
-      'CEH-BLANC-COMPLET',
-      '--seed',
-      '1',
-      '--dry-run',
-      '--workspace',
-      WS,
-      '--no-color',
-    ]);
+    const complet = async (workspace) =>
+      run([
+        'simu-exam',
+        'run',
+        '--code',
+        'CEH-BLANC-COMPLET',
+        '--seed',
+        '1',
+        '--dry-run',
+        '--workspace',
+        workspace,
+        '--no-color',
+      ]);
+    expect((await complet(WS)).out).toMatch(/125\/125 questions · 240 min/);
+    const txt = await complet(await petitEspace());
     expect(txt.out).toMatch(/95\/125 questions · 182 min/);
     expect(txt.out).toMatch(/Banque : 95 questions disponibles pour 125/);
   });

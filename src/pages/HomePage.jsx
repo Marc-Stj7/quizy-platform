@@ -14,9 +14,9 @@ import { button } from '../styles/ui.js';
 
 /** Accueil (écran 1) : ① Source → ② Réglages → ③ Résumé, puis « Commencer le quiz ». */
 export default function HomePage() {
-  const { state, dispatch, reloadBank } = useQuiz();
+  const { state, dispatch, reloadSources, selectSource } = useQuiz();
   const navigate = useNavigate();
-  const { bank, source, settings, status } = state;
+  const { sources, source, bank, bankStatus, settings, status } = state;
   // Le quiz importé reste proposé même si le joueur choisit ensuite une catégorie.
   const [importedQuiz, setImportedQuiz] = useState(source?.type === 'import' ? source : null);
 
@@ -24,9 +24,8 @@ export default function HomePage() {
     () => availableQuestions(source, bank, settings.difficulty),
     [source, bank, settings.difficulty],
   );
-  const loading = bank.length === 0 && (status === 'idle' || status === 'loading');
-
-  const selectSource = (next) => dispatch({ type: ACTIONS.SELECT_SOURCE, source: next });
+  const loading = sources.length === 0 && (status === 'idle' || status === 'loading');
+  const poolReady = source?.type === 'import' || bankStatus === 'ready';
   const updateSettings = (changes) =>
     dispatch({ type: ACTIONS.UPDATE_SETTINGS, settings: changes });
 
@@ -74,11 +73,11 @@ export default function HomePage() {
       </div>
 
       <SourcePicker
-        bank={bank}
+        sources={sources}
         loading={loading}
         source={source}
         onSelect={selectSource}
-        onReload={reloadBank}
+        onReload={reloadSources}
       >
         <ImportPanel
           imported={importedQuiz}
@@ -92,10 +91,16 @@ export default function HomePage() {
       <QuizSettings
         settings={settings}
         onChange={updateSettings}
-        available={source ? pool.length : Infinity}
+        available={poolReady ? pool.length : Infinity}
       />
 
-      <QuizSummary source={source} settings={settings} pool={pool} />
+      <QuizSummary
+        source={source}
+        settings={settings}
+        pool={pool}
+        status={poolReady ? 'ready' : bankStatus}
+        onRetry={() => selectSource(source)}
+      />
 
       <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 border-t border-line bg-surface/85 px-4 py-4 backdrop-blur-md max-sm:flex-col-reverse max-sm:items-stretch sm:-mx-6 sm:px-6">
         <ExportButtons

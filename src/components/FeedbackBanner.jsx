@@ -1,3 +1,5 @@
+import Rich from './Rich.jsx';
+
 /**
  * Retour après une réponse (écran 4, RG-19). La zone est toujours présente et annoncée
  * par les lecteurs d'écran (`aria-live`) ; elle est vide tant que le joueur n'a pas répondu.
@@ -26,7 +28,9 @@ export default function FeedbackBanner({ answer, explanation, feedbackMode, base
       content = (
         <>
           {content}
-          <p className="rounded-xl bg-wash px-4 py-3 text-ink-soft">💡 {explanation}</p>
+          <p className="rounded-xl bg-wash px-4 py-3 text-ink-soft">
+            💡 <Rich t={explanation} />
+          </p>
         </>
       );
     }

@@ -25,16 +25,14 @@ function started(count = 3, settings = {}, questionOverrides = {}) {
 const answer = (choiceIndex, now) => ({ type: ACTIONS.ANSWER, choiceIndex, now });
 const next = (now) => ({ type: ACTIONS.NEXT_QUESTION, now });
 
-describe('chargement de la banque', () => {
+describe('chargement des sources', () => {
   it('START_LOADING, DATA_RECEIVED et DATA_FAILED', () => {
     const loading = quizReducer(initialState, { type: ACTIONS.START_LOADING });
     expect(loading.status).toBe('loading');
-    const ready = quizReducer(loading, {
-      type: ACTIONS.DATA_RECEIVED,
-      questions: makeQuestions(2),
-    });
+    const sources = [{ category: 'javascript', count: 2 }];
+    const ready = quizReducer(loading, { type: ACTIONS.DATA_RECEIVED, sources });
     expect(ready.status).toBe('ready');
-    expect(ready.bank).toHaveLength(2);
+    expect(ready.sources).toBe(sources);
     expect(quizReducer(loading, { type: ACTIONS.DATA_FAILED }).status).toBe('error');
   });
 
@@ -44,8 +42,57 @@ describe('chargement de la banque', () => {
 });
 
 describe('source et réglages', () => {
-  it('SELECT_SOURCE choisit la source', () => {
-    expect(quizReducer(initialState, { type: ACTIONS.SELECT_SOURCE, source }).source).toBe(source);
+  const react = { ...source, category: 'react', title: 'React' };
+  const received = (category, count) => ({
+    type: ACTIONS.BANK_RECEIVED,
+    category,
+    questions: makeQuestions(count, { category }),
+  });
+
+  it('SELECT_SOURCE choisit la source et attend ses questions', () => {
+    const state = run(initialState, { type: ACTIONS.SELECT_SOURCE, source });
+    expect(state.source).toBe(source);
+    expect(state).toMatchObject({ bank: [], bankStatus: 'loading' });
+    const ready = quizReducer(state, received('javascript', 3));
+    expect(ready.bankStatus).toBe('ready');
+    expect(ready.bank).toHaveLength(3);
+  });
+
+  it('garde seulement les questions du dernier choix, même si l’ancien répond après', () => {
+    const choices = run(
+      initialState,
+      { type: ACTIONS.SELECT_SOURCE, source },
+      { type: ACTIONS.SELECT_SOURCE, source: react },
+    );
+    const late = run(choices, received('react', 2), received('javascript', 5), {
+      type: ACTIONS.BANK_FAILED,
+      category: 'javascript',
+    });
+    expect(late.source).toBe(react);
+    expect(late.bankStatus).toBe('ready');
+    expect(late.bank.map((q) => q.category)).toEqual(['react', 'react']);
+  });
+
+  it('BANK_FAILED garde le choix et les réglages', () => {
+    const state = run(
+      initialState,
+      { type: ACTIONS.UPDATE_SETTINGS, settings: { questionCount: 50 } },
+      { type: ACTIONS.SELECT_SOURCE, source },
+      { type: ACTIONS.BANK_FAILED, category: 'javascript' },
+    );
+    expect(state).toMatchObject({ source, bank: [], bankStatus: 'error' });
+    expect(state.settings.questionCount).toBe(50);
+  });
+
+  it('un fichier importé n’attend rien et ignore une banque qui arrive après', () => {
+    const file = { type: 'import', category: 'importe', title: 'F', questions: makeQuestions(1) };
+    const state = run(
+      initialState,
+      { type: ACTIONS.SELECT_SOURCE, source },
+      { type: ACTIONS.SELECT_SOURCE, source: file },
+      received('javascript', 4),
+    );
+    expect(state).toMatchObject({ source: file, bank: [], bankStatus: 'idle' });
   });
 
   it('UPDATE_SETTINGS ne garde que les réglages connus et autorisés', () => {

@@ -6,6 +6,7 @@ import FeedbackBanner from '../components/FeedbackBanner.jsx';
 import PauseScreen from '../components/PauseScreen.jsx';
 import ProgressHeader from '../components/ProgressHeader.jsx';
 import QuestionCard from '../components/QuestionCard.jsx';
+import Rich from '../components/Rich.jsx';
 import SegmentBreak from '../components/SegmentBreak.jsx';
 import Timer from '../components/Timer.jsx';
 import { useQuiz } from '../context/QuizContext.jsx';
@@ -143,7 +144,7 @@ export default function QuizPage() {
                 <AnswerButton
                   key={LETTERS[i]}
                   letter={LETTERS[i]}
-                  text={option}
+                  text={<Rich t={option} />}
                   status={optionStatus(i, answer, question, settings.feedbackMode)}
                   disabled={Boolean(answer)}
                   onClick={() => choose(i)}

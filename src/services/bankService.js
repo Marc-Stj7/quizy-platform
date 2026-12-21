@@ -4,6 +4,8 @@ import { validateQuestionsFile, validateTaxonomy } from '../formats/validation.j
 import { bankFileName } from '../domain/constants.js';
 
 export const BANKS_URL = `${import.meta.env.BASE_URL}banks/`;
+const TAXONOMY_FILE = 'taxonomy.json';
+/** Lectures en cours ou terminées, par nom de fichier : un fichier n'est demandé qu'une fois. */
 const cache = new Map();
 
 /** Vide le cache des banques (tests, rechargement après une erreur). */
@@ -11,30 +13,53 @@ export function clearBankCache() {
   cache.clear();
 }
 
+/**
+ * Lit un fichier une seule fois. Après une erreur, tout le cache est vidé : un nouvel essai relit
+ * aussi la taxonomie, qui a pu changer si le site a été mis à jour entre-temps.
+ */
+function readOnce(file, read) {
+  if (!cache.has(file)) {
+    const reading = read().catch((error) => {
+      clearBankCache();
+      throw error;
+    });
+    cache.set(file, reading);
+  }
+  return cache.get(file);
+}
+
 async function getJson(file, fetchFn) {
-  const res = await fetchFn(`${BANKS_URL}${file}`, { cache: 'no-cache' });
+  let res;
+  try {
+    res = await fetchFn(`${BANKS_URL}${file}`, { cache: 'no-cache' });
+  } catch {
+    // Le message du navigateur (« Failed to fetch ») est en anglais et n'aide pas.
+    throw new Error(`Chargement impossible de ${file} (réseau indisponible).`);
+  }
   if (!res.ok) throw new Error(`Chargement impossible de ${file} (HTTP ${res.status}).`);
   return res.json();
 }
 
 /** Charge et valide `taxonomy.json`. `fetchFn` est remplaçable dans les tests. */
-export async function loadTaxonomy(fetchFn = fetch) {
-  const tax = await getJson('taxonomy.json', fetchFn);
-  const v = validateTaxonomy(tax);
-  if (!v.ok)
-    throw new Error(`taxonomy.json invalide : ${v.errors[0]?.where} — ${v.errors[0]?.message}`);
-  return tax;
+export function loadTaxonomy(fetchFn = fetch) {
+  return readOnce(TAXONOMY_FILE, async () => {
+    const tax = await getJson(TAXONOMY_FILE, fetchFn);
+    const v = validateTaxonomy(tax);
+    if (!v.ok)
+      throw new Error(`taxonomy.json invalide : ${v.errors[0]?.where} — ${v.errors[0]?.message}`);
+    return tax;
+  });
 }
 
 /** Charge et valide la banque d'une œuvre, seulement quand elle est demandée (ADR-03 révisée). */
-export async function loadBank(taxonomy, workCode, fetchFn = fetch) {
-  if (cache.has(workCode)) return cache.get(workCode);
-  const data = await getJson(bankFileName(workCode), fetchFn);
-  const v = validateQuestionsFile(data, { taxonomy, workCode });
-  if (!v.ok)
-    throw new Error(
-      `Banque ${workCode} invalide : ${v.errors[0]?.where} — ${v.errors[0]?.message}`,
-    );
-  cache.set(workCode, v.data.questions);
-  return v.data.questions;
+export function loadBank(taxonomy, workCode, fetchFn = fetch) {
+  const file = bankFileName(workCode);
+  return readOnce(file, async () => {
+    const v = validateQuestionsFile(await getJson(file, fetchFn), { taxonomy, workCode });
+    if (!v.ok)
+      throw new Error(
+        `Banque ${workCode} invalide : ${v.errors[0]?.where} — ${v.errors[0]?.message}`,
+      );
+    return v.data.questions;
+  });
 }
