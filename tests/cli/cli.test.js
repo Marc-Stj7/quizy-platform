@@ -1,32 +1,15 @@
 // @vitest-environment node
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PassThrough, Readable } from 'node:stream';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { main } from '../../cli/main.js';
 import { bankFileName, readTextFile, resolveInside, writeNewFile } from '../../cli/workspace.js';
 import { clean, mmss } from '../../cli/terminal.js';
 import { ROOT, cehTaxonomy } from '../helpers.js';
+import { run } from './run.js';
 
 const WS = path.join(ROOT, 'public/banks');
-
-async function run(args, input = []) {
-  const stdout = new PassThrough();
-  const stderr = new PassThrough();
-  let out = '';
-  let err = '';
-  stdout.on('data', (d) => {
-    out += d;
-  });
-  stderr.on('data', (d) => {
-    err += d;
-  });
-  const stdin = Readable.from(input.map((l) => `${l}\n`));
-  const code = await main(args, { stdin, stdout, stderr });
-  return { code, out, err };
-}
 
 let tmp;
 beforeEach(async () => {
@@ -422,7 +405,7 @@ describe('aiguillage et options', () => {
     expect((await run(['--help'])).out).toMatch(/Quizy/);
     expect((await run([])).code).toBe(1);
     expect((await run(['--version'])).out).toMatch(/^\d+\.\d+\.\d+/);
-    expect((await run(['domain', 'create'])).err).toMatch(/pas encore livrée/);
+    expect((await run(['exam', 'create'])).err).toMatch(/pas encore livrée/);
     expect((await run(['banane'])).err).toMatch(/Commande inconnue/);
     expect((await run(['validate', '--option-inconnue'])).code).toBe(1);
   });

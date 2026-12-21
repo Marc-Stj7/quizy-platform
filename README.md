@@ -20,7 +20,7 @@ Les questions sont rangées par **domaine → cours → œuvre → section** et 
 |----------------|--------|:----:|
 | 🎯 Configuration | Difficulté (dont *Mixte*), 10, 20, 50, 100 questions ou toutes, taille des tranches. *Reste : nombre personnalisé, jusqu'à 1 000* | 🟡 |
 | 🗂️ Taxonomie | Domaine → cours → œuvre → section. *Reste : mots-clés et glossaire EN / FR (format prêt, contenus à écrire)* | 🟡 |
-| ⌨️ CLI **Quizy** (`qz`) | Validation, consultation des examens, examens blancs dans le terminal et suivi. *Reste : création, mots-clés, import / export, `run`, `results`* | 🟡 |
+| ⌨️ CLI **Quizy** (`qz`) | Structure et mots-clés, validation, consultation des examens, examens blancs dans le terminal et suivi. *Reste : création d'examens, import / export des questions, `run`, `results`* | 🟡 |
 | 🎓 Examens et examens blancs | Fiche de l'épreuve réelle (questions, durée, seuil, règles), blueprint pondéré, examens blancs strict / entraînement, tirage reproductible, indice de préparation | ✅ |
 | 🧩 Profils | *Révision guidée*, *Rappel actif*, *Examen blanc*, profils propres à une œuvre (ex. CEH) | 🔜 |
 | 🖼️ 2 présentations | **Interactif** ou **Lecture puis réponse** (énoncé seul, puis propositions). *Reste : réponse de tête en option* | 🟡 |
@@ -48,13 +48,13 @@ Détails : [cahier des charges](docs/CAHIER-DES-CHARGES.md) · [guide d'utilisat
 |--------|-------|----|
 | Règles métier partagées web + CLI | Tirage pondéré et reproductible des examens blancs, prorata, modes strict / entraînement, matrice de maîtrise, indice de préparation, langue et repli | `src/domain/` |
 | Formats | Validation du format v2 (questions, taxonomie, examens, examens blancs), conversion v1, CSV v2 protégé contre l'injection de formule | `src/formats/` |
-| CLI Quizy | `validate`, `taxonomy show`, `exam list/show/blueprint show`, `simu-exam list/show/run/report` ; résultats JSON v2 | `cli/` |
+| CLI Quizy | `init`, `domain`, `course`, `work`, `section`, `keywords`, `taxonomy import/export/show`, `validate`, `exam list/show/blueprint show`, `simu-exam list/show/run/report` ; résultats JSON v2 | `cli/` |
 | Application web | Interface de la v1 (Tailwind, palette Nextmux, thème clair / sombre) : quiz par catégorie (dont CEH), 6 réglages, 2 présentations, 2 corrections, tranches et pauses, import / export JSON et CSV, meilleurs scores, guide. Page **Examens** : fiche d'examen, examens blancs (chrono global, grille, « À revoir »), entraînement libre par sections, validation en deux temps, « Je n'en savais rien », matrice de maîtrise, historique local, indice de préparation | `src/` |
 | Banques | 120 questions de la v1 converties (JavaScript, React, HTML et CSS, Culture générale : 4 × 3 difficultés × 10) ; CEH 312-50 : 95 questions, 20 sections, examen `CEH-V13`, 2 examens blancs ; administration système Linux : 400 questions en 2 œuvres (`SYSADMIN-BASES`, `SYSADMIN-PROD`) ; test d'intrusion : 677 questions en 5 œuvres, examen blanc `AFP-PE-FOUNDATION` | `public/banks/` |
-| Tests | 319 tests Vitest (domaine, formats, CLI, services, pages, parcours complets), couverture ≈ 96 % (≥ 90 % sur `domain/` et `formats/`) | `tests/` |
+| Tests | 360 tests Vitest (domaine, formats, CLI, services, pages, parcours complets), couverture ≈ 96 % (≥ 90 % sur `domain/` et `formats/`) | `tests/` |
 | Sécurité et infrastructure | Pipeline CI/CD (SAST, SCA, secrets, IaC, DAST, SBOM), Docker, Compose, OpenTofu | `.github/`, `infra/` |
 
-**À venir** (décrit dans la documentation, pas encore codé) : commandes Quizy de création (`domain`, `course`, `work`, `section`, `keywords`, `exam create`, `simu-exam create`, `import`, `export`, `run`, `results`), réponse de tête, Préférences et styles d’interface, termes techniques anglais, notes personnelles, bascule EN / FR dans le web, tranches et pauses dans les examens blancs du web (déjà dans la CLI), ciblage par taxonomie et mots-clés sur l'accueil, unification des imports v1 et v2, plateforme (phase 3).
+**À venir** (décrit dans la documentation, pas encore codé) : commandes Quizy (`exam create`, `simu-exam create`, `import`, `export`, `run`, `results`), réponse de tête, Préférences et styles d’interface, termes techniques anglais, notes personnelles, bascule EN / FR dans le web, tranches et pauses dans les examens blancs du web (déjà dans la CLI), ciblage par taxonomie et mots-clés sur l'accueil, unification des imports v1 et v2, plateforme (phase 3).
 
 ---
 

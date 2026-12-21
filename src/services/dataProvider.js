@@ -5,9 +5,14 @@
 import { hasCounts, withCounts } from '../domain/taxonomy.js';
 import { loadBank, loadTaxonomy } from './bankService.js';
 
-/** Questions v2 d'une œuvre, lues seulement quand elles sont demandées. */
+/**
+ * Questions v2 d'une œuvre, lues seulement quand elles sont demandées.
+ * Une œuvre créée sans question (`question_count` à 0) n'a pas encore de banque à lire.
+ */
 export async function getQuestions(workCode, fetchFn) {
-  return loadBank(await loadTaxonomy(fetchFn), workCode, fetchFn);
+  const taxonomy = await loadTaxonomy(fetchFn);
+  const work = taxonomy.works?.find((w) => w.code === workCode);
+  return work?.question_count === 0 ? [] : loadBank(taxonomy, workCode, fetchFn);
 }
 
 /**
