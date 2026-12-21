@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import Rich from './Rich.jsx';
 
 const SIZES = {
   large: 'min-h-56 justify-center p-8 text-center text-2xl sm:text-3xl',
@@ -9,7 +10,7 @@ const SIZES = {
 /**
  * Énoncé de la question, dans une carte (B2). Taille : `large` à l'étape Lecture,
  * `small` à l'étape Réponse de la présentation Lecture, `normal` sinon.
- * Le texte passe par JSX : React l'échappe, aucun HTML n'est interprété (R3).
+ * Le texte passe par `Rich` : code en ligne affiché, aucun HTML interprété (R3).
  */
 const QuestionCard = forwardRef(function QuestionCard({ text, size = 'normal' }, ref) {
   return (
@@ -21,7 +22,7 @@ const QuestionCard = forwardRef(function QuestionCard({ text, size = 'normal' },
         tabIndex={-1}
         className="font-bold tracking-tight break-words whitespace-pre-line text-ink focus:outline-none"
       >
-        {text}
+        <Rich t={text} />
       </h2>
     </div>
   );

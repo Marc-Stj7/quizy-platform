@@ -26,6 +26,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - Code entièrement au format Prettier ; `npm run format:check` fait partie du job `lint` de la CI.
 
 ### Corrigé
+- Quiz et correction : le code entre accents graves s'affiche comme du code, comme sur la page Examens (FORMATS §2), au lieu de montrer les accents.
 - Examen `CEH-V13` : poids des groupes alignés sur le CEH Exam Blueprint v5.0 d'EC-Council (ils suivaient à peu près la v4.0) ; l'analyse de vulnérabilités (M05) passe du groupe Reconnaissance au groupe Hacking de systèmes. Une même graine ne donne plus le même tirage qu'avant.
 - Contraste : le texte secondaire et les états succès, erreur et avertissement atteignent 4,5 : 1 sur les trois fonds, dans les deux thèmes ; un test le vérifie.
 - Accueil : la place des cartes est réservée pendant le chargement de la banque, la page ne bouge plus à l'arrivée des questions.
