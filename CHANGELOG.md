@@ -6,6 +6,9 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 ## [Non publié]
 
 ### Ajouté
+- Cours « Test d'intrusion » (677 questions, nouvelle catégorie sur l'accueil) : `PENTEST-DEPART` (25, test de départ), `PENTEST-CEH` (200), `PENTEST-CADRE` (50), `PENTEST-OUTILS` (201) et `PENTEST-CAS` (201).
+- Examen `AFP-PE-FOUNDATION` et son examen blanc : 50 questions, 60 minutes, seuil de 70 %. L'ACRC ne publie pas de poids : ils suivent la durée de ses modules de formation. L'examen `CEH-V13` puise aussi dans `PENTEST-CEH`, ce qui permet un examen blanc complet de 125 questions.
+- Banques `SYSADMIN-BASES` (200 questions, 8 sections) et `SYSADMIN-PROD` (200 questions, 10 sections) : administration système Linux, domaine `SYS`, nouvelle catégorie sur l'accueil.
 - Journal des problèmes rencontrés et des leçons retenues ([`docs/pb4learn.md`](docs/pb4learn.md)) : 17 fiches (CI, Git, réglages GitHub, déploiement).
 - Sources du prototype « Banc d'essai CEH » ([`docs/banc-ceh.zip`](docs/banc-ceh.zip)), référence du style d'interface Épuré.
 - Cahier des charges 3.1 : décisions **D20** (page Préférences et trois styles d’interface sur un seul jeu de composants : Quizy v1 par défaut, Sobre v2, Épuré) et **D21** (quiz programmés et droits en phase 3 : cadence par défaut de 4 quiz de 15 questions par semaine, programmation selon le rôle, visibilité, accord du propriétaire, copie avec source, réutilisation) ; exigences EF-25 à EF-29, EF-45, EF-55 à EF-61 ; points ouverts P-08 à P-10.

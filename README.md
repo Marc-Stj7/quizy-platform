@@ -50,8 +50,8 @@ Détails : [cahier des charges](docs/CAHIER-DES-CHARGES.md) · [guide d'utilisat
 | Formats | Validation du format v2 (questions, taxonomie, examens, examens blancs), conversion v1, CSV v2 protégé contre l'injection de formule | `src/formats/` |
 | CLI Quizy | `validate`, `taxonomy show`, `exam list/show/blueprint show`, `simu-exam list/show/run/report` ; résultats JSON v2 | `cli/` |
 | Application web | Interface de la v1 (Tailwind, palette Nextmux, thème clair / sombre) : quiz par catégorie (dont CEH), 6 réglages, 2 présentations, 2 corrections, tranches et pauses, import / export JSON et CSV, meilleurs scores, guide. Page **Examens** : fiche d'examen, examens blancs (chrono global, grille, « À revoir »), entraînement libre par sections, validation en deux temps, « Je n'en savais rien », matrice de maîtrise, historique local, indice de préparation | `src/` |
-| Banques | 120 questions de la v1 converties (JavaScript, React, HTML et CSS, Culture générale : 4 × 3 difficultés × 10) ; CEH 312-50 : 95 questions, 20 sections, examen `CEH-V13`, 2 examens blancs | `public/banks/` |
-| Tests | 276 tests Vitest (domaine, formats, CLI, services, pages, parcours complets), couverture ≈ 96 % (≥ 90 % sur `domain/` et `formats/`) | `tests/` |
+| Banques | 120 questions de la v1 converties (JavaScript, React, HTML et CSS, Culture générale : 4 × 3 difficultés × 10) ; CEH 312-50 : 95 questions, 20 sections, examen `CEH-V13`, 2 examens blancs ; administration système Linux : 400 questions en 2 œuvres (`SYSADMIN-BASES`, `SYSADMIN-PROD`) ; test d'intrusion : 677 questions en 5 œuvres, examen blanc `AFP-PE-FOUNDATION` | `public/banks/` |
+| Tests | 295 tests Vitest (domaine, formats, CLI, services, pages, parcours complets), couverture ≈ 96 % (≥ 90 % sur `domain/` et `formats/`) | `tests/` |
 | Sécurité et infrastructure | Pipeline CI/CD (SAST, SCA, secrets, IaC, DAST, SBOM), Docker, Compose, OpenTofu | `.github/`, `infra/` |
 
 **À venir** (décrit dans la documentation, pas encore codé) : commandes Quizy de création (`domain`, `course`, `work`, `section`, `keywords`, `exam create`, `simu-exam create`, `import`, `export`, `run`, `results`), réponse de tête, Préférences et styles d’interface, termes techniques anglais, notes personnelles, bascule EN / FR dans le web, tranches et pauses dans les examens blancs du web (déjà dans la CLI), ciblage par taxonomie et mots-clés sur l'accueil, unification des imports v1 et v2, plateforme (phase 3).
@@ -217,4 +217,4 @@ quizy-platform/
 ## 📄 Licence
 
 Projet académique — usage pédagogique uniquement.
-Les banques de questions d'exemple sont des contenus d'entraînement rédigés par l'auteur ; elles ne reproduisent aucun examen officiel. CEH et EC-Council sont des marques de leurs propriétaires.
+Les banques de questions d'exemple sont des contenus d'entraînement rédigés par l'auteur ; elles ne reproduisent aucun examen officiel. CEH, EC-Council, AFP-PE et ACRC sont des noms ou marques de leurs propriétaires ; Quizy n'est lié à aucun de ces organismes.
