@@ -414,7 +414,7 @@ Détail complet, lecture des rapports et durcissement : [GUIDE-CICD-SECURITE.md]
 
 ```
  Pull Request / push
-   ├─ qualité   : lint · test (web) · test-cli (Linux, Windows, macOS) · banks (qz validate --all)
+   ├─ qualité   : lint · test (web) · test-cli (Linux, Windows ; macOS après fusion et vers main) · banks (qz validate --all)
    ├─ SAST      : CodeQL (codeql.yml) · Semgrep CE
    ├─ SCA       : npm audit · Trivy (dépendances + licences)
    ├─ secrets   : Gitleaks (historique complet)
