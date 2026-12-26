@@ -22,8 +22,9 @@ Les trois noms lancent le même programme (`cli/bin/quizy.js`).
 | Commande | État |
 |----------|------|
 | `init`, `domain`, `course`, `work`, `section`, `keywords`, `taxonomy import/export`, `exam create/delete`, `exam blueprint set/remove`, `simu-exam create/delete` | ✅ Livré |
+| `import`, `export questions`, `export taxonomy` | ✅ Livré |
 | `validate` (fichier ou `--all`), `taxonomy show`, `exam list`, `exam show`, `exam blueprint show`, `simu-exam list`, `simu-exam show`, `simu-exam run` (dont `--dry-run`, `--seed`, `--questions`), `simu-exam report` | ✅ Livré |
-| `import`, `export`, `run`, `results` | ⏳ À venir : la commande répond « pas encore livrée » (code 1) |
+| `run`, `results` | ⏳ À venir : la commande répond « pas encore livrée » (code 1) |
 
 `simu-exam run` fonctionne ligne par ligne : réponse `A`-`D`, suffixe `?` (« Je n'en savais rien ») et `!` (« À revoir »), `<` pour revenir, `l` pour la langue, `t` pour terminer, Entrée pour passer. L'interface plein écran (flèches, touches directes) décrite au §7.1 est à venir.
 
@@ -325,9 +326,17 @@ qz import ancien-quiz-v1.json --work "DOC-312"
 
 | Option | Rôle |
 |--------|------|
-| `--work` | Œuvre cible (facultatif si le fichier la précise) |
+| `--work` | Œuvre cible. Facultatif si le fichier la précise (JSON : `taxonomy.work_code` ; CSV : colonne `work_code`) ; refusé (code 1) s'il la contredit |
 | `--dry-run` | Valide et affiche le bilan sans écrire |
-| `--on-duplicate` | `fail` (défaut), `skip` ou `replace` |
+| `--on-duplicate` | Question dont l'`id` est déjà dans la banque : `fail` (défaut) refuse l'import, `skip` garde celle de la banque, `replace` la remplace sur place |
+
+- Fichiers acceptés : JSON et CSV v2, et fichiers v1, convertis et enregistrés en v2 (FORMATS §9).
+- L'œuvre doit exister (code 3, avec la commande qui la crée), ainsi que les sections et les mots-clés des questions (code 2).
+- Une seule question invalide, ou une banque existante invalide : **rien n'est écrit** (RG-23).
+- Un CSV peut couvrir plusieurs œuvres : sans `--work`, chaque ligne va dans la banque de sa colonne `work_code`, et une erreur dans l'une d'elles refuse tout le fichier.
+- Les nouvelles questions vont à la fin de la banque ; `question_count` est mis à jour (inutile de lancer `npm run count:banks`).
+- La banque complétée respecte les limites : 1 000 questions et 2 Mo (RG-21).
+- Une question v1 sans `id` reçoit `import-001`, `import-002`… : pour importer un deuxième fichier v1 dans la même œuvre, donnez d'abord des `id` à ses questions.
 
 ### 6.3 `export`
 
@@ -337,6 +346,19 @@ qz export questions --work "CEH-312-50" --sections "M03,M15" --keywords "nmap" -
 qz export questions --exam "CEH-V13" --format md
 qz export taxonomy --out ./exports
 ```
+
+| Option | Rôle | Défaut |
+|--------|------|--------|
+| `--work` ou `--exam` | Questions d'une œuvre, ou celles que le blueprint d'un examen peut tirer. Un seul des deux | obligatoire |
+| `--sections` | Sections de l'œuvre (avec `--work` seulement) | toutes |
+| `--keywords` | Questions portant **au moins un** de ces mots-clés | toutes |
+| `--format` | `json`, `csv` ou `md` (fiche de révision, FORMATS §7) | `json` |
+| `--out` | Dossier de sortie | `./exports` |
+
+- Un fichier **par œuvre** : `quiz-questions-<œuvre>-<AAAAMMJJ-HHMMSS>.<ext>`. Un examen qui pioche dans deux œuvres donne deux fichiers.
+- Les fichiers JSON et CSV se réimportent à l'identique avec `qz import`. Le Markdown ne s'importe pas (RG-29).
+- Si aucune question ne correspond, aucun fichier n'est créé (code 1).
+- `export taxonomy` équivaut à `taxonomy export` (§4.7).
 
 ---
 

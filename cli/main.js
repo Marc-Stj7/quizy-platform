@@ -14,6 +14,8 @@ import {
   simuDelete,
 } from './commands/examEdit.js';
 import { keywordsAdd, keywordsDefine, keywordsList, keywordsRemove } from './commands/keywords.js';
+import { exportQuestions } from './commands/exportQuestions.js';
+import { importQuestions } from './commands/importQuestions.js';
 import { init, structureRoutes, workShow } from './commands/structure.js';
 import { taxonomyExport, taxonomyImport } from './commands/taxonomy.js';
 import { simuList, simuReport, simuRun, simuShow } from './commands/simuExam.js';
@@ -75,6 +77,8 @@ const OPTIONS = {
   'batch-size': { type: 'string' },
   sampling: { type: 'string' },
   'prefer-unseen': { type: 'boolean' },
+  'on-duplicate': { type: 'string' },
+  format: { type: 'string' },
 };
 
 const ROUTES = {
@@ -89,6 +93,9 @@ const ROUTES = {
   'taxonomy show': taxonomyShow,
   'taxonomy import': taxonomyImport,
   'taxonomy export': taxonomyExport,
+  import: importQuestions,
+  'export questions': exportQuestions,
+  'export taxonomy': taxonomyExport,
   'exam list': examList,
   'exam show': examShow,
   'exam create': examCreate,
@@ -105,7 +112,7 @@ const ROUTES = {
 };
 
 // Commandes décrites dans docs/CLI.md, pas encore livrées dans ce socle.
-const PLANNED = ['import', 'export', 'run', 'results'];
+const PLANNED = ['run', 'results'];
 
 const HELP = `Quizy (qz) — quiz et examens blancs en ligne de commande
 
@@ -121,6 +128,8 @@ Commandes disponibles :
   qz taxonomy show [--tree]                  Afficher domaines, cours, œuvres, examens
   qz taxonomy import <fichier.json> [--dry-run]
   qz taxonomy export [--out DIR]
+  qz import <fichier.json|fichier.csv> --work CODE [--dry-run] [--on-duplicate fail|skip|replace]
+  qz export questions --work CODE|--exam CODE [--format json|csv|md] [--keywords a,b] [--out DIR]
   qz exam list [--course CODE]               Lister les examens
   qz exam show --code CODE                   Fiche d'un examen
   qz exam create --course C --code CODE --questions N --duration MIN --source-works W1,W2

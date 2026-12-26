@@ -114,7 +114,7 @@ Les règles de gestion détaillées (RG-01 à RG-81), les cas d'utilisation (UC-
 | EF-41 | `validate` (fichier ou espace de travail complet), `taxonomy show` | M | 1 | ✅ |
 | EF-42 | `exam list / show / blueprint show`, `simu-exam list / show / run / report`, résultats JSON v2 | M | 1 | ✅ |
 | EF-43 | Commandes de structure : `init`, `domain`, `course`, `work`, `section`, `keywords` (cible `domain:`, `course:` ou `work:`), `taxonomy import` / `export`, `exam create` / `delete`, `exam blueprint set` / `remove`, `simu-exam create` / `delete` ; les domaines, cours et œuvres sont créés **à l'avance** (EF-01) | M | 1 | ✅ Livré (#50, #51) |
-| EF-44 | `import` et `export` de questions | M | 1 | 🔜 |
+| EF-44 | `import` et `export` de questions | M | 1 | ✅ Livré (#52) |
 | EF-45 | `run` (quiz en terminal, US-24) et `results` | S | 1 | 🔜 |
 
 ### 2.5 Plateforme (phase 3)
@@ -185,7 +185,7 @@ Les règles de gestion détaillées (RG-01 à RG-81), les cas d'utilisation (UC-
 | Livrable | Emplacement | État |
 |----------|-------------|------|
 | Application web | `src/`, publiée sur GitHub Pages | ✅ v2.0.0 |
-| CLI Quizy | `cli/` | 🟡 lecture, validation, examens blancs · 🔜 création, import, export, `run` |
+| CLI Quizy | `cli/` | 🟡 création, import, export, validation, examens blancs · 🔜 `run`, `results` |
 | Banques et taxonomie | `public/banks/` | ✅ 6 fichiers valides |
 | Tests automatisés | `tests/` | ✅ 273 tests |
 | Pipeline CI/CD et sécurité | `.github/workflows/`, `.semgrep/`, `.zap/`, `trivy.yaml`, `.gitleaks.toml` | ✅ |
@@ -204,7 +204,7 @@ Les règles de gestion détaillées (RG-01 à RG-81), les cas d'utilisation (UC-
 | Phase | Contenu | Version | État |
 |-------|---------|---------|------|
 | **0 — MVP web** | Parcours de quiz, 2 présentations, 2 corrections, tranches, import / export v1, meilleurs scores | v1.x | ✅ (dépôt `react-quiz-projet`, repris en v2.0.0) |
-| **1 — Noyau & CLI** | Taxonomie, mots-clés, format v2 bilingue, validation, Quizy, examens et examens blancs, banques versionnées, chaîne de sécurité | **v2.0.0** | ✅ publiée le 01/12/2026 · 🔜 commandes de création de la CLI |
+| **1 — Noyau & CLI** | Taxonomie, mots-clés, format v2 bilingue, validation, Quizy, examens et examens blancs, banques versionnées, chaîne de sécurité | **v2.0.0** | ✅ publiée le 01/12/2026 · ✅ création, import et export en CLI (v2.1.0) · 🔜 `run`, `results` |
 | **2 — Web v2** | Page Examens ✅ ; restent : ciblage par taxonomie, profils, réponse de tête, bascule EN / FR, badges et termes anglais, exports filtrés, Markdown / PDF, tranches dans les examens blancs, Préférences et styles d'interface, notes personnelles | v2.x | 🟡 commencée |
 | **3 — Plateforme** | API, PostgreSQL, comptes, rôles, organisations, classes, quiz programmés (cadence, droits, réutilisation, D21), liens d'accès, tableaux de bord | v3.x | 📅 |
 | **4 — Spring Boot** *(après le projet)* | Réécriture éventuelle de l'API en Java + Spring Boot | v4.x | 📅 facultatif |
@@ -220,7 +220,7 @@ Chaque phase se termine par une release taguée qui respecte les [critères de s
 | R-01 | Une session de 100 questions se termine sans erreur dans toutes les combinaisons de modes (présentations × corrections × chronométrages) | 🟡 couvert par les tests de parcours pour les modes v1 · 🔜 chrono global et réponse de tête hors page Examens |
 | R-02 | Un examen blanc se tire à l'identique avec la même graine et la même banque | ✅ (tests du domaine et de la CLI) |
 | R-03 | Un paquet de révision (erreurs + « Je n'en savais rien ») se rejoue sans modification | 🟡 dans la page Examens · 🔜 export et réimport |
-| R-04 | La même banque est **créée avec la CLI** puis jouée dans le web, sans conversion | 🔜 création en CLI (EF-43) · ✅ déjà vrai pour la validation par la CLI et la lecture par le web (`npm run validate:banks`, `bankService`) |
+| R-04 | La même banque est **créée avec la CLI** puis jouée dans le web, sans conversion | ✅ création en CLI (EF-43, EF-44), puis lecture par le web : `tests/cli/importExport.test.js` |
 | R-05 | Un fichier de résultats retouché à la main ne peut pas afficher un faux « Réussi » | ✅ (réimport recalculé) |
 | R-06 | Lighthouse ≥ 90 en performance et en accessibilité | ⏳ à mesurer (point ouvert P-06) |
 | R-07 | CI verte sur `main` : aucun résultat bloquant de Semgrep, CodeQL, `npm audit`, Trivy, Gitleaks et ZAP | ✅ ; exception EX-003 (nginx) close le 13/12/2026 |

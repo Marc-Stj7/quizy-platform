@@ -8,6 +8,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 ### Ajouté
 - CLI : `qz init`, création, liste, changement de nom et suppression des domaines, cours, œuvres et sections, mots-clés et glossaire (`qz keywords`), `qz taxonomy import` et `export`. Un parent absent donne la commande à lancer ; une suppression avec contenu demande confirmation ; l'écriture est atomique et protégée par le verrou `.quizy.lock`.
 - CLI : `qz exam create` et `delete`, `qz exam blueprint set` et `remove`, `qz simu-exam create` et `delete` (UC-31, UC-32). Un examen se construit groupe par groupe : il reste enregistré mais inutilisable (code 5) tant que ses poids ne font pas 100 %. `simu-exam run` le refuse, `qz validate --all` bloque sa publication et la page Examens ne le propose pas.
+- CLI : `qz import` (JSON et CSV v2, fichiers v1) et `qz export questions` (JSON, CSV, fiche Markdown, par œuvre, sections, mots-clés ou examen) (EF-44). `--dry-run` et `--on-duplicate fail|skip|replace` ; une seule erreur et rien n'est écrit ; les nombres de questions suivent. Une banque créée avec la CLI s'ouvre dans le site sans conversion (R-04).
 - Cours « Test d'intrusion » (677 questions, nouvelle catégorie sur l'accueil) : `PENTEST-DEPART` (25, test de départ), `PENTEST-CEH` (200), `PENTEST-CADRE` (50), `PENTEST-OUTILS` (201) et `PENTEST-CAS` (201).
 - Examen `AFP-PE-FOUNDATION` et son examen blanc : 50 questions, 60 minutes, seuil de 70 %. L'ACRC ne publie pas de poids : ils suivent la durée de ses modules de formation. L'examen `CEH-V13` puise aussi dans `PENTEST-CEH`, ce qui permet un examen blanc complet de 125 questions.
 - Banques `SYSADMIN-BASES` (200 questions, 8 sections) et `SYSADMIN-PROD` (200 questions, 10 sections) : administration système Linux, domaine `SYS`, nouvelle catégorie sur l'accueil.
@@ -34,6 +35,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - Code entièrement au format Prettier ; `npm run format:check` fait partie du job `lint` de la CI.
 
 ### Corrigé
+- CSV : un texte qui commence par une apostrophe suivie de `=`, `+`, `-` ou `@` garde son apostrophe après un export et une réimportation.
 - CLI : sous Windows, l'écriture d'un fichier réessaie un instant quand un antivirus ou l'indexation le tient ouvert, au lieu d'échouer (EPERM).
 - CLI : les messages d'erreur ne laissent plus passer les séquences de terminal d'un fichier piégé (R14).
 - Quiz et correction : le code entre accents graves s'affiche comme du code, comme sur la page Examens (FORMATS §2), au lieu de montrer les accents.

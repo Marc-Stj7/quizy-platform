@@ -101,6 +101,7 @@ quizy-platform/
 │   │   ├── scoring.js                  # SCORING_RULES, verdict, appréciation, maîtrise, par section
 │   │   ├── exams.js                    # Blueprint, tirage pondéré (RG-63), prorata (RG-62), modes (RG-64),
 │   │   │                               # graine (RG-66), indice de préparation (RG-67)
+│   │   ├── bank.js                     # Fusion à l'import, filtre à l'export des questions
 │   │   ├── structure.js                # Branche, fusion, vocabulaire, suggestions de codes et mots-clés
 │   │   ├── random.js                   # Générateur pseudo-aléatoire à graine (mulberry32), mélange
 │   │   ├── i18n.js                     # Langue d'affichage, repli (RG-34)
@@ -145,7 +146,7 @@ quizy-platform/
 
 > **État en v2.0.** L'arborescence ci-dessus est la cible des phases 1 et 2. Livré aujourd'hui :
 > - banques `javascript-bases`, `react-bases`, `html-css-bases`, `culture-bases` (les 120 questions de la v1, domaines `DEV` et `GEN`) et `ceh-312-50` ;
-> - `formats/` : `validation.js` (v2 + lecture v1), `questionsCsv.js` (CSV v2 et v1), `csv.js` ;
+> - `formats/` : `validation.js` (v2 + lecture v1), `questionsCsv.js` (lecture CSV v2 et v1, écriture v2), `revisionMarkdown.js` (fiche d'une banque), `csv.js` ;
 > - l'interface v1 (`pages/`, `components/`, `context/`, `hooks/`) et ses services `importService.js`, `exportService.js`, `csv.js` (format v1, à unifier avec `formats/`) ;
 > - `services/dataProvider.js` (§4.10), au-dessus de `bankService.js` ;
 > - `services/questionService.js` : catégories de l'accueil (une par cours) et questions de la catégorie choisie, converties au format du quiz ;

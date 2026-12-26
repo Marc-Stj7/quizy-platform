@@ -1,6 +1,7 @@
 // Lecture / écriture CSV, séparateur « ; » (ADR-07). Protection contre l'injection de formule (PB-09).
 
-const DANGEROUS_START = /^[=+\-@\t\r]/;
+// Les apostrophes de tête comptent aussi : sans cela, « '=x » reviendrait en « =x » à la relecture.
+const DANGEROUS_START = /^'*[=+\-@\t\r]/;
 
 /** Seule fonction autorisée pour écrire une cellule (règle Semgrep quizy.csv.formula-injection). */
 export function escapeCell(value) {
@@ -13,7 +14,7 @@ export function escapeCell(value) {
 export const toCsvLine = (cells) => cells.map(escapeCell).join(';');
 
 /** Retire l'apostrophe ajoutée par escapeCell, pour qu'un export se réimporte à l'identique. */
-export const unescapeCell = (s) => (/^'[=+\-@\t\r]/.test(s) ? s.slice(1) : s);
+export const unescapeCell = (s) => (/^'+[=+\-@\t\r]/.test(s) ? s.slice(1) : s);
 
 /**
  * Découpe un texte CSV en lignes de cellules. Gère le BOM, les guillemets, les « ; » et
