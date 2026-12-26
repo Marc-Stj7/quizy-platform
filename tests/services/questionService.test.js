@@ -26,9 +26,10 @@ describe('banque intégrée (UC-15)', () => {
     expect(fetchFn).toHaveBeenCalledTimes(1 + taxonomy.works.length);
     expect(fetchFn.mock.calls[0][0]).toBe(`${BANKS_URL}taxonomy.json`);
     expect(new Set(questions.map((q) => q.id)).size).toBe(questions.length);
-    expect(questions.length).toBe(
-      120 + readJson('public/banks/ceh-312-50.questions.json').questions.length,
-    );
+    const ceh = readJson('public/banks/ceh-312-50.questions.json').questions.length;
+    expect(questions.length).toBe(120 + ceh + 400 + 677);
+    expect(questions.filter((q) => q.category === 'sysadmin')).toHaveLength(400);
+    expect(questions.filter((q) => q.category === 'pentest')).toHaveLength(677);
   });
 
   it('garde les 120 questions v1 : 4 catégories × 3 difficultés × 10', async () => {

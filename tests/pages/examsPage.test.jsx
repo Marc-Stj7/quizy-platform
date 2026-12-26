@@ -42,7 +42,11 @@ describe('page Examens — accueil (UC-31, RG-68)', () => {
       await screen.findByRole('heading', { name: /Examen Certified Ethical Hacker v13/ }),
     ).toBeInTheDocument();
     expect(screen.getByText('125 questions')).toBeInTheDocument();
-    expect(screen.getByText(/un examen blanc complet sera réduit/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Lancer « Examen blanc AFP-PE Foundation »' }),
+    ).toBeInTheDocument();
+    // Seule la banque CEH est fournie ici : les deux examens annoncent une réduction.
+    expect(screen.getAllByText(/un examen blanc complet sera réduit/)).toHaveLength(2);
     expect(
       screen.getByRole('button', { name: 'Lancer « Examen blanc complet »' }),
     ).toBeInTheDocument();
@@ -212,12 +216,24 @@ describe('useExamSession', () => {
 describe('examService', () => {
   it('charge les œuvres des examens et celles qui ont des sections', async () => {
     const tax = cehTaxonomy();
-    expect(worksToLoad(tax)).toEqual(['CEH-312-50']);
+    const codes = [
+      'CEH-312-50',
+      'PENTEST-CEH',
+      'PENTEST-CADRE',
+      'PENTEST-OUTILS',
+      'PENTEST-CAS',
+      'SYSADMIN-BASES',
+      'SYSADMIN-PROD',
+      'PENTEST-DEPART',
+    ];
+    expect(worksToLoad(tax)).toEqual(codes);
     expect(worksToLoad({ exams: [{ source_works: ['ABSENTE'] }], works: [] })).toEqual([]);
     vi.stubGlobal('fetch', serveBanks());
     const data = await loadExamData();
-    expect(Object.keys(data.banks)).toEqual(['CEH-312-50']);
-    expect(data.banks['CEH-312-50']).toHaveLength(95);
+    expect(Object.keys(data.banks)).toEqual(codes);
+    expect(codes.map((code) => data.banks[code].length)).toEqual([
+      95, 200, 50, 201, 201, 200, 200, 25,
+    ]);
   });
 });
 

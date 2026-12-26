@@ -43,6 +43,8 @@ export const CATEGORIES = {
   'html-css': { label: 'HTML & CSS', icon: '🎨' },
   culture: { label: 'Culture générale', icon: '🌍' },
   ceh: { label: 'CEH (cybersécurité)', icon: '🛡️' },
+  pentest: { label: 'Test d’intrusion', icon: '🎯' },
+  sysadmin: { label: 'Administration système', icon: '🐧' },
 };
 
 /**

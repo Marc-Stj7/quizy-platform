@@ -571,6 +571,13 @@ JournalAudit { acteur, action, cible, horodatage }
 | DEV | WEB — HTML & CSS | Banque intégrée v1 | 30 | FR | 50 % |
 | GEN | CULT — Culture générale | Banque intégrée v1 | 30 | FR | 50 % |
 | SEC | CEH — Certified Ethical Hacker | CEH-312-50 (20 sections M01 à M20) + examen `CEH-V13` (blueprint en 9 groupes, 2 examens blancs) | 95 | FR (EN à traduire) | 70 % |
+| SYS | SYSADMIN — Administration système | SYSADMIN-BASES (8 sections) | 200 | FR | 60 % |
+| SYS | SYSADMIN — Administration système | SYSADMIN-PROD (10 sections) | 200 | FR | 60 % |
+| SEC | PENTEST — Test d'intrusion | PENTEST-DEPART (7 sections) | 25 | FR | 70 % |
+| SEC | PENTEST — Test d'intrusion | PENTEST-CEH (9 sections) | 200 | FR | 70 % |
+| SEC | PENTEST — Test d'intrusion | PENTEST-CADRE (3 sections) | 50 | FR | 70 % |
+| SEC | PENTEST — Test d'intrusion | PENTEST-OUTILS (6 sections) | 201 | FR | 70 % |
+| SEC | PENTEST — Test d'intrusion | PENTEST-CAS (7 sections) + examen `AFP-PE-FOUNDATION` (blueprint en 6 groupes, 1 examen blanc) | 201 | FR | 70 % |
 
 La banque CEH est fournie au format v2 dans [`examples/ceh-312-50.questions.json`](../examples/ceh-312-50.questions.json), sa taxonomie (sections, examen, examens blancs) dans [`examples/ceh-312-50.taxonomy.json`](../examples/ceh-312-50.taxonomy.json). Ses mots-clés et sa traduction anglaise restent à compléter (US-22).
 
