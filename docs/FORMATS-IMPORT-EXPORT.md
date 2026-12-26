@@ -404,8 +404,9 @@ Fichier `taxonomy.json` à la racine de l'espace de travail (par défaut `public
       "name_en": "EC-Council CEH exam 312-50", "name_fr": "Examen EC-Council CEH 312-50",
       "language_primary": "en", "pass_threshold_percent": 70,
       "file": "ceh-312-50.questions.json",
+      "question_count": 95,
       "keywords": ["nmap", "syn-scan", "sqlmap"],
-      "sections": [ { "code": "M03", "name_en": "Scanning Networks", "name_fr": "Scan de réseaux", "order": 3 } ]
+      "sections": [ { "code": "M03", "name_en": "Scanning Networks", "name_fr": "Scan de réseaux", "order": 3, "question_count": 10 } ]
     }
   ],
   "glossary": [
@@ -416,7 +417,13 @@ Fichier `taxonomy.json` à la racine de l'espace de travail (par défaut `public
 }
 ```
 
-Le web lit `taxonomy.json` au démarrage, puis le fichier de questions d'une œuvre **seulement quand elle est choisie**.
+Le web lit `taxonomy.json` au démarrage, puis le fichier de questions d'une œuvre **seulement quand elle est choisie** (catégorie de l'accueil, examen blanc ou entraînement lancé).
+
+**`question_count`** (œuvre et section, entier de 0 à 1 000, facultatif) donne le nombre de questions de la banque. Le site s'en sert pour afficher les catégories et la couverture des examens sans lire les banques.
+
+- `npm run count:banks` l'écrit pour toutes les œuvres : à lancer après chaque ajout ou retrait de questions.
+- `qz validate --all` refuse un nombre différent de celui de la banque.
+- S'il manque pour une œuvre ou l'une de ses sections, le site lit la banque de cette œuvre pour compter.
 
 ### 8.1 Examens (`exams`)
 
@@ -464,7 +471,7 @@ Le web lit `taxonomy.json` au démarrage, puis le fichier de questions d'une œu
 | `question_format` | `single-choice` (seul format pris en charge, RG-22) |
 | `allow_back_navigation`, `allow_flagging`, `breaks_allowed` | Règles de passage appliquées en mode strict (RG-64) |
 | `source_works` | Œuvres existantes |
-| `blueprint` | Au moins un groupe ; poids entiers de 1 à 100 dont la **somme vaut 100** (RG-61) |
+| `blueprint` | Au moins un groupe ; poids entiers de 1 à 100 dont la **somme vaut 100** (RG-61). Un examen en construction (blueprint vide ou incomplet) est accepté dans l'espace de travail mais inutilisable : `qz validate` refuse de le publier et la page Examens ne le propose pas (UC-31) |
 | `blueprint[].selectors` | Œuvre (parmi `source_works`), sections (vide = toutes), mots-clés (vide = tous) |
 
 L'**allure** affichée (« ≈ 1 min 55 par question ») se déduit : `duration_minutes × 60 / question_count`.

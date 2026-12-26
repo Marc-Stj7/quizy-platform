@@ -48,9 +48,12 @@ export function groupQuestions(exam, banks) {
 
 export const blueprintSum = (exam) => exam.blueprint.reduce((a, g) => a + g.weight_percent, 0);
 
-/** Couverture de la banque pour n questions (UC-31, `qz exam blueprint show`). */
-export function coverage(exam, banks, n = exam.question_count) {
-  const groups = groupQuestions(exam, banks);
+/** Un examen dont les poids ne font pas 100 % ne se passe pas (RG-61). */
+export const isUsable = (exam) => blueprintSum(exam) === 100;
+
+/** Couverture de n questions, à partir du nombre de questions disponibles par groupe. */
+function coverageOf(exam, availableByGroup, n) {
+  const groups = exam.blueprint;
   const need = allocate(
     groups.map((g) => g.weight_percent),
     n,
@@ -61,8 +64,8 @@ export function coverage(exam, banks, n = exam.question_count) {
     name_en: g.name_en,
     weight_percent: g.weight_percent,
     required: need[i],
-    available: g.items.length,
-    percent: need[i] ? Math.min(100, Math.round((g.items.length / need[i]) * 100)) : 100,
+    available: availableByGroup[i],
+    percent: need[i] ? Math.min(100, Math.round((availableByGroup[i] / need[i]) * 100)) : 100,
   }));
   const available = rows.reduce((a, r) => a + r.available, 0);
   return {
@@ -70,8 +73,43 @@ export function coverage(exam, banks, n = exam.question_count) {
     requested: n,
     available,
     deliverable: Math.min(n, available),
-    usable: blueprintSum(exam) === 100,
+    usable: isUsable(exam),
   };
+}
+
+/** Couverture de la banque pour n questions (UC-31, `qz exam blueprint show`). */
+export function coverage(exam, banks, n = exam.question_count) {
+  return coverageOf(
+    exam,
+    groupQuestions(exam, banks).map((g) => g.items.length),
+    n,
+  );
+}
+
+/**
+ * Même couverture, calculée avec les nombres de la taxonomie, sans lire les banques.
+ * `exact` vaut faux si un sélecteur choisit par mots-clés : le nombre est alors un minimum.
+ */
+export function coverageFromCounts(exam, works, n = exam.question_count) {
+  const available = exam.blueprint.map(() => 0);
+  for (const workCode of exam.source_works) {
+    const work = works.find((w) => w.code === workCode);
+    if (!work) continue;
+    const sections = work.sections ?? [];
+    const inSections = sections.reduce((sum, s) => sum + s.question_count, 0);
+    const parts = [
+      ...sections.map((s) => ({ section_code: s.code, count: s.question_count })),
+      { section_code: null, count: work.question_count - inSections },
+    ];
+    for (const part of parts) {
+      const i = exam.blueprint.findIndex((g) =>
+        g.selectors.some((s) => matchesSelector(part, workCode, s)),
+      );
+      if (i >= 0) available[i] += part.count;
+    }
+  }
+  const exact = !exam.blueprint.some((g) => g.selectors.some((s) => s.keywords?.length));
+  return { ...coverageOf(exam, available, n), exact };
 }
 
 /** RG-62 et RG-64 : réglages effectifs d'un examen blanc. */

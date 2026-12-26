@@ -1,7 +1,7 @@
 {
   "format": "react-quiz/taxonomy",
   "schema_version": "2.0",
-  "updated_at": "2026-12-13T12:00:00.000Z",
+  "updated_at": "2026-12-13T23:00:29.609Z",
   "domains": [
     {
       "code": "SEC",
@@ -19,6 +19,12 @@
       "code": "GEN",
       "name_en": "General knowledge",
       "name_fr": "Culture générale",
+      "keywords": []
+    },
+    {
+      "code": "SYS",
+      "name_en": "Systems and infrastructure",
+      "name_fr": "Systèmes et infrastructure",
       "keywords": []
     }
   ],
@@ -57,6 +63,20 @@
       "name_en": "General knowledge",
       "name_fr": "Culture générale",
       "keywords": []
+    },
+    {
+      "code": "SYSADMIN",
+      "domain_code": "SYS",
+      "name_en": "System administration",
+      "name_fr": "Administration système",
+      "keywords": []
+    },
+    {
+      "code": "PENTEST",
+      "domain_code": "SEC",
+      "name_en": "Penetration testing",
+      "name_fr": "Test d’intrusion",
+      "keywords": []
     }
   ],
   "works": [
@@ -74,123 +94,144 @@
           "code": "M01",
           "name_en": "Introduction to Ethical Hacking",
           "name_fr": "Introduction au hacking éthique",
-          "order": 1
+          "order": 1,
+          "question_count": 6
         },
         {
           "code": "M02",
           "name_en": "Footprinting and Reconnaissance",
           "name_fr": "Footprinting et reconnaissance",
-          "order": 2
+          "order": 2,
+          "question_count": 5
         },
         {
           "code": "M03",
           "name_en": "Scanning Networks",
           "name_fr": "Scan de réseaux",
-          "order": 3
+          "order": 3,
+          "question_count": 10
         },
         {
           "code": "M04",
           "name_en": "Enumeration",
           "name_fr": "Énumération",
-          "order": 4
+          "order": 4,
+          "question_count": 6
         },
         {
           "code": "M05",
           "name_en": "Vulnerability Analysis",
           "name_fr": "Analyse de vulnérabilités",
-          "order": 5
+          "order": 5,
+          "question_count": 4
         },
         {
           "code": "M06",
           "name_en": "System Hacking",
           "name_fr": "Hacking de systèmes",
-          "order": 6
+          "order": 6,
+          "question_count": 6
         },
         {
           "code": "M07",
           "name_en": "Malware Threats",
           "name_fr": "Menaces malware",
-          "order": 7
+          "order": 7,
+          "question_count": 5
         },
         {
           "code": "M08",
           "name_en": "Sniffing",
           "name_fr": "Sniffing",
-          "order": 8
+          "order": 8,
+          "question_count": 5
         },
         {
           "code": "M09",
           "name_en": "Social Engineering",
           "name_fr": "Ingénierie sociale",
-          "order": 9
+          "order": 9,
+          "question_count": 4
         },
         {
           "code": "M10",
           "name_en": "Denial-of-Service",
           "name_fr": "Déni de service",
-          "order": 10
+          "order": 10,
+          "question_count": 4
         },
         {
           "code": "M11",
           "name_en": "Session Hijacking",
           "name_fr": "Détournement de session",
-          "order": 11
+          "order": 11,
+          "question_count": 3
         },
         {
           "code": "M12",
           "name_en": "Evading IDS, Firewalls, and Honeypots",
           "name_fr": "Évasion IDS, pare-feu, honeypots",
-          "order": 12
+          "order": 12,
+          "question_count": 4
         },
         {
           "code": "M13",
           "name_en": "Hacking Web Servers",
           "name_fr": "Hacking de serveurs web",
-          "order": 13
+          "order": 13,
+          "question_count": 3
         },
         {
           "code": "M14",
           "name_en": "Hacking Web Applications",
           "name_fr": "Hacking d'applications web",
-          "order": 14
+          "order": 14,
+          "question_count": 5
         },
         {
           "code": "M15",
           "name_en": "SQL Injection",
           "name_fr": "Injection SQL",
-          "order": 15
+          "order": 15,
+          "question_count": 5
         },
         {
           "code": "M16",
           "name_en": "Hacking Wireless Networks",
           "name_fr": "Réseaux sans fil",
-          "order": 16
+          "order": 16,
+          "question_count": 5
         },
         {
           "code": "M17",
           "name_en": "Hacking Mobile Platforms",
           "name_fr": "Plateformes mobiles",
-          "order": 17
+          "order": 17,
+          "question_count": 3
         },
         {
           "code": "M18",
           "name_en": "IoT and OT Hacking",
           "name_fr": "IoT et OT",
-          "order": 18
+          "order": 18,
+          "question_count": 3
         },
         {
           "code": "M19",
           "name_en": "Cloud Computing",
           "name_fr": "Cloud computing",
-          "order": 19
+          "order": 19,
+          "question_count": 3
         },
         {
           "code": "M20",
           "name_en": "Cryptography",
           "name_fr": "Cryptographie",
-          "order": 20
+          "order": 20,
+          "question_count": 6
         }
-      ]
+      ],
+      "question_count": 95
     },
     {
       "code": "JAVASCRIPT-BASES",
@@ -201,7 +242,8 @@
       "pass_threshold_percent": 50,
       "file": "javascript-bases.questions.json",
       "keywords": [],
-      "sections": []
+      "sections": [],
+      "question_count": 30
     },
     {
       "code": "REACT-BASES",
@@ -212,7 +254,8 @@
       "pass_threshold_percent": 50,
       "file": "react-bases.questions.json",
       "keywords": [],
-      "sections": []
+      "sections": [],
+      "question_count": 30
     },
     {
       "code": "HTML-CSS-BASES",
@@ -223,7 +266,8 @@
       "pass_threshold_percent": 50,
       "file": "html-css-bases.questions.json",
       "keywords": [],
-      "sections": []
+      "sections": [],
+      "question_count": 30
     },
     {
       "code": "CULTURE-BASES",
@@ -234,7 +278,1501 @@
       "pass_threshold_percent": 50,
       "file": "culture-bases.questions.json",
       "keywords": [],
-      "sections": []
+      "sections": [],
+      "question_count": 30
+    },
+    {
+      "code": "SYSADMIN-BASES",
+      "course_code": "SYSADMIN",
+      "name_en": "Linux system administration — fundamentals",
+      "name_fr": "Administration système Linux — fondamentaux",
+      "language_primary": "fr",
+      "pass_threshold_percent": 60,
+      "file": "sysadmin-bases.questions.json",
+      "keywords": [
+        "acl",
+        "adressage",
+        "aide",
+        "ansible",
+        "apparmor",
+        "arp",
+        "audit",
+        "awk",
+        "bash",
+        "bastion",
+        "cache",
+        "capabilities",
+        "centralisation",
+        "certificats",
+        "charge",
+        "chattr",
+        "chiffrement",
+        "chmod",
+        "chown",
+        "cibles",
+        "cidr",
+        "cles",
+        "cloud-init",
+        "codes-retour",
+        "compose",
+        "comptes",
+        "configuration",
+        "conntrack",
+        "conteneurs",
+        "cron",
+        "curl",
+        "demarrage",
+        "dependances",
+        "descripteurs",
+        "df",
+        "dhcp",
+        "diagnostic",
+        "dig",
+        "dns",
+        "docker",
+        "dockerfile",
+        "durcissement",
+        "ecoute",
+        "environnement",
+        "espace-disque",
+        "ext4",
+        "fail2ban",
+        "fhs",
+        "find",
+        "free",
+        "fsck",
+        "fstab",
+        "gpg",
+        "gpt",
+        "grep",
+        "grub",
+        "horodatage",
+        "hosts",
+        "hyperviseur",
+        "images",
+        "initramfs",
+        "inode",
+        "integrite",
+        "io",
+        "iostat",
+        "ip",
+        "iptables",
+        "ipv6",
+        "journalctl",
+        "journald",
+        "journaux",
+        "kill",
+        "kvm",
+        "liens",
+        "limites",
+        "logrotate",
+        "logs",
+        "ls",
+        "lsblk",
+        "lsof",
+        "luks",
+        "lvm",
+        "mdadm",
+        "memoire",
+        "migration",
+        "mises-a-jour",
+        "mktemp",
+        "modules",
+        "montage",
+        "mtu",
+        "multi-stage",
+        "nat",
+        "nfs",
+        "nftables",
+        "noyau",
+        "oom",
+        "pam",
+        "paquets",
+        "pare-feu",
+        "partition",
+        "perf",
+        "performance",
+        "permissions",
+        "pid1",
+        "podman",
+        "ports",
+        "priorite",
+        "proc",
+        "processus",
+        "pvmove",
+        "raid",
+        "redemarrage",
+        "redirection",
+        "registre",
+        "reseau",
+        "ressources",
+        "routage",
+        "sar",
+        "sauvegarde",
+        "secrets",
+        "securite",
+        "sed",
+        "selinux",
+        "services",
+        "sgid",
+        "shadow",
+        "shell",
+        "shellcheck",
+        "signaux",
+        "smart",
+        "snapshot",
+        "socket",
+        "ss",
+        "ssh",
+        "sticky-bit",
+        "strace",
+        "sudo",
+        "suid",
+        "supervision",
+        "swap",
+        "syscalls",
+        "sysctl",
+        "systemd",
+        "tail",
+        "tcp",
+        "tcpdump",
+        "terraform",
+        "thin",
+        "timers",
+        "tls",
+        "tmpfiles",
+        "tmpfs",
+        "top",
+        "traceroute",
+        "trap",
+        "tri",
+        "ttl",
+        "type",
+        "ufw",
+        "umask",
+        "umount",
+        "uniq",
+        "unites",
+        "verrou",
+        "virtio",
+        "virtualisation",
+        "vlan",
+        "vmstat",
+        "volumes",
+        "xargs",
+        "xfs",
+        "zombie"
+      ],
+      "sections": [
+        {
+          "code": "PERM",
+          "name_en": "Permissions and files",
+          "name_fr": "Permissions et fichiers",
+          "order": 1,
+          "question_count": 25
+        },
+        {
+          "code": "CMD",
+          "name_en": "Commands and Linux kernel",
+          "name_fr": "Commandes et noyau Linux",
+          "order": 2,
+          "question_count": 25
+        },
+        {
+          "code": "NET",
+          "name_en": "Network and firewall",
+          "name_fr": "Réseau et pare-feu",
+          "order": 3,
+          "question_count": 25
+        },
+        {
+          "code": "STO",
+          "name_en": "Storage and LVM",
+          "name_fr": "Stockage et LVM",
+          "order": 4,
+          "question_count": 25
+        },
+        {
+          "code": "SVC",
+          "name_en": "Systemd and services",
+          "name_fr": "Systemd et services",
+          "order": 5,
+          "question_count": 25
+        },
+        {
+          "code": "SEC",
+          "name_en": "Security and hardening",
+          "name_fr": "Sécurité et durcissement",
+          "order": 6,
+          "question_count": 25
+        },
+        {
+          "code": "VIRT",
+          "name_en": "Containers and virtualization",
+          "name_fr": "Conteneurs et virtualisation",
+          "order": 7,
+          "question_count": 25
+        },
+        {
+          "code": "AUTO",
+          "name_en": "Automation and performance",
+          "name_fr": "Automatisation et performance",
+          "order": 8,
+          "question_count": 25
+        }
+      ],
+      "question_count": 200
+    },
+    {
+      "code": "SYSADMIN-PROD",
+      "course_code": "SYSADMIN",
+      "name_en": "Linux system administration — troubleshooting and production",
+      "name_fr": "Administration système Linux — diagnostic et production",
+      "language_primary": "fr",
+      "pass_threshold_percent": 60,
+      "file": "sysadmin-prod.questions.json",
+      "keywords": [
+        "3-2-1",
+        "acces",
+        "acces-distant",
+        "affinite",
+        "agent",
+        "alternatives",
+        "apt",
+        "architecture",
+        "arp",
+        "arret",
+        "attaque",
+        "audit",
+        "bases",
+        "bibliotheques",
+        "binaire-supprime",
+        "bind",
+        "cache",
+        "capabilities",
+        "certificats",
+        "chaines",
+        "charge",
+        "chemins",
+        "chiffrement",
+        "chrony",
+        "chroot",
+        "cibles",
+        "cles",
+        "cloud",
+        "codes-retour",
+        "coherence",
+        "compose",
+        "comptes",
+        "configuration",
+        "conflit-ip",
+        "connexions",
+        "conntrack",
+        "curl",
+        "debit",
+        "deconnexion",
+        "deduplication",
+        "demarrage",
+        "depannage",
+        "depart",
+        "diagnostic",
+        "dmesg",
+        "dnat",
+        "dnf",
+        "dns",
+        "docker",
+        "dockerfile",
+        "dpkg",
+        "du",
+        "durcissement",
+        "ebpf",
+        "ensembles",
+        "environnement",
+        "espace-disque",
+        "ethtool",
+        "ext4",
+        "fichiers",
+        "fichiers-creux",
+        "fido2",
+        "file-attente",
+        "fio",
+        "firewalld",
+        "fork",
+        "frequence",
+        "fstab",
+        "groupes",
+        "healthcheck",
+        "historique",
+        "http",
+        "hugepages",
+        "icmp",
+        "integrite",
+        "interface",
+        "interruptions",
+        "io",
+        "ionice",
+        "iperf",
+        "iptables",
+        "ipv6",
+        "iscsi",
+        "journalctl",
+        "journald",
+        "journaux",
+        "kdump",
+        "known-hosts",
+        "latence",
+        "limites",
+        "locale",
+        "logs",
+        "loopback",
+        "luks",
+        "lvm",
+        "mdadm",
+        "memoire",
+        "messagerie",
+        "migration",
+        "mises-a-jour",
+        "modeles",
+        "modules",
+        "montage",
+        "mpstat",
+        "mtr",
+        "multipath",
+        "nat",
+        "netfilter",
+        "networkmanager",
+        "nfs",
+        "nftables",
+        "noyau",
+        "numa",
+        "oom",
+        "orphelin",
+        "overcommit",
+        "panne",
+        "paquets",
+        "pare-feu",
+        "performance",
+        "permissions",
+        "perte",
+        "pgrep",
+        "pitr",
+        "pkill",
+        "port",
+        "ports",
+        "postgresql",
+        "proc",
+        "processeur",
+        "processus",
+        "proxy",
+        "ps",
+        "psi",
+        "pss",
+        "pstree",
+        "quotas",
+        "raid",
+        "rancongiciel",
+        "rechargement",
+        "redemarrage",
+        "registre",
+        "renice",
+        "reparation",
+        "reseau",
+        "ressources",
+        "restauration",
+        "restriction",
+        "retention",
+        "routage",
+        "rp-filter",
+        "rpm",
+        "rpo",
+        "rss",
+        "rsync",
+        "rto",
+        "secrets",
+        "securite",
+        "sftp",
+        "sha256",
+        "shell",
+        "signaux",
+        "snapshot",
+        "snat",
+        "sortie",
+        "ss",
+        "ssd",
+        "ssh",
+        "strategie",
+        "su",
+        "sudo",
+        "surveillance",
+        "swap",
+        "sysctl",
+        "systemd",
+        "systemd-run",
+        "taches",
+        "tar",
+        "tcp",
+        "tcpdump",
+        "temps",
+        "threads",
+        "timeout",
+        "tmpfs",
+        "transfert",
+        "tri",
+        "trim",
+        "tubes",
+        "tunnel",
+        "ufw",
+        "uptime",
+        "utilisateur",
+        "volumes",
+        "vulnerabilites",
+        "xfs",
+        "zones"
+      ],
+      "sections": [
+        {
+          "code": "LNX",
+          "name_en": "Accounts, packages and permissions",
+          "name_fr": "Comptes, paquets et permissions",
+          "order": 1,
+          "question_count": 20
+        },
+        {
+          "code": "DIA",
+          "name_en": "Network and troubleshooting",
+          "name_fr": "Réseau et diagnostic",
+          "order": 2,
+          "question_count": 20
+        },
+        {
+          "code": "SYD",
+          "name_en": "Systemd and services",
+          "name_fr": "Systemd et services",
+          "order": 3,
+          "question_count": 20
+        },
+        {
+          "code": "SSH",
+          "name_en": "Security and SSH",
+          "name_fr": "Sécurité et SSH",
+          "order": 4,
+          "question_count": 20
+        },
+        {
+          "code": "VOL",
+          "name_en": "Storage and LVM",
+          "name_fr": "Stockage et LVM",
+          "order": 5,
+          "question_count": 20
+        },
+        {
+          "code": "DOC",
+          "name_en": "Containers and Docker",
+          "name_fr": "Conteneurs et Docker",
+          "order": 6,
+          "question_count": 20
+        },
+        {
+          "code": "KRN",
+          "name_en": "Kernel and performance",
+          "name_fr": "Noyau et performance",
+          "order": 7,
+          "question_count": 20
+        },
+        {
+          "code": "BKP",
+          "name_en": "Backup and transfer",
+          "name_fr": "Sauvegarde et transfert",
+          "order": 8,
+          "question_count": 20
+        },
+        {
+          "code": "FWL",
+          "name_en": "Firewall and Netfilter",
+          "name_fr": "Pare-feu et Netfilter",
+          "order": 9,
+          "question_count": 20
+        },
+        {
+          "code": "PRO",
+          "name_en": "Processes and signals",
+          "name_fr": "Processus et signaux",
+          "order": 10,
+          "question_count": 20
+        }
+      ],
+      "question_count": 200
+    },
+    {
+      "code": "PENTEST-CEH",
+      "course_code": "PENTEST",
+      "name_en": "Ethical hacking: CEH 312-50 preparation",
+      "name_fr": "Hacking éthique : préparation au CEH 312-50",
+      "language_primary": "fr",
+      "pass_threshold_percent": 70,
+      "file": "pentest-ceh.questions.json",
+      "keywords": [
+        "amplification-dns",
+        "analyse-statique-malware",
+        "android-exporte",
+        "android-permissions",
+        "api-ancienne-version",
+        "apk-decompiler",
+        "apt-duree",
+        "arp-snooping-ordre",
+        "aslr-dep",
+        "attaquant-milieu",
+        "attck-tactique",
+        "beacon-c2",
+        "blind-xss",
+        "boite-grise",
+        "botnet-p2p",
+        "bourrage-identifiants",
+        "bpdu-root",
+        "bucket-sous-domaine",
+        "burp-role",
+        "cache-tromperie",
+        "canari-pile",
+        "cheval-troie",
+        "clickjacking-test",
+        "conteneur-privilegie",
+        "controle-type",
+        "couche7-flood",
+        "ct-logs",
+        "cvss-vecteur",
+        "ddos-difference",
+        "debogage-usb",
+        "decoy-nmap",
+        "defacement",
+        "defense-profondeur",
+        "deserialisation-php",
+        "dhcp-pirate",
+        "diamant-sommets",
+        "dll-recherche",
+        "dmarc-role",
+        "dns-cache-poison",
+        "dns-mx",
+        "domain-fronting",
+        "double-compte-mfa",
+        "downgrade-tls",
+        "dropper-role",
+        "eap-certificat",
+        "effacer-journal-windows",
+        "empreinte-imphash",
+        "empreinte-os-echec",
+        "entete-courriel",
+        "enumeration-but",
+        "epss-cvss",
+        "escalade-rbac-k8s",
+        "extension-longueur",
+        "fast-flux",
+        "fatigue-mfa",
+        "faux-negatif-scan",
+        "firmware-binwalk",
+        "force-brute-dictionnaire",
+        "fragment-chevauche",
+        "fraude-president",
+        "google-filetype",
+        "hachage-mdp-choix",
+        "hacktiviste",
+        "hameconnage-sms",
+        "handshake-wpa2",
+        "hashcat-mode",
+        "hid-uart",
+        "honeypot-detection",
+        "honeypot-interaction",
+        "iam-passrole",
+        "icmp-redirect",
+        "idle-ipid",
+        "imdsv2",
+        "indicateur-comportement",
+        "injection-commande",
+        "ios-keychain",
+        "iot-reseau-separe",
+        "ipv6-decouverte",
+        "ipv6-ra-pirate",
+        "jailbreak",
+        "journal-cloud",
+        "jwt-alg-confusion",
+        "keylogger",
+        "kill-chain-exploitation",
+        "kubelet-ouvert",
+        "ldap-anonyme",
+        "lfi-definition",
+        "macro-office",
+        "masque-hashcat",
+        "mdm-apport",
+        "menace-interne",
+        "methode-put",
+        "mise-a-jour-signee",
+        "mitm-chiffre-cert",
+        "modbus-faiblesse",
+        "mode-moniteur",
+        "mode-promiscuite",
+        "modele-saas",
+        "mqtt-sans-auth",
+        "nac-role",
+        "netntlm-pas-pth",
+        "nfs-showmount",
+        "nmap-nse",
+        "nmap-sans-ping",
+        "nmap-vitesse",
+        "non-repudiation",
+        "nonce-ecdsa",
+        "nop-sled",
+        "ntlm-hachage",
+        "ocsp-role",
+        "offset-motif",
+        "oracle-remplissage",
+        "osint-metadonnees",
+        "ot-ordre-priorites",
+        "outil-dll-regsvr",
+        "pare-feu-applicatif-tunnel",
+        "persistance-run",
+        "pgp-chiffrer",
+        "pinning-contournement",
+        "pmf-80211w",
+        "pmkid",
+        "poignee-tcp",
+        "port-miroir",
+        "port-smb",
+        "port-source-53",
+        "pretexte-invente",
+        "process-hollowing",
+        "protocole-clair",
+        "pulverisation-mdp",
+        "purdue-zone",
+        "purple-team",
+        "quantique-impact",
+        "race-coupon",
+        "rancongiciel",
+        "reconnaissance-passive",
+        "reflexion-ntp",
+        "regenerer-session",
+        "region-donnees",
+        "regle-implicite",
+        "responder-llmnr",
+        "rid-cycling",
+        "risque-residuel",
+        "robots-indice",
+        "rootkit-bootkit",
+        "rst-injection",
+        "sandbox-evasion",
+        "sans-fichier",
+        "scada-role",
+        "scan-ack-rst",
+        "scan-authentifie",
+        "scan-fin-windows",
+        "scan-null",
+        "second-ordre-sqli",
+        "serverless-risque",
+        "serveur-mise-a-jour",
+        "shodan-filtre",
+        "sidejacking",
+        "signature-verification",
+        "slowloris",
+        "smtp-enumeration",
+        "smuggling-http",
+        "snmp-version",
+        "snort-regle",
+        "sqli-booleenne",
+        "sqli-empilee",
+        "sqli-hors-bande",
+        "ssid-role",
+        "ssl-strip",
+        "ssrf-filtre",
+        "ssti-detection",
+        "steganographie",
+        "stuxnet-lecon",
+        "switch-port-securite",
+        "symetrique-cle",
+        "syn-flood-etat",
+        "talonnage",
+        "test-hors-perimetre",
+        "timestomp",
+        "traceroute-icmp",
+        "ttl-evasion",
+        "tunnel-dns-signe",
+        "udp-ferme",
+        "union-colonnes",
+        "upload-double-extension",
+        "urgence-levier",
+        "verbe-admin",
+        "vlan-double-etiquette",
+        "vol-cookie-poste",
+        "waf-contournement",
+        "wardriving",
+        "webshell-indice",
+        "wep-remplacer",
+        "wireshark-syn",
+        "wpa-entreprise",
+        "wpa3-transition",
+        "xss-definition-ceh",
+        "xxe-definition",
+        "zenmap-comparaison",
+        "zone-demilitarisee",
+        "zone-transfert-ixfr"
+      ],
+      "sections": [
+        {
+          "code": "VUE",
+          "name_en": "Overview and framework",
+          "name_fr": "Vue d'ensemble et cadre",
+          "order": 1,
+          "question_count": 12
+        },
+        {
+          "code": "REC",
+          "name_en": "Reconnaissance and enumeration",
+          "name_fr": "Reconnaissance et énumération",
+          "order": 2,
+          "question_count": 34
+        },
+        {
+          "code": "SYS",
+          "name_en": "System hacking",
+          "name_fr": "Hacking de systèmes",
+          "order": 3,
+          "question_count": 30
+        },
+        {
+          "code": "NET",
+          "name_en": "Network and perimeter",
+          "name_fr": "Réseau et périmètre",
+          "order": 4,
+          "question_count": 48
+        },
+        {
+          "code": "WEB",
+          "name_en": "Web applications",
+          "name_fr": "Applications web",
+          "order": 5,
+          "question_count": 28
+        },
+        {
+          "code": "WIF",
+          "name_en": "Wireless networks",
+          "name_fr": "Réseaux sans fil",
+          "order": 6,
+          "question_count": 10
+        },
+        {
+          "code": "MOB",
+          "name_en": "Mobile, IoT and OT",
+          "name_fr": "Mobile, IoT et OT",
+          "order": 7,
+          "question_count": 18
+        },
+        {
+          "code": "CLD",
+          "name_en": "Cloud",
+          "name_fr": "Cloud",
+          "order": 8,
+          "question_count": 10
+        },
+        {
+          "code": "CRY",
+          "name_en": "Cryptography",
+          "name_fr": "Cryptographie",
+          "order": 9,
+          "question_count": 10
+        }
+      ],
+      "question_count": 200
+    },
+    {
+      "code": "PENTEST-CADRE",
+      "course_code": "PENTEST",
+      "name_en": "Penetration testing: legal framework, methodologies and reporting",
+      "name_fr": "Test d'intrusion : cadre légal, méthodes et rapport",
+      "language_primary": "fr",
+      "pass_threshold_percent": 70,
+      "file": "pentest-cadre.questions.json",
+      "keywords": [
+        "assurance-responsabilite",
+        "asvs-niveau",
+        "autorisation-ecrite",
+        "bonne-foi-limite",
+        "budapest-convention",
+        "capture-masquee",
+        "cause-racine",
+        "chaine-faiblesses",
+        "client-conteste",
+        "contact-urgence",
+        "contexte-gravite",
+        "couverture-negative",
+        "crime-chez-client",
+        "critere-arret",
+        "cvss-eleve-plage",
+        "cvss-groupes",
+        "derive-perimetre",
+        "donnees-clients-vues",
+        "envoi-rapport",
+        "faille-critique-attente",
+        "fiche-constat",
+        "hebergeur-tiers",
+        "ia-dans-test",
+        "ingenierie-sociale-cadre",
+        "limites-rapport",
+        "malabo-convention",
+        "methode-mixte",
+        "modele-menace-ptes",
+        "nda-role",
+        "nettoyage-apres-test",
+        "nist-800-115",
+        "osstmm-canaux",
+        "osstmm-editeur",
+        "pci-test-frequence",
+        "pentest-ou-scan",
+        "ptes-apres-analyse",
+        "ptes-premiere",
+        "ptes-sens",
+        "recommandation-role",
+        "regles-engagement",
+        "regrouper-constats",
+        "resume-direction",
+        "retention-preuves",
+        "retest-portee",
+        "risque-formule",
+        "signataire-autorise",
+        "test-plusieurs-pays",
+        "test-temps-limite",
+        "top10-limite",
+        "wstg-sens"
+      ],
+      "sections": [
+        {
+          "code": "CAD",
+          "name_en": "Legal framework and contract",
+          "name_fr": "Cadre légal et contrat",
+          "order": 1,
+          "question_count": 17
+        },
+        {
+          "code": "MET",
+          "name_en": "Testing methodologies",
+          "name_fr": "Méthodes de test",
+          "order": 2,
+          "question_count": 17
+        },
+        {
+          "code": "RAP",
+          "name_en": "Reporting and follow-up",
+          "name_fr": "Rapport et suivi",
+          "order": 3,
+          "question_count": 16
+        }
+      ],
+      "question_count": 50
+    },
+    {
+      "code": "PENTEST-OUTILS",
+      "course_code": "PENTEST",
+      "name_en": "Penetration testing: tools, reading results, remediation and detection",
+      "name_fr": "Test d'intrusion : outils, lecture des résultats, correction et détection",
+      "language_primary": "fr",
+      "pass_threshold_percent": 70,
+      "file": "pentest-outils.questions.json",
+      "keywords": [
+        "agent-contre-reseau",
+        "api-donnees-trop",
+        "archives-web",
+        "asn-interet",
+        "balayage-charge-vpn",
+        "base-donnees-msf",
+        "burp-repeater",
+        "cdn-adresse-tiers",
+        "certificat-autosigne",
+        "chaine-approvisionnement-2025",
+        "code-403",
+        "commande-check",
+        "commande-sans-shell",
+        "comparaison-tests",
+        "composant-obsolete",
+        "compte-scan-dedie",
+        "compte-service-gmsa",
+        "comptes-niveaux",
+        "comptes-separes",
+        "conception-contre-code",
+        "connexion-impossible",
+        "constat-info",
+        "constat-non-prouve",
+        "controles-surs",
+        "cookie-prefixe-host",
+        "correctif-puis-scan",
+        "correctif-remplace",
+        "correctif-retroporte",
+        "cors-null",
+        "creation-compte-admin",
+        "csrf-defense",
+        "cve-attribution",
+        "cvss-absent",
+        "cvss-av-reseau-local",
+        "cvss-c-i-a",
+        "cvss-critique",
+        "cvss-pr-n",
+        "cvss-ui-r",
+        "cvss4-menace",
+        "cwe-pour-recommander",
+        "dcsync-detection",
+        "decision-accepter-risque",
+        "decouverte-arp-locale",
+        "delai-correction",
+        "detection-attendue",
+        "detection-interne-dns",
+        "deux-scanners-differents",
+        "dossier-git-expose",
+        "duree-exposition",
+        "duree-journaux",
+        "echappement-sortie",
+        "echecs-puis-succes",
+        "edr-contre-antivirus",
+        "edr-muet",
+        "empreinte-os-pourcent",
+        "enregistrement-ptr",
+        "entete-csp",
+        "entete-referrer",
+        "erreur-detaillee",
+        "erreur-ouverte",
+        "evenement-4625",
+        "exclure-machine",
+        "faille-n-day",
+        "faille-non-exploitable",
+        "faux-positif-scan",
+        "faux-positif-xss",
+        "fichiers-laisses",
+        "fim-aide",
+        "fuite-depot-public",
+        "gravite-contre-risque",
+        "harvester-role",
+        "heartbleed-effet",
+        "heure-ntp",
+        "hote-eteint-lot",
+        "https-protege",
+        "iast-place",
+        "idor-exemple",
+        "idor-uuid",
+        "image-conteneur-base",
+        "import-nmap",
+        "info-avant-lancer",
+        "integrite-mise-a-jour",
+        "interne-externe-ecart",
+        "isoler-sans-eteindre",
+        "journal-ssh-debian",
+        "journalisation-top10",
+        "jwt-sans-revocation",
+        "kev-date-limite",
+        "laboratoire-metasploitable",
+        "laps-role",
+        "lhost-sens",
+        "limite-essais",
+        "limite-graphql",
+        "liste-cibles-fichier",
+        "log4j-cache",
+        "logiciel-fin-vie",
+        "maltego-role",
+        "masquer-bouton",
+        "masse-affectation",
+        "message-connexion",
+        "mesure-compensatoire",
+        "metasploit-definition",
+        "mise-a-jour-flux",
+        "module-auxiliaire",
+        "module-tiers-risque",
+        "msfconsole-role",
+        "nessus-format-export",
+        "nessus-plugin",
+        "nessus-port-web",
+        "nikto-role",
+        "nom-certificat-san",
+        "note-environnement",
+        "nuclei-modeles",
+        "office-powershell",
+        "open-redirect",
+        "openvas-greenbone",
+        "ordre-constats",
+        "ordre-incident",
+        "outil-ne-suffit-pas",
+        "perimetre-adresse-change",
+        "persistance-cle-ssh",
+        "points-positifs",
+        "politique-conformite",
+        "port-ferme-utile",
+        "port-filtre-sens",
+        "port-mysql",
+        "port-ouvert-sans-service",
+        "port-rdp",
+        "ports-defaut-nmap",
+        "preuve-constat",
+        "preuve-integrite",
+        "preuve-minimale",
+        "priorite-kev-interne",
+        "proxy-intercepte-certificat",
+        "qod-openvas",
+        "raison-etat",
+        "rang-module",
+        "recommandation-precise",
+        "reference-normale",
+        "regle-trop-large",
+        "reinit-hote",
+        "relais-ntlm-mesures",
+        "requete-preparee",
+        "resultat-date",
+        "revue-suid",
+        "rhosts-sens",
+        "risque-production-dos",
+        "sans-session",
+        "sauvegarde-rancongiciel",
+        "scan-authentifie-linux",
+        "scan-connect-defaut",
+        "scan-credentials-echec",
+        "scan-derriere-ips",
+        "scan-equilibreur",
+        "scan-fuseau-heure",
+        "scan-imprimante",
+        "scan-production-fenetre",
+        "scan-tous-ports",
+        "scan-trop-rapide",
+        "scanner-role",
+        "scripts-surs",
+        "secret-javascript",
+        "segmentation-apport",
+        "service-7045",
+        "service-point-interrogation",
+        "service-tickets-rc4",
+        "sessions-apres-motdepasse",
+        "siem-role",
+        "signature-smb",
+        "sortie-tous-formats",
+        "soutenance-question",
+        "spf-renseigne",
+        "sqli-numerique",
+        "ssh-cles-seules",
+        "ssl-http-nmap",
+        "ssrf-2025-place",
+        "ssrf-definition",
+        "suites-tls-faibles",
+        "sysmon-evenement-1",
+        "tache-planifiee-4698",
+        "tcpwrapped-sens",
+        "test-detection-apres",
+        "test-deux-comptes",
+        "top10-nature",
+        "tous-ports-ouverts",
+        "traversal-normalisation",
+        "type-connexion-10",
+        "udp-lent-icmp",
+        "udp-ouvert-filtre",
+        "upload-stockage",
+        "verrouillage-comptes",
+        "version-cachee-proxy",
+        "version-inconnue-empreinte",
+        "vlan-non-scanne",
+        "vulnerabilite-exploit-charge",
+        "vulnerabilite-menace-risque",
+        "waf-correction",
+        "whois-role",
+        "workspace-role",
+        "xss-stocke-reflechi",
+        "zap-role"
+      ],
+      "sections": [
+        {
+          "code": "SCN",
+          "name_en": "Scanning and reading results",
+          "name_fr": "Scan et lecture des résultats",
+          "order": 1,
+          "question_count": 40
+        },
+        {
+          "code": "VUL",
+          "name_en": "Vulnerability scanners",
+          "name_fr": "Scanners de vulnérabilités",
+          "order": 2,
+          "question_count": 45
+        },
+        {
+          "code": "MSF",
+          "name_en": "Metasploit basics",
+          "name_fr": "Bases de Metasploit",
+          "order": 3,
+          "question_count": 20
+        },
+        {
+          "code": "WEB",
+          "name_en": "Web applications",
+          "name_fr": "Applications web",
+          "order": 4,
+          "question_count": 45
+        },
+        {
+          "code": "DET",
+          "name_en": "Detection and hardening",
+          "name_fr": "Détection et durcissement",
+          "order": 5,
+          "question_count": 35
+        },
+        {
+          "code": "GRV",
+          "name_en": "Severity and findings",
+          "name_fr": "Gravité et constats",
+          "order": 6,
+          "question_count": 16
+        }
+      ],
+      "question_count": 201
+    },
+    {
+      "code": "PENTEST-CAS",
+      "course_code": "PENTEST",
+      "name_en": "Penetration testing: scenarios by module",
+      "name_fr": "Test d’intrusion : mise en situation par module",
+      "language_primary": "fr",
+      "pass_threshold_percent": 70,
+      "file": "pentest-cas.questions.json",
+      "keywords": [
+        "aes-mode-ecb",
+        "afrinic-role",
+        "alea-previsible",
+        "annexe-technique",
+        "api-bfla",
+        "api-bola-sens",
+        "api-erreur-stable",
+        "api-inventaire",
+        "api-sans-limite",
+        "api-tierce-confiance",
+        "asn-filiale",
+        "assistance-police-client",
+        "asvs-exigence-testable",
+        "audit-mdp-cadre",
+        "bcrypt-cout",
+        "biais-outil",
+        "boite-noire-sens",
+        "bola-ecriture",
+        "bucket-public-test",
+        "cache-dns-historique",
+        "cache-prive",
+        "capture-lisible",
+        "certificat-expire-effet",
+        "certificats-interne",
+        "champ-cache-prix",
+        "changement-perimetre-ecrit",
+        "checklist-limite",
+        "chemin-critique-attaque",
+        "chiffre-sans-integrite",
+        "choix-red-ou-pentest",
+        "clause-limite-tiers",
+        "cle-api-cloud",
+        "cle-passe-avantage",
+        "cloud-responsabilite",
+        "code-401-403",
+        "communication-chiffree",
+        "composant-inutile-expose",
+        "compte-partage",
+        "confidentialite-persistante",
+        "conflit-interets",
+        "constat-corrige-pendant",
+        "contenu-mixte",
+        "contrat-parties",
+        "cookie-secure",
+        "correlation-pseudo",
+        "couverture-partielle",
+        "defense-oral-doute",
+        "depart-employe",
+        "directive-cedeao",
+        "divulgation-coordonnee",
+        "dns-ns-role",
+        "dns-ouvert",
+        "documents-publics",
+        "donnee-illegale",
+        "donnee-personnelle",
+        "echantillonnage",
+        "employe-pris",
+        "enregistrement-a",
+        "equipe-bleue-sens",
+        "equipe-informee",
+        "equipe-rouge-sens",
+        "erreur-apres-envoi",
+        "exif-photo",
+        "expiration-forcee",
+        "fausse-piste-osint",
+        "favicon-ou-dns",
+        "filtrage-mac-mythe",
+        "fin-anticipee",
+        "flux-metier-robot",
+        "formalite-donnees",
+        "fuite-ancienne",
+        "fusion-societes",
+        "gestionnaire-mdp",
+        "github-recherche",
+        "glossaire-utilite",
+        "google-guillemets",
+        "gravite-chaine-note",
+        "hapdp-niger",
+        "heure-bureau",
+        "hibp-usage",
+        "horodatage-sources",
+        "hypothese-rejetee",
+        "iam-etoile",
+        "idempotence-paiement",
+        "image-badge",
+        "image-secret-couche",
+        "impact-metier",
+        "import-csv-formule",
+        "incident-reel-ou-test",
+        "integrite-ou-secret",
+        "intention-et-droit",
+        "intitle-index",
+        "ip-origine-cdn",
+        "ipv6-oublie",
+        "jeton-api-duree",
+        "journal-cloud-region",
+        "journal-donnees-sensibles",
+        "jwt-contenu-visible",
+        "jwt-none",
+        "k8s-secret-base64",
+        "lettre-sur-soi",
+        "lien-partage-temporaire",
+        "limite-ia-osint",
+        "limite-par-ip",
+        "longueur-contre-complexite",
+        "masvs-usage",
+        "matrice-attck-usage",
+        "mdp-relu-site",
+        "methode-get-modif",
+        "metriques-retest",
+        "mfa-racine-cloud",
+        "mineurs-ecole",
+        "modele-client-precedent",
+        "nist-800-115-nature",
+        "norme-ou-methode",
+        "note-pendant-test",
+        "oauth-state",
+        "ordre-correction-web",
+        "ordre-osint-scan",
+        "osint-discretion",
+        "osint-sens",
+        "osstmm-double-aveugle",
+        "osstmm-tandem",
+        "outil-double-usage",
+        "outil-maison-valide",
+        "perimetre-sens",
+        "phase-post-exploitation",
+        "planification-jours",
+        "point-acces-pirate",
+        "preuve-conservation-litige",
+        "preuve-integrite-rapport",
+        "prime-bogue-regles",
+        "priorites-trois",
+        "proportion-mesures",
+        "propriete-lecture",
+        "proxy-confiance-ip",
+        "ptes-interaction",
+        "quick-win",
+        "rapport-osint-sensible",
+        "rapport-sommaire",
+        "rapport-ton",
+        "recherche-exclusion",
+        "recommandation-irrealiste",
+        "recon-ng-type",
+        "recuperation-compte-faible",
+        "redirect-uri-large",
+        "reference-constat",
+        "regex-lente",
+        "region-cloud-loi",
+        "regle-deux-personnes",
+        "reglement-interieur-voip",
+        "relecture-rapport",
+        "reponse-verbeuse-version",
+        "reporting-derniere",
+        "reproductibilite",
+        "reseau-plat",
+        "reseau-social-pro",
+        "reunion-lancement",
+        "rgpd-hors-europe",
+        "robots-et-legal",
+        "samesite-lax",
+        "saut-administration",
+        "sauvegarde-instantane-public",
+        "scenario-assume-breach",
+        "second-facteur-notification",
+        "second-facteur-sens",
+        "securite-groupe-cloud",
+        "segmentation-preuve",
+        "sel-utilite",
+        "shodan-sans-scan",
+        "source-fiable",
+        "sous-domaine-developpement",
+        "sous-traitant-donnees",
+        "spf-trop-large",
+        "sqlmap-prudence",
+        "sri-script-tiers",
+        "ssid-cache-mythe",
+        "statistique-trompeuse",
+        "stride-lettre-t",
+        "swagger-expose",
+        "telnet-remplace",
+        "test-continu",
+        "test-mobile-api",
+        "test-valeur-limite",
+        "tests-interdits-liste",
+        "titre-constat",
+        "tlpt-banque",
+        "tls-interne-necessaire",
+        "tri-resultats-osint",
+        "typosquatting-veille",
+        "version-document",
+        "violation-info-personnes",
+        "vpn-role-acces",
+        "wayback-parametres",
+        "webhook-signature",
+        "websocket-origine",
+        "wifi-invite",
+        "wps-risque",
+        "wstg-identifiant",
+        "wstg-logique-metier",
+        "zip-chemin"
+      ],
+      "sections": [
+        {
+          "code": "CAD",
+          "name_en": "Legal framework and contract",
+          "name_fr": "Cadre légal et contrat",
+          "order": 1,
+          "question_count": 30
+        },
+        {
+          "code": "MET",
+          "name_en": "Testing methodologies",
+          "name_fr": "Méthodes de test",
+          "order": 2,
+          "question_count": 35
+        },
+        {
+          "code": "OSI",
+          "name_en": "Open-source intelligence",
+          "name_fr": "Sources ouvertes",
+          "order": 3,
+          "question_count": 35
+        },
+        {
+          "code": "NWC",
+          "name_en": "Network, wireless and cloud",
+          "name_fr": "Réseau, sans-fil et cloud",
+          "order": 4,
+          "question_count": 25
+        },
+        {
+          "code": "IDC",
+          "name_en": "Identity and cryptography",
+          "name_fr": "Identités et cryptographie",
+          "order": 5,
+          "question_count": 20
+        },
+        {
+          "code": "API",
+          "name_en": "APIs and web logic",
+          "name_fr": "API et logique web",
+          "order": 6,
+          "question_count": 36
+        },
+        {
+          "code": "REP",
+          "name_en": "Report and defence",
+          "name_fr": "Rapport et soutenance",
+          "order": 7,
+          "question_count": 20
+        }
+      ],
+      "question_count": 201
+    },
+    {
+      "code": "PENTEST-DEPART",
+      "course_code": "PENTEST",
+      "name_en": "Penetration testing: starting test",
+      "name_fr": "Test d’intrusion : test de départ",
+      "language_primary": "fr",
+      "pass_threshold_percent": 70,
+      "file": "pentest-depart.questions.json",
+      "keywords": [
+        "depart-arret-preuve",
+        "depart-avant-exploiter",
+        "depart-avant-tout",
+        "depart-boite-noire-cout",
+        "depart-choix-guide",
+        "depart-constat-elements",
+        "depart-controle-acces",
+        "depart-etat-ferme",
+        "depart-exploit-role",
+        "depart-gravite-contexte",
+        "depart-hors-dates",
+        "depart-lecteurs",
+        "depart-lecture-scan",
+        "depart-mot-passe-defaut",
+        "depart-offre-emploi",
+        "depart-ordre-phases",
+        "depart-osint-perso",
+        "depart-passif-actif",
+        "depart-port-443",
+        "depart-scan-valide",
+        "depart-sous-domaines",
+        "depart-sous-traitant",
+        "depart-sqli-cause",
+        "depart-stockage-mdp",
+        "depart-xss-victime"
+      ],
+      "sections": [
+        {
+          "code": "LEG",
+          "name_en": "Legal framework",
+          "name_fr": "Cadre légal",
+          "order": 1,
+          "question_count": 3
+        },
+        {
+          "code": "MTH",
+          "name_en": "Methodologies",
+          "name_fr": "Méthodes",
+          "order": 2,
+          "question_count": 3
+        },
+        {
+          "code": "OSI",
+          "name_en": "Open-source intelligence",
+          "name_fr": "Sources ouvertes",
+          "order": 3,
+          "question_count": 4
+        },
+        {
+          "code": "SCN",
+          "name_en": "Scanning and enumeration",
+          "name_fr": "Scan et énumération",
+          "order": 4,
+          "question_count": 4
+        },
+        {
+          "code": "EXP",
+          "name_en": "Exploitation basics",
+          "name_fr": "Bases de l'exploitation",
+          "order": 5,
+          "question_count": 4
+        },
+        {
+          "code": "WEB",
+          "name_en": "Web applications",
+          "name_fr": "Applications web",
+          "order": 6,
+          "question_count": 4
+        },
+        {
+          "code": "RAP",
+          "name_en": "Reporting",
+          "name_fr": "Rapport",
+          "order": 7,
+          "question_count": 3
+        }
+      ],
+      "question_count": 25
     }
   ],
   "glossary": [],
@@ -258,7 +1796,8 @@
       "allow_flagging": true,
       "breaks_allowed": false,
       "source_works": [
-        "CEH-312-50"
+        "CEH-312-50",
+        "PENTEST-CEH"
       ],
       "note_fr": "Seuil variable selon la forme d'examen ; 70 % retenu pour l'entraînement. Poids du CEH Exam Blueprint v5.0 d'EC-Council (en vigueur depuis le 10/04/2024), ramenés à un total de 100 %.",
       "note_en": "Passing score varies by exam form; 70% is used for practice. Weights from the EC-Council CEH Exam Blueprint v5.0 (effective April 10, 2024), adjusted to total 100%.",
@@ -273,6 +1812,13 @@
               "work_code": "CEH-312-50",
               "section_codes": [
                 "M01"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CEH",
+              "section_codes": [
+                "VUE"
               ],
               "keywords": []
             }
@@ -292,6 +1838,13 @@
                 "M04"
               ],
               "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CEH",
+              "section_codes": [
+                "REC"
+              ],
+              "keywords": []
             }
           ]
         },
@@ -307,6 +1860,13 @@
                 "M05",
                 "M06",
                 "M07"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CEH",
+              "section_codes": [
+                "SYS"
               ],
               "keywords": []
             }
@@ -328,6 +1888,13 @@
                 "M12"
               ],
               "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CEH",
+              "section_codes": [
+                "NET"
+              ],
+              "keywords": []
             }
           ]
         },
@@ -345,6 +1912,13 @@
                 "M15"
               ],
               "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CEH",
+              "section_codes": [
+                "WEB"
+              ],
+              "keywords": []
             }
           ]
         },
@@ -358,6 +1932,13 @@
               "work_code": "CEH-312-50",
               "section_codes": [
                 "M16"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CEH",
+              "section_codes": [
+                "WIF"
               ],
               "keywords": []
             }
@@ -376,6 +1957,13 @@
                 "M18"
               ],
               "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CEH",
+              "section_codes": [
+                "MOB"
+              ],
+              "keywords": []
             }
           ]
         },
@@ -391,6 +1979,13 @@
                 "M19"
               ],
               "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CEH",
+              "section_codes": [
+                "CLD"
+              ],
+              "keywords": []
             }
           ]
         },
@@ -404,6 +1999,231 @@
               "work_code": "CEH-312-50",
               "section_codes": [
                 "M20"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CEH",
+              "section_codes": [
+                "CRY"
+              ],
+              "keywords": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "code": "AFP-PE-FOUNDATION",
+      "course_code": "PENTEST",
+      "provider": "ACRC",
+      "official_code": "AFP-PE",
+      "version": "Foundation",
+      "name_en": "AFP-PE Foundation exam",
+      "name_fr": "Examen AFP-PE Foundation",
+      "languages": [
+        "fr",
+        "en"
+      ],
+      "question_count": 50,
+      "duration_minutes": 60,
+      "pass_threshold_percent": 70,
+      "question_format": "single-choice",
+      "allow_back_navigation": true,
+      "allow_flagging": true,
+      "breaks_allowed": false,
+      "source_works": [
+        "PENTEST-CADRE",
+        "PENTEST-CEH",
+        "CEH-312-50",
+        "PENTEST-OUTILS",
+        "PENTEST-CAS"
+      ],
+      "note_fr": "Format publié par l'ACRC : 50 QCM, 60 minutes, seuil de 70 %. L'ACRC ne publie pas de poids : ceux-ci suivent la durée des modules de formation. Entraînement non officiel.",
+      "note_en": "Format published by ACRC: 50 multiple-choice questions, 60 minutes, 70% pass mark. ACRC publishes no weights: these follow the length of the training modules. Unofficial practice.",
+      "blueprint": [
+        {
+          "group_code": "F1",
+          "name_en": "Legal framework",
+          "name_fr": "Cadre légal",
+          "weight_percent": 11,
+          "selectors": [
+            {
+              "work_code": "PENTEST-CADRE",
+              "section_codes": [
+                "CAD"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CAS",
+              "section_codes": [
+                "CAD"
+              ],
+              "keywords": []
+            }
+          ]
+        },
+        {
+          "group_code": "F2",
+          "name_en": "Testing methodologies",
+          "name_fr": "Méthodes de test",
+          "weight_percent": 14,
+          "selectors": [
+            {
+              "work_code": "PENTEST-CADRE",
+              "section_codes": [
+                "MET"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CAS",
+              "section_codes": [
+                "MET"
+              ],
+              "keywords": []
+            }
+          ]
+        },
+        {
+          "group_code": "F3",
+          "name_en": "Reconnaissance, scanning and enumeration",
+          "name_fr": "Reconnaissance, scan et énumération",
+          "weight_percent": 28,
+          "selectors": [
+            {
+              "work_code": "PENTEST-CEH",
+              "section_codes": [
+                "REC"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "CEH-312-50",
+              "section_codes": [
+                "M02",
+                "M03",
+                "M04"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-OUTILS",
+              "section_codes": [
+                "SCN",
+                "VUL"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CAS",
+              "section_codes": [
+                "OSI"
+              ],
+              "keywords": []
+            }
+          ]
+        },
+        {
+          "group_code": "F4",
+          "name_en": "Exploitation basics",
+          "name_fr": "Bases de l'exploitation",
+          "weight_percent": 18,
+          "selectors": [
+            {
+              "work_code": "PENTEST-CEH",
+              "section_codes": [
+                "SYS"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "CEH-312-50",
+              "section_codes": [
+                "M05",
+                "M06"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-OUTILS",
+              "section_codes": [
+                "MSF"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CAS",
+              "section_codes": [
+                "IDC"
+              ],
+              "keywords": []
+            }
+          ]
+        },
+        {
+          "group_code": "F5",
+          "name_en": "Web applications",
+          "name_fr": "Applications web",
+          "weight_percent": 18,
+          "selectors": [
+            {
+              "work_code": "PENTEST-CEH",
+              "section_codes": [
+                "WEB"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "CEH-312-50",
+              "section_codes": [
+                "M13",
+                "M14",
+                "M15"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-OUTILS",
+              "section_codes": [
+                "WEB"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CAS",
+              "section_codes": [
+                "API"
+              ],
+              "keywords": []
+            }
+          ]
+        },
+        {
+          "group_code": "F6",
+          "name_en": "Reporting",
+          "name_fr": "Rapport",
+          "weight_percent": 11,
+          "selectors": [
+            {
+              "work_code": "PENTEST-CADRE",
+              "section_codes": [
+                "RAP"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-OUTILS",
+              "section_codes": [
+                "GRV"
+              ],
+              "keywords": []
+            },
+            {
+              "work_code": "PENTEST-CAS",
+              "section_codes": [
+                "REP"
               ],
               "keywords": []
             }
@@ -443,6 +2263,23 @@
       "max_break_minutes": 10,
       "sampling": "blueprint",
       "prefer_unseen": true,
+      "language": null,
+      "feedback_mode": "end",
+      "presentation_mode": "interactive"
+    },
+    {
+      "code": "AFP-PE-BLANC",
+      "exam_code": "AFP-PE-FOUNDATION",
+      "name_fr": "Examen blanc AFP-PE Foundation",
+      "name_en": "AFP-PE Foundation mock exam",
+      "mode": "strict",
+      "question_count": null,
+      "duration_minutes": null,
+      "pass_threshold_percent": null,
+      "segment_size": 0,
+      "max_break_minutes": 10,
+      "sampling": "blueprint",
+      "prefer_unseen": false,
       "language": null,
       "feedback_mode": "end",
       "presentation_mode": "interactive"

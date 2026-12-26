@@ -23,6 +23,7 @@
     "coverage": "vitest run --coverage",
     "qz": "node cli/bin/quizy.js",
     "validate:banks": "node cli/bin/quizy.js validate --all",
+    "count:banks": "node scripts/compter-questions.mjs",
     "sbom": "node scripts/sbom-runtime.mjs sbom/react-quiz-web.cdx.json",
     "sbom:full": "node -e \"require('fs').mkdirSync('sbom',{recursive:true})\" && npm sbom --sbom-format cyclonedx > sbom/react-quiz-full.cdx.json",
     "security:local": "npm audit --audit-level=high && gitleaks git --redact && trivy fs --config trivy.yaml ."

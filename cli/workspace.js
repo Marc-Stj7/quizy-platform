@@ -3,6 +3,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { CODE_RE, LIMITS, bankFileName as deriveBankFileName } from '../src/domain/constants.js';
+import { withCounts } from '../src/domain/taxonomy.js';
+import { validateTaxonomy } from '../src/formats/validation.js';
 
 export class CliError extends Error {
   constructor(message, code = 1) {
@@ -111,6 +113,17 @@ export async function loadWorkspace(root) {
   return { root, taxonomy, banks, bankFiles };
 }
 
+/** Questions de la banque d'une œuvre ; liste vide tant qu'elle n'en a pas. */
+export async function readBankQuestions(root, workCode) {
+  const file = await resolveInside(root, bankFileName(workCode));
+  try {
+    return (await readJsonFile(file)).questions ?? [];
+  } catch (e) {
+    if (e.exitCode === 4) return [];
+    throw e;
+  }
+}
+
 /** Réserve le nom : la création exclusive échoue si le fichier existe, sans délai entre contrôle et création. */
 async function reserve(target) {
   try {
@@ -122,6 +135,21 @@ async function reserve(target) {
   }
 }
 
+/**
+ * Renomme en réessayant un instant : sous Windows, un antivirus ou l'indexation peut tenir le
+ * fichier ouvert juste après son écriture (EPERM, EACCES, EBUSY). Moins d'une seconde en tout.
+ */
+async function renameRetrying(from, to, tries = 10) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fs.rename(from, to);
+    } catch (e) {
+      if (attempt >= tries || !['EPERM', 'EACCES', 'EBUSY'].includes(e.code)) throw e;
+      await new Promise((resolve) => setTimeout(resolve, 20 * attempt));
+    }
+  }
+}
+
 /** Écrit un fichier sans jamais écraser (sauf --force), de façon atomique (R15). */
 export async function writeNewFile(dir, name, content, { force = false } = {}) {
   await fs.mkdir(dir, { recursive: true });
@@ -130,11 +158,98 @@ export async function writeNewFile(dir, name, content, { force = false } = {}) {
   const tmp = `${target}.${process.pid}.tmp`;
   try {
     await fs.writeFile(tmp, content, { mode: 0o644 });
-    await fs.rename(tmp, target);
+    await renameRetrying(tmp, target);
   } catch (e) {
     await fs.rm(tmp, { force: true });
     if (!force) await fs.rm(target, { force: true });
     throw e;
   }
   return target;
+}
+
+// ------------------------------------------------------------------------------- écriture de la taxonomie
+
+const TAXONOMY_FILE = 'taxonomy.json';
+const LOCK_FILE = '.quizy.lock';
+
+/** Exécute `action` sous verrou : deux commandes n'écrivent jamais en même temps (R15). */
+export async function withLock(root, action) {
+  let lock;
+  try {
+    lock = await resolveInside(root, LOCK_FILE);
+    const owner = `processus ${process.pid}, ${new Date().toISOString()}\n`;
+    await fs.writeFile(lock, owner, { flag: 'wx' });
+  } catch (e) {
+    if (e.code === 'ENOENT')
+      throw new CliError(`Espace de travail introuvable : ${root}. Créez-le avec : qz init`, 4);
+    if (e.code !== 'EEXIST') throw e;
+    throw new CliError(
+      `Une autre commande écrit dans cet espace de travail (verrou ${lock}). Réessayez ; si aucune commande n'est en cours, supprimez ce fichier.`,
+      4,
+    );
+  }
+  try {
+    return await action();
+  } finally {
+    await fs.rm(lock, { force: true });
+  }
+}
+
+function assertValid(taxonomy, title) {
+  const { ok, errors, total } = validateTaxonomy(taxonomy, { allowUnusableExams: true });
+  if (ok) return;
+  const lines = errors.map((e) => `  - ${e.where} · ${e.field} : ${e.message}`);
+  if (total > errors.length) lines.push(`  … et ${total - errors.length} autre(s).`);
+  throw new CliError(`${title} :\n${lines.join('\n')}`, 2);
+}
+
+/** Lit taxonomy.json et refuse de travailler sur un fichier absent ou déjà invalide. */
+export async function readTaxonomy(root) {
+  let taxonomy;
+  try {
+    taxonomy = await readJsonFile(await resolveInside(root, TAXONOMY_FILE));
+  } catch (e) {
+    if (e.code !== 'ENOENT' && e.exitCode !== 4) throw e;
+    throw new CliError(`Aucun taxonomy.json lisible dans ${root}. Créez-le avec : qz init`, 4);
+  }
+  assertValid(taxonomy, 'taxonomy.json est invalide, corrigez-le avant de continuer');
+  return taxonomy;
+}
+
+/** Écrit taxonomy.json, daté, au même format que les autres fichiers (diffs Git lisibles). */
+export function writeTaxonomy(root, taxonomy, { force = true } = {}) {
+  const dated = { ...taxonomy, updated_at: new Date().toISOString() };
+  return writeNewFile(root, TAXONOMY_FILE, `${JSON.stringify(dated, null, 2)}\n`, { force });
+}
+
+/** Une œuvre ajoutée peut déjà avoir sa banque sur le disque : ses nombres en viennent. */
+async function countNewWorks(root, before, after) {
+  const known = new Set(before.works.map((w) => w.code));
+  const works = await Promise.all(
+    after.works.map(async (work) =>
+      known.has(work.code) ? work : withCounts(work, await readBankQuestions(root, work.code)),
+    ),
+  );
+  return { ...after, works };
+}
+
+/**
+ * Modifie taxonomy.json : lecture, `edit(taxonomy)`, contrôle, écriture atomique, sous verrou.
+ * `edit` rend `{ taxonomy, ...résultat }` sans toucher à l'original. Les banques des œuvres
+ * retirées sont supprimées après l'écriture. `dryRun` s'arrête avant d'écrire.
+ */
+export async function editTaxonomy(root, edit, { dryRun = false } = {}) {
+  const apply = async () => {
+    const before = await readTaxonomy(root);
+    const { taxonomy: edited, ...result } = await edit(before);
+    assertValid(edited, 'Modification refusée');
+    if (dryRun || JSON.stringify(edited) === JSON.stringify(before)) return result;
+    const after = await countNewWorks(root, before, edited);
+    await writeTaxonomy(root, after);
+    const kept = new Set(after.works.map((w) => w.code));
+    for (const { code } of before.works.filter((w) => !kept.has(w.code)))
+      await fs.rm(await resolveInside(root, bankFileName(code)), { force: true });
+    return result;
+  };
+  return dryRun ? apply() : withLock(root, apply);
 }

@@ -4,24 +4,20 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { formatCountdown } from '../../src/domain/time.js';
 import { correctionRows, useExamSession } from '../../src/hooks/useExamSession.js';
 import ExamsPage from '../../src/pages/ExamsPage.jsx';
-import { BANKS_URL, clearBankCache } from '../../src/services/bankService.js';
-import { loadExamData, worksToLoad } from '../../src/services/examService.js';
+import { clearBankCache } from '../../src/services/bankService.js';
 import { HISTORY } from '../../src/services/storageService.js';
-import { cehBanks, cehExam, cehTaxonomy, readJson } from '../helpers.js';
+import {
+  cehBanks,
+  cehExam,
+  cehOnlyTaxonomy,
+  cehTaxonomy,
+  filesRead,
+  servePublicBanks,
+} from '../helpers.js';
 import { renderApp } from '../renderApp.jsx';
 
-const examData = async () => ({ taxonomy: cehTaxonomy(), banks: cehBanks() });
-
-/** Faux `fetch` qui sert les fichiers de public/banks/. */
-const serveBanks = () =>
-  vi.fn(async (url) => {
-    try {
-      const data = readJson(`public/banks/${String(url).slice(BANKS_URL.length)}`);
-      return { ok: true, status: 200, json: async () => data };
-    } catch {
-      return { ok: false, status: 404 };
-    }
-  });
+const examData = async () => ({ taxonomy: cehOnlyTaxonomy() });
+const examBanks = async () => cehBanks();
 
 beforeEach(() => clearBankCache());
 afterEach(() => vi.unstubAllGlobals());
@@ -30,7 +26,12 @@ function renderPage(props = {}) {
   const user = userEvent.setup();
   const onSessionChange = vi.fn();
   const view = render(
-    <ExamsPage loadData={examData} onSessionChange={onSessionChange} {...props} />,
+    <ExamsPage
+      loadData={examData}
+      loadBanks={examBanks}
+      onSessionChange={onSessionChange}
+      {...props}
+    />,
   );
   return { ...view, user, onSessionChange };
 }
@@ -42,7 +43,11 @@ describe('page Examens — accueil (UC-31, RG-68)', () => {
       await screen.findByRole('heading', { name: /Examen Certified Ethical Hacker v13/ }),
     ).toBeInTheDocument();
     expect(screen.getByText('125 questions')).toBeInTheDocument();
-    expect(screen.getByText(/un examen blanc complet sera réduit/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('button', { name: 'Lancer « Examen blanc AFP-PE Foundation »' }),
+    ).toBeInTheDocument();
+    // Seule la banque CEH a des questions ici : les deux examens annoncent une réduction.
+    expect(screen.getAllByText(/un examen blanc complet sera réduit/)).toHaveLength(2);
     expect(
       screen.getByRole('button', { name: 'Lancer « Examen blanc complet »' }),
     ).toBeInTheDocument();
@@ -147,6 +152,50 @@ describe('page Examens — examen blanc (RG-38, RG-39, RG-64)', () => {
   });
 });
 
+describe('page Examens — banques lues au lancement', () => {
+  const start = { name: 'Lancer « Examen blanc complet »' };
+
+  it('annonce le chargement, bloque un second lancement, puis démarre le chrono', async () => {
+    let finish;
+    const loadBanks = vi.fn(() => new Promise((resolve) => (finish = resolve)));
+    const { user } = renderPage({ loadBanks });
+    await user.click(await screen.findByRole('button', start));
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Chargement des questions : Examen blanc complet…',
+    );
+    expect(screen.getByRole('button', start)).toBeDisabled();
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument();
+    expect(loadBanks).toHaveBeenCalledWith(cehExam().source_works);
+    finish(cehBanks());
+    expect(await screen.findByRole('timer')).toBeInTheDocument();
+  });
+
+  it('permet de réessayer quand une banque ne se charge pas', async () => {
+    const loadBanks = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('HTTP 503.'))
+      .mockImplementation(examBanks);
+    const { user } = renderPage({ loadBanks });
+    await user.click(await screen.findByRole('button', start));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Impossible de charger les questions : Examen blanc complet. HTTP 503.',
+    );
+    await user.click(screen.getByRole('button', { name: 'Réessayer' }));
+    expect(await screen.findByRole('timer')).toBeInTheDocument();
+  });
+
+  it('ne démarre rien si on quitte la page pendant le chargement', async () => {
+    let finish;
+    const { user, unmount, onSessionChange } = renderPage({
+      loadBanks: () => new Promise((resolve) => (finish = resolve)),
+    });
+    await user.click(await screen.findByRole('button', start));
+    unmount();
+    await act(async () => finish(cehBanks()));
+    expect(onSessionChange).not.toHaveBeenCalledWith(true);
+  });
+});
+
 describe('page Examens — entraînement libre (RG-39, RG-42)', () => {
   it('valide en deux temps, corrige, puis propose de réviser erreurs et incertitudes', async () => {
     const { user } = renderPage();
@@ -209,18 +258,6 @@ describe('useExamSession', () => {
   });
 });
 
-describe('examService', () => {
-  it('charge les œuvres des examens et celles qui ont des sections', async () => {
-    const tax = cehTaxonomy();
-    expect(worksToLoad(tax)).toEqual(['CEH-312-50']);
-    expect(worksToLoad({ exams: [{ source_works: ['ABSENTE'] }], works: [] })).toEqual([]);
-    vi.stubGlobal('fetch', serveBanks());
-    const data = await loadExamData();
-    expect(Object.keys(data.banks)).toEqual(['CEH-312-50']);
-    expect(data.banks['CEH-312-50']).toHaveLength(95);
-  });
-});
-
 describe('formatCountdown', () => {
   it('affiche les heures seulement quand il le faut', () => {
     expect(formatCountdown(4 * 3600)).toBe('4:00:00');
@@ -231,9 +268,12 @@ describe('formatCountdown', () => {
 
 describe('application : route #/examens', () => {
   it('ajoute « Examens » au menu et masque le menu pendant une session (B1)', async () => {
-    vi.stubGlobal('fetch', serveBanks());
+    const fetchFn = servePublicBanks();
+    vi.stubGlobal('fetch', fetchFn);
     const { user } = renderApp({ route: '/' });
     await user.click(await screen.findByRole('link', { name: 'Examens' }));
+    expect(await screen.findByRole('heading', { name: /Prépare ton examen/ })).toBeInTheDocument();
+    expect(filesRead(fetchFn)).toEqual(['taxonomy.json']);
     await user.click(
       await screen.findByRole('button', { name: 'Lancer « Examen blanc complet »' }),
     );
@@ -242,5 +282,6 @@ describe('application : route #/examens', () => {
         screen.queryByRole('navigation', { name: 'Navigation principale' }),
       ).not.toBeInTheDocument(),
     );
+    expect(filesRead(fetchFn)).toHaveLength(1 + cehExam().source_works.length);
   });
 });

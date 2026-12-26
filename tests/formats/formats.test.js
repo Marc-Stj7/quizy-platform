@@ -199,6 +199,19 @@ describe('validateTaxonomy (RG-31, RG-60 à RG-64)', () => {
     expect(r.ok).toBe(false);
     expect(r.errors.at(-1).message).toMatch(/104 %/);
   });
+  it('accepte sur demande un examen inutilisable : blueprint vide ou incomplet (UC-31)', () => {
+    const t = clone();
+    t.exams[0].blueprint[0].weight_percent = 10;
+    t.exams.push({ ...structuredClone(t.exams[0]), code: 'BROUILLON', blueprint: [] });
+    expect(validateTaxonomy(t, { allowUnusableExams: true })).toMatchObject({ ok: true });
+    expect(validateTaxonomy(t).ok).toBe(false);
+  });
+  it("contrôle toujours les groupes d'un examen inutilisable", () => {
+    const t = clone();
+    t.exams[0].blueprint[0].weight_percent = 0;
+    const r = validateTaxonomy(t, { allowUnusableExams: true });
+    expect(r.errors.map((e) => e.field)).toEqual(['weight_percent']);
+  });
   it("refuse un examen blanc strict avec tranches alors que l'examen interdit les pauses (RG-64)", () => {
     const t = clone();
     t.simu_exams[0].segment_size = 20;
@@ -208,6 +221,20 @@ describe('validateTaxonomy (RG-31, RG-60 à RG-64)', () => {
       'segment_size',
       'feedback_mode',
       'presentation_mode',
+    ]);
+  });
+  it('contrôle les nombres de questions facultatifs', () => {
+    const t = clone();
+    const [ceh, js] = t.works;
+    delete ceh.question_count;
+    expect(validateTaxonomy(t).ok).toBe(true);
+    ceh.question_count = -1;
+    js.question_count = 1001;
+    ceh.sections[0].question_count = '6';
+    expect(validateTaxonomy(t).errors.map((e) => [e.where, e.field])).toEqual([
+      ['Œuvre CEH-312-50', 'question_count'],
+      ['Œuvre CEH-312-50 section M01', 'question_count'],
+      ['Œuvre JAVASCRIPT-BASES', 'question_count'],
     ]);
   });
   it('refuse des références cassées et des formats invalides', () => {
