@@ -1,0 +1,4532 @@
+{
+  "format": "react-quiz/questions",
+  "schema_version": "2.0",
+  "exported_at": "2026-12-13T22:00:00.000Z",
+  "title_en": "Linux system administration — fundamentals (200 questions)",
+  "title_fr": "Administration système Linux — fondamentaux (200 questions)",
+  "language_primary": "fr",
+  "language_secondary": null,
+  "pass_threshold_percent": 60,
+  "questions": [
+    {
+      "id": "SYS1-PERM-001",
+      "section_code": "PERM",
+      "difficulty": "facile",
+      "keywords": [
+        "suid",
+        "chmod"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande pose le bit SUID sur `/usr/local/bin/mon_outil` ?",
+      "options_en": null,
+      "options_fr": [
+        "`chmod g+s /usr/local/bin/mon_outil`",
+        "`chmod u+x /usr/local/bin/mon_outil`",
+        "`chmod u+s /usr/local/bin/mon_outil`",
+        "`chmod o+t /usr/local/bin/mon_outil`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`u+s` (octal 4000) fait tourner le binaire avec les droits de son propriétaire. `g+s` (2000) est le SGID et `+t` (1000) le bit collant ; `u+x` rend seulement le fichier exécutable."
+    },
+    {
+      "id": "SYS1-PERM-002",
+      "section_code": "PERM",
+      "difficulty": "moyen",
+      "keywords": [
+        "umask"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Avec un `umask` de 027, quels droits reçoit un fichier créé avec `touch` ?",
+      "options_en": null,
+      "options_fr": [
+        "600",
+        "640",
+        "750",
+        "644"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Un fichier ordinaire part de 666, dont on retire les bits du masque : 666 moins 027 donne 640. 750 serait le résultat pour un répertoire, qui part de 777."
+    },
+    {
+      "id": "SYS1-PERM-003",
+      "section_code": "PERM",
+      "difficulty": "facile",
+      "keywords": [
+        "chmod"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quels droits donne `chmod 754 script.sh` ?",
+      "options_en": null,
+      "options_fr": [
+        "Propriétaire `rwx`, groupe `r--`, autres `r-x`",
+        "Propriétaire `rwx`, groupe `rw-`, autres `r--`",
+        "Propriétaire `rw-`, groupe `r-x`, autres `r--`",
+        "Propriétaire `rwx`, groupe `r-x`, autres `r--`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Chaque chiffre additionne r=4, w=2 et x=1 : 7 = rwx, 5 = r-x, 4 = r--. L'ordre est toujours propriétaire, groupe, autres."
+    },
+    {
+      "id": "SYS1-PERM-004",
+      "section_code": "PERM",
+      "difficulty": "moyen",
+      "keywords": [
+        "permissions"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que permet le droit `x` sur un répertoire quand le droit `r` est absent ?",
+      "options_en": null,
+      "options_fr": [
+        "Atteindre un fichier dont on connaît le nom",
+        "Créer des fichiers sans pouvoir les relire",
+        "Lister les noms des fichiers du répertoire",
+        "Exécuter tous les scripts du répertoire"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Sur un répertoire, `x` autorise la traversée et `r` la lecture de la liste des noms. Avec `x` seul, `ls` échoue mais `cat rep/nom_connu` fonctionne si le fichier est lisible."
+    },
+    {
+      "id": "SYS1-PERM-005",
+      "section_code": "PERM",
+      "difficulty": "moyen",
+      "keywords": [
+        "sticky-bit"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "`/tmp` est en mode 1777. Quels fichiers un utilisateur ordinaire peut-il y supprimer ?",
+      "options_en": null,
+      "options_fr": [
+        "Tous, puisqu'il peut écrire dans `/tmp`",
+        "Tous ceux qui sont en mode 666 ou 777",
+        "Aucun, seul root peut y faire le ménage",
+        "Seulement ceux dont il est propriétaire"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Le bit collant (le 1 de 1777) réserve la suppression au propriétaire du fichier, au propriétaire du répertoire et à root, même si tout le monde peut écrire dans le répertoire."
+    },
+    {
+      "id": "SYS1-PERM-006",
+      "section_code": "PERM",
+      "difficulty": "moyen",
+      "keywords": [
+        "sgid"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel est l'effet du bit SGID posé sur un répertoire partagé par une équipe ?",
+      "options_en": null,
+      "options_fr": [
+        "Seuls les membres du groupe peuvent entrer dans le répertoire",
+        "Les nouveaux fichiers prennent le groupe du répertoire",
+        "Les scripts du répertoire tournent avec les droits du groupe",
+        "Les nouveaux fichiers prennent le propriétaire du répertoire"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Sans SGID, un nouveau fichier prend le groupe principal de son créateur. Avec `chmod g+s`, il hérite du groupe du répertoire, et les sous-répertoires héritent aussi du SGID."
+    },
+    {
+      "id": "SYS1-PERM-007",
+      "section_code": "PERM",
+      "difficulty": "difficile",
+      "keywords": [
+        "acl"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "`getfacl` affiche `user:alice:rwx   #effective:r--`. Qu'est-ce qui réduit les droits d'alice ?",
+      "options_en": null,
+      "options_fr": [
+        "Le bit collant du fichier",
+        "Le `umask` du shell d'alice",
+        "L'entrée `mask` de l'ACL",
+        "L'entrée `other` de l'ACL"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Le masque plafonne les droits de tous les utilisateurs et groupes nommés. Un `chmod g=r` sur un fichier avec ACL modifie justement ce masque ; `setfacl -m m::rwx` le rétablit."
+    },
+    {
+      "id": "SYS1-PERM-008",
+      "section_code": "PERM",
+      "difficulty": "moyen",
+      "keywords": [
+        "acl"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment donner à alice la lecture de `rapport.txt` sans toucher au propriétaire ni au groupe ?",
+      "options_en": null,
+      "options_fr": [
+        "`setfacl -m u:alice:r rapport.txt`",
+        "`chgrp alice:r rapport.txt`",
+        "`setfacl -x u:alice rapport.txt`",
+        "`chmod alice+r rapport.txt`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`setfacl -m` ajoute ou modifie une entrée d'ACL. `-x` supprime une entrée, et `chmod` ne connaît que les classes u, g, o et a, pas un utilisateur précis."
+    },
+    {
+      "id": "SYS1-PERM-009",
+      "section_code": "PERM",
+      "difficulty": "difficile",
+      "keywords": [
+        "acl"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment faire hériter une ACL du groupe `dev` par les futurs fichiers de `/srv/projet` ?",
+      "options_en": null,
+      "options_fr": [
+        "`setfacl -R -m g:dev:rwX /srv/projet`",
+        "`setfacl -b -m g:dev:rwX /srv/projet`",
+        "`setfacl -m d:g:dev:rwX /srv/projet`",
+        "`setfacl -k -m g:dev:rwX /srv/projet`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Le préfixe `d:` crée une ACL par défaut, copiée sur chaque nouvel élément. `-R` ne traite que les fichiers existants, `-b` efface toutes les ACL et `-k` efface les ACL par défaut."
+    },
+    {
+      "id": "SYS1-PERM-010",
+      "section_code": "PERM",
+      "difficulty": "facile",
+      "keywords": [
+        "chown"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande attribue `site/` et tout son contenu à l'utilisateur `www` et au groupe `web` ?",
+      "options_en": null,
+      "options_fr": [
+        "`chmod -R www:web site/`",
+        "`chown -R www:web site/`",
+        "`chgrp -R www:web site/`",
+        "`chown -R web:www site/`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "La syntaxe est `chown -R utilisateur:groupe`. `chgrp` n'accepte qu'un groupe, `chmod` change les droits et non le propriétaire, et `web:www` inverse les deux noms."
+    },
+    {
+      "id": "SYS1-PERM-011",
+      "section_code": "PERM",
+      "difficulty": "moyen",
+      "keywords": [
+        "chattr"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Sur ext4, root reçoit « Operation not permitted » en supprimant un fichier ordinaire. Que vérifier en premier ?",
+      "options_en": null,
+      "options_fr": [
+        "L'attribut immuable, avec `lsattr`",
+        "Le propriétaire, avec `ls -l`",
+        "Le bit SUID, avec `stat`",
+        "Le masque de création, avec `umask`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`chattr +i` interdit toute modification ou suppression, même à root. `chattr -i` lève l'interdiction. Les droits classiques, eux, n'arrêtent pas root."
+    },
+    {
+      "id": "SYS1-PERM-012",
+      "section_code": "PERM",
+      "difficulty": "moyen",
+      "keywords": [
+        "liens",
+        "inode"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle limite s'applique à un lien physique (hard link) ?",
+      "options_en": null,
+      "options_fr": [
+        "Il disparaît quand le nom d'origine est supprimé",
+        "Il double l'espace disque occupé par le fichier",
+        "Il devient invalide si l'original est renommé",
+        "Il ne peut pas viser un autre système de fichiers"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Un lien physique est un second nom pour le même inode, et un numéro d'inode n'a de sens que dans son système de fichiers. Les données restent tant qu'il existe au moins un nom."
+    },
+    {
+      "id": "SYS1-PERM-013",
+      "section_code": "PERM",
+      "difficulty": "facile",
+      "keywords": [
+        "liens"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que se passe-t-il quand on supprime la cible d'un lien symbolique ?",
+      "options_en": null,
+      "options_fr": [
+        "Le lien devient une copie du fichier",
+        "Le lien est supprimé avec sa cible",
+        "La suppression est refusée par le noyau",
+        "Le lien reste, mais ne mène plus à rien"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Un lien symbolique ne contient qu'un chemin. Si la cible disparaît, il devient « cassé » : `find . -xtype l` permet de repérer ces liens."
+    },
+    {
+      "id": "SYS1-PERM-014",
+      "section_code": "PERM",
+      "difficulty": "moyen",
+      "keywords": [
+        "inode"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle information n'est PAS enregistrée dans l'inode d'un fichier ?",
+      "options_en": null,
+      "options_fr": [
+        "Son nom",
+        "Sa taille",
+        "Ses droits d'accès",
+        "Son propriétaire"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Le nom est stocké dans le répertoire, qui associe chaque nom à un numéro d'inode. C'est ce qui permet à plusieurs noms (liens physiques) de partager un même inode."
+    },
+    {
+      "id": "SYS1-PERM-015",
+      "section_code": "PERM",
+      "difficulty": "moyen",
+      "keywords": [
+        "suid",
+        "find"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande recense tous les fichiers SUID de la partition racine ?",
+      "options_en": null,
+      "options_fr": [
+        "`find / -xdev -type f -perm 4000`",
+        "`find / -xdev -type f -perm -2000`",
+        "`find / -xdev -type f -perm -4000`",
+        "`find / -xdev -type f -perm -1000`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Le tiret signifie « au moins ces bits ». Sans tiret, `-perm 4000` n'accepte que le mode exact 4000, presque jamais rencontré. 2000 vise le SGID et 1000 le bit collant."
+    },
+    {
+      "id": "SYS1-PERM-016",
+      "section_code": "PERM",
+      "difficulty": "difficile",
+      "keywords": [
+        "find",
+        "permissions"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que sélectionne `find . -type f -perm /022` ?",
+      "options_en": null,
+      "options_fr": [
+        "Les fichiers modifiables par le groupe et par les autres à la fois",
+        "Les fichiers modifiables par le groupe ou par les autres",
+        "Les fichiers dont le mode vaut exactement 022",
+        "Les fichiers que seul leur propriétaire peut modifier"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "La barre oblique signifie « au moins un de ces bits ». Pour exiger les deux à la fois, on écrit `-perm -022` ; pour une égalité stricte, `-perm 022`."
+    },
+    {
+      "id": "SYS1-PERM-017",
+      "section_code": "PERM",
+      "difficulty": "moyen",
+      "keywords": [
+        "chmod"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que fait le `X` majuscule dans `chmod -R go=rX dossier` ?",
+      "options_en": null,
+      "options_fr": [
+        "Il retire `x` de tous les fichiers et de tous les répertoires",
+        "Il donne `x` aux répertoires et aux fichiers déjà exécutables",
+        "Il donne `x` à tous les éléments, fichiers ordinaires compris",
+        "Il donne `x` uniquement aux éléments qui appartiennent à root"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`X` évite l'erreur classique de `chmod -R 755`, qui rend exécutables tous les fichiers. Les répertoires restent traversables et les documents ne deviennent pas des programmes."
+    },
+    {
+      "id": "SYS1-PERM-018",
+      "section_code": "PERM",
+      "difficulty": "facile",
+      "keywords": [
+        "fhs"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Selon la norme FHS, où se trouvent les fichiers de configuration propres à la machine ?",
+      "options_en": null,
+      "options_fr": [
+        "`/etc`",
+        "`/opt`",
+        "`/usr/share`",
+        "`/var/lib`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`/etc` contient la configuration locale. `/usr/share` contient des données partagées en lecture seule, `/var/lib` l'état des services et `/opt` des logiciels tiers."
+    },
+    {
+      "id": "SYS1-PERM-019",
+      "section_code": "PERM",
+      "difficulty": "moyen",
+      "keywords": [
+        "fhs"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Où un service comme PostgreSQL garde-t-il par convention ses données persistantes ?",
+      "options_en": null,
+      "options_fr": [
+        "`/var/cache`",
+        "`/usr/lib`",
+        "`/var/lib`",
+        "`/run`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`/var/lib` contient l'état durable des services. `/var/cache` peut être vidé sans perte, `/run` est effacé au redémarrage et `/usr/lib` contient des bibliothèques."
+    },
+    {
+      "id": "SYS1-PERM-020",
+      "section_code": "PERM",
+      "difficulty": "moyen",
+      "keywords": [
+        "fhs",
+        "tmpfs"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un fichier placé dans `/run` a disparu après un redémarrage. Pourquoi ?",
+      "options_en": null,
+      "options_fr": [
+        "`/run` est monté en lecture seule après le démarrage",
+        "`/run` n'accepte que des sockets, pas des fichiers",
+        "`/run` est purgé chaque nuit par une tâche planifiée",
+        "`/run` est en mémoire et repart vide à chaque démarrage"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`/run` est un tmpfs : il sert aux PID, verrous et sockets de la session en cours. Un service qui a besoin d'un répertoire y déclare `RuntimeDirectory=` ou une règle tmpfiles.d."
+    },
+    {
+      "id": "SYS1-PERM-021",
+      "section_code": "PERM",
+      "difficulty": "moyen",
+      "keywords": [
+        "horodatage"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle date change quand on modifie seulement les droits d'un fichier ?",
+      "options_en": null,
+      "options_fr": [
+        "`ctime`, le changement d'inode",
+        "`atime`, le dernier accès en lecture",
+        "`mtime`, la modification du contenu",
+        "`btime`, la création du fichier"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`ctime` suit les métadonnées : droits, propriétaire, nombre de liens. `mtime` ne bouge que si le contenu change. `ctime` n'est pas la date de création, confusion fréquente."
+    },
+    {
+      "id": "SYS1-PERM-022",
+      "section_code": "PERM",
+      "difficulty": "facile",
+      "keywords": [
+        "ls"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans `ls -l`, que signifie le `l` au début de `lrwxrwxrwx` ?",
+      "options_en": null,
+      "options_fr": [
+        "L'élément est un lien physique",
+        "L'élément est un lien symbolique",
+        "L'élément est un fichier verrouillé",
+        "L'élément est un fichier journal"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Le premier caractère donne le type : `-` fichier, `d` répertoire, `l` lien symbolique, `c` et `b` périphériques, `s` socket, `p` tube nommé. Un lien physique s'affiche comme un fichier."
+    },
+    {
+      "id": "SYS1-PERM-023",
+      "section_code": "PERM",
+      "difficulty": "difficile",
+      "keywords": [
+        "permissions"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Hors bit collant, de quoi a-t-on besoin pour supprimer un fichier appartenant à quelqu'un d'autre ?",
+      "options_en": null,
+      "options_fr": [
+        "De l'appartenance au groupe du fichier",
+        "Des droits `r` et `w` sur le fichier",
+        "Des droits `w` et `x` sur le répertoire",
+        "Du droit `w` sur le fichier lui-même"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Supprimer, c'est retirer un nom du répertoire : seuls les droits du répertoire comptent. Un fichier en lecture seule peut donc être supprimé par qui peut écrire dans le répertoire."
+    },
+    {
+      "id": "SYS1-PERM-024",
+      "section_code": "PERM",
+      "difficulty": "difficile",
+      "keywords": [
+        "suid"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Le bit SUID est posé sur un script shell appartenant à root. Que se passe-t-il quand bob le lance ?",
+      "options_en": null,
+      "options_fr": [
+        "Le script tourne avec les droits de root, comme un binaire",
+        "Le shell demande à bob le mot de passe de root",
+        "Le noyau refuse de lancer le script et signale une erreur",
+        "Linux ignore le SUID : le script tourne avec les droits de bob"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Le noyau Linux ignore le SUID sur les fichiers interprétés (`#!`), car une course entre l'ouverture et l'interprétation permettrait une élévation de privilèges. On utilise `sudo` avec une règle précise."
+    },
+    {
+      "id": "SYS1-PERM-025",
+      "section_code": "PERM",
+      "difficulty": "difficile",
+      "keywords": [
+        "capabilities"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment autoriser `/usr/local/bin/srv` à écouter sur le port 443 sans root ni SUID ?",
+      "options_en": null,
+      "options_fr": [
+        "`setcap cap_sys_admin=+ep /usr/local/bin/srv`",
+        "`setcap cap_net_bind_service=+ep /usr/local/bin/srv`",
+        "`setcap cap_net_admin=+ep /usr/local/bin/srv`",
+        "`setcap cap_net_raw=+ep /usr/local/bin/srv`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Les capabilities découpent les pouvoirs de root. `CAP_NET_BIND_SERVICE` ne donne que les ports inférieurs à 1024 ; `CAP_NET_ADMIN`, `CAP_SYS_ADMIN` et `CAP_NET_RAW` accordent bien plus ou autre chose."
+    },
+    {
+      "id": "SYS1-CMD-001",
+      "section_code": "CMD",
+      "difficulty": "facile",
+      "keywords": [
+        "find"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande liste les fichiers ordinaires de `/var/log` modifiés il y a plus de 30 jours ?",
+      "options_en": null,
+      "options_fr": [
+        "`find /var/log -type f -atime +30`",
+        "`find /var/log -type d -mtime +30`",
+        "`find /var/log -type f -mtime -30`",
+        "`find /var/log -type f -mtime +30`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`+30` signifie « plus de 30 jours », `-30` « moins de 30 jours ». `-type d` viserait les répertoires et `-atime` la date de dernier accès."
+    },
+    {
+      "id": "SYS1-CMD-002",
+      "section_code": "CMD",
+      "difficulty": "facile",
+      "keywords": [
+        "signaux",
+        "kill"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel signal `kill 1234` envoie-t-il par défaut ?",
+      "options_en": null,
+      "options_fr": [
+        "SIGTERM (15)",
+        "SIGINT (2)",
+        "SIGKILL (9)",
+        "SIGHUP (1)"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "SIGTERM demande un arrêt propre : le processus peut fermer ses fichiers. SIGKILL est réservé au dernier recours, car il ne peut être ni intercepté ni ignoré."
+    },
+    {
+      "id": "SYS1-CMD-003",
+      "section_code": "CMD",
+      "difficulty": "facile",
+      "keywords": [
+        "grep"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande donne seulement les noms des fichiers de `/etc` qui contiennent « proxy » ?",
+      "options_en": null,
+      "options_fr": [
+        "`grep -rc proxy /etc`",
+        "`grep -rn proxy /etc`",
+        "`grep -rl proxy /etc`",
+        "`grep -rv proxy /etc`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`-l` affiche uniquement les noms des fichiers trouvés. `-n` ajoute les numéros de ligne, `-v` inverse la recherche et `-c` compte les lignes, fichier par fichier."
+    },
+    {
+      "id": "SYS1-CMD-004",
+      "section_code": "CMD",
+      "difficulty": "facile",
+      "keywords": [
+        "noyau"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande affiche la version du noyau en cours d'exécution ?",
+      "options_en": null,
+      "options_fr": [
+        "`hostnamectl --static`",
+        "`cat /etc/os-release`",
+        "`lsb_release -d`",
+        "`uname -r`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`uname -r` interroge le noyau actif. Les autres donnent le nom de la machine ou la version de la distribution, qui ne disent pas quel noyau a réellement démarré."
+    },
+    {
+      "id": "SYS1-CMD-005",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "noyau",
+        "modules"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande charge un module du noyau en résolvant ses dépendances ?",
+      "options_en": null,
+      "options_fr": [
+        "`depmod`",
+        "`insmod`",
+        "`modprobe`",
+        "`lsmod`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`modprobe` lit `modules.dep` et charge aussi les modules requis. `insmod` charge un seul fichier sans dépendance, `lsmod` liste les modules et `depmod` recalcule la table."
+    },
+    {
+      "id": "SYS1-CMD-006",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "noyau",
+        "demarrage"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment connaître les paramètres passés au noyau lors du démarrage en cours ?",
+      "options_en": null,
+      "options_fr": [
+        "`cat /boot/grub/grub.cfg`",
+        "`cat /proc/cmdline`",
+        "`cat /proc/version`",
+        "`cat /etc/default/grub`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`/proc/cmdline` montre ce que le noyau actif a réellement reçu. Les fichiers de GRUB décrivent le prochain démarrage et peuvent avoir changé depuis."
+    },
+    {
+      "id": "SYS1-CMD-007",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "sysctl"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un réglage fait avec `sysctl -w vm.swappiness=10` a disparu au redémarrage. Que fallait-il faire ?",
+      "options_en": null,
+      "options_fr": [
+        "L'écrire dans un fichier de `/etc/sysctl.d/`",
+        "L'ajouter dans `/proc/sys/vm/swappiness`",
+        "Le déclarer dans `/etc/security/limits.conf`",
+        "Relancer la commande avec l'option `--save`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`sysctl -w` modifie seulement le noyau en mémoire, comme une écriture dans `/proc/sys`. Les fichiers `/etc/sysctl.d/*.conf` sont relus à chaque démarrage et avec `sysctl --system`."
+    },
+    {
+      "id": "SYS1-CMD-008",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "redirection",
+        "shell"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment envoyer la sortie standard ET les erreurs dans `trace.log` ?",
+      "options_en": null,
+      "options_fr": [
+        "`commande 1>&2 > trace.log`",
+        "`commande > trace.log 2>&1`",
+        "`commande > trace.log 2>1`",
+        "`commande 2>&1 > trace.log`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Les redirections se lisent de gauche à droite : on envoie d'abord 1 vers le fichier, puis 2 là où va 1. Dans l'ordre inverse, les erreurs restent à l'écran ; `2>1` crée un fichier nommé « 1 »."
+    },
+    {
+      "id": "SYS1-CMD-009",
+      "section_code": "CMD",
+      "difficulty": "difficile",
+      "keywords": [
+        "find",
+        "xargs"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi écrire `find . -name '*.bak' -print0 | xargs -0 rm` plutôt que `find … | xargs rm` ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour supprimer les fichiers en parallèle, donc plus vite",
+        "Pour ignorer les fichiers protégés en écriture",
+        "Pour demander une confirmation avant chaque suppression",
+        "Pour traiter correctement les noms contenant des espaces"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Par défaut, `xargs` coupe sur les espaces : `mon fichier.bak` deviendrait deux arguments. L'octet nul est le seul caractère interdit dans un chemin, donc un séparateur sûr."
+    },
+    {
+      "id": "SYS1-CMD-010",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "tail",
+        "logs"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi préférer `tail -F` à `tail -f` pour suivre un journal soumis à rotation ?",
+      "options_en": null,
+      "options_fr": [
+        "Il rouvre le fichier quand il est remplacé",
+        "Il verrouille le fichier pendant la lecture",
+        "Il consomme moins de processeur",
+        "Il affiche aussi les anciennes archives"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`tail -f` suit le descripteur ouvert : après une rotation, il surveille l'ancien fichier. `-F` suit le nom et détecte le remplacement."
+    },
+    {
+      "id": "SYS1-CMD-011",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "awk"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande affiche le premier champ de chaque ligne d'un fichier séparé par des deux-points ?",
+      "options_en": null,
+      "options_fr": [
+        "`awk -F: '{print $0}' /etc/passwd`",
+        "`awk '{print $1}' /etc/passwd`",
+        "`awk -F: '{print $1}' /etc/passwd`",
+        "`awk -d: '{print $1}' /etc/passwd`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`-F` fixe le séparateur et `$1` désigne le premier champ, `$0` étant la ligne entière. Sans `-F:`, awk découpe sur les espaces. `-d` est l'option équivalente de `cut` : avec awk, elle ne change pas le séparateur et la ligne entière s'affiche."
+    },
+    {
+      "id": "SYS1-CMD-012",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "tri",
+        "uniq"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi mettre `sort` avant `uniq -c` pour compter des adresses IP ?",
+      "options_en": null,
+      "options_fr": [
+        "`uniq` a besoin d'un fichier, pas d'un tube",
+        "`uniq` n'accepte que des nombres triés",
+        "`uniq` supprime les lignes mal ordonnées",
+        "`uniq` ne regroupe que les lignes voisines"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`uniq` compare chaque ligne à la précédente. Sans tri, une même adresse apparaîtrait plusieurs fois. La forme usuelle est `sort | uniq -c | sort -nr | head`."
+    },
+    {
+      "id": "SYS1-CMD-013",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "sed"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que fait `sed -i.bak 's/8080/9090/g' app.conf` ?",
+      "options_en": null,
+      "options_fr": [
+        "Il remplace seulement le premier 8080 de chaque ligne",
+        "Il modifie le fichier et garde une copie `app.conf.bak`",
+        "Il modifie la copie `app.conf.bak` et garde l'original",
+        "Il affiche le résultat sans modifier le fichier"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`-i` écrit sur place ; le suffixe accolé crée une sauvegarde de l'original. Le `g` final remplace toutes les occurrences de la ligne, et non la première seulement."
+    },
+    {
+      "id": "SYS1-CMD-014",
+      "section_code": "CMD",
+      "difficulty": "facile",
+      "keywords": [
+        "codes-retour"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un script affiche le code de retour 127. Que signifie-t-il en général ?",
+      "options_en": null,
+      "options_fr": [
+        "La commande n'est pas exécutable",
+        "La commande a manqué de mémoire",
+        "La commande est introuvable",
+        "La commande a été interrompue par Ctrl+C"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "127 indique une commande absente du `PATH`. 126 signale un fichier trouvé mais non exécutable, et 130 (128 + 2) une interruption par Ctrl+C."
+    },
+    {
+      "id": "SYS1-CMD-015",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "processus",
+        "charge"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un serveur de 8 cœurs affiche un « load average » de 8,0 stable. Comment l'interpréter ?",
+      "options_en": null,
+      "options_fr": [
+        "La machine est pleinement occupée, sans file d'attente marquée",
+        "La machine n'utilise que 8 % de son processeur",
+        "La machine est surchargée huit fois au-delà de ses capacités",
+        "La machine fait tourner huit processus en tout"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Sous Linux, la charge compte les tâches prêtes ou en attente disque, en moyenne. Elle se compare au nombre de cœurs : 8 pour 8 cœurs correspond à une occupation complète."
+    },
+    {
+      "id": "SYS1-CMD-016",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "processus",
+        "priorite"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle valeur de `nice` donne la priorité la plus basse à un processus ?",
+      "options_en": null,
+      "options_fr": [
+        "19",
+        "-20",
+        "100",
+        "0"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "L'échelle va de -20 (le plus prioritaire) à 19 (le plus « gentil » avec les autres). Seul root, ou `CAP_SYS_NICE`, peut descendre sous la valeur courante."
+    },
+    {
+      "id": "SYS1-CMD-017",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "processus",
+        "zombie"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Qu'est-ce qu'un processus zombie (état `Z`) ?",
+      "options_en": null,
+      "options_fr": [
+        "Un processus bloqué qui consomme toute la mémoire disponible",
+        "Un processus terminé dont le parent n'a pas lu le code de retour",
+        "Un processus arrêté par un signal SIGSTOP et jamais repris",
+        "Un processus dont le parent est mort et que le système a adopté"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Le zombie n'occupe plus que son entrée dans la table des processus. On ne peut pas le tuer : il faut que son parent appelle `wait()`, ou que le parent s'arrête."
+    },
+    {
+      "id": "SYS1-CMD-018",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "processus",
+        "io"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un processus reste en état `D` et `kill -9` n'a aucun effet immédiat. Quelle est la cause habituelle ?",
+      "options_en": null,
+      "options_fr": [
+        "Une priorité trop basse pour recevoir le signal",
+        "Un propriétaire différent de l'utilisateur qui lance `kill`",
+        "Une entrée-sortie qui ne répond pas, comme un partage NFS",
+        "Un processus déjà terminé et non récupéré par son parent"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`D` signale un sommeil non interruptible, en général dans un appel disque ou réseau. Le signal sera traité au retour de l'appel ; il faut réparer le stockage, pas insister sur `kill`."
+    },
+    {
+      "id": "SYS1-CMD-019",
+      "section_code": "CMD",
+      "difficulty": "difficile",
+      "keywords": [
+        "memoire",
+        "oom"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "`dmesg` contient « Out of memory: Killed process 4321 (java) ». Qui a arrêté ce processus ?",
+      "options_en": null,
+      "options_fr": [
+        "Le shell, à cause d'une limite `ulimit`",
+        "La machine virtuelle Java, sur une exception",
+        "systemd, après un délai d'arrêt dépassé",
+        "Le noyau, pour libérer de la mémoire"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "L'OOM killer du noyau choisit un processus selon son `oom_score`. On peut protéger un service avec `OOMScoreAdjust=` dans son unité, mais la vraie réponse est de dimensionner la mémoire."
+    },
+    {
+      "id": "SYS1-CMD-020",
+      "section_code": "CMD",
+      "difficulty": "difficile",
+      "keywords": [
+        "demarrage",
+        "initramfs"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi sert l'initramfs pendant le démarrage ?",
+      "options_en": null,
+      "options_fr": [
+        "À restaurer la session précédente depuis le swap",
+        "À charger les pilotes nécessaires pour monter la racine",
+        "À choisir le noyau à lancer dans un menu",
+        "À vérifier la signature des paquets installés"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "L'initramfs est un petit système en mémoire avec les modules de stockage, LVM ou chiffrement. Le choix du noyau revient au chargeur (GRUB). S'il manque un pilote, le noyau ne trouve pas sa racine."
+    },
+    {
+      "id": "SYS1-CMD-021",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "grub"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Sous Debian, quelle commande applique une modification de `/etc/default/grub` ?",
+      "options_en": null,
+      "options_fr": [
+        "`update-initramfs -u`",
+        "`systemctl restart grub`",
+        "`grub-install /dev/sda`",
+        "`update-grub`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`update-grub` régénère `/boot/grub/grub.cfg`. `grub-install` réinstalle le chargeur sur le disque, et `update-initramfs` reconstruit l'initramfs. GRUB n'est pas un service systemd."
+    },
+    {
+      "id": "SYS1-CMD-022",
+      "section_code": "CMD",
+      "difficulty": "facile",
+      "keywords": [
+        "shell"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande indique si `cd` est une commande interne du shell, un alias ou un programme ?",
+      "options_en": null,
+      "options_fr": [
+        "`type cd`",
+        "`locate cd`",
+        "`which cd`",
+        "`file cd`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`type` connaît les alias, fonctions et commandes internes. `which` ne cherche que des fichiers dans le `PATH` et ne trouve donc pas toujours une commande interne."
+    },
+    {
+      "id": "SYS1-CMD-023",
+      "section_code": "CMD",
+      "difficulty": "facile",
+      "keywords": [
+        "environnement",
+        "shell"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi écrire `export APP_ENV=prod` plutôt que `APP_ENV=prod` ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour garder la variable après la déconnexion",
+        "Pour rendre la variable visible des autres utilisateurs",
+        "Pour transmettre la variable aux programmes lancés ensuite",
+        "Pour empêcher toute modification de la variable"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Une variable non exportée reste propre au shell courant. `export` la place dans l'environnement des processus enfants. Pour la conserver, il faut l'écrire dans un fichier de profil ; `readonly` la fige."
+    },
+    {
+      "id": "SYS1-CMD-024",
+      "section_code": "CMD",
+      "difficulty": "moyen",
+      "keywords": [
+        "processus",
+        "shell"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment lancer un traitement long qui survivra à la fermeture de la session SSH ?",
+      "options_en": null,
+      "options_fr": [
+        "`nice -n 19 ./traitement.sh > t.log 2>&1 &`",
+        "`time ./traitement.sh > t.log 2>&1 &`",
+        "`exec ./traitement.sh > t.log 2>&1 &`",
+        "`nohup ./traitement.sh > t.log 2>&1 &`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`nohup` ignore le SIGHUP envoyé à la fermeture du terminal. `nice` change seulement la priorité. Pour reprendre la main plus tard, `tmux` ou `systemd-run` sont plus confortables."
+    },
+    {
+      "id": "SYS1-CMD-025",
+      "section_code": "CMD",
+      "difficulty": "difficile",
+      "keywords": [
+        "proc",
+        "descripteurs"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment lister les fichiers ouverts par le processus 2210 sans outil supplémentaire ?",
+      "options_en": null,
+      "options_fr": [
+        "`ls -l /proc/2210/fd`",
+        "`cat /proc/2210/maps`",
+        "`cat /proc/2210/status`",
+        "`ls -l /proc/2210/ns`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`/proc/<PID>/fd` contient un lien par descripteur ouvert. `maps` décrit la mémoire, `status` l'état général et `ns` les espaces de noms du processus."
+    },
+    {
+      "id": "SYS1-NET-001",
+      "section_code": "NET",
+      "difficulty": "facile",
+      "keywords": [
+        "ss",
+        "ports"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande liste les ports TCP et UDP en écoute avec le processus associé ?",
+      "options_en": null,
+      "options_fr": [
+        "`ss -tan state established`",
+        "`ip route show`",
+        "`ss -tulnp`",
+        "`ip -s link`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`t` TCP, `u` UDP, `l` en écoute, `n` sans résolution de noms, `p` processus (root pour tout voir). `ss` remplace `netstat`, souvent absent des installations récentes."
+    },
+    {
+      "id": "SYS1-NET-002",
+      "section_code": "NET",
+      "difficulty": "facile",
+      "keywords": [
+        "ip",
+        "adressage"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande affiche les adresses IP de toutes les interfaces ?",
+      "options_en": null,
+      "options_fr": [
+        "`ip rule`",
+        "`ip addr`",
+        "`ip route`",
+        "`ip neigh`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`ip addr` (ou `ip a`) montre les adresses. `ip route` affiche la table de routage, `ip neigh` les voisins ARP et `ip rule` les règles de routage avancé."
+    },
+    {
+      "id": "SYS1-NET-003",
+      "section_code": "NET",
+      "difficulty": "facile",
+      "keywords": [
+        "routage"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi sert la route par défaut d'un serveur ?",
+      "options_en": null,
+      "options_fr": [
+        "À joindre les machines du même sous-réseau",
+        "À choisir le serveur DNS à interroger",
+        "À répartir le trafic entre deux interfaces",
+        "À joindre les réseaux sans route plus précise"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "La route `default` (0.0.0.0/0) ne sert que si aucune route plus précise ne convient. Les machines du sous-réseau local sont jointes directement, sans passerelle."
+    },
+    {
+      "id": "SYS1-NET-004",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "dns",
+        "hosts"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel fichier fixe l'ordre de recherche entre `/etc/hosts` et le DNS ?",
+      "options_en": null,
+      "options_fr": [
+        "`/etc/nsswitch.conf`",
+        "`/etc/resolv.conf`",
+        "`/etc/host.conf.d/order`",
+        "`/etc/network/interfaces`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "La ligne `hosts: files dns` de `nsswitch.conf` consulte d'abord `/etc/hosts`. `resolv.conf` donne seulement les serveurs DNS et les domaines de recherche."
+    },
+    {
+      "id": "SYS1-NET-005",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "dns",
+        "dig"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment demander l'enregistrement A d'un nom directement au serveur 9.9.9.9 ?",
+      "options_en": null,
+      "options_fr": [
+        "`dig exemple.org -x 9.9.9.9`",
+        "`dig +trace 9.9.9.9 exemple.org`",
+        "`dig @9.9.9.9 exemple.org A`",
+        "`dig exemple.org/9.9.9.9 A`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`@serveur` choisit le résolveur, ce qui permet de comparer plusieurs réponses. `-x` fait une recherche inverse et `+trace` suit la délégation depuis la racine."
+    },
+    {
+      "id": "SYS1-NET-006",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "adressage",
+        "cidr"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Combien d'adresses de machines un réseau /26 offre-t-il ?",
+      "options_en": null,
+      "options_fr": [
+        "30",
+        "62",
+        "126",
+        "64"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Un /26 laisse 6 bits pour les machines, soit 64 adresses. On retire l'adresse du réseau et celle de diffusion : 62. Un /27 en offre 30 et un /25 126."
+    },
+    {
+      "id": "SYS1-NET-007",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "adressage",
+        "cidr"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Les adresses 10.0.1.70 et 10.0.1.130 sont-elles dans le même sous-réseau en /25 ?",
+      "options_en": null,
+      "options_fr": [
+        "Non : la limite passe entre .63 et .64",
+        "Oui : elles ont les trois premiers octets en commun",
+        "Non : la limite passe entre .127 et .128",
+        "Oui : un /25 couvre toutes les adresses de .0 à .255"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Un /25 coupe le dernier octet en deux blocs de 128 : 0 à 127 et 128 à 255. Les deux machines doivent donc passer par un routeur pour se parler."
+    },
+    {
+      "id": "SYS1-NET-008",
+      "section_code": "NET",
+      "difficulty": "facile",
+      "keywords": [
+        "adressage"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Laquelle de ces adresses est privée au sens de la RFC 1918 ?",
+      "options_en": null,
+      "options_fr": [
+        "192.169.1.1",
+        "172.20.5.1",
+        "11.0.0.1",
+        "172.40.5.1"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Les plages privées sont 10.0.0.0/8, 172.16.0.0/12 (172.16 à 172.31) et 192.168.0.0/16. 172.40, 192.169 et 11.x sont des adresses publiques."
+    },
+    {
+      "id": "SYS1-NET-009",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "diagnostic",
+        "dns"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "`ping 1.1.1.1` répond, mais `ping exemple.org` échoue avec « Temporary failure in name resolution ». Où chercher ?",
+      "options_en": null,
+      "options_fr": [
+        "Dans la configuration DNS",
+        "Dans le câblage de l'interface",
+        "Dans le pare-feu du site distant",
+        "Dans la route par défaut"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "La connectivité IP fonctionne puisque l'adresse publique répond. Seule la traduction du nom échoue : on contrôle `/etc/resolv.conf`, systemd-resolved et l'accès au port 53."
+    },
+    {
+      "id": "SYS1-NET-010",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "traceroute",
+        "ttl"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Sur quel mécanisme `traceroute` s'appuie-t-il pour découvrir les routeurs ?",
+      "options_en": null,
+      "options_fr": [
+        "Des requêtes ARP envoyées à chaque routeur",
+        "Une table des routeurs fournie par le serveur DNS",
+        "Une connexion SSH ouverte sur chaque saut",
+        "Des paquets au TTL croissant, qui expirent en chemin"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Chaque routeur décrémente le TTL et, à zéro, renvoie un message ICMP « Time Exceeded » qui révèle son adresse. Un saut affiché `* * *` peut simplement ne pas répondre à l'ICMP."
+    },
+    {
+      "id": "SYS1-NET-011",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "tcpdump"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel filtre `tcpdump` capture seulement le trafic HTTPS échangé avec 10.0.0.5 ?",
+      "options_en": null,
+      "options_fr": [
+        "`src 10.0.0.5 or tcp port 443`",
+        "`host 10.0.0.5 and tcp port 443`",
+        "`ip.addr == 10.0.0.5 && tcp.port == 443`",
+        "`host 10.0.0.5:443 and tcp`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`tcpdump` utilise la syntaxe BPF. `ip.addr ==` est un filtre d'affichage Wireshark. Avec `or`, on capturerait tout le trafic 443 et tout ce qu'envoie 10.0.0.5."
+    },
+    {
+      "id": "SYS1-NET-012",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "iptables"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Une règle ajoutée avec `iptables -A INPUT … -j ACCEPT` reste sans effet. Quelle explication est la plus probable ?",
+      "options_en": null,
+      "options_fr": [
+        "La chaîne INPUT ne concerne que le trafic sortant",
+        "Les règles `ACCEPT` demandent un redémarrage du réseau",
+        "L'option `-A` place la règle en tête de la chaîne",
+        "Une règle précédente de la chaîne traite déjà le paquet"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`-A` ajoute à la fin, et la première règle terminale qui correspond l'emporte. On insère plus haut avec `-I INPUT 1`, après avoir regardé l'ordre avec `iptables -L -n --line-numbers`."
+    },
+    {
+      "id": "SYS1-NET-013",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "pare-feu"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle différence y a-t-il entre `DROP` et `REJECT` ?",
+      "options_en": null,
+      "options_fr": [
+        "`REJECT` prévient l'émetteur, `DROP` reste muet",
+        "`DROP` bloque le TCP, `REJECT` bloque l'UDP",
+        "`DROP` prévient l'émetteur, `REJECT` reste muet",
+        "`DROP` est temporaire, `REJECT` est permanent"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Avec `REJECT`, le client reçoit une erreur immédiate. Avec `DROP`, il attend l'expiration du délai, ce qui ralentit aussi le diagnostic des utilisateurs légitimes."
+    },
+    {
+      "id": "SYS1-NET-014",
+      "section_code": "NET",
+      "difficulty": "difficile",
+      "keywords": [
+        "pare-feu",
+        "conntrack"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi un pare-feu accepte-t-il en général l'état `ESTABLISHED,RELATED` dès les premières règles ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour laisser entrer toute nouvelle connexion venue d'Internet",
+        "Pour limiter le nombre de connexions par adresse IP",
+        "Pour laisser passer les réponses aux connexions déjà permises",
+        "Pour chiffrer les connexions longues entre deux serveurs"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Le suivi de connexion (conntrack) reconnaît les paquets d'un échange autorisé. Sans cette règle, les réponses aux requêtes sortantes du serveur seraient bloquées par la politique par défaut."
+    },
+    {
+      "id": "SYS1-NET-015",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "nftables"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans nftables, à quoi sert une table de famille `inet` ?",
+      "options_en": null,
+      "options_fr": [
+        "À filtrer IPv4 et IPv6 avec les mêmes règles",
+        "À traduire les adresses IPv4 en adresses IPv6",
+        "À filtrer seulement le trafic venant d'Internet",
+        "À filtrer les trames avant la couche IP"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "La famille `inet` évite de tenir deux jeux de règles, comme avec `iptables` et `ip6tables`. Les familles `ip`, `ip6`, `arp`, `bridge` et `netdev` couvrent les autres cas."
+    },
+    {
+      "id": "SYS1-NET-016",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "ufw"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle règle UFW autorise SSH seulement depuis le réseau 10.0.0.0/8 ?",
+      "options_en": null,
+      "options_fr": [
+        "`ufw limit ssh comment 'reseau 10.0.0.0/8 seulement'`",
+        "`ufw allow 22/tcp out to 10.0.0.0/8 from any port 22`",
+        "`ufw default allow incoming from 10.0.0.0/8 port 22`",
+        "`ufw allow from 10.0.0.0/8 to any port 22 proto tcp`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "La forme `from <source> to any port <port>` restreint l'origine. `limit` freine les tentatives répétées sans filtrer la source. Attention à `ufw default allow incoming …` : la fin de la commande est ignorée et toutes les entrées sont ouvertes."
+    },
+    {
+      "id": "SYS1-NET-017",
+      "section_code": "NET",
+      "difficulty": "difficile",
+      "keywords": [
+        "nat",
+        "routage"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Une passerelle Linux a une règle `MASQUERADE` correcte, mais les postes n'ont pas Internet. Que vérifier d'abord ?",
+      "options_en": null,
+      "options_fr": [
+        "Que `net.ipv4.tcp_syncookies` vaut 1",
+        "Que `net.ipv4.icmp_echo_ignore_all` vaut 0",
+        "Que `net.ipv4.ip_forward` vaut 1",
+        "Que `net.ipv4.conf.all.rp_filter` vaut 2"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Sans `ip_forward`, le noyau ne relaie pas les paquets entre ses interfaces, même si le NAT est prêt. Il faut aussi que la chaîne FORWARD les accepte."
+    },
+    {
+      "id": "SYS1-NET-018",
+      "section_code": "NET",
+      "difficulty": "difficile",
+      "keywords": [
+        "mtu"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À travers un VPN, `ping` fonctionne mais les gros transferts se figent. Quelle cause est la plus probable ?",
+      "options_en": null,
+      "options_fr": [
+        "Une table ARP saturée sur le poste client",
+        "Une MTU trop grande et des messages ICMP filtrés",
+        "Un serveur DNS qui répond trop lentement",
+        "Un bail DHCP arrivé à expiration"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Le tunnel réduit la taille utile des paquets. Si les messages ICMP « Fragmentation Needed » sont bloqués, l'émetteur ne l'apprend jamais. On réduit la MTU ou on ajuste le MSS."
+    },
+    {
+      "id": "SYS1-NET-019",
+      "section_code": "NET",
+      "difficulty": "facile",
+      "keywords": [
+        "arp"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi sert le protocole ARP sur un réseau local ?",
+      "options_en": null,
+      "options_fr": [
+        "À trouver l'adresse MAC d'une adresse IPv4",
+        "À attribuer une adresse IPv4 à un poste",
+        "À chiffrer les trames entre deux postes",
+        "À trouver l'adresse IPv4 d'un nom de machine"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "ARP demande « qui a telle adresse IP ? » par diffusion. Le DNS traduit les noms, le DHCP attribue les adresses. En IPv6, la découverte de voisins (NDP) remplace ARP."
+    },
+    {
+      "id": "SYS1-NET-020",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "ports",
+        "ecoute"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "`ss -tln` montre `127.0.0.1:5432`. Qui peut se connecter à ce service ?",
+      "options_en": null,
+      "options_fr": [
+        "Seulement les utilisateurs du groupe postgres",
+        "Toutes les machines du sous-réseau local",
+        "Toutes les machines, si le pare-feu est ouvert",
+        "Seulement les programmes de la même machine"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "L'adresse d'écoute fait partie de la sécurité : 127.0.0.1 n'est joignable que localement, quel que soit le pare-feu. `0.0.0.0` ou `*` signifierait toutes les interfaces."
+    },
+    {
+      "id": "SYS1-NET-021",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "diagnostic",
+        "ports"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "`nc -zv 10.0.0.8 443` répond « Connection refused ». Quelle est l'explication la plus probable ?",
+      "options_en": null,
+      "options_fr": [
+        "La machine est éteinte ou son câble est débranché",
+        "La machine répond, mais rien n'écoute sur ce port",
+        "Le pare-feu ignore les paquets sans répondre",
+        "Le certificat TLS du serveur est expiré"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "« Refused » signifie qu'un RST (ou un rejet) est revenu : le chemin réseau fonctionne. Une machine éteinte ou un `DROP` donneraient plutôt un délai dépassé."
+    },
+    {
+      "id": "SYS1-NET-022",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "ipv6"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi reconnaît-on une adresse IPv6 de lien local ?",
+      "options_en": null,
+      "options_fr": [
+        "Elle commence par `2001:`",
+        "Elle commence par `fd00:`",
+        "Elle commence par `fe80:`",
+        "Elle se termine par `::1`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`fe80::/10` n'est valable que sur le lien : il faut préciser l'interface, par exemple `fe80::1%eth0`. `fd00::/8` désigne des adresses locales uniques et `::1` la boucle locale."
+    },
+    {
+      "id": "SYS1-NET-023",
+      "section_code": "NET",
+      "difficulty": "moyen",
+      "keywords": [
+        "dhcp"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans quel ordre se déroule l'attribution d'une adresse par DHCP ?",
+      "options_en": null,
+      "options_fr": [
+        "Discover, Request, Offer, Ack",
+        "Request, Offer, Discover, Ack",
+        "Offer, Discover, Ack, Request",
+        "Discover, Offer, Request, Ack"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Le client cherche un serveur (Discover), reçoit une proposition (Offer), la demande (Request) et le serveur confirme (Ack). Le moyen mnémotechnique est DORA."
+    },
+    {
+      "id": "SYS1-NET-024",
+      "section_code": "NET",
+      "difficulty": "difficile",
+      "keywords": [
+        "vlan"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un serveur doit être présent dans les VLAN 10 et 20 avec un seul câble. Que faut-il configurer ?",
+      "options_en": null,
+      "options_fr": [
+        "Un agrégat de liens LACP et une passerelle par VLAN",
+        "Un pont réseau et une règle de traduction d'adresses",
+        "Un port du commutateur en mode trunk et deux sous-interfaces",
+        "Un port du commutateur en mode accès et deux adresses IP"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Le trunk transporte les trames étiquetées 802.1Q. Côté Linux, on crée par exemple `eth0.10` et `eth0.20`. Un port en mode accès n'appartient qu'à un seul VLAN."
+    },
+    {
+      "id": "SYS1-NET-025",
+      "section_code": "NET",
+      "difficulty": "difficile",
+      "keywords": [
+        "tcp",
+        "diagnostic"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "`ss -tan` montre des milliers de connexions `CLOSE-WAIT` sur un serveur applicatif. Qui est en cause ?",
+      "options_en": null,
+      "options_fr": [
+        "L'application locale, qui ne ferme pas ses sockets",
+        "Le noyau, dont le délai TIME-WAIT est trop long",
+        "Le client distant, qui n'envoie pas son FIN",
+        "Le pare-feu, qui bloque les paquets de fin"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "En `CLOSE-WAIT`, l'autre côté a déjà fermé et le noyau attend que l'application appelle `close()`. C'est une fuite de sockets à corriger dans le code, pas un réglage réseau."
+    },
+    {
+      "id": "SYS1-STO-001",
+      "section_code": "STO",
+      "difficulty": "facile",
+      "keywords": [
+        "lvm"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans quel ordre construit-on un stockage LVM à partir d'un disque brut ?",
+      "options_en": null,
+      "options_fr": [
+        "`vgcreate`, `pvcreate`, `lvcreate`, `mkfs`",
+        "`pvcreate`, `vgcreate`, `lvcreate`, `mkfs`",
+        "`mkfs`, `pvcreate`, `vgcreate`, `lvcreate`",
+        "`lvcreate`, `vgcreate`, `pvcreate`, `mkfs`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "On prépare le volume physique, on le met dans un groupe, on y découpe un volume logique, puis on le formate. Formater d'abord serait inutile : `pvcreate` écraserait la structure."
+    },
+    {
+      "id": "SYS1-STO-002",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "fstab"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi désigner un disque par son UUID plutôt que par `/dev/sdb1` dans `/etc/fstab` ?",
+      "options_en": null,
+      "options_fr": [
+        "Le nom `/dev/sdX` est interdit sur les disques GPT",
+        "L'UUID empêche le démontage par un autre utilisateur",
+        "L'UUID accélère le montage du système de fichiers",
+        "Le nom `/dev/sdX` peut changer d'un démarrage à l'autre"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "L'ordre de détection des disques n'est pas garanti : ajouter un disque peut décaler les lettres. L'UUID est écrit dans le système de fichiers et le suit partout. `blkid` l'affiche."
+    },
+    {
+      "id": "SYS1-STO-003",
+      "section_code": "STO",
+      "difficulty": "difficile",
+      "keywords": [
+        "df",
+        "espace-disque"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "`df` annonce 100 % d'occupation, mais `du -x` ne retrouve que la moitié des données. Quelle cause chercher ?",
+      "options_en": null,
+      "options_fr": [
+        "Un cache mémoire qui n'a pas été vidé",
+        "Un fichier supprimé, mais encore ouvert",
+        "Un système de fichiers monté deux fois",
+        "Un lien symbolique qui pointe vers `/`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "L'espace n'est rendu qu'à la fermeture du fichier. `lsof +L1` montre les fichiers sans nom encore ouverts ; redémarrer ou recharger le service libère la place."
+    },
+    {
+      "id": "SYS1-STO-004",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "inode",
+        "espace-disque"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "« No space left on device » apparaît alors que `df -h` montre 40 % de libre. Quelle commande lancer ?",
+      "options_en": null,
+      "options_fr": [
+        "`free -h`",
+        "`du -sh /`",
+        "`df -i`",
+        "`lsblk -f`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`df -i` montre l'usage des inodes. Des millions de petits fichiers peuvent les épuiser avant l'espace. Sur ext4, leur nombre est fixé au formatage."
+    },
+    {
+      "id": "SYS1-STO-005",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "lvm",
+        "xfs"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un volume logique formaté en XFS est trop grand. Comment réduire son système de fichiers ?",
+      "options_en": null,
+      "options_fr": [
+        "C'est impossible sur place : il faut recréer et restaurer",
+        "Avec `lvreduce -r`, qui réduit aussi XFS",
+        "Avec `xfs_growfs -D` et une taille plus petite",
+        "Avec `resize2fs -M`, après démontage"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "XFS sait grandir ; son rétrécissement, récent et très limité, n'est pas utilisable en production. On sauvegarde, on recrée un volume plus petit, puis on restaure. `resize2fs` ne concerne que les systèmes ext2, ext3 et ext4."
+    },
+    {
+      "id": "SYS1-STO-006",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "lvm",
+        "snapshot"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un instantané LVM classique arrive à 100 % d'occupation. Que se passe-t-il ?",
+      "options_en": null,
+      "options_fr": [
+        "Les plus anciens blocs sont effacés en premier",
+        "Le volume d'origine passe en lecture seule",
+        "Le groupe de volumes s'agrandit tout seul",
+        "L'instantané devient invalide et inutilisable"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Un instantané stocke l'ancienne version des blocs modifiés. Quand il est plein, il est invalidé. Il faut le surveiller, l'étendre avec `lvextend` et le supprimer dès la sauvegarde finie."
+    },
+    {
+      "id": "SYS1-STO-007",
+      "section_code": "STO",
+      "difficulty": "difficile",
+      "keywords": [
+        "lvm",
+        "pvmove"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un disque d'un groupe de volumes montre des signes de panne. Comment le retirer sans arrêter le service ?",
+      "options_en": null,
+      "options_fr": [
+        "`lvremove` puis `pvremove`",
+        "`vgexport` puis `vgimport`",
+        "`pvmove` puis `vgreduce`",
+        "`vgreduce` puis `pvmove`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`pvmove /dev/sdb` déplace les données vers les autres disques du groupe, volumes montés. Ensuite `vgreduce` retire le disque et `pvremove` efface son étiquette."
+    },
+    {
+      "id": "SYS1-STO-008",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "raid"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Combien de disques un RAID 6 peut-il perdre sans perte de données ?",
+      "options_en": null,
+      "options_fr": [
+        "Deux",
+        "Trois",
+        "Aucun",
+        "Un"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Le RAID 6 écrit deux parités par bande. Le RAID 5 n'en écrit qu'une et ne supporte qu'une panne, ce qui est risqué pendant la longue reconstruction de gros disques."
+    },
+    {
+      "id": "SYS1-STO-009",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "raid"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quatre disques de 4 To sont montés en RAID 10. Quelle capacité utile obtient-on ?",
+      "options_en": null,
+      "options_fr": [
+        "12 To",
+        "8 To",
+        "16 To",
+        "4 To"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Le RAID 10 regroupe des paires en miroir : la moitié de la capacité sert à la copie. Un RAID 5 donnerait 12 To et un RAID 0 16 To, sans aucune protection."
+    },
+    {
+      "id": "SYS1-STO-010",
+      "section_code": "STO",
+      "difficulty": "facile",
+      "keywords": [
+        "raid",
+        "sauvegarde"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi un RAID 1 ne remplace-t-il pas une sauvegarde ?",
+      "options_en": null,
+      "options_fr": [
+        "Le second disque n'est lisible que par le même serveur",
+        "Le miroir ne copie pas les fichiers de plus de 2 Go",
+        "Une suppression est aussitôt répliquée sur les deux disques",
+        "Le second disque n'est écrit qu'une fois par jour"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Le RAID protège d'une panne de disque, pas d'une erreur humaine, d'un rançongiciel ou d'un incendie. Seule une copie séparée, avec un historique, répond à ces risques."
+    },
+    {
+      "id": "SYS1-STO-011",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "mdadm",
+        "raid"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans `/proc/mdstat`, que signifie `[U_]` pour un RAID 1 ?",
+      "options_en": null,
+      "options_fr": [
+        "Un des deux disques est absent ou en panne",
+        "Le miroir est monté en lecture seule",
+        "Un des deux disques sert de disque de secours",
+        "Le miroir est sain et entièrement synchronisé"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Chaque `U` (up) est un disque actif, chaque `_` un disque manquant. `mdadm --detail /dev/md0` précise lequel. Un miroir sain affiche `[UU]`."
+    },
+    {
+      "id": "SYS1-STO-012",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "smart"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande affiche l'état de santé SMART du disque `/dev/sda` ?",
+      "options_en": null,
+      "options_fr": [
+        "`fdisk -l /dev/sda`",
+        "`smartctl -a /dev/sda`",
+        "`hdparm -t /dev/sda`",
+        "`fsck -n /dev/sda`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`smartctl` (paquet smartmontools) lit les compteurs internes du disque, comme les secteurs réalloués. `hdparm -t` mesure un débit et `fsck` contrôle le système de fichiers, pas le matériel."
+    },
+    {
+      "id": "SYS1-STO-013",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "montage",
+        "securite"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle option de montage empêche de lancer des programmes depuis une partition ?",
+      "options_en": null,
+      "options_fr": [
+        "`nosuid`",
+        "`noatime`",
+        "`nodev`",
+        "`noexec`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`noexec` bloque l'exécution directe des binaires. `nosuid` ignore les bits SUID et SGID, `nodev` les fichiers de périphérique et `noatime` évite d'écrire la date de lecture."
+    },
+    {
+      "id": "SYS1-STO-014",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "fstab",
+        "demarrage"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment éviter qu'un disque externe absent bloque le démarrage du serveur ?",
+      "options_en": null,
+      "options_fr": [
+        "Ajouter l'option `nofail` dans `/etc/fstab`",
+        "Mettre le sixième champ de `/etc/fstab` à 1",
+        "Ajouter l'option `sync` dans `/etc/fstab`",
+        "Remplacer l'UUID par le nom `/dev/sdb1`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Sans `nofail`, systemd attend le périphérique puis passe en mode de secours. `x-systemd.device-timeout=5s` réduit aussi l'attente. Le sixième champ règle l'ordre de contrôle par `fsck`."
+    },
+    {
+      "id": "SYS1-STO-015",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "umount",
+        "lsof"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "`umount /data` répond « target is busy ». Comment trouver les responsables ?",
+      "options_en": null,
+      "options_fr": [
+        "`mount -o bind /data`",
+        "`findmnt --verify /data`",
+        "`fuser -vm /data`",
+        "`df -T /data`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`fuser -vm` (ou `lsof +f -- /data`) liste les processus qui utilisent le montage. Un simple terminal resté dans le répertoire suffit à bloquer le démontage."
+    },
+    {
+      "id": "SYS1-STO-016",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "partition",
+        "gpt"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi choisir GPT plutôt que MBR pour un disque de 8 To ?",
+      "options_en": null,
+      "options_fr": [
+        "GPT est le seul format lu par Linux",
+        "MBR ne sait pas adresser plus de 2 To",
+        "MBR ne permet qu'une seule partition",
+        "GPT chiffre les données par défaut"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Avec des secteurs de 512 octets, MBR s'arrête à 2 Tio. GPT lève cette limite, accepte 128 partitions par défaut et garde une copie de la table à la fin du disque."
+    },
+    {
+      "id": "SYS1-STO-017",
+      "section_code": "STO",
+      "difficulty": "difficile",
+      "keywords": [
+        "lvm",
+        "thin"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel risque accompagne le « thin provisioning » ?",
+      "options_en": null,
+      "options_fr": [
+        "Perdre les données à chaque redémarrage du serveur",
+        "Devoir formater tous les volumes à la même taille",
+        "Ne plus pouvoir créer d'instantané des volumes",
+        "Promettre plus d'espace que le pool n'en possède vraiment"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "L'espace n'est alloué qu'à l'écriture : la somme des volumes peut dépasser le disque réel. Si le pool se remplit, les écritures échouent. Il faut surveiller `data_percent` et `metadata_percent`."
+    },
+    {
+      "id": "SYS1-STO-018",
+      "section_code": "STO",
+      "difficulty": "facile",
+      "keywords": [
+        "fsck"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle précaution prendre avant de lancer une réparation avec `fsck` ?",
+      "options_en": null,
+      "options_fr": [
+        "Désactiver le swap du serveur",
+        "Démonter le système de fichiers",
+        "Passer les fichiers en lecture seule",
+        "Vider le cache mémoire du noyau"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Réparer un système de fichiers monté peut le corrompre, car le noyau et `fsck` écrivent en même temps. Pour la racine, on utilise un mode de secours ou un support externe."
+    },
+    {
+      "id": "SYS1-STO-019",
+      "section_code": "STO",
+      "difficulty": "difficile",
+      "keywords": [
+        "ext4"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Sur une partition ext4 de données de 4 To, que libère `tune2fs -m 1` ?",
+      "options_en": null,
+      "options_fr": [
+        "Les blocs des fichiers supprimés",
+        "Les journaux ext4 devenus inutiles",
+        "Les inodes jamais utilisés",
+        "Une partie des blocs réservés à root"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "ext4 réserve 5 % des blocs à root, soit environ 200 Go ici. Sur une partition de données, 1 % suffit. Sur la racine, cette réserve évite que le système se bloque une fois plein."
+    },
+    {
+      "id": "SYS1-STO-020",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "nfs"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel comportement apporte un montage NFS en mode `hard` si le serveur disparaît ?",
+      "options_en": null,
+      "options_fr": [
+        "Les accès attendent le retour du serveur",
+        "Le partage est démonté automatiquement",
+        "Le client bascule sur sa copie locale",
+        "Les accès renvoient une erreur après un délai"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`hard` relance indéfiniment et protège l'intégrité des écritures. `soft` finit par renvoyer une erreur, que beaucoup de programmes gèrent mal, avec un risque de données tronquées."
+    },
+    {
+      "id": "SYS1-STO-021",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "luks",
+        "chiffrement"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Contre quelle menace le chiffrement LUKS d'un disque protège-t-il ?",
+      "options_en": null,
+      "options_fr": [
+        "La suppression accidentelle d'un fichier",
+        "L'interception des échanges sur le réseau",
+        "Le vol du disque ou du serveur éteint",
+        "Un pirate connecté en root sur le serveur allumé"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Une fois le volume ouvert, les données sont lisibles par le système et donc par tout intrus qui y a accès. LUKS protège les données au repos, pas une session active."
+    },
+    {
+      "id": "SYS1-STO-022",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "lsblk"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande montre en arbre les disques, partitions, volumes LVM et leurs points de montage ?",
+      "options_en": null,
+      "options_fr": [
+        "`mount`",
+        "`lsblk`",
+        "`fdisk`",
+        "`pvs`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`lsblk` affiche la hiérarchie des périphériques blocs ; `lsblk -f` ajoute le type de système de fichiers et l'UUID. `pvs` ne montre que les volumes physiques LVM."
+    },
+    {
+      "id": "SYS1-STO-023",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "swap"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle suite de commandes ajoute un fichier de swap déjà créé et protégé en 600 ?",
+      "options_en": null,
+      "options_fr": [
+        "`swapon /swapfile` puis `mkswap /swapfile`",
+        "`mkswap /swapfile` puis `mount /swapfile`",
+        "`mkswap /swapfile` puis `swapon /swapfile`",
+        "`mkfs.ext4 /swapfile` puis `mount /swapfile`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`mkswap` écrit la signature, `swapon` active l'espace. Une ligne `/swapfile none swap sw 0 0` dans `/etc/fstab` le rend permanent. Un swap ne se monte jamais avec `mount`."
+    },
+    {
+      "id": "SYS1-STO-024",
+      "section_code": "STO",
+      "difficulty": "difficile",
+      "keywords": [
+        "iostat",
+        "performance"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "`iostat -x` montre `%util` à 100 % et `await` à 1 ms sur un SSD NVMe. Que conclure ?",
+      "options_en": null,
+      "options_fr": [
+        "Le système de fichiers est plein à 100 %",
+        "Le disque est en panne et doit être remplacé",
+        "Le disque attend des données venant du réseau",
+        "Le disque est sollicité sans être forcément saturé"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`%util` mesure le temps où au moins une requête est en cours. Un NVMe en traite beaucoup en parallèle : c'est la latence (`await`) et la file qui révèlent une vraie saturation."
+    },
+    {
+      "id": "SYS1-STO-025",
+      "section_code": "STO",
+      "difficulty": "moyen",
+      "keywords": [
+        "lvm"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Il reste de la place dans le groupe de volumes. Comment agrandir `/dev/vg0/data` de 20 Go, système de fichiers compris ?",
+      "options_en": null,
+      "options_fr": [
+        "`lvextend -r -L +20G /dev/vg0/data`",
+        "`vgextend -r -L +20G /dev/vg0/data`",
+        "`lvextend -r -L 20G /dev/vg0/data`",
+        "`lvextend -L +20G /dev/vg0/data`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Le `+` ajoute 20 Go ; sans lui, on demande une taille totale de 20 Go. `-r` redimensionne aussi le système de fichiers, sinon `df` ne change pas. `vgextend` ajoute un disque au groupe."
+    },
+    {
+      "id": "SYS1-SVC-001",
+      "section_code": "SVC",
+      "difficulty": "facile",
+      "keywords": [
+        "systemd"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande démarre nginx tout de suite ET l'active pour les prochains démarrages ?",
+      "options_en": null,
+      "options_fr": [
+        "`systemctl enable --now nginx`",
+        "`systemctl restart nginx`",
+        "`systemctl enable nginx`",
+        "`systemctl start --now nginx`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`enable` crée les liens de démarrage, `--now` y ajoute le lancement immédiat. `start` et `restart` n'ont aucun effet sur les démarrages suivants."
+    },
+    {
+      "id": "SYS1-SVC-002",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "systemd"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Après avoir modifié un fichier `.service`, quelle commande faut-il lancer avant de redémarrer le service ?",
+      "options_en": null,
+      "options_fr": [
+        "`systemctl daemon-reexec`",
+        "`systemctl daemon-reload`",
+        "`systemctl reset-failed`",
+        "`systemctl reload-or-restart`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`daemon-reload` fait relire les unités. Sans lui, systemd garde l'ancienne définition et affiche un avertissement. `daemon-reexec` relance systemd lui-même, ce qui est rarement utile."
+    },
+    {
+      "id": "SYS1-SVC-003",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "systemd",
+        "unites"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Une unité `app.service` existe dans `/usr/lib/systemd/system` et dans `/etc/systemd/system`. Laquelle est utilisée ?",
+      "options_en": null,
+      "options_fr": [
+        "La plus récente des deux, selon sa date",
+        "Celle de `/usr/lib`, fournie par le paquet",
+        "Celle de `/etc`, réservée à l'administrateur",
+        "Aucune : systemd refuse les doublons"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`/etc` l'emporte sur `/run`, qui l'emporte sur `/usr/lib`. La version du paquet reste intacte, mais ses futures corrections seront masquées par votre copie."
+    },
+    {
+      "id": "SYS1-SVC-004",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "systemd",
+        "unites"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la façon recommandée d'ajouter `MemoryMax=1G` à un service livré par un paquet ?",
+      "options_en": null,
+      "options_fr": [
+        "Modifier le fichier dans `/usr/lib/systemd`",
+        "Ajouter la ligne dans `/etc/systemd/system.conf`",
+        "Écrire la valeur dans `/proc/<PID>/limits`",
+        "Créer un fragment avec `systemctl edit`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`systemctl edit` crée un fichier « drop-in » dans `/etc/systemd/system/app.service.d/`. Seule la différence est stockée, et une mise à jour du paquet n'efface rien."
+    },
+    {
+      "id": "SYS1-SVC-005",
+      "section_code": "SVC",
+      "difficulty": "facile",
+      "keywords": [
+        "journalctl",
+        "logs"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment suivre en direct les journaux du seul service `sshd` ?",
+      "options_en": null,
+      "options_fr": [
+        "`journalctl -p sshd -f`",
+        "`journalctl -b sshd -f`",
+        "`journalctl -k -f`",
+        "`journalctl -u sshd -f`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`-u` filtre par unité et `-f` suit en direct. `-k` limite aux messages du noyau, `-p` filtre par gravité et `-b` choisit un démarrage."
+    },
+    {
+      "id": "SYS1-SVC-006",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "journalctl",
+        "logs"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande affiche les erreurs du démarrage précédent ?",
+      "options_en": null,
+      "options_fr": [
+        "`journalctl -n 1 -p err`",
+        "`journalctl -b 0 -p err`",
+        "`journalctl -b -1 -p err`",
+        "`journalctl --since -1 -p err`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`-b 0` est le démarrage en cours, `-b -1` le précédent. `-p err` garde les niveaux « err » et plus graves. Il faut que le journal soit conservé sur disque."
+    },
+    {
+      "id": "SYS1-SVC-007",
+      "section_code": "SVC",
+      "difficulty": "difficile",
+      "keywords": [
+        "journald"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "`journalctl -b -1` répond qu'aucun journal ancien n'existe. Comment conserver les journaux après redémarrage ?",
+      "options_en": null,
+      "options_fr": [
+        "Régler `Storage=persistent` dans `journald.conf`",
+        "Régler `RateLimitBurst=0` dans `journald.conf`",
+        "Régler `ForwardToSyslog=no` dans `journald.conf`",
+        "Régler `MaxLevelStore=debug` dans `journald.conf`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Avec `persistent`, journald écrit dans `/var/log/journal`. Avec `auto`, il faut que ce répertoire existe. Sinon les journaux restent dans `/run` et disparaissent à l'arrêt."
+    },
+    {
+      "id": "SYS1-SVC-008",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "systemd"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle différence y a-t-il entre `systemctl disable` et `systemctl mask` ?",
+      "options_en": null,
+      "options_fr": [
+        "`disable` arrête le service, `mask` non",
+        "`mask` interdit aussi tout démarrage manuel",
+        "`disable` est définitif, `mask` dure une session",
+        "`mask` supprime le fichier d'unité du disque"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`mask` relie l'unité à `/dev/null` : ni un administrateur ni une dépendance ne peut la lancer. `disable` retire seulement le démarrage automatique, sans arrêter le service en cours."
+    },
+    {
+      "id": "SYS1-SVC-009",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "systemd",
+        "redemarrage"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle directive relance un service après un plantage, mais pas après un arrêt normal ?",
+      "options_en": null,
+      "options_fr": [
+        "`Restart=on-success`",
+        "`Restart=always`",
+        "`RestartSec=on-failure`",
+        "`Restart=on-failure`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`on-failure` réagit à un code d'erreur, un signal ou un délai dépassé. `always` relance aussi après une sortie propre. `RestartSec=` fixe seulement l'attente entre deux essais."
+    },
+    {
+      "id": "SYS1-SVC-010",
+      "section_code": "SVC",
+      "difficulty": "difficile",
+      "keywords": [
+        "systemd",
+        "type"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un script lance une tâche courte puis se termine. Quel type d'unité convient ?",
+      "options_en": null,
+      "options_fr": [
+        "`Type=notify`",
+        "`Type=oneshot`",
+        "`Type=dbus`",
+        "`Type=forking`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`oneshot` attend la fin du script avant de lancer les unités suivantes. `RemainAfterExit=yes` le garde « actif ». `forking` vise les démons classiques et `notify` les programmes qui signalent qu'ils sont prêts."
+    },
+    {
+      "id": "SYS1-SVC-011",
+      "section_code": "SVC",
+      "difficulty": "difficile",
+      "keywords": [
+        "systemd",
+        "dependances"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Une unité contient `Requires=postgresql.service`, mais pas `After=`. Quel problème peut survenir ?",
+      "options_en": null,
+      "options_fr": [
+        "PostgreSQL démarre après l'application",
+        "L'unité refuse de se charger au démarrage",
+        "Les deux services démarrent en même temps",
+        "PostgreSQL n'est pas démarré du tout"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`Requires=` exprime une dépendance, pas un ordre. L'application peut donc tenter de se connecter trop tôt. On ajoute `After=postgresql.service`, et l'application doit savoir réessayer."
+    },
+    {
+      "id": "SYS1-SVC-012",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "systemd",
+        "dependances"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la différence entre `Wants=` et `Requires=` ?",
+      "options_en": null,
+      "options_fr": [
+        "`Wants=` tolère l'échec de l'unité demandée",
+        "`Requires=` ne s'applique qu'au premier démarrage",
+        "`Requires=` ne vaut que pour les montages",
+        "`Wants=` impose aussi un ordre de démarrage"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Avec `Requires=`, si l'autre unité échoue ou s'arrête, la vôtre suit. `Wants=` est plus souple et convient à la majorité des cas. Aucun des deux ne fixe l'ordre."
+    },
+    {
+      "id": "SYS1-SVC-013",
+      "section_code": "SVC",
+      "difficulty": "facile",
+      "keywords": [
+        "systemd",
+        "cibles"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle cible systemd correspond à un serveur démarré sans interface graphique ?",
+      "options_en": null,
+      "options_fr": [
+        "`graphical.target`",
+        "`multi-user.target`",
+        "`rescue.target`",
+        "`basic.target`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`multi-user.target` est l'état normal d'un serveur. `graphical.target` y ajoute l'affichage, et `rescue.target` est le mode de dépannage. `systemctl get-default` montre la cible par défaut."
+    },
+    {
+      "id": "SYS1-SVC-014",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "systemd",
+        "timers"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle ligne lance un minuteur systemd tous les jours à 3 h 30 ?",
+      "options_en": null,
+      "options_fr": [
+        "`OnCalendar=*-*-* 03:30:00`",
+        "`OnCalendar=30 3 * * *`",
+        "`OnBootSec=03:30:00`",
+        "`OnUnitActiveSec=3h30`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`OnCalendar` suit le format année-mois-jour heure. `30 3 * * *` est la syntaxe de cron. `OnBootSec` compte depuis le démarrage et `OnUnitActiveSec` depuis la dernière activation."
+    },
+    {
+      "id": "SYS1-SVC-015",
+      "section_code": "SVC",
+      "difficulty": "difficile",
+      "keywords": [
+        "systemd",
+        "timers"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Une machine était éteinte à l'heure d'un minuteur. Quelle option rattrape l'exécution manquée ?",
+      "options_en": null,
+      "options_fr": [
+        "`WakeSystem=true`",
+        "`AccuracySec=1s`",
+        "`RandomizedDelaySec=1h`",
+        "`Persistent=true`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`Persistent=true` enregistre la dernière exécution et lance la tâche au retour de la machine. `WakeSystem` sort d'une mise en veille, et `RandomizedDelaySec` étale les lancements."
+    },
+    {
+      "id": "SYS1-SVC-016",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "systemd",
+        "demarrage"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande classe les unités selon leur durée d'initialisation au démarrage ?",
+      "options_en": null,
+      "options_fr": [
+        "`systemctl list-dependencies`",
+        "`systemctl list-jobs`",
+        "`systemd-analyze blame`",
+        "`systemd-analyze verify`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`blame` trie par durée. Une unité lente n'est pas forcément bloquante : `systemd-analyze critical-chain` montre celles qui retardent vraiment le démarrage."
+    },
+    {
+      "id": "SYS1-SVC-017",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "systemd",
+        "unites"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans une unité, quel est le rôle de `WantedBy=multi-user.target` ?",
+      "options_en": null,
+      "options_fr": [
+        "Indiquer que le service dépend du réseau",
+        "Lancer le service sous plusieurs comptes",
+        "Limiter le service aux utilisateurs connectés",
+        "Indiquer où accrocher le service lors de `enable`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "La section `[Install]` n'est lue que par `enable` et `disable`. Sans elle, le service peut être démarré à la main, mais `enable` n'a rien à faire."
+    },
+    {
+      "id": "SYS1-SVC-018",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "systemd",
+        "securite"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi ajouter `User=appli` dans l'unité d'une application web ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour qu'une faille ne donne pas directement root",
+        "Pour que les journaux soient rangés dans son dossier",
+        "Pour que l'utilisateur puisse relancer le service",
+        "Pour que le service démarre à sa connexion"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Sans `User=`, un service système tourne en root. Un compte dédié limite les dégâts. `DynamicUser=yes` peut même créer un compte temporaire pour les services simples."
+    },
+    {
+      "id": "SYS1-SVC-019",
+      "section_code": "SVC",
+      "difficulty": "difficile",
+      "keywords": [
+        "systemd",
+        "securite"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel effet a `ProtectSystem=strict` sur un service ?",
+      "options_en": null,
+      "options_fr": [
+        "Le service est arrêté s'il dépasse sa limite de mémoire",
+        "Presque tout le système de fichiers devient en lecture seule",
+        "Le service ne peut plus ouvrir de connexion réseau",
+        "Les fichiers du service sont chiffrés sur le disque"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Seuls `/dev`, `/proc` et `/sys` échappent à `strict`. Les répertoires où écrire se déclarent avec `ReadWritePaths=` ou `StateDirectory=`. `systemd-analyze security app` note l'isolation obtenue."
+    },
+    {
+      "id": "SYS1-SVC-020",
+      "section_code": "SVC",
+      "difficulty": "difficile",
+      "keywords": [
+        "systemd",
+        "unites"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans un fragment, on veut remplacer la commande `ExecStart=` d'origine. Comment l'écrire ?",
+      "options_en": null,
+      "options_fr": [
+        "Une ligne `ExecStart=-` suivie de la nouvelle",
+        "Une ligne `ExecReplace=` avec la nouvelle",
+        "Une ligne `ExecStart=` vide, puis la nouvelle",
+        "Une seule ligne `ExecStart=` avec la nouvelle"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Certaines directives s'additionnent. La ligne vide efface la liste héritée ; sans elle, systemd refuse une seconde `ExecStart=`, sauf pour `Type=oneshot`. Le tiret sert à ignorer un échec."
+    },
+    {
+      "id": "SYS1-SVC-021",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "systemd",
+        "limites"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un service échoue avec « Too many open files ». Où relever sa limite ?",
+      "options_en": null,
+      "options_fr": [
+        "`fs.file-max` dans `/etc/sysctl.conf`",
+        "`nofile` dans `/etc/security/limits.conf`",
+        "`ulimit -n` dans le shell de l'administrateur",
+        "`LimitNOFILE=` dans l'unité du service"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`limits.conf` passe par PAM et ne concerne que les sessions ouvertes par un utilisateur, pas les services systemd. `fs.file-max` est la limite globale du noyau, rarement atteinte."
+    },
+    {
+      "id": "SYS1-SVC-022",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "systemd",
+        "configuration"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Où placer les variables d'environnement d'un service, séparément de son unité ?",
+      "options_en": null,
+      "options_fr": [
+        "Dans le fichier `/etc/profile`",
+        "Dans un fichier lu par `EnvironmentFile=`",
+        "Dans la section `[Install]` de l'unité",
+        "Dans le fichier `~/.bashrc` de root"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Un service systemd ne lit ni `.bashrc` ni `/etc/profile`, propres aux shells. `EnvironmentFile=/etc/app/env` sépare la configuration de l'unité et permet d'en restreindre la lecture."
+    },
+    {
+      "id": "SYS1-SVC-023",
+      "section_code": "SVC",
+      "difficulty": "difficile",
+      "keywords": [
+        "systemd",
+        "diagnostic"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un service échoue plusieurs fois, puis systemd annonce « Start request repeated too quickly ». Que faire après correction ?",
+      "options_en": null,
+      "options_fr": [
+        "`systemctl reset-failed` puis `start`",
+        "`systemctl isolate` puis `start`",
+        "`systemctl preset` puis `enable`",
+        "`systemctl mask` puis `unmask`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`StartLimitBurst=` et `StartLimitIntervalSec=` bloquent les relances en boucle. `reset-failed` remet le compteur à zéro. La cause se lit d'abord avec `journalctl -u`."
+    },
+    {
+      "id": "SYS1-SVC-024",
+      "section_code": "SVC",
+      "difficulty": "difficile",
+      "keywords": [
+        "systemd",
+        "socket"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel avantage apporte l'activation par socket (`app.socket`) ?",
+      "options_en": null,
+      "options_fr": [
+        "Le service accepte plusieurs ports à la fois",
+        "Le service chiffre toutes ses connexions entrantes",
+        "Le service ne démarre qu'à la première connexion",
+        "Le service répond même si son programme a planté"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "systemd ouvre le port et garde les connexions en attente le temps de lancer le service. Cela accélère le démarrage et permet de redémarrer le service sans refuser de clients."
+    },
+    {
+      "id": "SYS1-SVC-025",
+      "section_code": "SVC",
+      "difficulty": "moyen",
+      "keywords": [
+        "systemd",
+        "tmpfiles"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi servent les fichiers de `/etc/tmpfiles.d/` ?",
+      "options_en": null,
+      "options_fr": [
+        "À limiter la taille de `/tmp` par utilisateur",
+        "À stocker les fichiers temporaires des services",
+        "À lister les fichiers ignorés par les sauvegardes",
+        "À créer et nettoyer des répertoires selon des règles"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Une ligne comme `d /run/app 0750 app app -` recrée un répertoire à chaque démarrage, avec le bon propriétaire. `systemd-tmpfiles --clean` supprime aussi les fichiers trop anciens."
+    },
+    {
+      "id": "SYS1-SEC-001",
+      "section_code": "SEC",
+      "difficulty": "facile",
+      "keywords": [
+        "ssh"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle directive de `sshd_config` refuse les connexions par mot de passe ?",
+      "options_en": null,
+      "options_fr": [
+        "`PubkeyAuthentication no`",
+        "`PasswordAuthentication no`",
+        "`PermitRootLogin no`",
+        "`PermitEmptyPasswords no`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Avant de l'appliquer, on vérifie dans une seconde session que sa clé fonctionne. `PubkeyAuthentication no` ferait l'inverse. Il faut aussi désactiver `KbdInteractiveAuthentication` si PAM demande un mot de passe."
+    },
+    {
+      "id": "SYS1-SEC-002",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "ssh"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que permet `PermitRootLogin prohibit-password` ?",
+      "options_en": null,
+      "options_fr": [
+        "La connexion de root par clé, mais pas par mot de passe",
+        "La connexion de root par mot de passe, mais pas par clé",
+        "La connexion de root depuis la console uniquement",
+        "La connexion de root sans aucun mot de passe"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "C'est un compromis utile à certaines automatisations. Le plus sûr reste `no` : on se connecte avec un compte nominatif, puis `sudo`, pour garder une trace de qui a fait quoi."
+    },
+    {
+      "id": "SYS1-SEC-003",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "ssh"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande vérifie `sshd_config` avant de recharger le service ?",
+      "options_en": null,
+      "options_fr": [
+        "`ssh -T localhost`",
+        "`ssh-keyscan localhost`",
+        "`sshd -t`",
+        "`systemctl status sshd`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`sshd -t` signale les erreurs de syntaxe et `sshd -T` affiche la configuration effective. Garder une session ouverte pendant le changement évite de se retrouver enfermé dehors."
+    },
+    {
+      "id": "SYS1-SEC-004",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "ssh",
+        "permissions"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Une clé publique est bien dans `~/.ssh/authorized_keys`, mais sshd la refuse. Quelle cause fréquente vérifier ?",
+      "options_en": null,
+      "options_fr": [
+        "Un fichier `known_hosts` absent sur le serveur",
+        "Un nom d'utilisateur différent dans le commentaire de la clé",
+        "Des droits trop ouverts sur le dossier personnel ou `.ssh`",
+        "Une clé publique plus longue que le mot de passe"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Avec `StrictModes yes`, sshd refuse un fichier que d'autres pourraient modifier. On applique `chmod 700 ~/.ssh` et `chmod 600 ~/.ssh/authorized_keys`. Le commentaire de la clé n'a aucun effet."
+    },
+    {
+      "id": "SYS1-SEC-005",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "ssh",
+        "cles"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel type de clé SSH est recommandé aujourd'hui pour un nouvel usage ?",
+      "options_en": null,
+      "options_fr": [
+        "Ed25519",
+        "RSA 1024 bits",
+        "DSA",
+        "ECDSA 160 bits"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Ed25519 est rapide, compact et sûr. DSA est retiré d'OpenSSH et RSA 1024 est trop faible. RSA 3072 ou plus reste acceptable pour la compatibilité."
+    },
+    {
+      "id": "SYS1-SEC-006",
+      "section_code": "SEC",
+      "difficulty": "facile",
+      "keywords": [
+        "sudo"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi modifier les droits sudo avec `visudo` ?",
+      "options_en": null,
+      "options_fr": [
+        "Il applique les règles sans mot de passe",
+        "Il copie les règles sur tous les serveurs",
+        "Il chiffre le fichier `/etc/sudoers`",
+        "Il contrôle la syntaxe avant d'enregistrer"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Une erreur dans `/etc/sudoers` peut rendre `sudo` inutilisable. `visudo` vérifie et verrouille le fichier. `visudo -f /etc/sudoers.d/equipe` fait de même pour un fichier séparé."
+    },
+    {
+      "id": "SYS1-SEC-007",
+      "section_code": "SEC",
+      "difficulty": "difficile",
+      "keywords": [
+        "sudo"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi la règle `bob ALL=(root) /usr/bin/vim /etc/app.conf` est-elle dangereuse ?",
+      "options_en": null,
+      "options_fr": [
+        "vim ne sait pas écrire dans `/etc`",
+        "vim peut ouvrir un shell root avec `:!sh`",
+        "vim enregistre le mot de passe de root",
+        "vim modifie les droits de tout `/etc`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Tout programme capable de lancer des commandes (éditeurs, `less`, `find`, `awk`) donne un shell root. `sudoedit /etc/app.conf` édite une copie sous le compte de l'utilisateur."
+    },
+    {
+      "id": "SYS1-SEC-008",
+      "section_code": "SEC",
+      "difficulty": "facile",
+      "keywords": [
+        "shadow",
+        "comptes"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans quel fichier Linux garde-t-il les empreintes des mots de passe locaux ?",
+      "options_en": null,
+      "options_fr": [
+        "`/etc/shadow`",
+        "`/etc/login.defs`",
+        "`/etc/security/opasswd`",
+        "`/etc/passwd`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`/etc/passwd` est lisible par tous et ne contient qu'un `x`. `/etc/shadow` n'est lisible que par root. `opasswd` garde les anciens mots de passe et `login.defs` les valeurs par défaut."
+    },
+    {
+      "id": "SYS1-SEC-009",
+      "section_code": "SEC",
+      "difficulty": "difficile",
+      "keywords": [
+        "comptes",
+        "ssh"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un compte verrouillé avec `passwd -l alice` peut encore se connecter. Comment est-ce possible ?",
+      "options_en": null,
+      "options_fr": [
+        "Son UID est inférieur à 1000",
+        "Sa clé SSH reste acceptée",
+        "Son mot de passe est encore en cache",
+        "Son shell n'a pas été redémarré"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`passwd -l` bloque seulement le mot de passe. Pour fermer l'accès, on fait expirer le compte avec `usermod -e 1 alice`, on retire ses clés et on ferme ses sessions en cours."
+    },
+    {
+      "id": "SYS1-SEC-010",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "comptes"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande impose un changement de mot de passe à la prochaine connexion d'alice ?",
+      "options_en": null,
+      "options_fr": [
+        "`passwd -S alice`",
+        "`passwd -u alice`",
+        "`chage -l alice`",
+        "`chage -d 0 alice`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`chage -d 0` place la date du dernier changement au 1er janvier 1970 : le mot de passe est considéré comme expiré. `-l` et `-S` affichent des informations et `-u` déverrouille."
+    },
+    {
+      "id": "SYS1-SEC-011",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "fail2ban"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment fail2ban réagit-il à des échecs de connexion répétés ?",
+      "options_en": null,
+      "options_fr": [
+        "Il change le mot de passe du compte visé",
+        "Il ralentit toutes les connexions du serveur",
+        "Il bloque l'adresse source pendant un temps donné",
+        "Il coupe le service réseau visé par l'attaque"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "fail2ban lit les journaux et ajoute une règle de pare-feu temporaire. Il réduit le bruit, mais ne remplace ni les clés SSH, ni les mises à jour, face à une attaque répartie sur beaucoup d'adresses."
+    },
+    {
+      "id": "SYS1-SEC-012",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "selinux"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande passe SELinux en mode permissif jusqu'au prochain redémarrage ?",
+      "options_en": null,
+      "options_fr": [
+        "`setenforce 0`",
+        "`getenforce 0`",
+        "`sestatus -v`",
+        "`setenforce 1`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "En mode permissif, les refus sont journalisés mais pas appliqués : utile pour diagnostiquer. Il faut revenir avec `setenforce 1`, et non laisser le serveur ainsi. `getenforce` ne fait qu'afficher."
+    },
+    {
+      "id": "SYS1-SEC-013",
+      "section_code": "SEC",
+      "difficulty": "difficile",
+      "keywords": [
+        "selinux"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Des fichiers déplacés avec `mv` depuis `/home` sont refusés à Apache malgré de bons droits. Quelle commande corriger ?",
+      "options_en": null,
+      "options_fr": [
+        "`setsebool -P httpd_enable_homedirs on`",
+        "`chown -R root:root /var/www/html`",
+        "`restorecon -Rv /var/www/html`",
+        "`chmod -R 777 /var/www/html`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`mv` conserve le contexte SELinux d'origine (`user_home_t`). `restorecon` rétablit le contexte prévu (`httpd_sys_content_t`). Ouvrir en 777 ne change rien à SELinux et affaiblit le serveur."
+    },
+    {
+      "id": "SYS1-SEC-014",
+      "section_code": "SEC",
+      "difficulty": "difficile",
+      "keywords": [
+        "selinux"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "nginx doit écouter sur le port 8444 et SELinux le refuse. Quelle commande règle le problème proprement ?",
+      "options_en": null,
+      "options_fr": [
+        "`setsebool -P httpd_can_network_connect on`",
+        "`semanage port -a -t http_port_t -p tcp 8444`",
+        "`chcon -t http_port_t /usr/sbin/nginx`",
+        "`semanage fcontext -a -t http_port_t 8444`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "SELinux associe un type à chaque port. `semanage port -a` ajoute 8444 aux ports autorisés pour le web. Le booléen cité concerne les connexions sortantes, et `fcontext` les fichiers."
+    },
+    {
+      "id": "SYS1-SEC-015",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "apparmor"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Sur Ubuntu, que fait `aa-complain` appliqué à un profil AppArmor ?",
+      "options_en": null,
+      "options_fr": [
+        "Il supprime le profil et ses règles",
+        "Il bloque toute action non prévue",
+        "Il crée un profil à partir des journaux",
+        "Il journalise les violations sans les bloquer"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Le mode « complain » sert à mettre au point un profil. `aa-enforce` le rend bloquant et `aa-logprof` propose des règles à partir des journaux."
+    },
+    {
+      "id": "SYS1-SEC-016",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "mises-a-jour"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel est l'intérêt principal de `unattended-upgrades` sur Debian et Ubuntu ?",
+      "options_en": null,
+      "options_fr": [
+        "Sauvegarder le système avant chaque mise à jour",
+        "Appliquer les correctifs de sécurité sans attendre",
+        "Mettre à jour les images Docker en service",
+        "Passer automatiquement à la version majeure suivante"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Par défaut, l'outil se limite aux dépôts de sécurité. Les services concernés doivent être redémarrés, et un nouveau noyau demande un redémarrage, à planifier."
+    },
+    {
+      "id": "SYS1-SEC-017",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "integrite",
+        "aide"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi sert un outil comme AIDE ?",
+      "options_en": null,
+      "options_fr": [
+        "À supprimer les virus des fichiers partagés",
+        "À restaurer les fichiers effacés par erreur",
+        "À détecter les fichiers modifiés depuis une référence",
+        "À chiffrer les fichiers sensibles du système"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "AIDE compare des empreintes à une base de référence. Cette base doit être gardée hors du serveur : un intrus devenu root pourrait sinon la recalculer."
+    },
+    {
+      "id": "SYS1-SEC-018",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "comptes",
+        "services"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi donner `/usr/sbin/nologin` comme shell à un compte de service ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour empêcher l'ouverture d'une session interactive",
+        "Pour empêcher le service de lire ses fichiers",
+        "Pour autoriser la connexion sans mot de passe",
+        "Pour accélérer le démarrage du service"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Le service continue de fonctionner sous ce compte, mais personne ne peut y ouvrir un shell par SSH ou `su -`. C'est une application du moindre privilège."
+    },
+    {
+      "id": "SYS1-SEC-019",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "tls",
+        "certificats"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment lire la date d'expiration du certificat présenté par `site.org` ?",
+      "options_en": null,
+      "options_fr": [
+        "`openssl x509 -connect site.org:443 -noout -enddate`",
+        "`openssl s_client -connect site.org:443 </dev/null | openssl req -noout -enddate`",
+        "`openssl s_client -connect site.org:443 </dev/null | openssl rsa -noout -enddate`",
+        "`openssl s_client -connect site.org:443 </dev/null | openssl x509 -noout -enddate`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`s_client` récupère le certificat réellement servi et `x509 -enddate` en extrait la date. `req` lit une demande de signature et `rsa` une clé privée ; `x509` ne sait pas se connecter seul. Une alerte avant 30 jours évite la panne."
+    },
+    {
+      "id": "SYS1-SEC-020",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "paquets",
+        "gpg"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi sert la signature GPG d'un dépôt de paquets ?",
+      "options_en": null,
+      "options_fr": [
+        "À compresser la liste des paquets disponibles",
+        "À prouver l'origine et l'intégrité des paquets",
+        "À chiffrer les paquets pendant le téléchargement",
+        "À vérifier que les paquets n'ont aucune faille"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "La signature garantit que le paquet vient du détenteur de la clé et n'a pas été modifié. Elle ne dit rien de la qualité du code. Il ne faut donc jamais ajouter une clé d'origine douteuse."
+    },
+    {
+      "id": "SYS1-SEC-021",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "ssh",
+        "bastion"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle option SSH traverse un bastion sans y déposer de clé privée ?",
+      "options_en": null,
+      "options_fr": [
+        "`ssh -X bastion serveur`",
+        "`ssh -A bastion serveur`",
+        "`ssh -J bastion serveur`",
+        "`ssh -N bastion serveur`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`-J` (ProxyJump) ouvre un tunnel : l'authentification se fait depuis votre poste, de bout en bout. `-A` transfère l'agent, que root sur le bastion pourrait utiliser à votre place."
+    },
+    {
+      "id": "SYS1-SEC-022",
+      "section_code": "SEC",
+      "difficulty": "difficile",
+      "keywords": [
+        "audit"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle règle auditd surveille les écritures et changements d'attributs de `/etc/shadow` ?",
+      "options_en": null,
+      "options_fr": [
+        "`auditctl -w /etc/shadow -p wa -k shadow`",
+        "`ausearch -f /etc/shadow -p wa -k shadow`",
+        "`auditctl -w /etc/shadow -p rx -k shadow`",
+        "`auditctl -D /etc/shadow -p wa -k shadow`"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`-p wa` signifie écriture et attributs, et `-k` ajoute une étiquette pour retrouver les événements avec `ausearch -k shadow`. `-D` supprimerait toutes les règles."
+    },
+    {
+      "id": "SYS1-SEC-023",
+      "section_code": "SEC",
+      "difficulty": "difficile",
+      "keywords": [
+        "journaux",
+        "centralisation"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi envoyer les journaux en temps réel vers un serveur distinct ?",
+      "options_en": null,
+      "options_fr": [
+        "Le serveur d'origine n'a plus besoin de rotation",
+        "Les journaux deviennent lisibles par tous les services",
+        "Les journaux distants n'ont pas à être protégés",
+        "Un intrus ne peut pas effacer les traces déjà envoyées"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Après une compromission, les journaux locaux ne sont plus fiables. Le collecteur doit avoir ses propres accès, une horloge synchronisée et une durée de conservation définie."
+    },
+    {
+      "id": "SYS1-SEC-024",
+      "section_code": "SEC",
+      "difficulty": "moyen",
+      "keywords": [
+        "durcissement"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la première mesure pour réduire la surface d'attaque d'un serveur neuf ?",
+      "options_en": null,
+      "options_fr": [
+        "Désactiver les services inutiles",
+        "Augmenter la taille du swap",
+        "Changer le nom de la machine",
+        "Installer deux antivirus différents"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Un service arrêté et désinstallé ne peut pas être exploité. On liste les ports avec `ss -tulnp`, puis on retire ce qui ne sert pas. Un guide CIS donne ensuite une base de durcissement complète."
+    },
+    {
+      "id": "SYS1-SEC-025",
+      "section_code": "SEC",
+      "difficulty": "difficile",
+      "keywords": [
+        "pam"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel risque crée une erreur dans `/etc/pam.d/common-auth` (ou `system-auth`) ?",
+      "options_en": null,
+      "options_fr": [
+        "Rendre les fichiers personnels publics",
+        "Désactiver le pare-feu au redémarrage",
+        "Bloquer toutes les connexions, root compris",
+        "Perdre les mots de passe enregistrés"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "PAM décide de l'authentification de presque tous les services. On garde une session root ouverte pendant la modification, on teste dans une autre, et on prévoit un accès par la console."
+    },
+    {
+      "id": "SYS1-VIRT-001",
+      "section_code": "VIRT",
+      "difficulty": "facile",
+      "keywords": [
+        "conteneurs",
+        "images"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle est la différence entre une image et un conteneur ?",
+      "options_en": null,
+      "options_fr": [
+        "L'image contient le noyau, le conteneur l'application",
+        "Le conteneur est une image compressée pour le transfert",
+        "L'image est une copie de sauvegarde d'un conteneur",
+        "Le conteneur est une instance en cours d'une image"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "L'image est un modèle en lecture seule, fait de couches. Chaque conteneur y ajoute une fine couche en écriture. L'image n'a pas besoin de noyau : c'est celui de l'hôte qui sert."
+    },
+    {
+      "id": "SYS1-VIRT-002",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "conteneurs",
+        "noyau"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quels mécanismes du noyau Linux isolent et limitent un conteneur ?",
+      "options_en": null,
+      "options_fr": [
+        "Les modules et l'initramfs",
+        "Les namespaces et les cgroups",
+        "Le swap et les inodes",
+        "Les runlevels et les sockets"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Les namespaces limitent ce que le conteneur voit (processus, réseau, montages), et les cgroups ce qu'il consomme (CPU, mémoire, entrées-sorties)."
+    },
+    {
+      "id": "SYS1-VIRT-003",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "virtualisation",
+        "conteneurs"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi une machine virtuelle isole-t-elle mieux qu'un conteneur ?",
+      "options_en": null,
+      "options_fr": [
+        "Elle a son propre noyau, séparé de celui de l'hôte",
+        "Elle redémarre à l'état initial chaque nuit",
+        "Elle chiffre sa mémoire et son disque par défaut",
+        "Elle ne peut pas communiquer avec le réseau"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Les conteneurs partagent le noyau de l'hôte : une faille du noyau peut les traverser. La machine virtuelle ajoute la barrière de l'hyperviseur, au prix de plus de ressources."
+    },
+    {
+      "id": "SYS1-VIRT-004",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "virtualisation",
+        "hyperviseur"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Qu'est-ce qui caractérise un hyperviseur de type 1 ?",
+      "options_en": null,
+      "options_fr": [
+        "Il n'utilise pas les extensions du processeur",
+        "Il s'installe comme une application de bureau",
+        "Il s'exécute directement sur le matériel",
+        "Il ne peut lancer qu'une seule machine virtuelle"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "ESXi, Xen et Hyper-V sont de type 1. VirtualBox est de type 2, car il tourne au-dessus d'un système. KVM transforme le noyau Linux en hyperviseur et se classe en général dans le type 1."
+    },
+    {
+      "id": "SYS1-VIRT-005",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "kvm",
+        "virtualisation"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment vérifier qu'un processeur Intel ou AMD prend en charge la virtualisation matérielle ?",
+      "options_en": null,
+      "options_fr": [
+        "Chercher `virtio` dans `/proc/interrupts`",
+        "Chercher `hypervisor` dans `/etc/os-release`",
+        "Chercher `kvm` ou `qemu` dans `/proc/meminfo`",
+        "Chercher `vmx` ou `svm` dans `/proc/cpuinfo`"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`vmx` correspond à Intel VT-x et `svm` à AMD-V. Si l'option est présente mais que `/dev/kvm` manque, la virtualisation est souvent désactivée dans le BIOS ou l'UEFI."
+    },
+    {
+      "id": "SYS1-VIRT-006",
+      "section_code": "VIRT",
+      "difficulty": "difficile",
+      "keywords": [
+        "virtio",
+        "performance"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi installer les pilotes virtio dans une machine virtuelle KVM ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour accéder au bureau à distance",
+        "Pour accélérer le disque et le réseau",
+        "Pour partager le noyau de l'hôte",
+        "Pour chiffrer les échanges avec l'hôte"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "virtio est une interface « paravirtualisée » : l'invité sait qu'il est virtuel et évite l'émulation d'un matériel réel. Sous Windows, les pilotes s'installent à part."
+    },
+    {
+      "id": "SYS1-VIRT-007",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "virtualisation",
+        "snapshot"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi un instantané de machine virtuelle n'est-il pas une sauvegarde ?",
+      "options_en": null,
+      "options_fr": [
+        "Il ne contient que la mémoire de la machine virtuelle",
+        "Il ne peut pas être créé machine allumée",
+        "Il dépend du disque d'origine, qui peut tomber en panne",
+        "Il est supprimé au premier redémarrage de l'hôte"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "L'instantané ne stocke que les différences, sur le même stockage. Le garder longtemps ralentit aussi les écritures. Une sauvegarde est une copie complète et indépendante, testée par restauration."
+    },
+    {
+      "id": "SYS1-VIRT-008",
+      "section_code": "VIRT",
+      "difficulty": "difficile",
+      "keywords": [
+        "virtualisation",
+        "migration"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle condition facilite la migration à chaud d'une machine virtuelle entre deux hôtes ?",
+      "options_en": null,
+      "options_fr": [
+        "Un système invité arrêté et un disque vide",
+        "Un stockage partagé et des processeurs compatibles",
+        "Une adresse IP différente sur chaque hôte",
+        "Une version de l'invité identique à celle de l'hôte"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "La mémoire est copiée pendant que la machine tourne. Le disque partagé évite de le déplacer, et un modèle de processeur commun évite qu'une instruction disparaisse en cours de route."
+    },
+    {
+      "id": "SYS1-VIRT-009",
+      "section_code": "VIRT",
+      "difficulty": "difficile",
+      "keywords": [
+        "virtualisation",
+        "memoire"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel danger présente le surengagement (overcommit) de mémoire sur un hyperviseur ?",
+      "options_en": null,
+      "options_fr": [
+        "L'hôte manque de mémoire si toutes les machines s'en servent",
+        "L'hôte refuse de démarrer plus de deux machines",
+        "Les disques virtuels passent en lecture seule",
+        "Les machines virtuelles perdent leur adresse réseau"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Promettre plus de mémoire que l'hôte n'en a fonctionne tant que l'usage réel reste bas. Sinon l'hôte utilise le swap, ou l'OOM killer arrête une machine entière."
+    },
+    {
+      "id": "SYS1-VIRT-010",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "docker",
+        "volumes"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Les données d'une base PostgreSQL ont disparu après la recréation du conteneur. Que manquait-il ?",
+      "options_en": null,
+      "options_fr": [
+        "Une redirection du port 5432 vers l'hôte",
+        "Une limite de mémoire plus élevée pour la base",
+        "Une option de redémarrage automatique du conteneur",
+        "Un volume monté sur le répertoire des données"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "La couche d'écriture est détruite avec le conteneur. Un volume nommé, monté sur le chemin indiqué dans la documentation de l'image, vit indépendamment du conteneur."
+    },
+    {
+      "id": "SYS1-VIRT-011",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "dockerfile"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle différence y a-t-il entre `ENTRYPOINT` et `CMD` dans un Dockerfile ?",
+      "options_en": null,
+      "options_fr": [
+        "`ENTRYPOINT` ne sert qu'à exposer un port réseau",
+        "`CMD` fournit des arguments par défaut, faciles à remplacer",
+        "`ENTRYPOINT` s'exécute une fois puis est supprimé",
+        "`CMD` s'exécute pendant la construction de l'image"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`docker run image arg` remplace `CMD` mais garde `ENTRYPOINT`. Un usage courant : le programme dans `ENTRYPOINT`, ses options par défaut dans `CMD`."
+    },
+    {
+      "id": "SYS1-VIRT-012",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "dockerfile",
+        "cache"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi copier `package.json` et installer les dépendances avant de copier le reste du code ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour réutiliser le cache tant que les dépendances ne changent pas",
+        "Pour éviter que npm lise les fichiers du code source",
+        "Pour que le code source ne soit pas inclus dans l'image finale",
+        "Pour que les dépendances soient partagées entre conteneurs"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Une couche modifiée invalide toutes les suivantes. Si le code est copié d'abord, la moindre retouche relance toute l'installation des dépendances."
+    },
+    {
+      "id": "SYS1-VIRT-013",
+      "section_code": "VIRT",
+      "difficulty": "difficile",
+      "keywords": [
+        "dockerfile",
+        "securite"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un secret est copié par `COPY`, puis effacé par `RUN rm` à la ligne suivante. Pourquoi est-ce dangereux ?",
+      "options_en": null,
+      "options_fr": [
+        "Il est envoyé au registre dans un fichier à part",
+        "Il apparaît dans la liste des ports de l'image",
+        "Il est recréé à chaque démarrage du conteneur",
+        "Il reste lisible dans une couche antérieure"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Chaque instruction crée une couche conservée. `docker save` permet de retrouver le fichier. On utilise un secret de build (`RUN --mount=type=secret`) ou on le fournit à l'exécution."
+    },
+    {
+      "id": "SYS1-VIRT-014",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "docker",
+        "securite"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi ajouter l'instruction `USER` dans un Dockerfile ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour protéger l'image par un mot de passe",
+        "Pour limiter le nombre de connexions",
+        "Pour ne pas lancer l'application en root",
+        "Pour créer un compte sur la machine hôte"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Par défaut, le processus tourne en root dans le conteneur. En cas d'évasion ou de montage mal choisi, ce root peut agir sur l'hôte. Un compte ordinaire réduit fortement l'impact."
+    },
+    {
+      "id": "SYS1-VIRT-015",
+      "section_code": "VIRT",
+      "difficulty": "difficile",
+      "keywords": [
+        "docker",
+        "securite"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel est le risque de monter `/var/run/docker.sock` dans un conteneur ?",
+      "options_en": null,
+      "options_fr": [
+        "Le conteneur peut prendre le contrôle complet de l'hôte",
+        "Le conteneur consomme toute la mémoire de l'hôte",
+        "Le conteneur perd l'accès à son propre réseau",
+        "Le conteneur ne peut plus être arrêté normalement"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Qui parle au démon Docker peut lancer un conteneur privilégié avec la racine de l'hôte montée. C'est équivalent à un accès root. Un proxy filtrant limite les appels permis."
+    },
+    {
+      "id": "SYS1-VIRT-016",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "podman"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle particularité distingue Podman de Docker dans son fonctionnement par défaut ?",
+      "options_en": null,
+      "options_fr": [
+        "Il ne sait pas lire les images Docker",
+        "Il remplace les conteneurs par des machines virtuelles",
+        "Il exige un cluster Kubernetes pour fonctionner",
+        "Il n'a pas de démon central tournant en root"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Podman lance chaque conteneur comme un processus enfant et sait fonctionner sans droits root. Il lit les images au format OCI et reprend l'essentiel des commandes `docker`."
+    },
+    {
+      "id": "SYS1-VIRT-017",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "docker",
+        "registre"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi déployer une image par son empreinte (`@sha256:…`) plutôt que par `latest` ?",
+      "options_en": null,
+      "options_fr": [
+        "L'empreinte met l'image à jour automatiquement",
+        "L'empreinte désigne toujours exactement la même image",
+        "L'empreinte garantit que l'image n'a pas de faille",
+        "L'empreinte télécharge l'image plus rapidement"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Une étiquette peut être déplacée vers un autre contenu à tout moment. L'empreinte fige le contenu et rend le déploiement reproductible ; il faut en revanche la mettre à jour volontairement."
+    },
+    {
+      "id": "SYS1-VIRT-018",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "dockerfile",
+        "multi-stage"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel est l'intérêt d'une construction en plusieurs étapes (multi-stage) ?",
+      "options_en": null,
+      "options_fr": [
+        "Lancer plusieurs applications dans un même conteneur",
+        "Conserver toutes les versions de l'image précédente",
+        "Laisser les outils de compilation hors de l'image finale",
+        "Construire l'image sur plusieurs machines à la fois"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "La dernière étape ne copie que le résultat utile avec `COPY --from=build`. L'image est plus légère et contient moins de paquets, donc moins de failles potentielles."
+    },
+    {
+      "id": "SYS1-VIRT-019",
+      "section_code": "VIRT",
+      "difficulty": "difficile",
+      "keywords": [
+        "conteneurs",
+        "pid1"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un conteneur met 10 secondes à s'arrêter, puis est tué. Quelle cause est fréquente ?",
+      "options_en": null,
+      "options_fr": [
+        "Le port publié est encore utilisé",
+        "Le processus PID 1 ne traite pas SIGTERM",
+        "L'image a été construite sans étiquette",
+        "Le volume est trop lent à se démonter"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Lancé par `sh -c`, le programme n'est pas toujours PID 1 et ne reçoit pas le signal. On préfère la forme exec `CMD [\"app\"]`, ou un mini-init avec `docker run --init`."
+    },
+    {
+      "id": "SYS1-VIRT-020",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "docker",
+        "reseau"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Sur un réseau Docker créé par l'utilisateur, comment un conteneur joint-il le conteneur `db` ?",
+      "options_en": null,
+      "options_fr": [
+        "Par le nom de la machine hôte uniquement",
+        "Par l'identifiant de l'image de la base",
+        "Par le nom `db`, résolu par le DNS intégré",
+        "Par l'adresse 127.0.0.1 et le port publié"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Docker fournit un DNS interne sur les réseaux personnalisés, mais pas sur le réseau `bridge` par défaut. 127.0.0.1 désigne le conteneur lui-même, pas l'hôte."
+    },
+    {
+      "id": "SYS1-VIRT-021",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "docker",
+        "compose"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans Compose, que garantit `depends_on: [db]` sous sa forme simple ?",
+      "options_en": null,
+      "options_fr": [
+        "Que le conteneur `db` est lancé avant",
+        "Que la base accepte déjà des connexions",
+        "Que `db` redémarre si l'application échoue",
+        "Que `db` partage le réseau de l'hôte"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "La forme simple n'attend pas que le service soit prêt. Il faut un `healthcheck` sur `db` et `condition: service_healthy`, ou une application qui sait réessayer."
+    },
+    {
+      "id": "SYS1-VIRT-022",
+      "section_code": "VIRT",
+      "difficulty": "facile",
+      "keywords": [
+        "docker",
+        "ports"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que signifie `-p 8080:80` dans `docker run` ?",
+      "options_en": null,
+      "options_fr": [
+        "Les ports 80 à 8080 de l'hôte sont ouverts",
+        "Le conteneur écoute à la fois sur 80 et 8080",
+        "Le port 80 de l'hôte mène au port 8080 du conteneur",
+        "Le port 8080 de l'hôte mène au port 80 du conteneur"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "L'ordre est hôte:conteneur. Par défaut, le port est publié sur toutes les interfaces ; `-p 127.0.0.1:8080:80` le réserve à la machine locale."
+    },
+    {
+      "id": "SYS1-VIRT-023",
+      "section_code": "VIRT",
+      "difficulty": "difficile",
+      "keywords": [
+        "docker",
+        "pare-feu"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un port publié par Docker reste accessible malgré une règle UFW qui le bloque. Pourquoi ?",
+      "options_en": null,
+      "options_fr": [
+        "Docker ajoute ses propres règles, évaluées avant UFW",
+        "UFW ne filtre que le trafic IPv6 des conteneurs",
+        "UFW doit être installé à l'intérieur du conteneur",
+        "Docker désactive UFW lors de son installation"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Docker écrit dans la table `nat` et la chaîne `FORWARD`, alors qu'UFW filtre surtout `INPUT`. On publie sur 127.0.0.1 derrière un proxy, ou on place ses filtres dans la chaîne `DOCKER-USER`."
+    },
+    {
+      "id": "SYS1-VIRT-024",
+      "section_code": "VIRT",
+      "difficulty": "moyen",
+      "keywords": [
+        "conteneurs",
+        "ressources"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi fixer une limite de mémoire à un conteneur en production ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour que l'application démarre plus rapidement",
+        "Pour qu'une fuite ne prive pas les autres services",
+        "Pour que le conteneur puisse utiliser le swap",
+        "Pour que les journaux occupent moins de place"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Sans limite, un seul conteneur peut épuiser l'hôte et provoquer l'arrêt d'autres processus. Avec `--memory=512m`, seul le conteneur fautif est arrêté."
+    },
+    {
+      "id": "SYS1-VIRT-025",
+      "section_code": "VIRT",
+      "difficulty": "difficile",
+      "keywords": [
+        "cloud-init",
+        "virtualisation"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi sert cloud-init sur une machine virtuelle créée depuis une image générique ?",
+      "options_en": null,
+      "options_fr": [
+        "À la convertir en image de conteneur",
+        "À surveiller son usage du processeur",
+        "À répliquer son disque dans un autre centre",
+        "À la personnaliser au premier démarrage"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "cloud-init lit des données fournies par l'hébergeur : nom, clés SSH, paquets, scripts. Une même image peut ainsi servir à des serveurs différents, sans intervention manuelle."
+    },
+    {
+      "id": "SYS1-AUTO-001",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "strace",
+        "syscalls"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel outil montre les appels système d'un processus déjà lancé ?",
+      "options_en": null,
+      "options_fr": [
+        "`ltrace -p <PID>`",
+        "`lsof -p <PID>`",
+        "`strace -p <PID>`",
+        "`pmap <PID>`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`strace` trace les appels au noyau, `ltrace` les appels aux bibliothèques. `lsof` liste les fichiers ouverts et `pmap` la mémoire. `strace` ralentit nettement le programme : prudence en production."
+    },
+    {
+      "id": "SYS1-AUTO-002",
+      "section_code": "AUTO",
+      "difficulty": "facile",
+      "keywords": [
+        "cron"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quand s'exécute la ligne `15 4 * * 1 /opt/backup.sh` ?",
+      "options_en": null,
+      "options_fr": [
+        "Chaque lundi à 4 h 15",
+        "Chaque jour à 4 h 15",
+        "Chaque lundi à 15 h 04",
+        "Le premier du mois à 4 h 15"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Les champs sont minute, heure, jour du mois, mois et jour de la semaine, où 1 désigne lundi et 0 ou 7 dimanche."
+    },
+    {
+      "id": "SYS1-AUTO-003",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "cron"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un script fonctionne à la main mais échoue dans cron avec « command not found ». Quelle est la cause habituelle ?",
+      "options_en": null,
+      "options_fr": [
+        "Cron s'exécute toujours en lecture seule",
+        "Cron ne sait pas lancer de script shell",
+        "Le script doit se trouver dans `/etc/cron.d`",
+        "Le `PATH` de cron est très réduit"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Cron ne lit pas les fichiers de profil. On utilise des chemins absolus ou on définit `PATH=` en tête de la crontab, et on redirige la sortie vers un journal pour voir les erreurs."
+    },
+    {
+      "id": "SYS1-AUTO-004",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "cron"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quel champ une ligne de `/etc/cron.d/` contient-elle en plus d'une ligne de `crontab -e` ?",
+      "options_en": null,
+      "options_fr": [
+        "Le code de retour attendu de la commande",
+        "La durée maximale accordée à la commande",
+        "Le nom de l'utilisateur qui exécute la commande",
+        "Le nom de la machine où exécuter la commande"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Dans `/etc/crontab` et `/etc/cron.d/`, l'utilisateur se place entre la planification et la commande. Dans une crontab personnelle, la commande suit directement, sous le compte de son propriétaire."
+    },
+    {
+      "id": "SYS1-AUTO-005",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "bash"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que fait `set -e` au début d'un script Bash ?",
+      "options_en": null,
+      "options_fr": [
+        "Il affiche chaque commande avant de l'exécuter",
+        "Il arrête le script à la première commande en échec",
+        "Il interdit l'utilisation de variables non définies",
+        "Il exécute le script avec les droits de root"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`set -x` affiche les commandes et `set -u` refuse les variables non définies. `-e` a des exceptions (conditions, commandes suivies de `||`) : il aide, mais ne remplace pas la gestion des erreurs."
+    },
+    {
+      "id": "SYS1-AUTO-006",
+      "section_code": "AUTO",
+      "difficulty": "difficile",
+      "keywords": [
+        "bash"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Le script contient `pg_dump base | gzip > base.gz`. Pourquoi ajouter `set -o pipefail` ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour supprimer `base.gz` si le disque est plein",
+        "Pour détecter l'échec de `pg_dump`, masqué par `gzip`",
+        "Pour que `gzip` attende la fin de `pg_dump`",
+        "Pour que `pg_dump` et `gzip` partagent la mémoire"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Sans cette option, le code de retour du tube est celui de la dernière commande. `gzip` réussit même sur une entrée vide : la sauvegarde vide passerait pour valide."
+    },
+    {
+      "id": "SYS1-AUTO-007",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "bash"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi écrire `rm -- \"$fichier\"` avec des guillemets ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour protéger les espaces et les caractères spéciaux du nom",
+        "Pour que la variable soit lue dans l'environnement",
+        "Pour que `rm` demande confirmation avant de supprimer",
+        "Pour que `rm` accepte aussi les répertoires"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Sans guillemets, `mon rapport.txt` devient deux arguments et un `*` serait développé. Le `--` indique la fin des options et protège des noms qui commencent par un tiret."
+    },
+    {
+      "id": "SYS1-AUTO-008",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "bash",
+        "trap"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi sert `trap 'rm -rf \"$tmp\"' EXIT` dans un script ?",
+      "options_en": null,
+      "options_fr": [
+        "À relancer le script quand il se termine mal",
+        "À empêcher l'utilisateur d'interrompre le script",
+        "À supprimer le dossier avant le début du script",
+        "À nettoyer le dossier temporaire même en cas d'erreur"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Le piège `EXIT` s'exécute à la fin du script, qu'elle soit normale ou causée par une erreur ou Ctrl+C. Seul SIGKILL ne laisse aucune chance de nettoyer."
+    },
+    {
+      "id": "SYS1-AUTO-009",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "bash",
+        "verrou"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment éviter que deux exécutions d'un même script planifié se chevauchent ?",
+      "options_en": null,
+      "options_fr": [
+        "Le lancer avec `nohup` depuis une crontab",
+        "Le lancer avec `timeout 60` à chaque minute",
+        "Le lancer avec `flock -n /run/lock/sauve.lock`",
+        "Le lancer avec `nice -n 19` en arrière-plan"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`flock -n` abandonne aussitôt si le verrou est pris. Le noyau libère le verrou à la fin du processus, même après un plantage, contrairement à un simple fichier témoin."
+    },
+    {
+      "id": "SYS1-AUTO-010",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "bash",
+        "mktemp"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi utiliser `mktemp` plutôt que `/tmp/script.tmp` ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour que le fichier soit placé en mémoire, donc plus rapide",
+        "Pour que tous les scripts partagent le même fichier",
+        "Pour que le fichier soit conservé après un redémarrage",
+        "Pour obtenir un nom imprévisible, créé avec des droits stricts"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Un nom fixe dans `/tmp` permet à un autre utilisateur de préparer un lien symbolique piégé. `mktemp` crée le fichier de façon atomique, en mode 600."
+    },
+    {
+      "id": "SYS1-AUTO-011",
+      "section_code": "AUTO",
+      "difficulty": "facile",
+      "keywords": [
+        "ansible"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que signifie l'idempotence d'un playbook Ansible ?",
+      "options_en": null,
+      "options_fr": [
+        "Le relancer ne change rien si l'état voulu est atteint",
+        "Le relancer réinstalle chaque fois tous les paquets",
+        "Le lancer deux fois annule les premières modifications",
+        "Le lancer sur deux serveurs donne deux résultats différents"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Les modules décrivent un état (`state: present`) au lieu d'une action. Les modules `shell` et `command` ne sont pas idempotents par eux-mêmes : on les encadre avec `creates` ou `changed_when`."
+    },
+    {
+      "id": "SYS1-AUTO-012",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "ansible"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Quelle commande montre ce qu'un playbook modifierait, sans rien appliquer ?",
+      "options_en": null,
+      "options_fr": [
+        "`ansible-playbook site.yml --list-tasks`",
+        "`ansible-playbook site.yml --start-at-task`",
+        "`ansible-playbook site.yml --check --diff`",
+        "`ansible-playbook site.yml --syntax-check`"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`--check` simule et `--diff` affiche les différences de fichiers. `--syntax-check` ne contrôle que la syntaxe. Certaines tâches `command` sont sautées en simulation."
+    },
+    {
+      "id": "SYS1-AUTO-013",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "ansible",
+        "secrets"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment conserver un mot de passe dans un dépôt Ansible sans l'exposer ?",
+      "options_en": null,
+      "options_fr": [
+        "Le mettre dans un commentaire YAML",
+        "Le chiffrer avec `ansible-vault`",
+        "L'encoder en base64 dans les variables",
+        "Le placer dans l'inventaire des machines"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`ansible-vault encrypt` chiffre le fichier en AES-256. Le base64 est un simple codage, réversible par n'importe qui. `no_log: true` évite aussi d'afficher le secret pendant l'exécution."
+    },
+    {
+      "id": "SYS1-AUTO-014",
+      "section_code": "AUTO",
+      "difficulty": "difficile",
+      "keywords": [
+        "ansible"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un handler Ansible est notifié par trois tâches du même play. Combien de fois s'exécute-t-il ?",
+      "options_en": null,
+      "options_fr": [
+        "Une seule fois, dès la première tâche",
+        "Une seule fois, à la fin du play",
+        "Trois fois, à la fin du play",
+        "Trois fois, après chaque tâche"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Les notifications sont regroupées : un service n'est redémarré qu'une fois, même si plusieurs fichiers ont changé. `meta: flush_handlers` force leur exécution plus tôt."
+    },
+    {
+      "id": "SYS1-AUTO-015",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "logrotate"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi utiliser `copytruncate` dans une règle logrotate ?",
+      "options_en": null,
+      "options_fr": [
+        "Les journaux doivent être compressés immédiatement",
+        "L'application écrit plus de 2 Go de journaux par jour",
+        "L'application ne sait pas rouvrir son fichier journal",
+        "Les journaux doivent être envoyés à un autre serveur"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "`copytruncate` copie puis vide le fichier, sans prévenir l'application. Quelques lignes peuvent être perdues entre les deux : mieux vaut un `postrotate` qui envoie un signal, quand c'est possible."
+    },
+    {
+      "id": "SYS1-AUTO-016",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "vmstat",
+        "memoire"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans `vmstat 1`, des colonnes `si` et `so` durablement élevées indiquent quoi ?",
+      "options_en": null,
+      "options_fr": [
+        "Le système échange sans cesse des pages avec le swap",
+        "Le processeur change souvent de tâche en cours",
+        "Le réseau perd des paquets en entrée et en sortie",
+        "Le disque reçoit beaucoup d'écritures des journaux"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`si` (swap in) et `so` (swap out) non nuls en continu traduisent un manque de mémoire. Les entrées-sorties disque sont dans `bi` et `bo`, les changements de contexte dans `cs`."
+    },
+    {
+      "id": "SYS1-AUTO-017",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "memoire",
+        "free"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "`free -h` montre 300 Mo en « free » et 9 Go en « available ». Le serveur manque-t-il de mémoire ?",
+      "options_en": null,
+      "options_fr": [
+        "Oui, les 9 Go sont déjà réservés par le noyau",
+        "Non, car le swap compense toujours le manque",
+        "Oui, il ne reste que 300 Mo pour les programmes",
+        "Non, le cache disque peut être libéré à la demande"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Linux utilise la mémoire libre comme cache de fichiers. `available` estime ce que les programmes peuvent obtenir sans swap : c'est la colonne à surveiller."
+    },
+    {
+      "id": "SYS1-AUTO-018",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "top",
+        "performance"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans `top`, une valeur `wa` de 45 % signifie quoi ?",
+      "options_en": null,
+      "options_fr": [
+        "Le processeur exécute surtout du code du noyau",
+        "Le processeur est utilisé par des machines virtuelles",
+        "Le processeur traite des processus de basse priorité",
+        "Le processeur attend souvent des entrées-sorties"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "`wa` (iowait) est le temps inactif passé à attendre le disque. `sy` mesure le noyau, `ni` les tâches de basse priorité et `st` le temps pris par l'hyperviseur."
+    },
+    {
+      "id": "SYS1-AUTO-019",
+      "section_code": "AUTO",
+      "difficulty": "difficile",
+      "keywords": [
+        "performance",
+        "virtualisation"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Dans `top` sur une machine virtuelle, `st` atteint 30 %. Comment l'interpréter ?",
+      "options_en": null,
+      "options_fr": [
+        "La machine exécute trop de processus arrêtés",
+        "Le noyau compresse la mémoire en permanence",
+        "L'hyperviseur donne le processeur à d'autres machines",
+        "Les processus de la machine attendent le disque"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "Le « steal time » est le temps où la machine était prête mais privée de processeur. Optimiser l'application n'y change rien : il faut changer d'hôte ou de type d'instance."
+    },
+    {
+      "id": "SYS1-AUTO-020",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "sar",
+        "performance"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Le serveur a ralenti hier à 14 h. Quel outil permet de revoir l'activité à cette heure ?",
+      "options_en": null,
+      "options_fr": [
+        "`sar`, avec les données de sysstat",
+        "`vmstat`, avec un intervalle court",
+        "`uptime`, avec la charge moyenne",
+        "`top`, avec l'option de tri"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "`sar -f` lit les fichiers journaliers de sysstat, à condition que la collecte ait été activée avant l'incident. Les autres outils ne montrent que l'instant présent."
+    },
+    {
+      "id": "SYS1-AUTO-021",
+      "section_code": "AUTO",
+      "difficulty": "difficile",
+      "keywords": [
+        "perf",
+        "performance"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Un processus occupe 100 % d'un cœur. Quel outil montre les fonctions où il passe son temps ?",
+      "options_en": null,
+      "options_fr": [
+        "`iostat -x 1`",
+        "`perf top -p <PID>`",
+        "`netstat -s`",
+        "`lsmod`"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "`perf` échantillonne la pile d'exécution avec un faible surcoût, et sert à produire des flame graphs. `iostat` concerne les disques, et `netstat -s` les statistiques réseau."
+    },
+    {
+      "id": "SYS1-AUTO-022",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "terraform"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "À quoi sert le fichier d'état (`terraform.tfstate`) ?",
+      "options_en": null,
+      "options_fr": [
+        "À lister les utilisateurs autorisés à déployer",
+        "À stocker le code source des modules utilisés",
+        "À garder l'historique des commandes lancées",
+        "À relier la configuration aux ressources réelles"
+      ],
+      "correct_answer_index": 3,
+      "explanation_en": null,
+      "explanation_fr": "Terraform compare l'état, la configuration et la réalité pour calculer un plan. Ce fichier peut contenir des secrets en clair : on le met dans un stockage distant chiffré, avec verrouillage."
+    },
+    {
+      "id": "SYS1-AUTO-023",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "terraform"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Pourquoi relire la sortie de `terraform plan` avant `apply` ?",
+      "options_en": null,
+      "options_fr": [
+        "Pour télécharger les modules et les fournisseurs",
+        "Pour repérer une destruction ou un remplacement imprévu",
+        "Pour enregistrer l'état sur le stockage distant",
+        "Pour vérifier que le code est correctement indenté"
+      ],
+      "correct_answer_index": 1,
+      "explanation_en": null,
+      "explanation_fr": "Le symbole `-/+` signale une ressource détruite puis recréée, ce qui peut effacer une base. `terraform fmt` gère la mise en forme et `terraform init` les téléchargements."
+    },
+    {
+      "id": "SYS1-AUTO-024",
+      "section_code": "AUTO",
+      "difficulty": "moyen",
+      "keywords": [
+        "shellcheck",
+        "bash"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Que fait ShellCheck sur un script ?",
+      "options_en": null,
+      "options_fr": [
+        "Il convertit le script de Bash vers Python",
+        "Il mesure le temps passé dans chaque fonction",
+        "Il analyse le code et signale les erreurs courantes",
+        "Il exécute le script dans un conteneur isolé"
+      ],
+      "correct_answer_index": 2,
+      "explanation_en": null,
+      "explanation_fr": "ShellCheck repère sans exécution les guillemets oubliés, les tests fragiles ou la syntaxe non portable. Il s'intègre facilement à l'éditeur et à la CI."
+    },
+    {
+      "id": "SYS1-AUTO-025",
+      "section_code": "AUTO",
+      "difficulty": "difficile",
+      "keywords": [
+        "curl",
+        "supervision"
+      ],
+      "context_en": null,
+      "context_fr": null,
+      "question_en": null,
+      "question_fr": "Comment faire échouer un script de contrôle si une page renvoie une erreur 500 ?",
+      "options_en": null,
+      "options_fr": [
+        "Utiliser `curl -fsS` et tester le code de retour",
+        "Utiliser `curl -k` et tester le code de retour",
+        "Utiliser `curl -I` et tester le code de retour",
+        "Utiliser `curl -L` et tester la taille reçue"
+      ],
+      "correct_answer_index": 0,
+      "explanation_en": null,
+      "explanation_fr": "Par défaut, `curl` renvoie 0 dès qu'il a reçu une réponse, même une 500. `-f` renvoie 22 pour un statut 400 ou plus. `-L` suit les redirections et `-k` désactive la vérification TLS."
+    }
+  ],
+  "taxonomy": {
+    "domain_code": "SYS",
+    "course_code": "SYSADMIN",
+    "work_code": "SYSADMIN-BASES"
+  }
+}

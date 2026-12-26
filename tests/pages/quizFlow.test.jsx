@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { initialState } from '../../src/context/quizReducer.js';
-import { makeQuestions } from '../helpers.js';
+import { makeQuestion, makeQuestions } from '../helpers.js';
 import { freezeClock, makeBank, option, renderApp } from '../renderApp.jsx';
 
 /** Choisit la catégorie JavaScript et règle les options demandées sur l'accueil. */
@@ -182,6 +182,31 @@ describe('minuteur', () => {
     expect(screen.getByText('⏱ Temps écoulé — 0 point')).toBeInTheDocument();
     expect(option('A')).toHaveAccessibleName(/bonne réponse/);
     expect(option('A')).toBeDisabled();
+  });
+});
+
+describe('code en ligne (FORMATS §2)', () => {
+  it('affiche le code entre accents graves en <code>, de la question à la correction', async () => {
+    const bank = [
+      makeQuestion(1, {
+        question: 'Question numéro 1 : que fait `sort` ?',
+        options: ['`trie`', '`tac`', '`cut`', '`wc`'],
+        explanation: 'Voir `man sort`.',
+      }),
+    ];
+    const { user, container } = renderApp({ bank });
+    const codes = () => [...container.querySelectorAll('code')].map((c) => c.textContent);
+    await setUp(user);
+
+    expect(codes()).toEqual(expect.arrayContaining(['sort', 'trie', 'tac', 'cut', 'wc']));
+    await user.click(screen.getByRole('button', { name: /tac/ }));
+    expect(codes()).toContain('man sort');
+    expect(container).not.toHaveTextContent('`');
+
+    await user.click(screen.getByRole('button', { name: 'Voir les résultats →' }));
+    await screen.findByRole('heading', { name: /Résultats/ });
+    expect(codes()).toEqual(['sort', 'tac', 'trie', 'man sort']);
+    expect(container).not.toHaveTextContent('`');
   });
 });
 
