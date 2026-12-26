@@ -38,6 +38,10 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - Dependabot ne propose plus de version majeure de Node pour les images Docker (le projet suit les LTS).
 - CLI : un fichier est contrôlé et lu par le même descripteur, et la lecture s'arrête à 2 Mo même s'il grossit entre-temps ; deux écritures simultanées ne s'écrasent plus (alerte CodeQL `js/file-system-race`).
 
+### Sécurité
+- CI : les tests macOS de la CLI ont leur propre job. Quand GitHub manque de machines macOS, `build`, le scan de l'image et le DAST tournent quand même. macOS est testé après chaque fusion et reste obligatoire vers `main`.
+- Tests : jsdom 27.4 au lieu de 26, car `parse5` 7 avait une faille haute (GHSA-wp8c-jm64-5g84) qui bloquait le job `sca`. Outil de test seulement, sans effet sur le site ni sur la CLI (ADR-32).
+
 ## [2.0.0] — 2026-12-01
 
 Première version publiée de `quizy-platform` : phase 1 (noyau et CLI) et début de la phase 2 (page Examens), voir le [plan projet §7](docs/PLAN-PROJET.md#7-phases-v2-et-suivantes). Site : <https://marc-stj7.github.io/quizy-platform/>.
