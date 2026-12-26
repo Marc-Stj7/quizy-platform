@@ -40,11 +40,14 @@ async function getJson(file, fetchFn) {
   return res.json();
 }
 
-/** Charge et valide `taxonomy.json`. `fetchFn` est remplaçable dans les tests. */
+/**
+ * Charge et valide `taxonomy.json`. Un examen en construction ne bloque pas le site : la page
+ * Examens l'écarte (UC-31). `fetchFn` est remplaçable dans les tests.
+ */
 export function loadTaxonomy(fetchFn = fetch) {
   return readOnce(TAXONOMY_FILE, async () => {
     const tax = await getJson(TAXONOMY_FILE, fetchFn);
-    const v = validateTaxonomy(tax);
+    const v = validateTaxonomy(tax, { allowUnusableExams: true });
     if (!v.ok)
       throw new Error(`taxonomy.json invalide : ${v.errors[0]?.where} — ${v.errors[0]?.message}`);
     return tax;

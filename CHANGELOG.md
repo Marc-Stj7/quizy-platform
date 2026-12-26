@@ -7,6 +7,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 
 ### Ajouté
 - CLI : `qz init`, création, liste, changement de nom et suppression des domaines, cours, œuvres et sections, mots-clés et glossaire (`qz keywords`), `qz taxonomy import` et `export`. Un parent absent donne la commande à lancer ; une suppression avec contenu demande confirmation ; l'écriture est atomique et protégée par le verrou `.quizy.lock`.
+- CLI : `qz exam create` et `delete`, `qz exam blueprint set` et `remove`, `qz simu-exam create` et `delete` (UC-31, UC-32). Un examen se construit groupe par groupe : il reste enregistré mais inutilisable (code 5) tant que ses poids ne font pas 100 %. `simu-exam run` le refuse, `qz validate --all` bloque sa publication et la page Examens ne le propose pas.
 - Cours « Test d'intrusion » (677 questions, nouvelle catégorie sur l'accueil) : `PENTEST-DEPART` (25, test de départ), `PENTEST-CEH` (200), `PENTEST-CADRE` (50), `PENTEST-OUTILS` (201) et `PENTEST-CAS` (201).
 - Examen `AFP-PE-FOUNDATION` et son examen blanc : 50 questions, 60 minutes, seuil de 70 %. L'ACRC ne publie pas de poids : ils suivent la durée de ses modules de formation. L'examen `CEH-V13` puise aussi dans `PENTEST-CEH`, ce qui permet un examen blanc complet de 125 questions.
 - Banques `SYSADMIN-BASES` (200 questions, 8 sections) et `SYSADMIN-PROD` (200 questions, 10 sections) : administration système Linux, domaine `SYS`, nouvelle catégorie sur l'accueil.
@@ -21,6 +22,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 
 ### Modifié
 - Chargement à la demande : l'accueil et la page Examens ne lisent plus que `taxonomy.json` à l'ouverture. Les banques d'une catégorie se lisent quand elle est choisie, celles d'un examen blanc ou d'un entraînement quand il est lancé, avec un message de chargement et « Réessayer » en cas d'erreur.
+- CLI : la version d'un examen se donne avec `--official-version`, car `--version` affiche celle de `qz` ; `exam blueprint show` donne la somme des poids d'un examen inutilisable.
 - Taxonomie : nombre de questions par œuvre et par section (`question_count`), écrit par `npm run count:banks` et contrôlé par `qz validate --all`.
 - Cahier des charges 3.0 (version finale, exigences numérotées avec leur état à la v2.0.0), puis 3.1 : R-04 rétabli (« même banque créée en CLI puis jouée dans le web », 🔜) ; EF-43 et EF-44 alignées sur le DAF et la CLI (`run` et `results` en priorité S, EF-45) ; D18 et D19 remises dans l’ordre chronologique.
 - Présentations nommées **Interactif** et **Lecture puis réponse** partout ; la réponse de tête devient une option ; « Rappel actif » reste un nom de profil.
@@ -32,6 +34,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - Code entièrement au format Prettier ; `npm run format:check` fait partie du job `lint` de la CI.
 
 ### Corrigé
+- CLI : sous Windows, l'écriture d'un fichier réessaie un instant quand un antivirus ou l'indexation le tient ouvert, au lieu d'échouer (EPERM).
 - CLI : les messages d'erreur ne laissent plus passer les séquences de terminal d'un fichier piégé (R14).
 - Quiz et correction : le code entre accents graves s'affiche comme du code, comme sur la page Examens (FORMATS §2), au lieu de montrer les accents.
 - Examen `CEH-V13` : poids des groupes alignés sur le CEH Exam Blueprint v5.0 d'EC-Council (ils suivaient à peu près la v4.0) ; l'analyse de vulnérabilités (M05) passe du groupe Reconnaissance au groupe Hacking de systèmes. Une même graine ne donne plus le même tirage qu'avant.

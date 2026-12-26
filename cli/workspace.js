@@ -135,6 +135,21 @@ async function reserve(target) {
   }
 }
 
+/**
+ * Renomme en réessayant un instant : sous Windows, un antivirus ou l'indexation peut tenir le
+ * fichier ouvert juste après son écriture (EPERM, EACCES, EBUSY). Moins d'une seconde en tout.
+ */
+async function renameRetrying(from, to, tries = 10) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await fs.rename(from, to);
+    } catch (e) {
+      if (attempt >= tries || !['EPERM', 'EACCES', 'EBUSY'].includes(e.code)) throw e;
+      await new Promise((resolve) => setTimeout(resolve, 20 * attempt));
+    }
+  }
+}
+
 /** Écrit un fichier sans jamais écraser (sauf --force), de façon atomique (R15). */
 export async function writeNewFile(dir, name, content, { force = false } = {}) {
   await fs.mkdir(dir, { recursive: true });
@@ -143,7 +158,7 @@ export async function writeNewFile(dir, name, content, { force = false } = {}) {
   const tmp = `${target}.${process.pid}.tmp`;
   try {
     await fs.writeFile(tmp, content, { mode: 0o644 });
-    await fs.rename(tmp, target);
+    await renameRetrying(tmp, target);
   } catch (e) {
     await fs.rm(tmp, { force: true });
     if (!force) await fs.rm(target, { force: true });
@@ -181,7 +196,7 @@ export async function withLock(root, action) {
 }
 
 function assertValid(taxonomy, title) {
-  const { ok, errors, total } = validateTaxonomy(taxonomy);
+  const { ok, errors, total } = validateTaxonomy(taxonomy, { allowUnusableExams: true });
   if (ok) return;
   const lines = errors.map((e) => `  - ${e.where} · ${e.field} : ${e.message}`);
   if (total > errors.length) lines.push(`  … et ${total - errors.length} autre(s).`);

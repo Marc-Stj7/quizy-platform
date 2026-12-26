@@ -21,9 +21,9 @@ Les trois noms lancent le même programme (`cli/bin/quizy.js`).
 
 | Commande | État |
 |----------|------|
-| `init`, `domain`, `course`, `work`, `section`, `keywords`, `taxonomy import/export` | ✅ Livré |
+| `init`, `domain`, `course`, `work`, `section`, `keywords`, `taxonomy import/export`, `exam create/delete`, `exam blueprint set/remove`, `simu-exam create/delete` | ✅ Livré |
 | `validate` (fichier ou `--all`), `taxonomy show`, `exam list`, `exam show`, `exam blueprint show`, `simu-exam list`, `simu-exam show`, `simu-exam run` (dont `--dry-run`, `--seed`, `--questions`), `simu-exam report` | ✅ Livré |
-| `exam create/delete`, `exam blueprint set/remove`, `simu-exam create/delete`, `import`, `export`, `run`, `results` | ⏳ À venir : la commande répond « pas encore livrée » (code 1) |
+| `import`, `export`, `run`, `results` | ⏳ À venir : la commande répond « pas encore livrée » (code 1) |
 
 `simu-exam run` fonctionne ligne par ligne : réponse `A`-`D`, suffixe `?` (« Je n'en savais rien ») et `!` (« À revoir »), `<` pour revenir, `l` pour la langue, `t` pour terminer, Entrée pour passer. L'interface plein écran (flèches, touches directes) décrite au §7.1 est à venir.
 
@@ -195,7 +195,7 @@ Un **examen** décrit une épreuve réelle : organisme, code officiel, nombre de
 ```bash
 qz exam create --course "CEH" --code "CEH-V13" \
   --name "Examen Certified Ethical Hacker v13" --name-en "Certified Ethical Hacker v13 exam" \
-  --provider "EC-Council" --official-code "312-50" --version "v13" \
+  --provider "EC-Council" --official-code "312-50" --official-version "v13" \
   --questions 125 --duration 240 --threshold 70 \
   --lang en --source-works "CEH-312-50" \
   --back-navigation --flagging --no-breaks
@@ -206,7 +206,7 @@ qz exam delete --code "CEH-V13"
 
 | Option | Rôle | Défaut |
 |--------|------|--------|
-| `--provider`, `--official-code`, `--version` | Organisme, code et version officiels (informatif) | — |
+| `--provider`, `--official-code`, `--official-version` | Organisme, code et version officiels (informatif) | — |
 | `--questions` | Nombre de questions de l'épreuve réelle (1 à 1 000) | obligatoire |
 | `--duration` | Durée réelle en minutes | obligatoire |
 | `--threshold` | Seuil de réussite retenu pour l'entraînement (0 à 100) | 50 |
@@ -216,6 +216,11 @@ qz exam delete --code "CEH-V13"
 | `--flagging` / `--no-flagging` | Marque « À revoir » | autorisée |
 | `--breaks` / `--no-breaks` | Pauses autorisées pendant l'épreuve | interdites |
 | `--note-fr`, `--note-en` | Remarque (ex. « seuil variable selon la forme d'examen ») | — |
+
+- `--official-version` donne la version de l'épreuve : `--version` seul affiche la version de `qz`.
+- `--course` et chaque œuvre de `--source-works` doivent exister. Sinon, code 3 et la commande qui les crée.
+- Juste après `create`, l'examen n'a aucun groupe : il est enregistré mais **inutilisable** jusqu'à ce que son blueprint fasse 100 % (UC-31).
+- `delete` refuse un examen qui a des examens blancs. Avec `--force`, il demande de retaper le code (ou `--yes`), puis supprime l'examen et ses examens blancs.
 
 ### 5.2 `exam blueprint` — répartition des questions
 
@@ -231,6 +236,9 @@ qz exam blueprint show --exam "CEH-V13"
 - `--sections` : `ŒUVRE:SECTION,SECTION`, répétable pour plusieurs œuvres. `--keywords` restreint aux questions portant ces mots-clés.
 - La somme des poids doit valoir **100** pour que l'examen soit utilisable (RG-61) ; `show` signale l'écart.
 - `show` affiche la **couverture** : questions nécessaires et disponibles par groupe.
+- `--sections "ŒUVRE"`, sans section, prend toute l'œuvre. L'œuvre doit faire partie des `--source-works` de l'examen.
+- `set` sur un groupe existant ne change que les options données (`--weight` reste obligatoire) et garde sa place : l'ordre du blueprint compte (RG-61).
+- `set` et `remove` affichent la couverture et rendent le **code 5** tant que la somme ne vaut pas 100 %. L'examen est enregistré, mais `simu-exam run` le refuse, `qz validate --all` bloque sa publication et la page Examens ne le propose pas.
 
 ```
  CEH-V13 · 125 questions · 240 min · seuil 70 %          Banque : 95 questions
@@ -266,6 +274,11 @@ qz simu-exam delete --code "CEH-BLANC-60"
 | `--sampling` | `blueprint` (pondéré) ou `uniform` | `blueprint` |
 | `--prefer-unseen` | Privilégie les questions jamais vues dans l'historique | désactivé |
 | `--lang` | Langue imposée | langue de l'examen |
+
+- `--questions` ne dépasse pas le nombre de questions de l'examen.
+- En mode `strict`, `--batch-size` est refusé si l'examen n'autorise pas les pauses (RG-64, code 1).
+- La correction vient à la fin, la présentation est interactive et une pause dure 10 minutes au plus.
+- `delete` supprime l'examen blanc ; les résultats déjà enregistrés restent dans leur dossier.
 
 Lancer, consulter, suivre sa préparation :
 

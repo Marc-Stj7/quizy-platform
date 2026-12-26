@@ -48,6 +48,9 @@ export function groupQuestions(exam, banks) {
 
 export const blueprintSum = (exam) => exam.blueprint.reduce((a, g) => a + g.weight_percent, 0);
 
+/** Un examen dont les poids ne font pas 100 % ne se passe pas (RG-61). */
+export const isUsable = (exam) => blueprintSum(exam) === 100;
+
 /** Couverture de n questions, à partir du nombre de questions disponibles par groupe. */
 function coverageOf(exam, availableByGroup, n) {
   const groups = exam.blueprint;
@@ -70,7 +73,7 @@ function coverageOf(exam, availableByGroup, n) {
     requested: n,
     available,
     deliverable: Math.min(n, available),
-    usable: blueprintSum(exam) === 100,
+    usable: isUsable(exam),
   };
 }
 

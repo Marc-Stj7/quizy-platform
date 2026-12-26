@@ -62,6 +62,14 @@ describe('examService', () => {
     expect(filesRead(fetchFn)).toEqual(['taxonomy.json']);
   });
 
+  it('ne propose pas un examen en construction, ni ses examens blancs (RG-61)', async () => {
+    const tax = readJson('public/banks/taxonomy.json');
+    tax.exams.find((e) => e.code === 'CEH-V13').blueprint.pop();
+    const { taxonomy } = await loadExamData(servePublicBanks({ 'taxonomy.json': tax }));
+    expect(taxonomy.exams.map((e) => e.code)).toEqual(['AFP-PE-FOUNDATION']);
+    expect(taxonomy.simu_exams.map((s) => s.exam_code)).toEqual(['AFP-PE-FOUNDATION']);
+  });
+
   it('lancer un examen ne lit que ses source_works', async () => {
     const fetchFn = servePublicBanks();
     const { taxonomy } = await loadExamData(fetchFn);

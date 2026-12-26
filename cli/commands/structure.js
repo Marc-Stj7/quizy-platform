@@ -40,7 +40,7 @@ export function find(taxonomy, kind, code) {
   );
 }
 
-function findSection(work, code) {
+export function findSection(work, code) {
   const section = (work.sections ?? []).find((s) => s.code === code);
   if (section) return section;
   throw new CliError(
@@ -53,7 +53,7 @@ const replace = (list, item) => list.map((x) => (x.code === item.code ? item : x
 const withWork = (taxonomy, work) => ({ ...taxonomy, works: replace(taxonomy.works, work) });
 
 /** Message de fin, ou l'élément en JSON avec --json. Rien avec --quiet. */
-function done({ values, out }, message, item) {
+export function done({ values, out }, message, item) {
   if (values.quiet) return 0;
   if (values.json) out.line(JSON.stringify(item, null, 2));
   else out.text(message);
@@ -200,7 +200,7 @@ async function describeBranch(root, branch, kind) {
 }
 
 /** Demande de retaper le code. Sans clavier ni --yes, la suppression est annulée. */
-async function confirm({ values, out, io }, code) {
+export async function confirm({ values, out, io }, code) {
   if (values.yes) return;
   const reader = lineReader(io.stdin, io.stdout);
   const answer = await reader.ask(`Tapez ${code} pour confirmer : `);

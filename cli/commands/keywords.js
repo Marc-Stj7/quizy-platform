@@ -1,5 +1,5 @@
 // qz keywords add|define|list|remove (UC-28, RG-32, RG-33)
-import { isKeyword, lineageOf, suggestKeyword, vocabularyOf } from '../../src/domain/structure.js';
+import { lineageOf, vocabularyOf } from '../../src/domain/structure.js';
 import {
   CliError,
   UsageError,
@@ -9,7 +9,7 @@ import {
   resolveWorkspace,
 } from '../workspace.js';
 import { pad, plural } from '../terminal.js';
-import { required } from './options.js';
+import { assertKeyword, keywordList, required } from './options.js';
 import { find } from './structure.js';
 
 const LISTS = { domain: 'domains', course: 'courses', work: 'works' };
@@ -26,22 +26,6 @@ function parseTarget(values) {
   return { kind, code };
 }
 
-function assertKeyword(keyword) {
-  if (isKeyword(keyword)) return;
-  const suggestion = suggestKeyword(keyword);
-  throw UsageError(
-    `Mot-clé « ${keyword} » invalide (minuscules sans accent, chiffres et tirets, 2 à 40 caractères).${suggestion ? ` Essayez « ${suggestion} ».` : ''}`,
-  );
-}
-
-/** Mots-clés de --tags, sans doublon, tous bien écrits. */
-function parseTags(values) {
-  const tags = required(values, 'tags').split(',');
-  const keywords = [...new Set(tags.map((t) => t.trim()).filter(Boolean))];
-  keywords.forEach(assertKeyword);
-  return keywords;
-}
-
 const withKeywords = (taxonomy, { kind, code }, keywords) => ({
   ...taxonomy,
   [LISTS[kind]]: taxonomy[LISTS[kind]].map((x) => (x.code === code ? { ...x, keywords } : x)),
@@ -49,7 +33,7 @@ const withKeywords = (taxonomy, { kind, code }, keywords) => ({
 
 export async function keywordsAdd({ values, out }) {
   const target = parseTarget(values);
-  const tags = parseTags(values);
+  const tags = keywordList(values, 'tags');
   const { added } = await editTaxonomy(resolveWorkspace(values.workspace), (taxonomy) => {
     const current = find(taxonomy, target.kind, target.code).keywords ?? [];
     const fresh = tags.filter((t) => !current.includes(t));
@@ -120,7 +104,7 @@ async function assertUnused(root, next, works, tags) {
 
 export async function keywordsRemove({ values, out }) {
   const target = parseTarget(values);
-  const tags = parseTags(values);
+  const tags = keywordList(values, 'tags');
   const root = resolveWorkspace(values.workspace);
   await editTaxonomy(root, async (taxonomy) => {
     const current = find(taxonomy, target.kind, target.code).keywords ?? [];

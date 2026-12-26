@@ -471,7 +471,7 @@ Le web lit `taxonomy.json` au démarrage, puis le fichier de questions d'une œu
 | `question_format` | `single-choice` (seul format pris en charge, RG-22) |
 | `allow_back_navigation`, `allow_flagging`, `breaks_allowed` | Règles de passage appliquées en mode strict (RG-64) |
 | `source_works` | Œuvres existantes |
-| `blueprint` | Au moins un groupe ; poids entiers de 1 à 100 dont la **somme vaut 100** (RG-61) |
+| `blueprint` | Au moins un groupe ; poids entiers de 1 à 100 dont la **somme vaut 100** (RG-61). Un examen en construction (blueprint vide ou incomplet) est accepté dans l'espace de travail mais inutilisable : `qz validate` refuse de le publier et la page Examens ne le propose pas (UC-31) |
 | `blueprint[].selectors` | Œuvre (parmi `source_works`), sections (vide = toutes), mots-clés (vide = tous) |
 
 L'**allure** affichée (« ≈ 1 min 55 par question ») se déduit : `duration_minutes × 60 / question_count`.

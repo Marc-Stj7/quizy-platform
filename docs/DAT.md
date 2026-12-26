@@ -349,8 +349,9 @@ Les écrans passent par `questionService` et `examService`, qui n'appellent que 
 
 - Par défaut `public/banks/` (le web lit directement ce que la CLI écrit). Modifiable par `--workspace` ou `QUIZY_WORKSPACE` (`QUIZ_WORKSPACE` accepté).
 - Contenu : `taxonomy.json` + un fichier `<code-œuvre-en-minuscules>.questions.json` par œuvre.
-- Écriture **atomique** : écriture dans un fichier temporaire du même dossier, puis `rename`. Un verrou (`.quizy.lock`) empêche deux écritures simultanées.
+- Écriture **atomique** : écriture dans un fichier temporaire du même dossier, puis `rename`, réessayé moins d'une seconde si Windows tient le fichier ouvert (antivirus, indexation). Un verrou (`.quizy.lock`) empêche deux écritures simultanées.
 - `editTaxonomy()` (`cli/workspace.js`) est le seul chemin d'écriture : verrou, lecture, modification, validation, écriture. Les règles de structure sont dans `domain/structure.js` (pur) : branche à supprimer, fusion, vocabulaire hérité.
+- Cette validation accepte un examen en construction, dont le blueprint est vide ou ne fait pas 100 % : il est enregistré mais inutilisable (UC-31, code 5). `qz validate` reste strict, ce qui bloque sa publication en CI, et la page Examens ne le propose pas (`examService`).
 - Les fichiers sont formatés de façon stable (clés ordonnées, 2 espaces) pour des diffs Git lisibles.
 
 ### 5.3 Session en terminal (`qz run`, `qz simu-exam run`)

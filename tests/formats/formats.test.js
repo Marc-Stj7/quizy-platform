@@ -199,6 +199,19 @@ describe('validateTaxonomy (RG-31, RG-60 à RG-64)', () => {
     expect(r.ok).toBe(false);
     expect(r.errors.at(-1).message).toMatch(/104 %/);
   });
+  it('accepte sur demande un examen inutilisable : blueprint vide ou incomplet (UC-31)', () => {
+    const t = clone();
+    t.exams[0].blueprint[0].weight_percent = 10;
+    t.exams.push({ ...structuredClone(t.exams[0]), code: 'BROUILLON', blueprint: [] });
+    expect(validateTaxonomy(t, { allowUnusableExams: true })).toMatchObject({ ok: true });
+    expect(validateTaxonomy(t).ok).toBe(false);
+  });
+  it("contrôle toujours les groupes d'un examen inutilisable", () => {
+    const t = clone();
+    t.exams[0].blueprint[0].weight_percent = 0;
+    const r = validateTaxonomy(t, { allowUnusableExams: true });
+    expect(r.errors.map((e) => e.field)).toEqual(['weight_percent']);
+  });
   it("refuse un examen blanc strict avec tranches alors que l'examen interdit les pauses (RG-64)", () => {
     const t = clone();
     t.simu_exams[0].segment_size = 20;
