@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileTimestamp } from '../src/domain/time.js';
 import { CliError, UsageError } from './errors.js';
+import { renameRetrying } from './rename.js';
 
 export const MAX_BACKUPS = 30;
 const ID_RE = /^\d{8}-\d{6}-\d{3}$/;
@@ -66,7 +67,7 @@ export async function saveBackup(root, reason) {
       await fs.copyFile(path.join(root, name), path.join(tmp, name));
     const info = { created_at: new Date().toISOString(), reason, workspace: path.resolve(root) };
     await fs.writeFile(path.join(tmp, INFO_FILE), `${JSON.stringify(info, null, 2)}\n`);
-    await fs.rename(tmp, path.join(folder, id));
+    await renameRetrying(tmp, path.join(folder, id));
     for (const old of ids.slice(MAX_BACKUPS - 1))
       await fs.rm(path.join(folder, old), { recursive: true, force: true });
     return id;
