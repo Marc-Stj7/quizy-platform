@@ -205,9 +205,9 @@ Les vérifications n'apparaissent dans la liste qu'après **au moins une exécut
 
 - [x] **Require status checks to pass before merging**
   - [x] **Require branches to be up to date before merging**
-  - Dans *Search for status checks*, ajoutez : `lint`, `test`, `banks`, `sast`, `sca`, `secrets`, `iac`, `build`, `analyze` (CodeQL), et les six variantes de `test-cli` (`test-cli (ubuntu-latest, 22)`, `test-cli (ubuntu-latest, 24)`, puis `windows-latest` et `macos-latest`)
+  - Dans *Search for status checks*, ajoutez : `lint`, `test`, `banks`, `sast`, `sca`, `secrets`, `iac`, `build`, `analyze` (CodeQL), et les quatre variantes Linux et Windows de `test-cli` (`test-cli (ubuntu-latest, 22)`, `test-cli (ubuntu-latest, 24)`, puis `windows-latest`)
 
-Pour `main`, ajoutez aussi `image` et `dast`. Faites-le **après** une première exécution verte de la CI : une vérification qui n'a jamais tourné bloquerait toute fusion.
+Pour `main`, ajoutez aussi `image`, `dast` et les deux variantes macOS (`test-cli (macos-latest, 22)` et `test-cli (macos-latest, 24)`). Pas pour `develop` : GitHub manque parfois de machines macOS ([P05](pb4learn.md#p05--jobs-macos-annulés-sans-avoir-démarré)). Faites-le **après** une première exécution verte de la CI : une vérification qui n'a jamais tourné bloquerait toute fusion.
 
 Cliquez sur **Save changes**.
 
