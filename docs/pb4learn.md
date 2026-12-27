@@ -14,7 +14,7 @@ Chaque fiche suit le même plan : **symptôme** (ce qu'on voit), **cause** (ce q
 | [P02](#p02--commits-signés--claude--au-lieu-de-lauteur) | Commits signés « Claude » au lieu de l'auteur | Git | 🟡 Corrigé sur les PR, reste dans l'historique ; récidive `6246061` (PR #28) |
 | [P03](#p03--variable-git_author_name-qui-écrase-gitconfig) | Variable `GIT_AUTHOR_NAME` qui écrase `.gitconfig` | Git / poste | 🟡 Contourné |
 | [P04](#p04--conflits-sur-les-en-têtes-dun-document-partagé) | Conflits sur les en-têtes d'un document partagé | Git | ✅ Résolu |
-| [P05](#p05--jobs-macos-annulés-sans-avoir-démarré) | Jobs macOS annulés sans avoir démarré (y compris sur le tag) | CI / runners | 🟡 Relance à la main ; ticket `ci` à ouvrir |
+| [P05](#p05--jobs-macos-annulés-sans-avoir-démarré) | Jobs macOS annulés sans avoir démarré (y compris sur le tag) | CI / runners | ✅ macOS hors des PR vers `develop` (26/12/2026) |
 | [P06](#p06--un-run-annulé-affiché--en-échec-) | Un run annulé affiché « en échec » | CI | ℹ️ Comportement normal |
 | [P07](#p07--base-de-trivy-refusée-429-too-many-requests) | Base de Trivy refusée (`429 Too Many Requests`) | CI / réseau | 🟡 Relance ; cache à ajouter |
 | [P08](#p08--avalanche-de-pr-dependabot-vers-main) | Avalanche de PR Dependabot vers `main` | Dépendances | ✅ Corrigé (PR #21) |
@@ -66,7 +66,9 @@ Chaque fiche suit le même plan : **symptôme** (ce qu'on voit), **cause** (ce q
 - **Cause :** il ne s'agit pas d'un Mac de l'équipe mais des **machines virtuelles macOS de GitHub Actions**. Leur nombre simultané est limité par compte ; avec 13 PR Dependabot ouvertes, chaque run demandant 2 jobs macOS, la file était saturée. Le job n'obtient jamais de runner (aucune étape, aucun log) puis est abandonné.
 - **Cause aggravante :** la saturation peut venir de GitHub seul. Sur le run du tag `v2.0.0` (run 46731108362, 01/12/2026), aucun autre run ne tournait sur le compte et la page d'état de GitHub n'affichait aucun incident ; `test-cli (macos-latest, 22)` est pourtant resté 15 min 01 s sans machine avant d'être annulé, deux tentatives de suite. Le site n'a été publié qu'à la 3ᵉ tentative, alors que ce commit avait déjà passé toute la CI sur `main`.
 - **Correction :** « Re-run failed jobs » ; fermeture des PR Dependabot inutiles (P08) ; ne pas lancer deux runs lourds en même temps.
-- **Leçon / à faire :** ticket `ci` : un seul job macOS dans les PR, la matrice complète sur `develop` et `main`, **aucun job macOS sur un tag** (le commit taggé a déjà passé la CI de `main`), en ajustant les vérifications obligatoires de la protection de branche. Diagnostic : `runner_name` vide et aucune étape dans le job.
+- **Retour le 26/12/2026 :** les PR #82 et #84, puis `develop` après la fusion de la #79, sont touchées. GitHub l'écrit dans les annotations du job : « Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times. » Sur `develop`, `build`, `image` et `dast` n'ont donc pas tourné : un manque de machines faisait sauter des contrôles de sécurité.
+- **Correction définitive :** le job `test-cli-macos` est séparé et aucun autre contrôle n'en dépend. Il tourne après chaque fusion sur `develop` et `main`, reste obligatoire dans les PR vers `main`, et ne tourne pas sur un tag (le commit taggé a déjà passé la CI de `main`). Les deux variantes macOS ne sont plus obligatoires pour `develop`.
+- **Leçon :** un contrôle qui dépend d'une ressource rare ne doit pas conditionner les contrôles de sécurité. Après une fusion, regarder le résultat macOS sur `develop`. Diagnostic : `runner_name` vide et aucune étape dans le job.
 
 ## P06 — Un run annulé affiché « en échec »
 
