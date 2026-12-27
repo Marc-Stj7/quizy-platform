@@ -134,7 +134,14 @@ export default function ExamsPage({
   const askQuit = useCallback(() => setQuitting(true), []);
   useExamKeyboard(exam, askQuit, running && !quitting);
 
-  if (data.status === 'loading') return <Loader label="Chargement des examens…" />;
+  if (data.status === 'loading') {
+    // La hauteur d'un écran est réservée : le pied de page ne saute pas à l'arrivée des fiches.
+    return (
+      <div className="min-h-svh">
+        <Loader label="Chargement des examens…" />
+      </div>
+    );
+  }
   if (data.status === 'error') {
     return (
       <ErrorMessage

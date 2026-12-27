@@ -37,6 +37,13 @@ function renderPage(props = {}) {
 }
 
 describe('page Examens — accueil (UC-31, RG-68)', () => {
+  it('garde le pied de page hors de l’écran pendant le chargement (ENF-05)', () => {
+    renderPage({ loadData: () => new Promise(() => {}) });
+    const status = screen.getByRole('status');
+    expect(status).toHaveTextContent('Chargement des examens…');
+    expect(status.parentElement).toHaveClass('min-h-svh');
+  });
+
   it('affiche la fiche d’examen, les examens blancs, l’entraînement libre et un historique vide', async () => {
     renderPage();
     expect(
