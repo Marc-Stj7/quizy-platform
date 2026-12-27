@@ -89,6 +89,21 @@ export async function loadWorkspace(root) {
   return { root, taxonomy, banks, bankFiles };
 }
 
+/**
+ * Banque d'une œuvre, ou `null` si son fichier n'existe pas. Un fichier présent mais illisible est
+ * une erreur : le prendre pour une banque vide le ferait écraser à l'import.
+ */
+export async function readBank(root, workCode) {
+  const file = await resolveInside(root, bankFileName(workCode));
+  try {
+    await fs.lstat(file);
+  } catch (e) {
+    if (e.code === 'ENOENT') return null;
+    throw e;
+  }
+  return readJsonFile(file);
+}
+
 /** Questions de la banque d'une œuvre ; liste vide tant qu'elle n'en a pas. */
 export async function readBankQuestions(root, workCode) {
   const file = await resolveInside(root, bankFileName(workCode));
@@ -199,10 +214,26 @@ async function countNewWorks(root, before, after) {
   return { ...after, works };
 }
 
+/** Texte d'une banque, refusé s'il dépasse la taille que le site et la CLI acceptent de lire (RG-21). */
+function bankText(bank) {
+  const text = `${JSON.stringify(bank, null, 2)}\n`;
+  const bytes = Buffer.byteLength(text);
+  if (bytes > LIMITS.maxFileBytes) throw tooBig(bytes);
+  return text;
+}
+
+/** Vrai si une banque à écrire retire ou remplace quelque chose dans celle du disque. */
+async function losesQuestions(root, banks) {
+  for (const [code, bank] of Object.entries(banks))
+    if (losesData(await readBank(root, code), bank)) return true;
+  return false;
+}
+
 /**
  * Modifie taxonomy.json : lecture, `edit(taxonomy)`, contrôle, écriture atomique, sous verrou.
  * `edit` rend `{ taxonomy, ...résultat }` sans toucher à l'original. Les banques des œuvres
- * retirées sont supprimées après l'écriture. `dryRun` s'arrête avant d'écrire.
+ * retirées sont supprimées après l'écriture. `banks` (`{ code: banque }`) donne les banques à écrire,
+ * avant la taxonomie qui porte leurs nombres. `dryRun` s'arrête avant d'écrire.
  * Si la modification retire ou remplace quelque chose, tout est sauvegardé avant (R15) ; `reason`
  * décrit la commande et `onBackup` reçoit le numéro de la sauvegarde.
  */
@@ -213,14 +244,18 @@ export async function editTaxonomy(
 ) {
   const apply = async () => {
     const before = await readTaxonomy(root);
-    const { taxonomy: edited, ...result } = await edit(before);
+    const { taxonomy: edited, banks = {}, ...result } = await edit(before);
     assertValid(edited, 'Modification refusée');
-    if (dryRun || JSON.stringify(edited) === JSON.stringify(before)) return result;
-    const after = await countNewWorks(root, before, edited);
-    if (losesData(before, after)) {
+    const files = Object.entries(banks).map(([code, bank]) => [code, bankText(bank)]);
+    if (dryRun) return result;
+    if (losesData(before, edited) || (await losesQuestions(root, banks))) {
       const id = await saveBackup(root, reason);
       onBackup?.(id);
     }
+    for (const [code, text] of files)
+      await writeNewFile(root, bankFileName(code), text, { force: true });
+    if (JSON.stringify(edited) === JSON.stringify(before)) return result;
+    const after = await countNewWorks(root, before, edited);
     await writeTaxonomy(root, after);
     const kept = new Set(after.works.map((w) => w.code));
     for (const { code } of before.works.filter((w) => !kept.has(w.code)))

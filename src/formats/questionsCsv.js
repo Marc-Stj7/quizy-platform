@@ -1,12 +1,31 @@
-// Lecture d'un fichier de questions CSV v2 (FORMATS-IMPORT-EXPORT.md §4) ou v1 à en-têtes français (§9).
-import { parseCsv } from './csv.js';
+// Lecture et écriture d'un fichier de questions CSV v2 (FORMATS-IMPORT-EXPORT.md §4) ou v1 à en-têtes français (§9).
+import { parseCsv, toCsvLine } from './csv.js';
 import { importId, validateQuestionsFile } from './validation.js';
 
 const LETTERS = { A: 0, B: 1, C: 2, D: 3 };
 
-/** Convertit un CSV v2 en fichier de questions, puis le valide. Les erreurs citent le n° de ligne. */
-export function parseQuestionsCsv(text, options = {}) {
-  const rows = parseCsv(text);
+/** Lecteur de la colonne `work_code` d'une ligne, à partir de la ligne d'en-tête. */
+function workCodeReader(header) {
+  const index = header.cells.findIndex((h) => h.trim() === 'work_code');
+  return ({ cells }) => cells[index]?.trim() || null;
+}
+
+/** Œuvres citées par un CSV, dans l'ordre ; `null` si une ligne n'en donne pas. */
+export function csvWorkCodes(text) {
+  const [header, ...lines] = parseCsv(text);
+  return header ? [...new Set(lines.map(workCodeReader(header)))] : [];
+}
+
+/**
+ * Convertit un CSV v2 en fichier de questions, puis le valide. Les erreurs citent le n° de ligne.
+ * `onlyWork` ne garde que les lignes de cette œuvre.
+ */
+export function parseQuestionsCsv(text, { onlyWork = null, ...options } = {}) {
+  let rows = parseCsv(text);
+  if (onlyWork && rows.length) {
+    const workCodeOf = workCodeReader(rows[0]);
+    rows = rows.filter((row, i) => i === 0 || workCodeOf(row) === onlyWork);
+  }
   if (rows.length < 2) {
     return {
       ok: false,
@@ -103,4 +122,38 @@ export function parseQuestionsCsv(text, options = {}) {
   const errors = [...letterErrors, ...kept].slice(0, 20);
   const total = result.total - removed + letterErrors.length;
   return { ok: total === 0, errors, total, data: total === 0 ? result.data : null };
+}
+
+const byLang = (lang) => [
+  `context_${lang}`,
+  `question_${lang}`,
+  ...['a', 'b', 'c', 'd'].map((letter) => `option_${letter}_${lang}`),
+  `explanation_${lang}`,
+];
+const COLUMNS = [
+  'id',
+  'domain_code',
+  'course_code',
+  'work_code',
+  'section_code',
+  'difficulty',
+  'keywords',
+  ...byLang('en'),
+  ...byLang('fr'),
+  'correct',
+];
+
+/** Écrit des questions en CSV v2, avec le BOM attendu par Excel. `codes` : domaine, cours et œuvre. */
+export function questionsToCsv(questions, codes) {
+  const rows = questions.map((question) => {
+    const row = { ...question, ...codes };
+    row.keywords = (question.keywords ?? []).join('|');
+    row.correct = Object.keys(LETTERS)[question.correct_answer_index];
+    for (const lang of ['en', 'fr'])
+      ['a', 'b', 'c', 'd'].forEach((letter, i) => {
+        row[`option_${letter}_${lang}`] = question[`options_${lang}`]?.[i];
+      });
+    return COLUMNS.map((column) => row[column]);
+  });
+  return `\ufeff${[COLUMNS, ...rows].map(toCsvLine).join('\r\n')}\r\n`;
 }
