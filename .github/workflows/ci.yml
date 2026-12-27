@@ -55,9 +55,28 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         node: ['22', '24']
     runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: '${{ matrix.node }}', cache: npm }
+      - run: npm ci
+      - run: npx vitest run tests/cli
+
+  # macOS à part (P05) : GitHub manque parfois de machines. Une annulation ne doit ni bloquer une PR vers
+  # develop, ni faire sauter build, image et dast : aucun de ces jobs ne dépend de celui-ci. Il tourne après
+  # chaque fusion et reste obligatoire dans les PR vers main. Rien sur un tag, déjà vérifié sur main.
+  test-cli-macos:
+    name: test-cli (macos-latest, ${{ matrix.node }})
+    if: github.base_ref == 'main' || github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['22', '24']
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -321,7 +340,8 @@ jobs:
   # ------------------------------------------------------------------ Bilan lisible (guide §7.10)
   security-summary:
     if: always()
-    needs: [lint, test, test-cli, banks, sast, sca, secrets, iac, build, image, dast]
+    needs:
+      [lint, test, test-cli, test-cli-macos, banks, sast, sca, secrets, iac, build, image, dast]
     runs-on: ubuntu-latest
     steps:
       - name: Résumé
@@ -329,6 +349,7 @@ jobs:
           R_LINT: ${{ needs.lint.result }}
           R_TEST: ${{ needs.test.result }}
           R_TESTCLI: ${{ needs.test-cli.result }}
+          R_MACOS: ${{ needs.test-cli-macos.result }}
           R_BANKS: ${{ needs.banks.result }}
           R_SAST: ${{ needs.sast.result }}
           R_SCA: ${{ needs.sca.result }}
@@ -345,7 +366,8 @@ jobs:
             echo "|----------|----------|"
             echo "| Lint | $(icon "$R_LINT") $R_LINT |"
             echo "| Tests web | $(icon "$R_TEST") $R_TEST |"
-            echo "| Tests CLI (3 OS × Node 22/24) | $(icon "$R_TESTCLI") $R_TESTCLI |"
+            echo "| Tests CLI (Linux, Windows × Node 22/24) | $(icon "$R_TESTCLI") $R_TESTCLI |"
+            echo "| Tests CLI macOS (hors PR vers develop) | $(icon "$R_MACOS") $R_MACOS |"
             echo "| Banques (qz validate --all) | $(icon "$R_BANKS") $R_BANKS |"
             echo "| SAST (Semgrep) | $(icon "$R_SAST") $R_SAST |"
             echo "| SCA (npm audit, Trivy, licences) | $(icon "$R_SCA") $R_SCA |"

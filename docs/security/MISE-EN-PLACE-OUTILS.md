@@ -303,7 +303,7 @@ Pas à pas détaillé, avec les vérifications : [settings_devsecops.md](../sett
 | Private vulnerability reporting | Settings → Code security | Activé |
 | Permissions des workflows | Settings → Actions → General | « Read repository contents » ; création de PR par Actions **interdite** |
 | Actions autorisées | Settings → Actions → General | « Allow actions created by GitHub » + liste : `aquasecurity/trivy-action@*`, `zaproxy/action-baseline@*`, `ossf/scorecard-action@*`, `opentofu/setup-opentofu@*` |
-| Protection de `main` et `develop` | Settings → Branches | PR obligatoire, aucune approbation (projet personnel), contrôles requis : `lint`, `test`, `test-cli` (6 variantes), `banks`, `sast`, `sca`, `secrets`, `iac`, `build`, `analyze` (CodeQL) ; en plus sur `main` : `image`, `dast` |
+| Protection de `main` et `develop` | Settings → Branches | PR obligatoire, aucune approbation (projet personnel), contrôles requis : `lint`, `test`, `test-cli` (4 variantes pour `develop`, 6 avec macOS pour `main`), `banks`, `sast`, `sca`, `secrets`, `iac`, `build`, `analyze` (CodeQL) ; en plus sur `main` : `image`, `dast` |
 | Environnement `github-pages` | Settings → Environments | Déploiement depuis les tags `v*.*.*` uniquement |
 | CODEOWNERS | — | Aucun : projet personnel, un seul propriétaire (`@Marc-Stj7`) |
 
