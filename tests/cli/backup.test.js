@@ -144,6 +144,19 @@ describe('sauvegarde automatique avant une perte (R15)', () => {
     expect(ids).not.toContain(first);
   });
 
+  it('réessaie quand Windows tient le dossier ouvert un instant', async () => {
+    const rename = fs.rename.bind(fs);
+    const busy = Object.assign(new Error('occupé'), { code: 'EPERM' });
+    const spy = vi.spyOn(fs, 'rename').mockRejectedValueOnce(busy).mockImplementation(rename);
+    try {
+      const id = await saveBackup(ws, 'essai');
+      expect((await listBackups(ws)).map((b) => b.id)).toEqual([id]);
+      expect(spy).toHaveBeenCalledTimes(2);
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
   it('va par défaut dans le dossier personnel, jamais dans le dossier publié', () => {
     expect(backupHome({})).toBe(path.join(os.homedir(), '.quizy', 'sauvegardes'));
   });

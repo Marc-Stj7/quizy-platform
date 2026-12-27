@@ -8,6 +8,7 @@ import { withCounts } from '../src/domain/taxonomy.js';
 import { validateTaxonomy } from '../src/formats/validation.js';
 import { saveBackup } from './backup.js';
 import { CliError, UsageError } from './errors.js';
+import { renameRetrying } from './rename.js';
 
 export { CliError, UsageError };
 
@@ -144,21 +145,6 @@ async function reserve(target) {
     if (e.code === 'EEXIST')
       throw new CliError(`Le fichier existe déjà : ${target} (utilisez --force)`, 4);
     throw e;
-  }
-}
-
-/**
- * Renomme en réessayant un instant : sous Windows, un antivirus ou l'indexation peut tenir le
- * fichier ouvert juste après son écriture (EPERM, EACCES, EBUSY). Moins d'une seconde en tout.
- */
-async function renameRetrying(from, to, tries = 10) {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      return await fs.rename(from, to);
-    } catch (e) {
-      if (attempt >= tries || !['EPERM', 'EACCES', 'EBUSY'].includes(e.code)) throw e;
-      await new Promise((resolve) => setTimeout(resolve, 20 * attempt));
-    }
   }
 }
 
