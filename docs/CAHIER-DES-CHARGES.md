@@ -113,7 +113,7 @@ Les règles de gestion détaillées (RG-01 à RG-81), les cas d'utilisation (UC-
 | EF-40 | Noms `quizy`, `qz`, `quiz-cli` ; Node.js seul, sans dépendance | M | 1 | ✅ |
 | EF-41 | `validate` (fichier ou espace de travail complet), `taxonomy show` | M | 1 | ✅ |
 | EF-42 | `exam list / show / blueprint show`, `simu-exam list / show / run / report`, résultats JSON v2 | M | 1 | ✅ |
-| EF-43 | Commandes de structure : `init`, `domain`, `course`, `work`, `section`, `keywords` (cible `domain:`, `course:` ou `work:`), `taxonomy import` / `export`, `exam create` / `delete`, `exam blueprint set` / `remove`, `simu-exam create` / `delete` ; les domaines, cours et œuvres sont créés **à l'avance** (EF-01) | M | 1 | 🔜 |
+| EF-43 | Commandes de structure : `init`, `domain`, `course`, `work`, `section`, `keywords` (cible `domain:`, `course:` ou `work:`), `taxonomy import` / `export`, `exam create` / `delete`, `exam blueprint set` / `remove`, `simu-exam create` / `delete` ; les domaines, cours et œuvres sont créés **à l'avance** (EF-01) | M | 1 | 🟡 Structure, mots-clés et taxonomie livrés ; examens et examens blancs à venir (#51) |
 | EF-44 | `import` et `export` de questions | M | 1 | 🔜 |
 | EF-45 | `run` (quiz en terminal, US-24) et `results` | S | 1 | 🔜 |
 

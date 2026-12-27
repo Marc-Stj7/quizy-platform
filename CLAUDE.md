@@ -53,7 +53,7 @@ CI (`.github/workflows/ci.yml`) runs these jobs: `lint`, `test` (coverage), `tes
 ## Architecture
 
 - **Pure layers:** `src/domain/` and `src/formats/` import nothing from the browser or Node. ESLint enforces this, and the CLI reuses both.
-  - `domain/`: `constants.js` (v1 `SETTINGS` / `CATEGORIES` / `HIGH_SCORES`, plus v2 `LIMITS` / regexes / modes), `quizEngine.js`, `scoring.js` (v1 points and result, plus v2 `mastery` / `scoreSession` / `groupStats`), `exams.js` (blueprint, seeded draw, prorata, readiness), `taxonomy.js` (names, question counts, home sources), `random.js`, `i18n.js`, `time.js`.
+  - `domain/`: `constants.js` (v1 `SETTINGS` / `CATEGORIES` / `HIGH_SCORES`, plus v2 `LIMITS` / regexes / modes), `quizEngine.js`, `scoring.js` (v1 points and result, plus v2 `mastery` / `scoreSession` / `groupStats`), `exams.js` (blueprint, seeded draw, prorata, readiness), `taxonomy.js` (names, question counts, home sources), `structure.js` (branch removal, merge, vocabulary, used by the CLI), `random.js`, `i18n.js`, `time.js`.
   - `formats/`: `validation.js` (v2 validation that also reads v1: `version: 1` or a bare array), `questionsCsv.js` (CSV v2 and v1 French headers), `csv.js`.
 - **Banks (single source):** `public/banks/taxonomy.json` plus one `<work>.questions.json` per work.
   - The 120 v1 questions became `JAVASCRIPT-BASES`, `REACT-BASES`, `HTML-CSS-BASES` and `CULTURE-BASES` (domains `DEV`, `GEN`).
@@ -71,6 +71,7 @@ CI (`.github/workflows/ci.yml`) runs these jobs: `lint`, `test` (coverage), `tes
   - Keys: `U` (« Je n'en savais rien »), `F` (« À revoir »), `←` `→`, `Échap` (quit, with confirmation).
   - History is stored under `localStorage` key `quizy:history`.
 - **Routes:** `#/`, `#/quiz`, `#/resultats`, `#/examens`, `#/scores`, `#/guide`. Header and footer are hidden during a quiz or an exam session. React Router navigates inside a transition, so tests must `await screen.findBy…` after a navigation.
+- **CLI writes:** `editTaxonomy()` in `cli/workspace.js` is the only way to change `taxonomy.json` (lock, validation, atomic write). A work with `question_count: 0` has no bank file yet, and the web app does not fetch it.
 - **Extensibility (DAT §4.9):** rules live in tables (`SETTINGS`, `QUESTION_FILTERS`, `SCORING_RULES`, `APPRECIATIONS`). To add a criterion, add an entry plus a test.
 - **Two import paths in the web app:**
   - `services/importService.js` / `exportService.js` / `csv.js` (v1 formats);

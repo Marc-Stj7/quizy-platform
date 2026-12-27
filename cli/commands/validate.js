@@ -79,6 +79,13 @@ export async function validate({ positionals, values, out }) {
   for (const work of ws.taxonomy.works ?? []) {
     const bank = ws.banks[work.code];
     const label = path.basename(ws.bankFiles[work.code] ?? `${work.code} (banque)`);
+    if (bank == null && work.question_count === 0) {
+      results.push({
+        label: `${label} (aucune question)`,
+        result: { ok: true, total: 0, errors: [] },
+      });
+      continue;
+    }
     if (bank == null) {
       results.push({
         label,

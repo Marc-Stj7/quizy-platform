@@ -1,6 +1,5 @@
 // qz simu-exam list|show|run|report (UC-32 à UC-34, RG-62 à RG-67).
 import path from 'node:path';
-import readline from 'node:readline';
 import {
   drawSimuExam,
   effectiveSimuSettings,
@@ -11,7 +10,7 @@ import { newSeed } from '../../src/domain/random.js';
 import { pick, pickOptions } from '../../src/domain/i18n.js';
 import { MAX_BREAK_MINUTES } from '../../src/domain/constants.js';
 import { CliError, writeNewFile } from '../workspace.js';
-import { clean, mmss, pad } from '../terminal.js';
+import { clean, lineReader, mmss, pad } from '../terminal.js';
 import {
   bankHash,
   buildResults,
@@ -70,20 +69,6 @@ export async function simuShow({ values, out }) {
     `Retour arrière ${st.allowBackNavigation ? 'oui' : 'non'} · « À revoir » ${st.allowFlagging ? 'oui' : 'non'} · seuil ${st.passThreshold} %`,
   );
   return 0;
-}
-
-/** Lecture de lignes compatible terminal et entrée redirigée (les lignes sont mises en file d'attente). */
-function lineReader(input, output) {
-  const rl = readline.createInterface({ input, terminal: false });
-  const it = rl[Symbol.asyncIterator]();
-  return {
-    async ask(prompt) {
-      output.write(prompt);
-      const { value, done } = await it.next();
-      return done ? null : value.trim();
-    },
-    close: () => rl.close(),
-  };
 }
 
 function prepare(ws, values) {

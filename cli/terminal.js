@@ -1,4 +1,5 @@
-// Affichage terminal : couleurs facultatives, suppression des caractères de contrôle (R14).
+// Terminal : couleurs facultatives, suppression des caractères de contrôle (R14), lecture de lignes.
+import readline from 'node:readline';
 
 // Caractères de contrôle C0 (sauf saut de ligne), DEL et CSI 8 bits : empêchent les séquences ANSI
 // contenues dans une question de piloter le terminal.
@@ -25,6 +26,9 @@ export function makeOutput(stream, { color = true } = {}) {
   };
 }
 
+/** « 1 question », « 3 questions ». */
+export const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
+
 export const pad = (s, n) => {
   const str = String(s);
   return str.length >= n ? str : str + ' '.repeat(n - str.length);
@@ -38,3 +42,17 @@ export const mmss = (seconds) => {
   const p = (n) => String(n).padStart(2, '0');
   return `${h ? `${h}:` : ''}${p(m)}:${p(r)}`;
 };
+
+/** Lecture de lignes compatible terminal et entrée redirigée (les lignes sont mises en file d'attente). */
+export function lineReader(input, output) {
+  const rl = readline.createInterface({ input, terminal: false });
+  const it = rl[Symbol.asyncIterator]();
+  return {
+    async ask(prompt) {
+      output.write(prompt);
+      const { value, done } = await it.next();
+      return done ? null : value.trim();
+    },
+    close: () => rl.close(),
+  };
+}

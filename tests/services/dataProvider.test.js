@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { clearBankCache } from '../../src/services/bankService.js';
 import { getQuestions, getTaxonomy } from '../../src/services/dataProvider.js';
 import { loadExamBanks, loadExamData } from '../../src/services/examService.js';
+import { loadCategory } from '../../src/services/questionService.js';
 import { filesRead, readJson, servePublicBanks } from '../helpers.js';
 
 beforeEach(() => clearBankCache());
@@ -38,6 +39,18 @@ describe('dataProvider : lecture à la demande (ADR-03, DAT §4.10)', () => {
     const { works } = await getTaxonomy(fetchFn);
     expect(works.find((w) => w.code === 'CEH-312-50').question_count).toBe(95);
     expect(filesRead(fetchFn)).toEqual(['taxonomy.json', 'ceh-312-50.questions.json']);
+  });
+});
+
+describe('œuvre créée sans question (RG-31)', () => {
+  it('ne demande pas sa banque, qui n’existe pas encore', async () => {
+    const taxonomy = readJson('public/banks/taxonomy.json');
+    const empty = { code: 'REACT-NEUF', course_code: 'REACT', name_fr: 'Neuf', question_count: 0 };
+    taxonomy.works.push({ ...empty, file: 'react-neuf.questions.json' });
+    const fetchFn = servePublicBanks({ 'taxonomy.json': taxonomy });
+    expect(await loadCategory('react', fetchFn)).toHaveLength(30);
+    expect(await loadExamBanks(['REACT-NEUF'], fetchFn)).toEqual({ 'REACT-NEUF': [] });
+    expect(filesRead(fetchFn)).toEqual(['taxonomy.json', 'react-bases.questions.json']);
   });
 });
 

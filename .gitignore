@@ -4,6 +4,7 @@ dist/
 coverage/
 sbom/
 results/
+.quizy.lock
 *.sarif
 npm-audit.json
 
