@@ -167,6 +167,8 @@ id;domain_code;course_code;work_code;section_code;difficulty;keywords;question_f
 CEH-M04-001;SEC;CEH;CEH-312-50;M04;moyen;snmp|enumeration;Sur quel port et protocole un agent SNMP reçoit-il les requêtes ?;UDP 161;UDP 162;TCP 161;TCP 389;A;"UDP 162 sert aux traps ; chaînes par défaut « public » et « private »."
 ```
 
+Une cellule qui commence par `=`, `+`, `-` ou `@` est écrite avec une apostrophe devant (SECURITY.md R10), retirée à l'import : un export se relit à l'identique.
+
 Les erreurs CSV indiquent le **numéro de ligne** du fichier (en-tête = ligne 1).
 
 ---
@@ -378,6 +380,7 @@ Session du 29/11/2026 11:58 · Filtre : erreurs + « Je n'en savais rien » · 7
 
 - Questions groupées par section, dans l'ordre des sections.
 - La ligne « Ma note » n’apparaît que si l’apprenant a écrit une note personnelle (RG-74) ; son texte est échappé comme le reste.
+- Fiche d'une **banque** (`qz export questions --format md`) : pas de session ni de réponse donnée ; les 4 propositions et le contexte sont affichés, et une question sans section va sous « Sans section ».
 - Les caractères spéciaux Markdown du texte (`*`, `_`, `[`, `]`, `<`, `>`, `#`, `|`) sont **échappés**, sauf le code en ligne.
 - **PDF** : la même fiche est affichée dans une page dédiée avec une feuille de style d'impression ; « Exporter en PDF » ouvre l'impression du navigateur (« Enregistrer au format PDF »). Aucune bibliothèque PDF n'est ajoutée.
 
@@ -542,7 +545,7 @@ Une question v1 : `{ "id"?, "category"?, "difficulty", "question", "options": [4
 
 - La banque intégrée de la v1 (120 questions) est devenue 4 œuvres v2 : `JAVASCRIPT-BASES`, `REACT-BASES`, `HTML-CSS-BASES` et `CULTURE-BASES` (domaines `DEV` et `GEN`), dans `public/banks/`.
 - Le web importe un fichier v1 ou v2 et le convertit en mémoire.
-- `qz validate fichier-v1.json` et `qz validate fichier-v1.csv` acceptent les fichiers v1 ; `qz import fichier-v1.json --work CODE` (à venir) les enregistrera en v2.
+- `qz validate fichier-v1.json` et `qz validate fichier-v1.csv` acceptent les fichiers v1 ; `qz import fichier-v1.json --work CODE` les enregistre en v2.
 - Les résultats v1 restent consultables ; les champs v2 absents s'affichent « Non disponible ».
 
 ## 10. Messages d'erreur

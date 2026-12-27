@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { MAX_BACKUPS, backupHome, listBackups, saveBackup } from '../../cli/backup.js';
-import { q } from '../helpers.js';
+import { file, q } from '../helpers.js';
 import { run } from './run.js';
 
 let dir;
@@ -99,6 +99,31 @@ describe('sauvegarde automatique avant une perte (R15)', () => {
       await qz(`backup restore --code ${id} --yes`);
       expect(await read('taxonomy.json')).toBe(before);
     }
+  });
+
+  it('des questions remplacées à l’import se retrouvent', async () => {
+    const source = path.join(dir, 'nouveau.json');
+    const imported = (question) =>
+      fs.writeFile(
+        source,
+        JSON.stringify(file([q({ id: 'P-1', section_code: 'ASY', ...question })])),
+      );
+    await imported({ question_fr: 'Autre texte ?' });
+    const before = [await read('taxonomy.json'), await read(BANK)];
+    const r = await qz('import', [source, '--work', 'DOC-312', '--on-duplicate', 'replace']);
+    expect(r.code).toBe(0);
+    expect(await read(BANK)).toContain('Autre texte ?');
+    const [{ id }] = await listBackups(ws);
+    expect(r.out).toContain(id);
+    await qz(`backup restore --code ${id} --yes`);
+    expect([await read('taxonomy.json'), await read(BANK)]).toEqual(before);
+  });
+
+  it('un import qui ne fait qu’ajouter ne sauvegarde pas', async () => {
+    const source = path.join(dir, 'ajout.json');
+    await fs.writeFile(source, JSON.stringify(file([q({ id: 'P-2', section_code: 'ASY' })])));
+    expect((await qz('import', [source, '--work', 'DOC-312'])).code).toBe(0);
+    expect(await listBackups(ws)).toEqual([]);
   });
 
   it('ne supprime rien si la sauvegarde est impossible', async () => {
