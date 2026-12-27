@@ -8,9 +8,10 @@ import { withCounts } from '../src/domain/taxonomy.js';
 import { validateTaxonomy } from '../src/formats/validation.js';
 import { saveBackup } from './backup.js';
 import { CliError, UsageError } from './errors.js';
+import { resolveInside } from './paths.js';
 import { renameRetrying } from './rename.js';
 
-export { CliError, UsageError };
+export { CliError, UsageError, resolveInside };
 
 export function resolveWorkspace(opt, env = process.env) {
   return path.resolve(opt ?? env.QUIZY_WORKSPACE ?? env.QUIZ_WORKSPACE ?? 'public/banks');
@@ -20,29 +21,6 @@ export function resolveWorkspace(opt, env = process.env) {
 export function bankFileName(workCode) {
   if (!CODE_RE.test(workCode ?? '')) throw UsageError(`Code d'œuvre invalide : ${workCode}`);
   return deriveBankFileName(workCode);
-}
-
-/** Résout un chemin et vérifie qu'il reste sous la racine, liens symboliques compris (PB-07). */
-export async function resolveInside(root, relative) {
-  const rootReal = await fs.realpath(root);
-  const target = path.resolve(rootReal, relative);
-  const inside = (p) => p === rootReal || p.startsWith(rootReal + path.sep);
-  let parentReal;
-  try {
-    parentReal = await fs.realpath(path.dirname(target));
-  } catch {
-    parentReal = path.dirname(target);
-  }
-  if (!inside(target) || !inside(parentReal))
-    throw UsageError(`Chemin hors de l'espace de travail refusé : ${relative}`);
-  try {
-    if ((await fs.lstat(target)).isSymbolicLink())
-      throw UsageError(`Lien symbolique refusé : ${relative}`);
-  } catch (e) {
-    if (e instanceof CliError) throw e;
-    if (e.code !== 'ENOENT') throw e;
-  }
-  return target;
 }
 
 const tooBig = (bytes) =>
