@@ -50,6 +50,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 
 ### Sécurité
 - CI : les tests macOS de la CLI ont leur propre job. Quand GitHub manque de machines macOS, `build`, le scan de l'image et le DAST tournent quand même. macOS est testé après chaque fusion et reste obligatoire vers `main`.
+- CI : la base de vulnérabilités de Trivy n'est plus retéléchargée à chaque étape (5 fois par run), l'image ZAP est figée par version et empreinte, et Dependabot attend 7 jours avant de proposer une nouvelle version, sauf pour un correctif de sécurité.
 - Tests : jsdom 27.4 au lieu de 26, car `parse5` 7 avait une faille haute (GHSA-wp8c-jm64-5g84) qui bloquait le job `sca`. Outil de test seulement, sans effet sur le site ni sur la CLI (ADR-32).
 
 ## [2.0.0] — 2026-12-01

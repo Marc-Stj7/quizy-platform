@@ -16,10 +16,10 @@ Chaque fiche suit le même plan : **symptôme** (ce qu'on voit), **cause** (ce q
 | [P04](#p04--conflits-sur-les-en-têtes-dun-document-partagé) | Conflits sur les en-têtes d'un document partagé | Git | ✅ Résolu |
 | [P05](#p05--jobs-macos-annulés-sans-avoir-démarré) | Jobs macOS annulés sans avoir démarré (y compris sur le tag) | CI / runners | ✅ macOS hors des PR vers `develop` (26/12/2026) |
 | [P06](#p06--un-run-annulé-affiché--en-échec-) | Un run annulé affiché « en échec » | CI | ℹ️ Comportement normal |
-| [P07](#p07--base-de-trivy-refusée-429-too-many-requests) | Base de Trivy refusée (`429 Too Many Requests`) | CI / réseau | 🟡 Relance ; cache à ajouter |
+| [P07](#p07--base-de-trivy-refusée-429-too-many-requests) | Base de Trivy refusée (`429 Too Many Requests`) | CI / réseau | ✅ Corrigé (#39) |
 | [P08](#p08--avalanche-de-pr-dependabot-vers-main) | Avalanche de PR Dependabot vers `main` | Dépendances | ✅ Corrigé (PR #21) |
 | [P09](#p09--liste-dactions-autorisées-qui-bloque-trivy) | Liste d'actions autorisées qui bloque Trivy | Réglages GitHub | ✅ Corrigé (PR #23) |
-| [P10](#p10--zap-qui-plante-sans-rapport) | ZAP qui plante sans rapport | CI / DAST | 🟡 Relance ; image à figer |
+| [P10](#p10--zap-qui-plante-sans-rapport) | ZAP qui plante sans rapport | CI / DAST | ✅ Corrigé (#39) |
 | [P11](#p11--ticket-fermé-trop-tôt-par-closes-n) | Ticket fermé trop tôt par `Closes #N` | GitHub | ✅ Rouvert |
 | [P12](#p12--pr-fusionnée-avec-une-ci-incomplète) | PR fusionnée avec une CI incomplète | Processus | ✅ Empêché par la protection de branche |
 | [P13](#p13--opération-en-cours-pendant-une-fusion) | Opération en cours pendant une fusion | Processus | ℹ️ Leçon |
@@ -81,8 +81,10 @@ Chaque fiche suit le même plan : **symptôme** (ce qu'on voit), **cause** (ce q
 
 - **Symptôme :** `sca` échoue : `failed to download vulnerability DB … mirror.gcr.io … 429 Too Many Requests`.
 - **Cause :** Trivy télécharge sa base de vulnérabilités à **chaque** run ; le miroir limite le nombre de requêtes.
-- **Correction :** relance du job.
-- **Leçon / à faire :** mettre la base de Trivy en cache dans la CI (même ticket `ci` que P05).
+- **Correction immédiate :** relance du job.
+- **Retour le 27/12/2026 :** `trivy-action` gère déjà un cache, mais il ne servait à rien. Le job `iac`, qui ne lit pas la base, enregistrait en premier une base périmée (ou vide) sous la clé du jour. Ensuite, chaque étape Trivy rechargeait ce cache par-dessus la base fraîche : 5 téléchargements par run (`Need to update DB` dans le journal).
+- **Correction définitive (#39) :** `iac` a son propre cache (`.cache/trivy-iac`). Dans un job, seule la première étape Trivy recharge le cache ; les suivantes ont `cache: 'false'` et `skip-setup-trivy: 'true'`. Trivy décide toujours lui-même si la base est périmée : aucun contrôle ne tourne sur une base trop ancienne. `tests/ci/workflows.test.js` vérifie ces réglages.
+- **Leçon :** un cache affiché « restored » n'est pas forcément utile. Lire le journal de l'outil pour voir s'il télécharge quand même.
 
 ## P08 — Avalanche de PR Dependabot vers `main`
 
@@ -103,7 +105,8 @@ Chaque fiche suit le même plan : **symptôme** (ce qu'on voit), **cause** (ce q
 - **Symptôme :** `dast` échoue sur la PR de release : `Failed to access summary file /home/zap/zap_out.json`, code de sortie 3. Aucune règle `FAIL`.
 - **Cause :** plantage interne du scanner ZAP, alors que l'application répondait (`/healthz` OK). Le même code avait passé `dast` une heure plus tôt. L'image `ghcr.io/zaproxy/zaproxy:stable` n'est pas figée : son contenu peut changer d'un run à l'autre.
 - **Correction :** relance du seul job `dast` : vert.
-- **Leçon / à faire :** distinguer « ZAP a trouvé une alerte » (règle `FAIL` dans le rapport) de « ZAP a planté » (pas de rapport). Figer l'image ZAP par version ou empreinte (ticket `ci`).
+- **Leçon :** distinguer « ZAP a trouvé une alerte » (règle `FAIL` dans le rapport) de « ZAP a planté » (pas de rapport). Un outil de sécurité se fige comme une dépendance.
+- **Correction définitive (#39) :** image figée par version et empreinte dans `ci.yml` et `security-scheduled.yml`. Elle se met à jour à la main ([outils §4.4](security/MISE-EN-PLACE-OUTILS.md)).
 
 ## P11 — Ticket fermé trop tôt par `Closes #N`
 

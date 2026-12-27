@@ -1,7 +1,7 @@
 # 🧰 Mise en place, choix des outils, dépendances et SBOM
 
 > **Projet :** React Quiz · **Auteur :** Marcel
-> **Version :** 1.3 (13/12/2026) — versions des actions ; majeures de Node ignorées aussi dans les images Docker (§4.4) · 1.2 (01/12/2026) — §4.4 : versions majeures npm ignorées par Dependabot · 1.1 (30/11/2026) — §6 aligné sur les réglages du dépôt `quizy-platform` · 1.0 (29/11/2026) · **Décisions :** D10 à D13, ADR-25 à ADR-29 du [DAT](../DAT.md)
+> **Version :** 1.4 (27/12/2026) — §4.4 : délai de 7 jours avant une nouvelle version, image ZAP figée · 1.3 (13/12/2026) — versions des actions ; majeures de Node ignorées aussi dans les images Docker (§4.4) · 1.2 (01/12/2026) — §4.4 : versions majeures npm ignorées par Dependabot · 1.1 (30/11/2026) — §6 aligné sur les réglages du dépôt `quizy-platform` · 1.0 (29/11/2026) · **Décisions :** D10 à D13, ADR-25 à ADR-29 du [DAT](../DAT.md)
 > **Documents liés :** [Guide CI/CD](GUIDE-CICD-SECURITE.md) · [SECURITY.md](../../SECURITY.md) · [Modèle de menaces](THREAT-MODEL.md)
 
 ---
@@ -38,7 +38,7 @@ Un outil n'entre dans le projet que s'il respecte ces cinq critères :
 | **OpenTofu** | Infrastructure as Code (cible Azure) | Poste, CI | MPL-2.0 | 1.8 | `infra/opentofu/azure/` |
 | **Mermaid** | Schémas (flux, architecture) dans le Markdown | GitHub | MIT | rendu natif GitHub | `docs/**/*.md` |
 
-Les numéros de version sont ceux de référence au 29/11/2026. Dependabot propose les mises à jour des actions et des images ; la version de Semgrep et de Gitleaks se met à jour à la main (§6).
+Les numéros de version sont ceux de référence au 29/11/2026. Dependabot propose les mises à jour des actions et des images ; la version de Semgrep, de Gitleaks et de l'image ZAP se met à jour à la main (§4.4).
 
 ### Alternatives écartées
 
@@ -198,6 +198,8 @@ Trivy contrôle les licences en CI (`--scanners license`, voir `trivy.yaml`).
 ### 4.4 Mises à jour
 
 - Dependabot ouvre chaque lundi une PR **groupée** pour les mises à jour mineures et correctives des paquets npm. Il **ignore les versions majeures** (`ignore` dans `.github/dependabot.yml`) : elles changent la stack décidée au [DAT §3](../DAT.md#3-stack-technique). Même règle pour l'image Docker `node` : le projet suit les versions LTS, et une version impaire (25, 27…) ne le devient jamais.
+- Dependabot attend **7 jours** après la sortie d'une version avant de la proposer (`cooldown`) : un paquet piégé est souvent retiré entre-temps. Les mises à jour **de sécurité** ne sont pas retardées.
+- L'image **ZAP** est figée par version et empreinte (`docker_name` dans `ci.yml` et `security-scheduled.yml`). Dependabot ne la voit pas : une fois par trimestre, ou si ZAP publie un correctif de sécurité, prendre une version sortie depuis au moins 7 jours, relever son empreinte avec `docker buildx imagetools inspect ghcr.io/zaproxy/zaproxy:X.Y.Z` et changer les deux fichiers ensemble (un test vérifie qu'ils sont identiques). ZAP met encore à jour ses règles d'analyse au démarrage : le scanner est figé, pas la liste des failles recherchées.
 - Une montée de version majeure (React, Vite, Vitest, ESLint…) passe par un **ticket dédié** : notes de migration lues, ADR dans le DAT, une PR par paquet ou par famille (ex. `vitest` et `@vitest/coverage-v8` ensemble), CI verte.
 - Les alertes de vulnérabilité restent affichées dans l'onglet **Security**, même pour une version majeure ignorée : si seule une version majeure corrige une CVE, on ouvre le ticket de migration dans les délais du guide CI/CD §5.
 - Une PR de sécurité Dependabot (alerte CVE) est traitée selon les délais du [guide CI/CD §5](GUIDE-CICD-SECURITE.md#5-délais-de-correction).
