@@ -1,5 +1,7 @@
 # SCA continue : mises à jour hebdomadaires groupées, alertes de sécurité traitées à part.
 # Politique : docs/security/MISE-EN-PLACE-OUTILS.md §4.4
+# cooldown : une version est proposée 7 jours après sa sortie, le temps qu'un paquet piégé soit retiré.
+# Les mises à jour de sécurité ne sont pas retardées.
 # Les PR de MISES À JOUR DE SÉCURITÉ suivent la branche par défaut du dépôt et ignorent target-branch :
 # d'où la branche par défaut « develop » (docs/settings_devsecops.md §2.1).
 version: 2
@@ -7,6 +9,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly, day: monday, time: '06:00' }
+    cooldown: { default-days: 7 }
     target-branch: develop # toutes les PR visent develop (CONTRIBUTING §2)
     open-pull-requests-limit: 10
     labels: [dependencies]
@@ -24,6 +27,7 @@ updates:
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly, day: monday, time: '06:00' }
+    cooldown: { default-days: 7 }
     target-branch: develop
     labels: [dependencies, ci]
     commit-message: { prefix: 'ci' }
@@ -34,6 +38,7 @@ updates:
   - package-ecosystem: docker
     directory: /infra/docker
     schedule: { interval: weekly, day: monday, time: '06:00' }
+    cooldown: { default-days: 7 }
     target-branch: develop
     labels: [dependencies, docker]
     commit-message: { prefix: 'chore(docker)' }
