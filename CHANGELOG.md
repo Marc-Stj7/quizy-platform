@@ -37,6 +37,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 
 ### Corrigé
 - CSV : un texte qui commence par une apostrophe suivie de `=`, `+`, `-` ou `@` garde son apostrophe après un export et une réimportation.
+- Petits écrans : à 360 px, le menu ne fait plus déborder les pages qui montrent ses quatre liens (Résultats) et l'en-tête tient sur deux lignes au lieu de trois ; la coche d'une carte choisie ne recouvre plus le nombre de questions. À 768 px, l'en-tête reste sur une ligne et la page ne descend plus à l'arrivée de la police.
+- Page Examens : le pied de page ne saute plus à l'arrivée des fiches.
 - CLI : sous Windows, l'écriture d'un fichier réessaie un instant quand un antivirus ou l'indexation le tient ouvert, au lieu d'échouer (EPERM).
 - CLI : les messages d'erreur ne laissent plus passer les séquences de terminal d'un fichier piégé (R14).
 - Quiz et correction : le code entre accents graves s'affiche comme du code, comme sur la page Examens (FORMATS §2), au lieu de montrer les accents.

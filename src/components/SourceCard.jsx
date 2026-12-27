@@ -19,7 +19,7 @@ export default function SourceCard({ icon, label, count, selected, onSelect, wid
       {selected && (
         <span
           aria-hidden="true"
-          className="absolute top-2 right-3 grid size-6 place-items-center rounded-full bg-accent-strong text-xs font-bold text-on-accent"
+          className="grid size-6 flex-none place-items-center rounded-full bg-accent-strong text-xs font-bold text-on-accent sm:absolute sm:top-2 sm:right-3"
         >
           ✓
         </span>
