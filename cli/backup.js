@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileTimestamp } from '../src/domain/time.js';
 import { CliError, UsageError } from './errors.js';
+import { resolveInside } from './paths.js';
 import { renameRetrying } from './rename.js';
 
 export const MAX_BACKUPS = 30;
@@ -61,15 +62,15 @@ export async function saveBackup(root, reason) {
     await fs.mkdir(folder, { recursive: true, mode: 0o700 });
     const ids = await idsIn(folder);
     const id = nextId(ids);
-    tmp = path.join(folder, `${id}.tmp`);
+    tmp = await resolveInside(folder, `${id}.tmp`);
     await fs.mkdir(tmp, { mode: 0o700 });
     for (const name of await contentFiles(root))
-      await fs.copyFile(path.join(root, name), path.join(tmp, name));
+      await fs.copyFile(await resolveInside(root, name), await resolveInside(tmp, name));
     const info = { created_at: new Date().toISOString(), reason, workspace: path.resolve(root) };
-    await fs.writeFile(path.join(tmp, INFO_FILE), `${JSON.stringify(info, null, 2)}\n`);
-    await renameRetrying(tmp, path.join(folder, id));
+    await fs.writeFile(await resolveInside(tmp, INFO_FILE), `${JSON.stringify(info, null, 2)}\n`);
+    await renameRetrying(tmp, await resolveInside(folder, id));
     for (const old of ids.slice(MAX_BACKUPS - 1))
-      await fs.rm(path.join(folder, old), { recursive: true, force: true });
+      await fs.rm(await resolveInside(folder, old), { recursive: true, force: true });
     return id;
   } catch (e) {
     if (tmp) await fs.rm(tmp, { recursive: true, force: true });
@@ -100,5 +101,5 @@ export async function backupDir(root, id) {
   const folder = await folderOf(root);
   if (!(await idsIn(folder)).includes(id))
     throw new CliError(`Sauvegarde inconnue : « ${id} ». Liste : qz backup list`, 3);
-  return path.join(folder, id);
+  return resolveInside(folder, id);
 }
