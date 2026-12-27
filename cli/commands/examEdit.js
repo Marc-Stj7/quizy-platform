@@ -91,7 +91,7 @@ export async function examCreate(ctx) {
   );
 }
 
-/** Un examen qui a des examens blancs ne se supprime qu'avec --force et le code retapé. */
+/** Le code est toujours à retaper ; un examen qui a des examens blancs demande aussi --force. */
 export async function examDelete(ctx) {
   const { values, out } = ctx;
   const root = resolveWorkspace(values.workspace);
@@ -110,20 +110,24 @@ export async function examDelete(ctx) {
         2,
       );
     if (!values.quiet && !values.json) out.text(`${details} Tout sera supprimé.`);
-    await confirm(ctx, code);
   }
+  await confirm(ctx, code);
   // Refait sous verrou : seuls les examens blancs annoncés peuvent être supprimés.
-  await editTaxonomy(root, (taxonomy) => {
-    if (JSON.stringify(simusOf(taxonomy)) !== JSON.stringify(simus))
-      throw new CliError('Le contenu a changé entre-temps : relancez la commande.', 4);
-    return {
-      taxonomy: {
-        ...taxonomy,
-        exams: taxonomy.exams.filter((e) => e.code !== code),
-        simu_exams: (taxonomy.simu_exams ?? []).filter((s) => s.exam_code !== code),
-      },
-    };
-  });
+  await editTaxonomy(
+    root,
+    (taxonomy) => {
+      if (JSON.stringify(simusOf(taxonomy)) !== JSON.stringify(simus))
+        throw new CliError('Le contenu a changé entre-temps : relancez la commande.', 4);
+      return {
+        taxonomy: {
+          ...taxonomy,
+          exams: taxonomy.exams.filter((e) => e.code !== code),
+          simu_exams: (taxonomy.simu_exams ?? []).filter((s) => s.exam_code !== code),
+        },
+      };
+    },
+    ctx.saving,
+  );
   return done(ctx, `Suppression : ${code}`, { deleted: code });
 }
 
@@ -162,29 +166,33 @@ export async function blueprintSet(ctx) {
   const keywords = values.keywords == null ? null : keywordList(values, 'keywords');
   const specs = values.sections ?? [];
 
-  const { exam } = await editTaxonomy(resolveWorkspace(values.workspace), (taxonomy) => {
-    const current = examOf(taxonomy, examCode);
-    const existing = current.blueprint.find((g) => g.group_code === groupCode);
-    if (!existing && !specs.length)
-      throw UsageError(
-        `Option --sections manquante : --sections "${current.source_works[0]}:SECTION,SECTION", ou --sections "${current.source_works[0]}" pour toute l'œuvre.`,
-      );
-    const renamed = [values.name, values['name-en']].some((n) => n?.trim());
-    const given = renamed
-      ? Object.fromEntries(Object.entries(names(values)).filter(([, n]) => n))
-      : {};
-    const selectors = specs.length
-      ? specs.map((spec) => selectorOf(taxonomy, current, spec, keywords ?? []))
-      : existing.selectors.map((s) => (keywords ? { ...s, keywords } : s));
-    const group = existing
-      ? { ...existing, ...given, weight_percent: weight, selectors }
-      : { group_code: groupCode, ...names(values), weight_percent: weight, selectors };
-    const blueprint = existing
-      ? current.blueprint.map((g) => (g.group_code === groupCode ? group : g))
-      : [...current.blueprint, group];
-    const exam = { ...current, blueprint };
-    return { taxonomy: withExam(taxonomy, exam), exam };
-  });
+  const { exam } = await editTaxonomy(
+    resolveWorkspace(values.workspace),
+    (taxonomy) => {
+      const current = examOf(taxonomy, examCode);
+      const existing = current.blueprint.find((g) => g.group_code === groupCode);
+      if (!existing && !specs.length)
+        throw UsageError(
+          `Option --sections manquante : --sections "${current.source_works[0]}:SECTION,SECTION", ou --sections "${current.source_works[0]}" pour toute l'œuvre.`,
+        );
+      const renamed = [values.name, values['name-en']].some((n) => n?.trim());
+      const given = renamed
+        ? Object.fromEntries(Object.entries(names(values)).filter(([, n]) => n))
+        : {};
+      const selectors = specs.length
+        ? specs.map((spec) => selectorOf(taxonomy, current, spec, keywords ?? []))
+        : existing.selectors.map((s) => (keywords ? { ...s, keywords } : s));
+      const group = existing
+        ? { ...existing, ...given, weight_percent: weight, selectors }
+        : { group_code: groupCode, ...names(values), weight_percent: weight, selectors };
+      const blueprint = existing
+        ? current.blueprint.map((g) => (g.group_code === groupCode ? group : g))
+        : [...current.blueprint, group];
+      const exam = { ...current, blueprint };
+      return { taxonomy: withExam(taxonomy, exam), exam };
+    },
+    ctx.saving,
+  );
   return showBlueprint(ctx, exam, `Groupe ${groupCode} enregistré dans ${examCode}.`);
 }
 
@@ -192,19 +200,23 @@ export async function blueprintRemove(ctx) {
   const { values } = ctx;
   const examCode = requiredCode(values, 'exam');
   const groupCode = requiredCode(values, 'group');
-  const { exam } = await editTaxonomy(resolveWorkspace(values.workspace), (taxonomy) => {
-    const current = examOf(taxonomy, examCode);
-    if (!current.blueprint.some((g) => g.group_code === groupCode))
-      throw new CliError(
-        `Le groupe « ${groupCode} » n'existe pas dans « ${examCode} ». Groupes : qz exam blueprint show --exam "${examCode}"`,
-        3,
-      );
-    const exam = {
-      ...current,
-      blueprint: current.blueprint.filter((g) => g.group_code !== groupCode),
-    };
-    return { taxonomy: withExam(taxonomy, exam), exam };
-  });
+  const { exam } = await editTaxonomy(
+    resolveWorkspace(values.workspace),
+    (taxonomy) => {
+      const current = examOf(taxonomy, examCode);
+      if (!current.blueprint.some((g) => g.group_code === groupCode))
+        throw new CliError(
+          `Le groupe « ${groupCode} » n'existe pas dans « ${examCode} ». Groupes : qz exam blueprint show --exam "${examCode}"`,
+          3,
+        );
+      const exam = {
+        ...current,
+        blueprint: current.blueprint.filter((g) => g.group_code !== groupCode),
+      };
+      return { taxonomy: withExam(taxonomy, exam), exam };
+    },
+    ctx.saving,
+  );
   return showBlueprint(ctx, exam, `Groupe ${groupCode} retiré de ${examCode}.`);
 }
 
@@ -264,12 +276,16 @@ export async function simuCreate(ctx) {
 
 export async function simuDelete(ctx) {
   const { values } = ctx;
+  const root = resolveWorkspace(values.workspace);
   const code = requiredCode(values);
-  await editTaxonomy(resolveWorkspace(values.workspace), (taxonomy) => {
+  const without = (taxonomy) => {
     const simus = taxonomy.simu_exams ?? [];
     if (!simus.some((s) => s.code === code))
       throw new CliError(`Examen blanc inconnu : « ${code} ». Liste : qz simu-exam list`, 3);
     return { taxonomy: { ...taxonomy, simu_exams: simus.filter((s) => s.code !== code) } };
-  });
+  };
+  without(await readTaxonomy(root)); // un code inconnu est signalé avant la confirmation
+  await confirm(ctx, code);
+  await editTaxonomy(root, without, ctx.saving);
   return done(ctx, `Suppression : ${code}`, { deleted: code });
 }

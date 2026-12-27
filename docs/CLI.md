@@ -21,7 +21,7 @@ Les trois noms lancent le même programme (`cli/bin/quizy.js`).
 
 | Commande | État |
 |----------|------|
-| `init`, `domain`, `course`, `work`, `section`, `keywords`, `taxonomy import/export`, `exam create/delete`, `exam blueprint set/remove`, `simu-exam create/delete` | ✅ Livré |
+| `init`, `domain`, `course`, `work`, `section`, `keywords`, `taxonomy import/export`, `exam create/delete`, `exam blueprint set/remove`, `simu-exam create/delete`, `backup list/restore` | ✅ Livré |
 | `import`, `export questions`, `export taxonomy` | ✅ Livré |
 | `validate` (fichier ou `--all`), `taxonomy show`, `exam list`, `exam show`, `exam blueprint show`, `simu-exam list`, `simu-exam show`, `simu-exam run` (dont `--dry-run`, `--seed`, `--questions`), `simu-exam report` | ✅ Livré |
 | `run`, `results` | ⏳ À venir : la commande répond « pas encore livrée » (code 1) |
@@ -110,6 +110,7 @@ Règles communes aux commandes de structure :
 | Code | Un code mal écrit est refusé avec une suggestion (`py101` → `PY101`) |
 | Parent absent | Code 3, avec la commande à lancer pour le créer (RG-31) |
 | Suppression | Refusée si l'élément a un contenu. `--force` supprime toute la branche, banques comprises, après confirmation ; `--yes` confirme d'avance |
+| Retour arrière | Toute commande qui retire ou remplace des données fait d'abord une sauvegarde ([§4.8](#48-backup--revenir-en-arrière)) |
 | Examens | Une œuvre utilisée par un examen d'un autre cours, ou une section utilisée par une question ou un blueprint, ne se supprime pas, même avec `--force` |
 | Écriture | Le résultat est validé, puis écrit d'un seul coup. Le verrou `.quizy.lock` refuse une deuxième commande au même moment (code 4) |
 
@@ -185,6 +186,27 @@ Fusion sans suppression : un code identique avec les mêmes parents met à jour 
 - Les nombres de questions du fichier sont ignorés : ils viennent des banques.
 - `export` écrit `quiz-taxonomie-<AAAAMMJJ-HHMMSS>.json` dans `--out` (défaut : `./exports`).
 
+### 4.8 `backup` — revenir en arrière
+
+```bash
+qz backup list
+qz backup restore --code "20261227-124500-123"
+```
+
+Avant de **retirer ou remplacer** des données, `qz` copie `taxonomy.json` et toutes les banques, puis affiche le numéro de la sauvegarde et la commande pour revenir en arrière. Cela couvre les `delete`, `rename`, `keywords remove` et `define`, `exam blueprint set` et `remove`, `taxonomy import` et `import --on-duplicate replace`. Un simple ajout n'en fait pas.
+
+| Règle | Détail |
+|-------|--------|
+| Échec | Si la sauvegarde est impossible (disque plein, droits), rien n'est modifié (code 4) |
+| Emplacement | `~/.quizy/sauvegardes/`, un dossier par espace de travail. Jamais dans `public/banks`, qui est publié avec le site. Modifiable avec `QUIZY_BACKUP_DIR` |
+| Durée | Les 30 dernières de chaque espace de travail ; la plus ancienne est effacée ensuite |
+| `restore` | Remet **toute** la taxonomie et **toutes** les banques comme dans la sauvegarde, après avoir retapé son numéro (ou `--yes`). Les changements faits depuis sont donc retirés |
+| Annuler un `restore` | L'état remplacé est sauvegardé lui aussi : relancer `restore` avec son numéro |
+
+- Les sauvegardes sont liées au chemin de l'espace de travail : si le dossier est déplacé, `list` ne les retrouve plus, mais elles restent dans `~/.quizy/sauvegardes/`.
+- Elles protègent des erreurs de commande, pas d'une panne du disque : garder aussi les banques dans Git.
+- Une modification faite à la main dans un fichier n'est pas sauvegardée.
+
 ---
 
 ## 5. Commandes d'examen
@@ -221,7 +243,7 @@ qz exam delete --code "CEH-V13"
 - `--official-version` donne la version de l'épreuve : `--version` seul affiche la version de `qz`.
 - `--course` et chaque œuvre de `--source-works` doivent exister. Sinon, code 3 et la commande qui les crée.
 - Juste après `create`, l'examen n'a aucun groupe : il est enregistré mais **inutilisable** jusqu'à ce que son blueprint fasse 100 % (UC-31).
-- `delete` refuse un examen qui a des examens blancs. Avec `--force`, il demande de retaper le code (ou `--yes`), puis supprime l'examen et ses examens blancs.
+- `delete` demande toujours de retaper le code (ou `--yes`). Un examen qui a des examens blancs est refusé sans `--force`, qui supprime l'examen et ses examens blancs.
 
 ### 5.2 `exam blueprint` — répartition des questions
 
@@ -279,7 +301,7 @@ qz simu-exam delete --code "CEH-BLANC-60"
 - `--questions` ne dépasse pas le nombre de questions de l'examen.
 - En mode `strict`, `--batch-size` est refusé si l'examen n'autorise pas les pauses (RG-64, code 1).
 - La correction vient à la fin, la présentation est interactive et une pause dure 10 minutes au plus.
-- `delete` supprime l'examen blanc ; les résultats déjà enregistrés restent dans leur dossier.
+- `delete` demande de retaper le code (ou `--yes`), puis supprime l'examen blanc ; les résultats déjà enregistrés restent dans leur dossier.
 
 Lancer, consulter, suivre sa préparation :
 
@@ -328,7 +350,7 @@ qz import ancien-quiz-v1.json --work "DOC-312"
 |--------|------|
 | `--work` | Œuvre cible. Facultatif si le fichier la précise (JSON : `taxonomy.work_code` ; CSV : colonne `work_code`) ; refusé (code 1) s'il la contredit |
 | `--dry-run` | Valide et affiche le bilan sans écrire |
-| `--on-duplicate` | Question dont l'`id` est déjà dans la banque : `fail` (défaut) refuse l'import, `skip` garde celle de la banque, `replace` la remplace sur place |
+| `--on-duplicate` | Question dont l'`id` est déjà dans la banque : `fail` (défaut) refuse l'import, `skip` garde celle de la banque, `replace` la remplace sur place, après une sauvegarde ([§4.8](#48-backup--revenir-en-arrière)) |
 
 - Fichiers acceptés : JSON et CSV v2, et fichiers v1, convertis et enregistrés en v2 (FORMATS §9).
 - L'œuvre doit exister (code 3, avec la commande qui la crée), ainsi que les sections et les mots-clés des questions (code 2).
@@ -452,6 +474,7 @@ qz results export ./results/quiz-resultats-20261129-113000.json --filter dont_kn
 | Variable | Rôle |
 |----------|------|
 | `QUIZY_WORKSPACE` | Espace de travail par défaut (`QUIZ_WORKSPACE` reste accepté) |
+| `QUIZY_BACKUP_DIR` | Dossier des sauvegardes (`~/.quizy/sauvegardes` par défaut, [§4.8](#48-backup--revenir-en-arrière)) |
 | `NO_COLOR` | Désactive les couleurs |
 
 ---

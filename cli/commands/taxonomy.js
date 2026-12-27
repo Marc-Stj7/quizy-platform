@@ -12,7 +12,7 @@ import {
   writeNewFile,
 } from '../workspace.js';
 
-export async function taxonomyImport({ positionals, values, out }) {
+export async function taxonomyImport({ positionals, values, out, saving }) {
   const [file] = positionals;
   if (!file) throw UsageError('Précisez un fichier : qz taxonomy import <fichier.json>');
   const incoming = await readJsonFile(file);
@@ -27,7 +27,7 @@ export async function taxonomyImport({ positionals, values, out }) {
     return merged;
   };
   const root = resolveWorkspace(values.workspace);
-  const { created, updated } = await editTaxonomy(root, merge, { dryRun });
+  const { created, updated } = await editTaxonomy(root, merge, { dryRun, ...saving });
 
   if (values.json) out.line(JSON.stringify({ dry_run: dryRun, created, updated }, null, 2));
   else if (!values.quiet) {

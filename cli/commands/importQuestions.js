@@ -135,7 +135,7 @@ const summaryLine = (s) =>
     .filter(Boolean)
     .join(' · ');
 
-export async function importQuestions({ positionals, values, out }) {
+export async function importQuestions({ positionals, values, out, saving }) {
   const [file] = positionals;
   if (!file)
     throw UsageError('Précisez un fichier : qz import <fichier.json|fichier.csv> --work CODE');
@@ -160,7 +160,7 @@ export async function importQuestions({ positionals, values, out }) {
         works: filled.map(({ summary }) => summary),
       };
     },
-    { dryRun },
+    { dryRun, ...saving },
   );
 
   if (values.json) out.line(JSON.stringify({ dry_run: dryRun, works }, null, 2));

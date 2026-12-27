@@ -356,9 +356,15 @@ describe('qz simu-exam create|delete (UC-32, RG-62, RG-64)', () => {
     expect(again.err).toMatch(/existe déjà/);
   });
 
-  it('supprime un examen blanc', async () => {
+  it('supprime un examen blanc seulement si son code est retapé', async () => {
     await qz('simu-exam create --exam CEH-V13 --code BLANC --name Blanc');
-    expect((await qz('simu-exam delete --code BLANC')).code).toBe(0);
+    for (const input of [[], ['oui']]) {
+      const no = await qz('simu-exam delete --code BLANC', [], input);
+      expect(no.code).toBe(1);
+      expect(no.err).toMatch(/Suppression annulée/);
+      expect(await simus()).toHaveLength(1);
+    }
+    expect((await qz('simu-exam delete --code BLANC', [], ['BLANC'])).code).toBe(0);
     expect(await simus()).toEqual([]);
     const again = await qz('simu-exam delete --code BLANC');
     expect(again.code).toBe(3);
@@ -380,8 +386,11 @@ describe('qz exam delete', () => {
     await usableExam();
   });
 
-  it('supprime un examen sans examen blanc', async () => {
-    expect((await qz('exam delete --code CEH-V13')).code).toBe(0);
+  it('supprime un examen sans examen blanc seulement si son code est retapé', async () => {
+    const no = await qz('exam delete --code CEH-V13');
+    expect(no.code).toBe(1);
+    expect((await taxonomy()).exams).toHaveLength(1);
+    expect((await qz('exam delete --code CEH-V13', [], ['CEH-V13'])).code).toBe(0);
     expect((await taxonomy()).exams).toEqual([]);
     expect((await qz('exam delete --code CEH-V13')).code).toBe(3);
   });

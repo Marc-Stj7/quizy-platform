@@ -3,6 +3,7 @@ import { parseArgs } from 'node:util';
 import { readFileSync } from 'node:fs';
 import { makeOutput } from './terminal.js';
 import { CliError } from './workspace.js';
+import { backupList, backupRestore } from './commands/backup.js';
 import { validate } from './commands/validate.js';
 import { blueprintShow, examList, examShow, taxonomyShow } from './commands/exam.js';
 import {
@@ -103,6 +104,8 @@ const ROUTES = {
   'exam blueprint show': blueprintShow,
   'exam blueprint set': blueprintSet,
   'exam blueprint remove': blueprintRemove,
+  'backup list': backupList,
+  'backup restore': backupRestore,
   'simu-exam list': simuList,
   'simu-exam create': simuCreate,
   'simu-exam delete': simuDelete,
@@ -139,10 +142,12 @@ Commandes disponibles :
   qz exam blueprint remove --exam CODE --group G
   qz simu-exam list [--exam CODE]            Lister les examens blancs
   qz simu-exam create --exam CODE --code CODE [--mode strict|training] [--questions N]
-  qz simu-exam delete --code CODE
+  qz simu-exam delete --code CODE            Demande de retaper le code
   qz simu-exam show --code CODE              Réglages effectifs d'un examen blanc
   qz simu-exam run --code CODE [--seed N] [--questions N] [--dry-run] [--out DIR]
   qz simu-exam report --exam CODE [--dir DIR]
+  qz backup list                             Sauvegardes faites avant chaque perte
+  qz backup restore --code NUMÉRO            Revenir à une sauvegarde
 
 Options globales : --workspace DIR, --json, --no-color, --help, --version
 Référence complète (y compris les commandes à venir) : docs/CLI.md`;
@@ -191,8 +196,19 @@ export async function main(
     );
     return 1;
   }
+  // Une commande qui retire ou remplace des données fait d'abord une sauvegarde : on dit comment revenir.
+  const subject = values.code ?? values.exam ?? values.target ?? values.term ?? r.rest[0];
+  const reason = subject ? `${r.key} ${subject}` : r.key;
+  const onBackup = (id) => {
+    if (values.quiet || values.json) return;
+    const where = values.workspace ? ` --workspace "${values.workspace}"` : '';
+    out.text(
+      `Sauvegarde ${id} faite. Pour revenir en arrière : qz backup restore --code ${id}${where}`,
+    );
+  };
   try {
-    return await r.handler({ positionals: r.rest, values, out, io });
+    const saving = { reason, onBackup };
+    return await r.handler({ positionals: r.rest, values, out, io, saving });
   } catch (e) {
     if (e instanceof CliError) {
       // Le message peut reprendre un texte venu d'un fichier : text() en retire les séquences (R14).

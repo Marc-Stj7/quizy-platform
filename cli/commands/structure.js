@@ -169,17 +169,21 @@ const rename = (kind) => async (ctx) => {
   const workCode = kind === 'section' && requiredCode(values, 'work');
   const given = Object.fromEntries(Object.entries(names(values)).filter(([, name]) => name));
 
-  const { item } = await editTaxonomy(resolveWorkspace(values.workspace), (taxonomy) => {
-    if (kind === 'section') {
-      const work = find(taxonomy, 'work', workCode);
-      const section = { ...findSection(work, code), ...given };
-      const next = { ...work, sections: replace(work.sections, section) };
-      return { taxonomy: withWork(taxonomy, next), item: section };
-    }
-    const { list: key } = KINDS[kind];
-    const renamed = { ...find(taxonomy, kind, code), ...given };
-    return { taxonomy: { ...taxonomy, [key]: replace(taxonomy[key], renamed) }, item: renamed };
-  });
+  const { item } = await editTaxonomy(
+    resolveWorkspace(values.workspace),
+    (taxonomy) => {
+      if (kind === 'section') {
+        const work = find(taxonomy, 'work', workCode);
+        const section = { ...findSection(work, code), ...given };
+        const next = { ...work, sections: replace(work.sections, section) };
+        return { taxonomy: withWork(taxonomy, next), item: section };
+      }
+      const { list: key } = KINDS[kind];
+      const renamed = { ...find(taxonomy, kind, code), ...given };
+      return { taxonomy: { ...taxonomy, [key]: replace(taxonomy[key], renamed) }, item: renamed };
+    },
+    ctx.saving,
+  );
   return done(ctx, `Nom changé : ${code}, ${nameOf(item)}`, item);
 };
 
@@ -199,14 +203,14 @@ async function describeBranch(root, branch, kind) {
   ].filter(Boolean);
 }
 
-/** Demande de retaper le code. Sans clavier ni --yes, la suppression est annulée. */
-export async function confirm({ values, out, io }, code) {
+/** Demande de retaper le code. Sans clavier ni --yes, l'action est annulée. */
+export async function confirm({ values, out, io }, code, action = 'Suppression') {
   if (values.yes) return;
   const reader = lineReader(io.stdin, io.stdout);
   const answer = await reader.ask(`Tapez ${code} pour confirmer : `);
   reader.close();
   out.line();
-  if (answer !== code) throw new CliError("Suppression annulée : rien n'a été modifié.", 1);
+  if (answer !== code) throw new CliError(`${action} annulée : rien n'a été modifié.`, 1);
 }
 
 const remove = (kind) => async (ctx) => {
@@ -239,12 +243,16 @@ const remove = (kind) => async (ctx) => {
     await confirm(ctx, code);
   }
   // Le plan est refait sous verrou : seul ce qui a été annoncé peut être supprimé.
-  await editTaxonomy(root, async (taxonomy) => {
-    const now = await plan(taxonomy);
-    if (JSON.stringify(now.content) !== JSON.stringify(content))
-      throw new CliError('Le contenu a changé entre-temps : relancez la commande.', 4);
-    return { taxonomy: withoutBranch(taxonomy, now.branch) };
-  });
+  await editTaxonomy(
+    root,
+    async (taxonomy) => {
+      const now = await plan(taxonomy);
+      if (JSON.stringify(now.content) !== JSON.stringify(content))
+        throw new CliError('Le contenu a changé entre-temps : relancez la commande.', 4);
+      return { taxonomy: withoutBranch(taxonomy, now.branch) };
+    },
+    ctx.saving,
+  );
   return done(ctx, `Suppression : ${code}`, { deleted: code });
 };
 
@@ -254,29 +262,33 @@ async function removeSection(ctx) {
   const root = resolveWorkspace(values.workspace);
   const code = requiredCode(values);
   const workCode = requiredCode(values, 'work');
-  await editTaxonomy(root, async (taxonomy) => {
-    const work = find(taxonomy, 'work', workCode);
-    findSection(work, code);
-    const questions = await readBankQuestions(root, workCode);
-    const used = questions.filter((q) => q.section_code === code).length;
-    const exams = (taxonomy.exams ?? []).filter((e) =>
-      e.blueprint.some((g) =>
-        g.selectors.some((s) => s.work_code === workCode && s.section_codes?.includes(code)),
-      ),
-    );
-    if (used || exams.length) {
-      const users = [
-        used && plural(used, 'question'),
-        exams.length && `le blueprint de ${codes(exams)}`,
-      ];
-      throw new CliError(
-        `Suppression refusée : la section « ${code} » est utilisée par ${users.filter(Boolean).join(' et ')}.`,
-        2,
+  await editTaxonomy(
+    root,
+    async (taxonomy) => {
+      const work = find(taxonomy, 'work', workCode);
+      findSection(work, code);
+      const questions = await readBankQuestions(root, workCode);
+      const used = questions.filter((q) => q.section_code === code).length;
+      const exams = (taxonomy.exams ?? []).filter((e) =>
+        e.blueprint.some((g) =>
+          g.selectors.some((s) => s.work_code === workCode && s.section_codes?.includes(code)),
+        ),
       );
-    }
-    const sections = work.sections.filter((s) => s.code !== code);
-    return { taxonomy: withWork(taxonomy, { ...work, sections }) };
-  });
+      if (used || exams.length) {
+        const users = [
+          used && plural(used, 'question'),
+          exams.length && `le blueprint de ${codes(exams)}`,
+        ];
+        throw new CliError(
+          `Suppression refusée : la section « ${code} » est utilisée par ${users.filter(Boolean).join(' et ')}.`,
+          2,
+        );
+      }
+      const sections = work.sections.filter((s) => s.code !== code);
+      return { taxonomy: withWork(taxonomy, { ...work, sections }) };
+    },
+    ctx.saving,
+  );
   return done(ctx, `Suppression : ${code}`, { deleted: code });
 }
 

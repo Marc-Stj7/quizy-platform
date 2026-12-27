@@ -73,7 +73,7 @@ Ce document décrit comment la sécurité est intégrée **à chaque étape** du
 | R12 | Banque de questions altérée (réponse fausse volontaire, contenu inapproprié) | Faible | Moyen | Banques modifiées uniquement par PR relue ; job CI `validate:banks` |
 | R13 | CLI : écriture hors de l'espace de travail (chemin `../`, lien symbolique) | Faible | Élevé | Chemins résolus puis vérifiés sous la racine de l'espace de travail ; noms de fichiers dérivés des codes validés, jamais saisis tels quels |
 | R14 | CLI : séquences d'échappement ANSI dans une question (affichage trompeur, manipulation du terminal) | Faible | Moyen | Suppression des caractères de contrôle (`\x00-\x1F` sauf `\n`, `\x7F`, `\x9B`) avant affichage |
-| R15 | CLI : espace de travail corrompu (écriture interrompue, double écriture) | Faible | Moyen | Écriture atomique (fichier temporaire + `rename`), verrou `.quizy.lock`, fichiers versionnés dans Git |
+| R15 | CLI : espace de travail corrompu ou données perdues (écriture interrompue, double écriture, suppression par erreur) | Faible | Moyen | Écriture atomique (fichier temporaire + `rename`), verrou `.quizy.lock`, code à retaper avant de supprimer un contenu, sauvegarde automatique avant toute perte (`qz backup restore`), fichiers versionnés dans Git |
 | R16 | Export Markdown piégé (lien ou image distante insérés via le texte d'une question) | Faible | Faible | Échappement des caractères Markdown, aucun lien généré à partir du contenu |
 | R17 | Bonnes réponses visibles dans les fichiers servis | Certaine | Faible (entraînement) | Limite assumée et documentée (§2) ; phase 3 pour les évaluations notées |
 
