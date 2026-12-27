@@ -1,8 +1,10 @@
 // qz simu-exam list|show|run|report (UC-32 à UC-34, RG-62 à RG-67).
 import path from 'node:path';
 import {
+  blueprintSum,
   drawSimuExam,
   effectiveSimuSettings,
+  isUsable,
   readiness,
   READINESS_LABELS,
 } from '../../src/domain/exams.js';
@@ -74,6 +76,11 @@ export async function simuShow({ values, out }) {
 function prepare(ws, values) {
   const simu = findSimu(ws, values.code);
   const exam = findExam(ws, simu.exam_code);
+  if (!isUsable(exam))
+    throw new CliError(
+      `L'examen « ${exam.code} » est inutilisable : la somme des poids vaut ${blueprintSum(exam)} % au lieu de 100 % (RG-61). Voir : qz exam blueprint show --exam "${exam.code}"`,
+      5,
+    );
   const simuEff = { ...simu };
   if (values.questions != null) {
     if (simu.mode === 'strict')

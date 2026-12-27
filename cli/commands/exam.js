@@ -1,5 +1,5 @@
 // qz taxonomy show · qz exam list|show|blueprint show
-import { coverage, paceSeconds } from '../../src/domain/exams.js';
+import { blueprintSum, coverage, paceSeconds } from '../../src/domain/exams.js';
 import { CliError, loadWorkspace, resolveWorkspace } from '../workspace.js';
 import { pad } from '../terminal.js';
 
@@ -122,7 +122,9 @@ export async function blueprintShow({ values, out }) {
   }
   if (!cov.usable) {
     out.line(
-      out.c.red("La somme des poids n'est pas égale à 100 % : examen inutilisable (RG-61)."),
+      out.c.red(
+        `La somme des poids vaut ${blueprintSum(e)} % au lieu de 100 % : examen inutilisable (RG-61).`,
+      ),
     );
     return 5;
   }

@@ -405,7 +405,7 @@ describe('aiguillage et options', () => {
     expect((await run(['--help'])).out).toMatch(/Quizy/);
     expect((await run([])).code).toBe(1);
     expect((await run(['--version'])).out).toMatch(/^\d+\.\d+\.\d+/);
-    expect((await run(['exam', 'create'])).err).toMatch(/pas encore livrée/);
+    expect((await run(['results'])).err).toMatch(/pas encore livrée/);
     expect((await run(['banane'])).err).toMatch(/Commande inconnue/);
     expect((await run(['validate', '--option-inconnue'])).code).toBe(1);
   });
@@ -468,6 +468,19 @@ describe('espace de travail (PB-07)', () => {
     vi.spyOn(fs, 'rename').mockRejectedValue(new Error('disque plein'));
     await expect(writeNewFile(tmp, 'a.json', '1')).rejects.toThrow(/disque plein/);
     expect(await fs.readdir(tmp)).toEqual([]);
+  });
+  it('réessaie quand Windows garde le fichier ouvert un instant (antivirus, indexation)', async () => {
+    const { rename } = fs;
+    const busy = Object.assign(new Error('EPERM: operation not permitted, rename'), {
+      code: 'EPERM',
+    });
+    vi.spyOn(fs, 'rename')
+      .mockRejectedValueOnce(busy)
+      .mockRejectedValueOnce(busy)
+      .mockImplementation(rename);
+    await writeNewFile(tmp, 'a.json', '1', { force: true });
+    expect(await fs.readFile(path.join(tmp, 'a.json'), 'utf8')).toBe('1');
+    expect(fs.rename).toHaveBeenCalledTimes(3);
   });
   it("n'écrase pas un fichier existant sans --force", async () => {
     await writeNewFile(tmp, 'a.json', '1');

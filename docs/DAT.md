@@ -133,6 +133,7 @@ quizy-platform/
 │   ├── commands/                       # domain, course, work, section, keywords, taxonomy, exam,
 │   │                                   # simu-exam, import, export, validate, run, results
 │   ├── workspace.js                    # Lecture / écriture atomique de l'espace de travail
+│   ├── backup.js                       # Sauvegardes avant une perte de données (R15)
 │   ├── terminal.js                     # Affichage, couleurs ANSI, nettoyage des séquences
 │   └── runSession.js                   # Boucle de quiz en terminal (réutilise le reducer)
 ├── api/                                # Phase 3 : API Fastify (openapi.yaml, migrations/ au format Flyway)
@@ -349,8 +350,10 @@ Les écrans passent par `questionService` et `examService`, qui n'appellent que 
 
 - Par défaut `public/banks/` (le web lit directement ce que la CLI écrit). Modifiable par `--workspace` ou `QUIZY_WORKSPACE` (`QUIZ_WORKSPACE` accepté).
 - Contenu : `taxonomy.json` + un fichier `<code-œuvre-en-minuscules>.questions.json` par œuvre.
-- Écriture **atomique** : écriture dans un fichier temporaire du même dossier, puis `rename`. Un verrou (`.quizy.lock`) empêche deux écritures simultanées.
+- Écriture **atomique** : écriture dans un fichier temporaire du même dossier, puis `rename`, réessayé moins d'une seconde si Windows tient le fichier ouvert (antivirus, indexation). Un verrou (`.quizy.lock`) empêche deux écritures simultanées.
 - `editTaxonomy()` (`cli/workspace.js`) est le seul chemin d'écriture : verrou, lecture, modification, validation, écriture. Les règles de structure sont dans `domain/structure.js` (pur) : branche à supprimer, fusion, vocabulaire hérité.
+- **Sauvegarde avant perte** : si `losesData()` (`domain/loss.js`, pur) trouve une donnée retirée ou remplacée, `editTaxonomy()` copie d'abord la taxonomie et les banques avec `saveBackup()` (`cli/backup.js`). Si la copie échoue, rien n'est écrit. Le contrôle est dans le seul chemin d'écriture : une nouvelle commande est protégée sans rien ajouter. Les 30 dernières copies restent dans `~/.quizy/sauvegardes/`, hors de `public/`, qui est publié. `qz backup restore` les remet en place.
+- Cette validation accepte un examen en construction, dont le blueprint est vide ou ne fait pas 100 % : il est enregistré mais inutilisable (UC-31, code 5). `qz validate` reste strict, ce qui bloque sa publication en CI, et la page Examens ne le propose pas (`examService`).
 - Les fichiers sont formatés de façon stable (clés ordonnées, 2 espaces) pour des diffs Git lisibles.
 
 ### 5.3 Session en terminal (`qz run`, `qz simu-exam run`)

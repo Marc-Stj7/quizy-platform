@@ -161,7 +161,7 @@ Les examens blancs, « Je n'en savais rien », « À revoir », le chrono global
 | Bascule EN / FR, badges vocabulaire ; « Je n'en savais rien » dans le quiz de l'accueil | #55, #58 |
 | Exports filtrés, fiches Markdown et PDF ; unification des imports v1 et v2 | #61, #64 |
 
-Les commandes de création de la CLI, restées de la phase 1, sont suivies dans #50 (structure et mots-clés, livré), #51, #52 et #53. Les [jalons GitHub](https://github.com/Marc-Stj7/quizy-platform/milestones) `v2.1.0`, `v2.2.0` et `v2.3.0` donnent l'ordre proposé.
+Les commandes de création de la CLI, restées de la phase 1, sont suivies dans #50 (structure et mots-clés) et #51 (examens et examens blancs), livrés, puis #52 et #53. Les [jalons GitHub](https://github.com/Marc-Stj7/quizy-platform/milestones) `v2.1.0`, `v2.2.0` et `v2.3.0` donnent l'ordre proposé.
 
 ### Phase 3 — Plateforme · Jalons `v3.x`
 

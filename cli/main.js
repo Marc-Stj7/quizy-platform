@@ -3,8 +3,17 @@ import { parseArgs } from 'node:util';
 import { readFileSync } from 'node:fs';
 import { makeOutput } from './terminal.js';
 import { CliError } from './workspace.js';
+import { backupList, backupRestore } from './commands/backup.js';
 import { validate } from './commands/validate.js';
 import { blueprintShow, examList, examShow, taxonomyShow } from './commands/exam.js';
+import {
+  blueprintRemove,
+  blueprintSet,
+  examCreate,
+  examDelete,
+  simuCreate,
+  simuDelete,
+} from './commands/examEdit.js';
 import { keywordsAdd, keywordsDefine, keywordsList, keywordsRemove } from './commands/keywords.js';
 import { init, structureRoutes, workShow } from './commands/structure.js';
 import { taxonomyExport, taxonomyImport } from './commands/taxonomy.js';
@@ -44,6 +53,29 @@ const OPTIONS = {
   'label-fr': { type: 'string' },
   'def-en': { type: 'string' },
   'def-fr': { type: 'string' },
+  provider: { type: 'string' },
+  'official-code': { type: 'string' },
+  'official-version': { type: 'string' },
+  duration: { type: 'string' },
+  threshold: { type: 'string' },
+  lang: { type: 'string' },
+  'source-works': { type: 'string' },
+  'back-navigation': { type: 'boolean' },
+  'no-back-navigation': { type: 'boolean' },
+  flagging: { type: 'boolean' },
+  'no-flagging': { type: 'boolean' },
+  breaks: { type: 'boolean' },
+  'no-breaks': { type: 'boolean' },
+  'note-fr': { type: 'string' },
+  'note-en': { type: 'string' },
+  group: { type: 'string' },
+  weight: { type: 'string' },
+  sections: { type: 'string', multiple: true },
+  keywords: { type: 'string' },
+  mode: { type: 'string' },
+  'batch-size': { type: 'string' },
+  sampling: { type: 'string' },
+  'prefer-unseen': { type: 'boolean' },
 };
 
 const ROUTES = {
@@ -60,26 +92,23 @@ const ROUTES = {
   'taxonomy export': taxonomyExport,
   'exam list': examList,
   'exam show': examShow,
+  'exam create': examCreate,
+  'exam delete': examDelete,
   'exam blueprint show': blueprintShow,
+  'exam blueprint set': blueprintSet,
+  'exam blueprint remove': blueprintRemove,
+  'backup list': backupList,
+  'backup restore': backupRestore,
   'simu-exam list': simuList,
+  'simu-exam create': simuCreate,
+  'simu-exam delete': simuDelete,
   'simu-exam show': simuShow,
   'simu-exam run': simuRun,
   'simu-exam report': simuReport,
 };
 
 // Commandes décrites dans docs/CLI.md, pas encore livrées dans ce socle.
-const PLANNED = [
-  'exam create',
-  'exam delete',
-  'exam blueprint set',
-  'exam blueprint remove',
-  'simu-exam create',
-  'simu-exam delete',
-  'import',
-  'export',
-  'run',
-  'results',
-];
+const PLANNED = ['import', 'export', 'run', 'results'];
 
 const HELP = `Quizy (qz) — quiz et examens blancs en ligne de commande
 
@@ -97,11 +126,19 @@ Commandes disponibles :
   qz taxonomy export [--out DIR]
   qz exam list [--course CODE]               Lister les examens
   qz exam show --code CODE                   Fiche d'un examen
+  qz exam create --course C --code CODE --questions N --duration MIN --source-works W1,W2
+  qz exam delete --code CODE [--force]
   qz exam blueprint show --exam CODE         Blueprint et couverture de la banque
+  qz exam blueprint set --exam CODE --group G --weight N --sections "ŒUVRE:S1,S2"
+  qz exam blueprint remove --exam CODE --group G
   qz simu-exam list [--exam CODE]            Lister les examens blancs
+  qz simu-exam create --exam CODE --code CODE [--mode strict|training] [--questions N]
+  qz simu-exam delete --code CODE            Demande de retaper le code
   qz simu-exam show --code CODE              Réglages effectifs d'un examen blanc
   qz simu-exam run --code CODE [--seed N] [--questions N] [--dry-run] [--out DIR]
   qz simu-exam report --exam CODE [--dir DIR]
+  qz backup list                             Sauvegardes faites avant chaque perte
+  qz backup restore --code NUMÉRO            Revenir à une sauvegarde
 
 Options globales : --workspace DIR, --json, --no-color, --help, --version
 Référence complète (y compris les commandes à venir) : docs/CLI.md`;
@@ -150,8 +187,19 @@ export async function main(
     );
     return 1;
   }
+  // Une commande qui retire ou remplace des données fait d'abord une sauvegarde : on dit comment revenir.
+  const subject = values.code ?? values.exam ?? values.target ?? values.term ?? r.rest[0];
+  const reason = subject ? `${r.key} ${subject}` : r.key;
+  const onBackup = (id) => {
+    if (values.quiet || values.json) return;
+    const where = values.workspace ? ` --workspace "${values.workspace}"` : '';
+    out.text(
+      `Sauvegarde ${id} faite. Pour revenir en arrière : qz backup restore --code ${id}${where}`,
+    );
+  };
   try {
-    return await r.handler({ positionals: r.rest, values, out, io });
+    const saving = { reason, onBackup };
+    return await r.handler({ positionals: r.rest, values, out, io, saving });
   } catch (e) {
     if (e instanceof CliError) {
       // Le message peut reprendre un texte venu d'un fichier : text() en retire les séquences (R14).

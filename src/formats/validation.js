@@ -335,8 +335,12 @@ function checkQuestionCount(errors, where, { question_count: count }) {
     errors.add(where, 'question_count', `entier de 0 à ${LIMITS.maxQuestions} attendu.`);
 }
 
-/** Valide taxonomy.json : structure, références, examens et examens blancs. */
-export function validateTaxonomy(tax) {
+/**
+ * Valide taxonomy.json : structure, références, examens et examens blancs.
+ * `allowUnusableExams` accepte un examen dont le blueprint est vide ou ne fait pas 100 % : il est
+ * enregistré mais inutilisable (UC-31). La publication (`qz validate`) le refuse (RG-61).
+ */
+export function validateTaxonomy(tax, { allowUnusableExams = false } = {}) {
   const errors = new Errors();
   if (!tax || tax.format !== 'react-quiz/taxonomy')
     errors.add('taxonomy', 'format', 'doit valoir « react-quiz/taxonomy ».');
@@ -441,7 +445,8 @@ export function validateTaxonomy(tax) {
     for (const s of sources)
       if (!wCodes.has(s)) errors.add(w, 'source_works', `l'œuvre « ${s} » n'existe pas.`);
     const bp = Array.isArray(ex.blueprint) ? ex.blueprint : [];
-    if (!bp.length) errors.add(w, 'blueprint', 'au moins un groupe attendu (RG-61).');
+    if (!bp.length && !allowUnusableExams)
+      errors.add(w, 'blueprint', 'au moins un groupe attendu (RG-61).');
     let sum = 0;
     const gCodes = new Set();
     for (const g of bp) {
@@ -471,7 +476,7 @@ export function validateTaxonomy(tax) {
         checkKeywords(errors, gw, sel.keywords);
       }
     }
-    if (bp.length && sum !== 100)
+    if (bp.length && sum !== 100 && !allowUnusableExams)
       errors.add(
         w,
         'blueprint',
