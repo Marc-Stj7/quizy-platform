@@ -10,21 +10,40 @@ import { T0, makeQuestions } from './helpers.js';
 /** Banque de test : `count` questions JavaScript de difficulté moyenne. */
 export const makeBank = (count = 4) => makeQuestions(count);
 
+const questionsOf = (bank, category) =>
+  bank.filter((q) => category === null || q.category === category);
+
+const sourcesOfBank = (bank) =>
+  [...new Set(bank.map((q) => q.category))].map((category) => ({
+    category,
+    count: questionsOf(bank, category).length,
+  }));
+
 /**
  * Affiche toute l'application à l'adresse `route`.
- * `state` : état de départ (par défaut, la banque est chargée par `loadQuestions`).
+ * `state` : état de départ. Par défaut, les catégories et leurs questions viennent de `bank` ;
+ * `loadSources` et `loadQuestions` remplacent ces chargements.
  */
-export function renderApp({ route = '/', bank = makeBank(), state, loadQuestions } = {}) {
-  const load = loadQuestions ?? vi.fn(async () => bank);
+export function renderApp({
+  route = '/',
+  bank = makeBank(),
+  state,
+  loadSources = vi.fn(async () => sourcesOfBank(bank)),
+  loadQuestions = vi.fn(async (category) => questionsOf(bank, category)),
+} = {}) {
   const user = userEvent.setup();
   const view = render(
     <MemoryRouter initialEntries={[route]}>
-      <QuizProvider loadQuestions={load} initial={state ?? initialState}>
+      <QuizProvider
+        loadSources={loadSources}
+        loadQuestions={loadQuestions}
+        initial={state ?? initialState}
+      >
         <App />
       </QuizProvider>
     </MemoryRouter>,
   );
-  return { ...view, user, load };
+  return { ...view, user, loadSources, loadQuestions };
 }
 
 /**

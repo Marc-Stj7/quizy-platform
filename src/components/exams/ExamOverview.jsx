@@ -1,16 +1,17 @@
 import { useState } from 'react';
+import ErrorMessage from '../ErrorMessage.jsx';
 import {
   READINESS_LABELS,
-  coverage,
+  coverageFromCounts,
   effectiveSimuSettings,
   paceSeconds,
   proratedMinutes,
   readiness,
 } from '../../domain/exams.js';
+import { nameOf } from '../../domain/taxonomy.js';
 import { formatDateTime } from '../../domain/time.js';
 import { button, card, sectionTitle, stack } from '../../styles/ui.js';
 
-const nameOf = (o) => o?.name_fr ?? o?.name_en ?? o?.code;
 const COUNTS = [
   { value: '10', label: '10' },
   { value: '20', label: '20' },
@@ -29,10 +30,11 @@ function Fact({ label, children }) {
 }
 
 /** Fiche d'examen et couverture de la banque (RG-63, RG-68). */
-export function ExamCard({ exam, banks }) {
-  const cov = coverage(exam, banks);
+export function ExamCard({ exam, works }) {
+  const cov = coverageFromCounts(exam, works);
   const pace = paceSeconds(exam);
-  const short = cov.rows.filter((r) => r.available < r.required);
+  // Avec des mots-clés, les nombres sont des minimums : on n'annonce pas de réduction.
+  const short = cov.exact ? cov.rows.filter((r) => r.available < r.required) : [];
   return (
     <section className={card} aria-labelledby={`examen-${exam.code}`}>
       <p className="text-xs font-semibold tracking-wide text-muted uppercase">
@@ -48,7 +50,10 @@ export function ExamCard({ exam, banks }) {
         <Fact label="Allure">
           ≈ {Math.floor(pace / 60)} min {String(pace % 60).padStart(2, '0')} s / question
         </Fact>
-        <Fact label="Banque">{cov.available} questions</Fact>
+        <Fact label="Banque">
+          {cov.exact ? '' : 'au moins '}
+          {cov.available} questions
+        </Fact>
       </dl>
       <p className="mt-3 text-sm text-ink-soft">
         Langue : {exam.languages.join(', ').toUpperCase()} · retour arrière{' '}
@@ -68,13 +73,14 @@ export function ExamCard({ exam, banks }) {
 }
 
 /** Liste des examens blancs d'un examen (RG-64). */
-function SimuList({ exam, simus, banks, onStart }) {
-  const available = coverage(exam, banks).available;
+function SimuList({ exam, simus, works, busy, onStart }) {
+  const { available, exact } = coverageFromCounts(exam, works);
   return (
     <ul className="flex flex-col gap-2">
       {simus.map((simu) => {
         const settings = effectiveSimuSettings(exam, simu);
-        const n = Math.min(simu.question_count ?? exam.question_count, available);
+        const wanted = simu.question_count ?? exam.question_count;
+        const n = exact ? Math.min(wanted, available) : wanted;
         return (
           <li
             key={simu.code}
@@ -88,7 +94,12 @@ function SimuList({ exam, simus, banks, onStart }) {
                 {settings.feedbackMode === 'end' ? 'à la fin' : 'immédiate'}
               </span>
             </div>
-            <button type="button" className={button('primary')} onClick={() => onStart(exam, simu)}>
+            <button
+              type="button"
+              className={button('primary')}
+              disabled={busy}
+              onClick={() => onStart(exam, simu)}
+            >
               Lancer « {nameOf(simu)} »
             </button>
           </li>
@@ -99,15 +110,13 @@ function SimuList({ exam, simus, banks, onStart }) {
 }
 
 /** Entraînement libre par sections d'une œuvre, corrigé après chaque réponse. */
-function TrainingForm({ work, questions, onStart }) {
+function TrainingForm({ work, busy, onStart }) {
   const sections = work.sections ?? [];
-  const countBySection = questions.reduce(
-    (c, q) => ({ ...c, [q.section_code]: (c[q.section_code] ?? 0) + 1 }),
-    {},
-  );
   const [picked, setPicked] = useState(() => sections.map((s) => s.code));
   const [count, setCount] = useState('20');
-  const pool = questions.filter((q) => picked.includes(q.section_code));
+  const available = sections
+    .filter((s) => picked.includes(s.code))
+    .reduce((sum, s) => sum + s.question_count, 0);
   const toggle = (code) =>
     setPicked((p) => (p.includes(code) ? p.filter((x) => x !== code) : [...p, code]));
 
@@ -116,13 +125,13 @@ function TrainingForm({ work, questions, onStart }) {
       className={`${card} ${stack}`}
       onSubmit={(event) => {
         event.preventDefault();
-        if (pool.length) onStart({ work, questions: pool, count });
+        if (available && !busy) onStart({ work, sections: picked, count });
       }}
     >
       <fieldset>
         <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
           <legend className="font-semibold text-ink">
-            Sections ({picked.length}/{sections.length} · {pool.length} questions)
+            Sections ({picked.length}/{sections.length} · {available} questions)
           </legend>
           <span className="flex gap-1">
             <button
@@ -158,7 +167,7 @@ function TrainingForm({ work, questions, onStart }) {
               >
                 <span className="font-mono text-xs font-semibold text-accent-strong">{s.code}</span>
                 <span className="flex-1">{nameOf(s)}</span>
-                <span className="text-xs tabular-nums">{countBySection[s.code] ?? 0}</span>
+                <span className="text-xs tabular-nums">{s.question_count}</span>
                 <span className="sr-only">{on ? ' — sélectionnée' : ' — non sélectionnée'}</span>
               </button>
             );
@@ -190,11 +199,11 @@ function TrainingForm({ work, questions, onStart }) {
         </div>
       </fieldset>
       <div className="flex flex-wrap items-center gap-3">
-        <button type="submit" className={button('secondary')} disabled={!pool.length}>
+        <button type="submit" className={button('secondary')} disabled={!available || busy}>
           Commencer l’entraînement
         </button>
         <span className="text-sm text-muted">
-          {pool.length
+          {available
             ? 'Correction et explication après chaque réponse, sans chrono.'
             : 'Sélectionne au moins une section.'}
         </span>
@@ -262,17 +271,17 @@ function HistoryPanel({ history, exams, onClear }) {
 /** Accueil de la page Examens : fiches, examens blancs, entraînement libre, historique. */
 export default function ExamOverview({
   taxonomy,
-  banks,
   history,
+  launch,
   onStartSimu,
   onStartTraining,
   onClearHistory,
 }) {
   const exams = taxonomy.exams ?? [];
   const simus = taxonomy.simu_exams ?? [];
-  const trainingWorks = (taxonomy.works ?? []).filter(
-    (w) => (w.sections ?? []).length > 0 && banks[w.code]?.length,
-  );
+  const works = taxonomy.works ?? [];
+  const trainingWorks = works.filter((w) => (w.sections ?? []).length > 0 && w.question_count > 0);
+  const busy = launch.status === 'loading';
 
   return (
     <div className={stack}>
@@ -286,18 +295,38 @@ export default function ExamOverview({
         </p>
       </header>
 
+      {/* Sous l'en-tête collant : visible même si on lance un entraînement en bas de page. */}
+      <div role="status" className={busy ? 'sticky top-20 z-10' : 'sr-only'}>
+        {busy && (
+          <p className="rounded-xl border-2 border-info/50 bg-raised px-4 py-3 text-ink">
+            <span aria-hidden="true">⏳ </span>
+            Chargement des questions : {launch.title}…
+          </p>
+        )}
+      </div>
+      {launch.status === 'error' && (
+        <div className="sticky top-20 z-10">
+          <ErrorMessage
+            message={`Impossible de charger les questions : ${launch.title}. ${launch.message} Vérifie ta connexion, puis réessaie.`}
+            actionLabel="Réessayer"
+            onAction={launch.run}
+          />
+        </div>
+      )}
+
       {exams.length === 0 && (
         <p className="text-ink-soft">Aucun examen n’est décrit dans la taxonomie.</p>
       )}
 
       {exams.map((exam) => (
         <div key={exam.code} className={stack}>
-          <ExamCard exam={exam} banks={banks} />
+          <ExamCard exam={exam} works={works} />
           <h2 className={sectionTitle}>Examens blancs</h2>
           <SimuList
             exam={exam}
             simus={simus.filter((s) => s.exam_code === exam.code)}
-            banks={banks}
+            works={works}
+            busy={busy}
             onStart={onStartSimu}
           />
         </div>
@@ -308,7 +337,7 @@ export default function ExamOverview({
           <h2 id={`entrainement-${work.code}`} className={sectionTitle}>
             Entraînement libre · {nameOf(work)}
           </h2>
-          <TrainingForm work={work} questions={banks[work.code]} onStart={onStartTraining} />
+          <TrainingForm work={work} busy={busy} onStart={onStartTraining} />
         </section>
       ))}
 

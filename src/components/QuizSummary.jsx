@@ -1,15 +1,38 @@
 import { DEFAULT_PASS_THRESHOLD, settingLabel } from '../domain/constants.js';
 import { effectiveCount, estimateSeconds, segmentCount } from '../domain/quizEngine.js';
 import { formatEstimate } from '../domain/time.js';
-import { sectionTitle, stack } from '../styles/ui.js';
+import { button, sectionTitle, stack } from '../styles/ui.js';
 
 const plural = (n, word) => `${n} ${word}${n > 1 ? 's' : ''}`;
 
-/** Étape 3 « Résumé » (RG-16) : ce qui va se passer, recalculé à chaque changement. */
-export default function QuizSummary({ source, settings, pool }) {
+/**
+ * Étape 3 « Résumé » (RG-16) : ce qui va se passer, recalculé à chaque changement.
+ * `status` : état du chargement des questions de la source ('loading', 'error' ou 'ready').
+ */
+export default function QuizSummary({ source, settings, pool, status = 'ready', onRetry }) {
   let content;
   if (!source) {
     content = <p className="text-ink-soft">Choisis une source de questions pour commencer.</p>;
+  } else if (status === 'loading') {
+    content = (
+      <p className="text-ink-soft">
+        <span aria-hidden="true">⏳ </span>
+        Chargement des questions : {source.title}…
+      </p>
+    );
+  } else if (status === 'error') {
+    content = (
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="font-semibold text-error">
+          <span aria-hidden="true">⚠️ </span>
+          Impossible de charger les questions : {source.title}. Vérifie ta connexion, puis réessaie.
+          Tes réglages sont gardés.
+        </p>
+        <button type="button" className={button('secondary')} onClick={onRetry}>
+          Réessayer
+        </button>
+      </div>
+    );
   } else if (pool.length === 0) {
     content = (
       <p className="font-semibold text-error">

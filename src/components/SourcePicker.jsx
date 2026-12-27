@@ -4,18 +4,21 @@ import ErrorMessage from './ErrorMessage.jsx';
 import SourceCard from './SourceCard.jsx';
 import SourceCardPlaceholder from './SourceCardPlaceholder.jsx';
 
-/** Catégories présentes dans la banque, dans l'ordre de CATEGORIES puis les autres. */
-function bankCategories(bank) {
-  const present = [...new Set(bank.map((q) => q.category))];
-  const known = Object.keys(CATEGORIES).filter((key) => present.includes(key));
-  return [...known, ...present.filter((key) => !known.includes(key))];
+/** Sources dans l'ordre de CATEGORIES, puis les catégories inconnues. */
+function sortSources(sources) {
+  const order = Object.keys(CATEGORIES);
+  const rank = ({ category }) => {
+    const i = order.indexOf(category);
+    return i < 0 ? order.length : i;
+  };
+  return [...sources].sort((a, b) => rank(a) - rank(b));
 }
 
 /**
  * Étape 1 « Source » (UC-01) : une carte par catégorie, « Toutes les catégories »,
- * puis la zone d'import, passée en `children`.
+ * puis la zone d'import, passée en `children`. Les nombres viennent de la taxonomie.
  */
-export default function SourcePicker({ bank, loading, source, onSelect, onReload, children }) {
+export default function SourcePicker({ sources, loading, source, onSelect, onReload, children }) {
   const isSelected = (category) => source?.type === 'banque' && source.category === category;
   const select = (category) =>
     onSelect({
@@ -35,7 +38,7 @@ export default function SourcePicker({ bank, loading, source, onSelect, onReload
           Chargement des questions…
         </p>
       )}
-      {!loading && bank.length === 0 && (
+      {!loading && sources.length === 0 && (
         <ErrorMessage
           message="Impossible de charger les questions. Tu peux réessayer ou importer ton propre fichier."
           actionLabel="Réessayer"
@@ -48,22 +51,22 @@ export default function SourcePicker({ bank, loading, source, onSelect, onReload
             <SourceCardPlaceholder key={key} icon={icon} label={label} />
           ))}
         {loading && <SourceCardPlaceholder wide icon="📚" label={categoryLabel(null)} />}
-        {bankCategories(bank).map((category) => (
+        {sortSources(sources).map(({ category, count }) => (
           <SourceCard
             key={category}
             icon={CATEGORIES[category]?.icon ?? '📁'}
             label={categoryLabel(category)}
-            count={bank.filter((q) => q.category === category).length}
+            count={count}
             selected={isSelected(category)}
             onSelect={() => select(category)}
           />
         ))}
-        {bank.length > 0 && (
+        {sources.length > 0 && (
           <SourceCard
             wide
             icon="📚"
             label="Toutes les catégories"
-            count={bank.length}
+            count={sources.reduce((sum, s) => sum + s.count, 0)}
             selected={isSelected(null)}
             onSelect={() => select(null)}
           />

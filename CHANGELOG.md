@@ -19,6 +19,8 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 - Formats 2.3 : champ `note` (note personnelle) dans les paquets de révision, les résultats JSON et CSV et la fiche de révision.
 
 ### Modifié
+- Chargement à la demande : l'accueil et la page Examens ne lisent plus que `taxonomy.json` à l'ouverture. Les banques d'une catégorie se lisent quand elle est choisie, celles d'un examen blanc ou d'un entraînement quand il est lancé, avec un message de chargement et « Réessayer » en cas d'erreur.
+- Taxonomie : nombre de questions par œuvre et par section (`question_count`), écrit par `npm run count:banks` et contrôlé par `qz validate --all`.
 - Cahier des charges 3.0 (version finale, exigences numérotées avec leur état à la v2.0.0), puis 3.1 : R-04 rétabli (« même banque créée en CLI puis jouée dans le web », 🔜) ; EF-43 et EF-44 alignées sur le DAF et la CLI (`run` et `results` en priorité S, EF-45) ; D18 et D19 remises dans l’ordre chronologique.
 - Présentations nommées **Interactif** et **Lecture puis réponse** partout ; la réponse de tête devient une option ; « Rappel actif » reste un nom de profil.
 - RG-34 : langue des Préférences d’abord, **anglais par défaut**, bascule EN / FR / EN+FR avec `L`.

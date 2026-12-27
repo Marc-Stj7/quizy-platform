@@ -210,6 +210,20 @@ describe('validateTaxonomy (RG-31, RG-60 à RG-64)', () => {
       'presentation_mode',
     ]);
   });
+  it('contrôle les nombres de questions facultatifs', () => {
+    const t = clone();
+    const [ceh, js] = t.works;
+    delete ceh.question_count;
+    expect(validateTaxonomy(t).ok).toBe(true);
+    ceh.question_count = -1;
+    js.question_count = 1001;
+    ceh.sections[0].question_count = '6';
+    expect(validateTaxonomy(t).errors.map((e) => [e.where, e.field])).toEqual([
+      ['Œuvre CEH-312-50', 'question_count'],
+      ['Œuvre CEH-312-50 section M01', 'question_count'],
+      ['Œuvre JAVASCRIPT-BASES', 'question_count'],
+    ]);
+  });
   it('refuse des références cassées et des formats invalides', () => {
     const t = clone();
     t.courses[0].domain_code = 'XX';

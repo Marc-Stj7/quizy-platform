@@ -42,6 +42,7 @@ npm run format              # prettier (Markdown excluded)
 npm test                    # vitest run
 npm run coverage            # what CI runs: 70 % global, 90 % on src/domain and src/formats
 npm run validate:banks      # qz validate --all on public/banks/
+npm run count:banks         # write question_count in public/banks/taxonomy.json
 npm run qz -- --help        # the CLI
 npx vitest run tests/pages/examsPage.test.jsx   # one file
 npx vitest run -t "nom du test"                 # one test by name
@@ -52,16 +53,18 @@ CI (`.github/workflows/ci.yml`) runs these jobs: `lint`, `test` (coverage), `tes
 ## Architecture
 
 - **Pure layers:** `src/domain/` and `src/formats/` import nothing from the browser or Node. ESLint enforces this, and the CLI reuses both.
-  - `domain/`: `constants.js` (v1 `SETTINGS` / `CATEGORIES` / `HIGH_SCORES`, plus v2 `LIMITS` / regexes / modes), `quizEngine.js`, `scoring.js` (v1 points and result, plus v2 `mastery` / `scoreSession` / `groupStats`), `exams.js` (blueprint, seeded draw, prorata, readiness), `random.js`, `i18n.js`, `time.js`.
+  - `domain/`: `constants.js` (v1 `SETTINGS` / `CATEGORIES` / `HIGH_SCORES`, plus v2 `LIMITS` / regexes / modes), `quizEngine.js`, `scoring.js` (v1 points and result, plus v2 `mastery` / `scoreSession` / `groupStats`), `exams.js` (blueprint, seeded draw, prorata, readiness), `taxonomy.js` (names, question counts, home sources), `random.js`, `i18n.js`, `time.js`.
   - `formats/`: `validation.js` (v2 validation that also reads v1: `version: 1` or a bare array), `questionsCsv.js` (CSV v2 and v1 French headers), `csv.js`.
 - **Banks (single source):** `public/banks/taxonomy.json` plus one `<work>.questions.json` per work.
   - The 120 v1 questions became `JAVASCRIPT-BASES`, `REACT-BASES`, `HTML-CSS-BASES` and `CULTURE-BASES` (domains `DEV`, `GEN`).
   - The CEH bank is `CEH-312-50`, with exam `CEH-V13` and 2 mock exams.
   - The bank file name is derived from the work code (`bankFileName`, PB-07).
 - **Network:** `src/services/bankService.js` is the **only** module allowed to `fetch` (Semgrep rule `quizy.privacy.fetch-outside-bank-service`).
-  - `questionService.loadBank()` loads every work and converts each question to the quiz shape. The category is the course code in lowercase.
-  - `examService.loadExamData()` feeds the Examens page.
-- **State (quiz):** `src/context/quizReducer.js` is a pure reducer. Every time-dependent action carries `now` (ADR-09). `QuizProvider` takes `loadQuestions` (injectable in tests).
+  - `services/dataProvider.js` (`getTaxonomy`, `getQuestions(workCode)`) is the only caller of `bankService`. Banks load on demand (DAT §4.10).
+  - `questionService`: `loadSources()` reads only the taxonomy; `loadCategory(category)` reads that course's works and converts each question to the quiz shape (`null` means every category). The category is the course code in lowercase.
+  - `examService`: `loadExamData()` returns the taxonomy; `loadExamBanks(workCodes)` runs when a mock exam or a training starts.
+  - `question_count` in `taxonomy.json` (work and section) must match the banks: run `npm run count:banks` after changing questions. `qz validate --all` checks it.
+- **State (quiz):** `src/context/quizReducer.js` is a pure reducer. Every time-dependent action carries `now` (ADR-09). `QuizProvider` takes `loadSources` and `loadQuestions` (injectable in tests). `selectSource` loads the chosen category; `BANK_RECEIVED` for an older choice is ignored.
 - **Exams page (`#/examens`):** `pages/ExamsPage.jsx`, `components/exams/` (`ExamOverview`, `ExamSession`, `ExamResults`) and `hooks/useExamSession.js`.
   - The hook takes `now` and `seed`, both injectable.
   - Mock exams use a global timer derived from the real clock.

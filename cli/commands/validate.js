@@ -1,6 +1,8 @@
 // qz validate <fichier> | qz validate --all
 import path from 'node:path';
 import { validateQuestionsFile, validateTaxonomy } from '../../src/formats/validation.js';
+import { LIMITS } from '../../src/domain/constants.js';
+import { countMismatches } from '../../src/domain/taxonomy.js';
 import { parseQuestionsCsv } from '../../src/formats/questionsCsv.js';
 import {
   CliError,
@@ -44,6 +46,20 @@ async function validateFile(file, out, json) {
   return result.ok;
 }
 
+/** Ajoute au rapport de la taxonomie les nombres de questions qui ne sont plus à jour. */
+function reportCounts(tax, work, questions) {
+  for (const { where, declared, actual } of countMismatches(work, questions)) {
+    tax.ok = false;
+    tax.total += 1;
+    if (tax.errors.length === LIMITS.maxErrors) continue;
+    tax.errors.push({
+      where,
+      field: 'question_count',
+      message: `vaut ${declared}, mais la banque en a ${actual} (npm run count:banks).`,
+    });
+  }
+}
+
 export async function validate({ positionals, values, out }) {
   const json = Boolean(values.json);
   if (!values.all) {
@@ -76,10 +92,9 @@ export async function validate({ positionals, values, out }) {
       });
       continue;
     }
-    results.push({
-      label,
-      result: validateQuestionsFile(bank, { taxonomy: ws.taxonomy, workCode: work.code }),
-    });
+    const result = validateQuestionsFile(bank, { taxonomy: ws.taxonomy, workCode: work.code });
+    results.push({ label, result });
+    if (result.ok) reportCounts(tax, work, result.data.questions);
   }
   if (json)
     out.line(

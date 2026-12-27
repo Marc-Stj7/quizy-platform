@@ -278,7 +278,7 @@ qz validate examples/ceh-312-50.questions.json
 qz validate --all
 ```
 
-`--all` valide `taxonomy.json` (y compris examens et examens blancs) et toutes les banques. Code de sortie 2 en cas d'erreur.
+`--all` valide `taxonomy.json` (y compris examens et examens blancs) et toutes les banques. Il compare aussi les nombres `question_count` de la taxonomie avec les banques ; `npm run count:banks` les met à jour. Code de sortie 2 en cas d'erreur.
 
 ### 6.2 `import`
 

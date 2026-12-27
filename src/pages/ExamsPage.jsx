@@ -1,13 +1,15 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import ConfirmModal from '../components/ConfirmModal.jsx';
 import ErrorMessage from '../components/ErrorMessage.jsx';
 import Loader from '../components/Loader.jsx';
 import ExamOverview from '../components/exams/ExamOverview.jsx';
 import ExamResults from '../components/exams/ExamResults.jsx';
 import ExamSession from '../components/exams/ExamSession.jsx';
+import { nameOf } from '../domain/taxonomy.js';
 import { useExamSession } from '../hooks/useExamSession.js';
-import { clearBankCache } from '../services/bankService.js';
-import { loadExamData } from '../services/examService.js';
+import { loadExamBanks, loadExamData } from '../services/examService.js';
+
+const IDLE = { status: 'idle' };
 
 /** Raccourcis clavier d'une session (GUIDE §3.2). */
 function useExamKeyboard(exam, onEscape, enabled) {
@@ -54,11 +56,19 @@ function useExamKeyboard(exam, onEscape, enabled) {
 
 /**
  * Page « Examens » (UC-31 à UC-34) : fiches d'examen, examens blancs strict et entraînement,
- * entraînement libre par sections, historique et indice de préparation.
+ * entraînement libre par sections, historique et indice de préparation. La page n'a besoin que de
+ * la taxonomie ; les banques sont lues au lancement d'un examen blanc ou d'un entraînement.
  * `onSessionChange(running)` prévient l'application pour masquer le menu pendant une session (B1).
  */
-export default function ExamsPage({ loadData = loadExamData, onSessionChange }) {
+export default function ExamsPage({
+  loadData = loadExamData,
+  loadBanks = loadExamBanks,
+  onSessionChange,
+}) {
   const [data, setData] = useState({ status: 'loading' });
+  // Lancement en attente de ses banques : { status: 'idle' | 'loading' | 'error', title, message, run }.
+  const [launch, setLaunch] = useState(IDLE);
+  const lastLaunch = useRef(0);
   const [quitting, setQuitting] = useState(false);
   const exam = useExamSession();
   const running = Boolean(exam.session);
@@ -68,7 +78,6 @@ export default function ExamsPage({ loadData = loadExamData, onSessionChange }) 
     try {
       setData({ status: 'ready', ...(await loadData()) });
     } catch (error) {
-      clearBankCache();
       setData({ status: 'error', message: error.message });
     }
   }, [loadData]);
@@ -84,6 +93,44 @@ export default function ExamsPage({ loadData = loadExamData, onSessionChange }) 
   }, [running, onSessionChange]);
   useEffect(() => () => onSessionChange?.(false), [onSessionChange]);
 
+  /** Lit les banques demandées, puis démarre la session. Un départ de la page annule le démarrage. */
+  const launchWith = async (title, workCodes, start) => {
+    lastLaunch.current += 1;
+    const id = lastLaunch.current;
+    setLaunch({ status: 'loading', title });
+    try {
+      const banks = await loadBanks(workCodes);
+      if (id !== lastLaunch.current) return;
+      setLaunch(IDLE);
+      start(banks);
+    } catch (error) {
+      if (id !== lastLaunch.current) return;
+      setLaunch({
+        status: 'error',
+        title,
+        message: error.message,
+        run: () => launchWith(title, workCodes, start),
+      });
+    }
+  };
+  useEffect(
+    () => () => {
+      lastLaunch.current += 1;
+    },
+    [],
+  );
+
+  const startSimu = (e, simu) =>
+    launchWith(nameOf(simu), e.source_works, (banks) => exam.startSimu(e, simu, banks));
+  const startTraining = ({ work, sections, count }) =>
+    launchWith(nameOf(work), [work.code], (banks) =>
+      exam.startTraining({
+        work,
+        questions: banks[work.code].filter((q) => sections.includes(q.section_code)),
+        count,
+      }),
+    );
+
   const askQuit = useCallback(() => setQuitting(true), []);
   useExamKeyboard(exam, askQuit, running && !quitting);
 
@@ -97,8 +144,6 @@ export default function ExamsPage({ loadData = loadExamData, onSessionChange }) 
       />
     );
   }
-
-  const { taxonomy, banks } = data;
 
   if (running) {
     return (
@@ -139,11 +184,11 @@ export default function ExamsPage({ loadData = loadExamData, onSessionChange }) 
 
   return (
     <ExamOverview
-      taxonomy={taxonomy}
-      banks={banks}
+      taxonomy={data.taxonomy}
       history={exam.history}
-      onStartSimu={(e, simu) => exam.startSimu(e, simu, banks)}
-      onStartTraining={exam.startTraining}
+      launch={launch}
+      onStartSimu={startSimu}
+      onStartTraining={startTraining}
       onClearHistory={exam.clearHistory}
     />
   );

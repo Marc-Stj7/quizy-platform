@@ -2,6 +2,8 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { vi } from 'vitest';
+import { withCounts } from '../src/domain/taxonomy.js';
 
 // ------------------------------------------------------------------ banques v2 (domaine, formats, CLI)
 
@@ -12,6 +14,30 @@ export const cehTaxonomy = () => readJson('public/banks/taxonomy.json');
 export const cehBank = () => readJson('public/banks/ceh-312-50.questions.json');
 export const cehExam = () => cehTaxonomy().exams[0];
 export const cehBanks = () => ({ 'CEH-312-50': cehBank().questions });
+
+/** Taxonomie livrée, où seule la banque CEH a des questions. */
+export const cehOnlyTaxonomy = () => {
+  const taxonomy = cehTaxonomy();
+  const works = taxonomy.works.map((w) => (w.code === 'CEH-312-50' ? w : withCounts(w, [])));
+  return { ...taxonomy, works };
+};
+
+const bankFile = (url) => String(url).split('/banks/')[1];
+
+/** Faux `fetch` qui sert public/banks/. `files` remplace le contenu de certains fichiers. */
+export const servePublicBanks = (files = {}) =>
+  vi.fn(async (url) => {
+    const file = bankFile(url);
+    try {
+      const data = files[file] ?? readJson(`public/banks/${file}`);
+      return { ok: true, status: 200, json: async () => data };
+    } catch {
+      return { ok: false, status: 404 };
+    }
+  });
+
+/** Fichiers demandés à un faux `fetch`, dans l'ordre. */
+export const filesRead = (fetchFn) => fetchFn.mock.calls.map(([url]) => bankFile(url));
 
 /** Question minimale valide, à compléter. */
 export const q = (over = {}) => ({
