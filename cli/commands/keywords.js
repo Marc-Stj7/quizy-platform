@@ -102,20 +102,24 @@ async function assertUnused(root, next, works, tags) {
   }
 }
 
-export async function keywordsRemove({ values, out }) {
+export async function keywordsRemove({ values, out, saving }) {
   const target = parseTarget(values);
   const tags = keywordList(values, 'tags');
   const root = resolveWorkspace(values.workspace);
-  await editTaxonomy(root, async (taxonomy) => {
-    const current = find(taxonomy, target.kind, target.code).keywords ?? [];
-    const unknown = tags.filter((t) => !current.includes(t));
-    if (unknown.length)
-      throw new CliError(`Mots-clés absents de ${target.code} : ${unknown.join(', ')}.`, 3);
-    const kept = current.filter((k) => !tags.includes(k));
-    const next = withKeywords(taxonomy, target, kept);
-    await assertUnused(root, next, worksUnder(taxonomy, target), tags);
-    return { taxonomy: next };
-  });
+  await editTaxonomy(
+    root,
+    async (taxonomy) => {
+      const current = find(taxonomy, target.kind, target.code).keywords ?? [];
+      const unknown = tags.filter((t) => !current.includes(t));
+      if (unknown.length)
+        throw new CliError(`Mots-clés absents de ${target.code} : ${unknown.join(', ')}.`, 3);
+      const kept = current.filter((k) => !tags.includes(k));
+      const next = withKeywords(taxonomy, target, kept);
+      await assertUnused(root, next, worksUnder(taxonomy, target), tags);
+      return { taxonomy: next };
+    },
+    saving,
+  );
   if (values.json) out.line(JSON.stringify({ removed: tags }, null, 2));
   else if (!values.quiet) out.text(`Mots-clés retirés de ${target.code} : ${tags.join(', ')}.`);
   return 0;
@@ -128,7 +132,7 @@ const DEFINITION_OPTIONS = {
   definition_fr: 'def-fr',
 };
 
-export async function keywordsDefine({ values, out }) {
+export async function keywordsDefine({ values, out, saving }) {
   const term = required(values, 'term');
   assertKeyword(term);
   const texts = Object.fromEntries(
@@ -139,14 +143,20 @@ export async function keywordsDefine({ values, out }) {
   if (!Object.keys(texts).length)
     throw UsageError('Donnez au moins --label-fr, --label-en, --def-fr ou --def-en.');
 
-  const { entry } = await editTaxonomy(resolveWorkspace(values.workspace), (taxonomy) => {
-    const glossary = taxonomy.glossary ?? [];
-    const known = glossary.find((g) => g.term === term);
-    const empty = Object.fromEntries(Object.keys(DEFINITION_OPTIONS).map((field) => [field, null]));
-    const next = { term, ...empty, ...known, ...texts };
-    const updated = known ? glossary.map((g) => (g === known ? next : g)) : [...glossary, next];
-    return { taxonomy: { ...taxonomy, glossary: updated }, entry: next };
-  });
+  const { entry } = await editTaxonomy(
+    resolveWorkspace(values.workspace),
+    (taxonomy) => {
+      const glossary = taxonomy.glossary ?? [];
+      const known = glossary.find((g) => g.term === term);
+      const empty = Object.fromEntries(
+        Object.keys(DEFINITION_OPTIONS).map((field) => [field, null]),
+      );
+      const next = { term, ...empty, ...known, ...texts };
+      const updated = known ? glossary.map((g) => (g === known ? next : g)) : [...glossary, next];
+      return { taxonomy: { ...taxonomy, glossary: updated }, entry: next };
+    },
+    saving,
+  );
   if (values.json) out.line(JSON.stringify(entry, null, 2));
   else if (!values.quiet) out.text(`Glossaire : ${term} enregistré.`);
   return 0;

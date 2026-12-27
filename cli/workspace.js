@@ -3,16 +3,13 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { CODE_RE, LIMITS, bankFileName as deriveBankFileName } from '../src/domain/constants.js';
+import { losesData } from '../src/domain/loss.js';
 import { withCounts } from '../src/domain/taxonomy.js';
 import { validateTaxonomy } from '../src/formats/validation.js';
+import { saveBackup } from './backup.js';
+import { CliError, UsageError } from './errors.js';
 
-export class CliError extends Error {
-  constructor(message, code = 1) {
-    super(message);
-    this.exitCode = code;
-  }
-}
-export const UsageError = (m) => new CliError(m, 1);
+export { CliError, UsageError };
 
 export function resolveWorkspace(opt, env = process.env) {
   return path.resolve(opt ?? env.QUIZY_WORKSPACE ?? env.QUIZ_WORKSPACE ?? 'public/banks');
@@ -167,6 +164,11 @@ export async function writeNewFile(dir, name, content, { force = false } = {}) {
   return target;
 }
 
+/** Supprime un fichier de l'espace de travail ; son absence n'est pas une erreur. */
+export async function removeFile(root, name) {
+  await fs.rm(await resolveInside(root, name), { force: true });
+}
+
 // ------------------------------------------------------------------------------- écriture de la taxonomie
 
 const TAXONOMY_FILE = 'taxonomy.json';
@@ -237,18 +239,28 @@ async function countNewWorks(root, before, after) {
  * Modifie taxonomy.json : lecture, `edit(taxonomy)`, contrôle, écriture atomique, sous verrou.
  * `edit` rend `{ taxonomy, ...résultat }` sans toucher à l'original. Les banques des œuvres
  * retirées sont supprimées après l'écriture. `dryRun` s'arrête avant d'écrire.
+ * Si la modification retire ou remplace quelque chose, tout est sauvegardé avant (R15) ; `reason`
+ * décrit la commande et `onBackup` reçoit le numéro de la sauvegarde.
  */
-export async function editTaxonomy(root, edit, { dryRun = false } = {}) {
+export async function editTaxonomy(
+  root,
+  edit,
+  { dryRun = false, reason = 'modification', onBackup } = {},
+) {
   const apply = async () => {
     const before = await readTaxonomy(root);
     const { taxonomy: edited, ...result } = await edit(before);
     assertValid(edited, 'Modification refusée');
     if (dryRun || JSON.stringify(edited) === JSON.stringify(before)) return result;
     const after = await countNewWorks(root, before, edited);
+    if (losesData(before, after)) {
+      const id = await saveBackup(root, reason);
+      onBackup?.(id);
+    }
     await writeTaxonomy(root, after);
     const kept = new Set(after.works.map((w) => w.code));
     for (const { code } of before.works.filter((w) => !kept.has(w.code)))
-      await fs.rm(await resolveInside(root, bankFileName(code)), { force: true });
+      await removeFile(root, bankFileName(code));
     return result;
   };
   return dryRun ? apply() : withLock(root, apply);
