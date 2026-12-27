@@ -24,10 +24,18 @@ export default function Header() {
           <span aria-hidden="true">🧠</span>
           <span className="text-gradient-brand">React Quiz</span>
         </Link>
-        <div className="flex flex-wrap items-center gap-2">
-          <nav aria-label="Navigation principale" className="flex gap-1">
+        {/* Mobile : logo et thème sur la première ligne, menu sur la seconde. */}
+        <div className="flex items-center gap-2 max-sm:contents">
+          <nav
+            aria-label="Navigation principale"
+            className="flex flex-wrap gap-1 max-sm:order-last max-sm:w-full"
+          >
             {LINKS.filter((link) => link.to !== pathname).map((link) => (
-              <NavLink key={link.to} to={link.to} className={button('ghost', 'min-h-11 px-3')}>
+              <NavLink
+                key={link.to}
+                to={link.to}
+                className={button('ghost', 'min-h-11 max-sm:px-2')}
+              >
                 {link.label}
               </NavLink>
             ))}
